@@ -39,7 +39,13 @@ const RX=/\b(POTA|SOTA|WWFF)[ :#-]*([A-Z0-9]{1,4}[\/-][A-Z0-9\/-]{2,10})\b/i;
 
 /* ---------- programas: POTA, SOTA, WWFF ---------- */
 function progAll(){
-  if(Array.isArray(L.acts))return L.acts.map(o=>Object.assign({},o,{a:minsFrom(o.utc)}));
+  /* 2.11.101: las activaciones de la lista propia y, además, las que salen en el clúster (antes, si la lista propia venía
+     vacía o vieja, decía «Ningún activador» aunque el clúster tuviera spots de POTA) */
+  const base=Array.isArray(L.acts)?L.acts.map(o=>Object.assign({},o,{a:minsFrom(o.utc)})):[];
+  const have=new Set(base.map(o=>String(o.call).toUpperCase()+"|"+String(o.ref||"").toUpperCase()));
+  for(const sp of (L.spots||[])){const txt=String((sp.ref||"")+" "+(sp.c||""));let m=txt.match(RXA);if(!m){const w=txt.match(/\b(POTA|SOTA|WWFF|IOTA|LLOTA|GMA)\b/i);if(!w)continue;m=[w[0],w[1],""]}const k=String(sp.call).toUpperCase()+"|"+m[2].toUpperCase();if(have.has(k))continue;have.add(k);
+    base.push({call:sp.call,prog:m[1].toUpperCase(),ref:m[2].toUpperCase(),f:sp.f,band:sp.band,mode:sp.mode||(typeof guessMode==="function"?guessMode(sp):""),t:sp.t,by:Array.isArray(sp.by)?sp.by[0]:sp.by,dx:sp.dx,a:(()=>{try{return spotAge(sp)}catch(e){return null}})(),c:""})}
+  if(base.length||Array.isArray(L.acts))return base;
   /* copia sin datos propios de programas (Artifact o datos antiguos): se sacan de los spots del clúster */
   const out=[],seen=new Set();
   for(const s of (L.spots||[])){const m=String(s.c||"").match(RXA);if(!m)continue;const k=s.call+"|"+m[2].toUpperCase();if(seen.has(k))continue;seen.add(k);
@@ -72,7 +78,7 @@ function wire(box){
    cabecera: indicativo · bandera · país ........ hora
    línea de frecuencia: frecuencia (MHz) · modo · banda · etiquetas
    secciones con su título a la izquierda: Le oyen · Split/QSL · Rumbo · Distancia · Nota */
-function modeOf(s){if(s.mode)return s.mode;try{const k=spotMode(s);return k==="ssb"?"SSB":k==="otro"?"":k.toUpperCase()}catch(e){return ""}}
+function modeOf(s){if(s.mode)return s.mode;try{if(typeof guessMode==="function"&&!guessMode(s))return "";const k=spotMode(s);return k==="ssb"?"SSB":k==="otro"?"":k.toUpperCase()}catch(e){return ""}}
 /* 2.4.3: distancias sobre el elipsoide WGS84 (Vincenty), no sobre una esfera: error de metros en lugar de hasta un 0,5 %.
    El camino largo es la vuelta completa por el mismo círculo máximo (su longitud real en el elipsoide) menos el corto. */
 const WA=6378137,WF=1/298.257223563,WB=WA*(1-WF),WE2=WF*(2-WF),RD=Math.PI/180;
@@ -126,7 +132,10 @@ function linkRef(t){return String(t).replace(/<span class="(xtag[^"]*)"([^>]*)>\
 window.ACRACB_linkRef=linkRef;
 function card(o){
   if(o.call&&o.a==null&&!o.t)o=Object.assign({},o,{a:lastAge(o.call)});
-  if(o.tags&&o.tags.length)o=Object.assign({},o,{tags:o.tags.map(linkRef)});
+  if(o.tags&&o.tags.length){const rs=String((o.ref||"")+" "+(o.cmt||"")).toUpperCase();
+    o=Object.assign({},o,{tags:o.tags.map(t=>linkRef(String(t).replace(/<span class="(xtag[^"]*)"([^>]*)>\s*(POTA|SOTA|WWFF|IOTA|LLOTA|GMA)\s*<\/span>/gi,(m,cl,at,p)=>{const mm=rs.match(new RegExp(p.toUpperCase()+"[ :#-]*([A-Z0-9]{1,4}[/-][A-Z0-9/.-]{2,12})"));
+      if(mm)return `<span class="${cl}"${at}>${p.toUpperCase()} ${mm[1]}</span>`;const u=PROGHOME[p.toUpperCase()]||({POTA:"https://pota.app/",SOTA:"https://www.sotadata.org.uk/",WWFF:"https://wwff.co/",GMA:"https://www.cqgma.org/"})[p.toUpperCase()];
+      return u?`<a class="${cl}" href="${u}" target="_blank" rel="noopener noreferrer" data-ext title="${T("Web del programa (el spot no dice la referencia)","Programme website (the spot gives no reference)")}">${p.toUpperCase()}</a>`:m})))})}
   {const st_=sufTag(o.call);if(st_&&!o.sufx)o=Object.assign({},o,{sufx:`<span class="sfx">${e2(st_[1])}</span>`})}
   if(o.call&&document.documentElement.classList.contains("vl"))return listRow(o);
   const h=`<div class="sc-h"><span class="sc-call">${o.call?stBtn(o.call,o.band):""}</span>${o.call||o.a!=null||o.t?ageTag(o.a,o.t):""}</div>`;
@@ -186,7 +195,7 @@ function recCards(go,dxn){const out=[];
   /* 2.11.29: la misma estación anunciada varias veces en la misma banda sale una sola vez, con el spot más reciente */
   {const m=new Map();for(const x of (go||[])){const k=SK(x.s.call)+"|"+x.s.band,y=m.get(k);if(!y||(x.a!=null&&(y.a==null||x.a<y.a)))m.set(k,x)}go=(go||[]).filter(x=>m.get(SK(x.s.call)+"|"+x.s.band)===x).slice(0,3)}
   (go||[]).forEach(({s,e,a})=>{const st=splitTags(s);const sp=spotProb(s,e,a);const tg=[`<span class="xtag xr">${T("Clúster","Cluster")}</span>`].concat(st.pr);
-    out.push(card({call:s.call,a,t:s.t,f:s.f,band:s.band,mode:modeOf(s),tags:tg,byLbl:T("Publicado por","Spotted by"),by:pubBy(s),xs:st.xs,geo:geoOf(s.dx),p:Math.round(sp.p*100),p0:Math.round(sp.p0*100),lpb:sp.lp,oh:e.t?{t:e.t.id,b:s.band,call:s.call,mode:modeOf(s)}:null,sig:(()=>{try{return sigRow(s,e,sp)}catch(_){return ""}})(),
+    out.push(card({ref:s.ref||"",cmt:s.c||"",call:s.call,a,t:s.t,f:s.f,band:s.band,mode:modeOf(s),tags:tg,byLbl:T("Publicado por","Spotted by"),by:pubBy(s),xs:st.xs,geo:geoOf(s.dx),p:Math.round(sp.p*100),p0:Math.round(sp.p0*100),lpb:sp.lp,oh:e.t?{t:e.t.id,b:s.band,call:s.call,mode:modeOf(s)}:null,sig:(()=>{try{return sigRow(s,e,sp)}catch(_){return ""}})(),
       note:/up|arriba|split/i.test(s.c||"")?T("Escucha arriba: trabaja en split.","Listen up: working split."):""}))});
   /* 2.5.6: solo las DXpediciones que trabajan en alguno de tus modos (el de tu estación y los añadidos en el clúster) */
   let my=new Set();try{CMS().forEach(k=>my.add(String(MODES[k].s).toUpperCase()))}catch(_){}
@@ -447,13 +456,13 @@ function sigRow(s,e,sp){if(!e||!e.t||!window.ACRACB_sigEst)return sigWhy(s,e,sp)
   if(cmp.length)h+=`<div class="sgcmp">${T("Con lo que has anotado","With what you noted")}: ${cmp.join("; ")}.</div>`;
   return h}
 function dxRow(s,e,a){const st=splitTags(s);const tags=[];const sp=spotProb(s,e,a);if(s.nw)tags.push(`<span class="nwb">${T("NUEVO","NEW")}</span>`);if(s.ns>1)tags.push(`<span class="nsb">${T(`en ${s.ns} clústeres`,`on ${s.ns} clusters`)}</span>`);
-  return card({call:s.call,a,t:s.t,f:s.f,band:s.band,mode:modeOf(s),tags:tags.concat(st.pr),byLbl:T("Publicado por","Spotted by"),by:pubBy(s),xs:st.xs,geo:geoOf(s.dx)||{az:e.az,laz:e.laz,km:e.km},p:Math.round(sp.p*100),p0:Math.round(sp.p0*100),lpb:sp.lp,oh:e.t?{t:e.t.id,b:s.band,call:s.call,mode:s.mode}:null,old:a>60,sig:sigRow(s,e,sp)})}
-function progRow(o){const u=refUrl(o.prog,o.ref),pn=PNAME[o.prog];const tag=u?`<a class="xtag xr" href="${u}" target="_blank" rel="noopener noreferrer" data-ext title="${T("Ficha del","Page of the")} ${T(pn[0],pn[1])}">${e2(o.prog)} ${e2(o.ref)}</a>`:`<span class="xtag xr">${e2(o.prog)} ${e2(o.ref)}</span>`;
+  return card({ref:s.ref||"",cmt:s.c||"",call:s.call,a,t:s.t,f:s.f,band:s.band,mode:modeOf(s),tags:tags.concat(st.pr),byLbl:T("Publicado por","Spotted by"),by:pubBy(s),xs:st.xs,geo:geoOf(s.dx)||{az:e.az,laz:e.laz,km:e.km},p:Math.round(sp.p*100),p0:Math.round(sp.p0*100),lpb:sp.lp,oh:e.t?{t:e.t.id,b:s.band,call:s.call,mode:s.mode}:null,old:a>60,sig:sigRow(s,e,sp)})}
+function progRow(o){const u=o.ref?refUrl(o.prog,o.ref):(PROGHOME[o.prog]||({POTA:"https://pota.app/",SOTA:"https://www.sotadata.org.uk/",WWFF:"https://wwff.co/",GMA:"https://www.cqgma.org/"})[o.prog]||""),pn=PNAME[o.prog]||["referencia","reference"];const tag=u?`<a class="xtag xr" href="${u}" target="_blank" rel="noopener noreferrer" data-ext title="${T("Ficha del","Page of the")} ${T(pn[0],pn[1])}">${e2(o.prog)} ${e2(o.ref)}</a>`:`<span class="xtag xr">${e2(o.prog)} ${e2(o.ref)}</span>`;
   return card({...PC({call:o.call,band:o.band,mode:o.mode,f:o.f,dx:o.dx,t:o.t,c:o.c},o.a),call:o.call,a:o.a,t:o.t,f:o.f,band:o.band,mode:o.mode,tags:[tag],byLbl:T("Spot de","Spotted by"),by:o.by?e2(o.by):"",geo:geoOf(o.dx),note:o.c?e2(cTr(o.c)):"",old:o.a>30})}
 const NREF=/(POTA|SOTA|WWFF|GMA|DME|DVGE|DFE|IOTA|DIE|DCE|DMVE|DEE)[ :-]*[A-Z0-9/-]+/i;
 function nearRow(s,a){const st=splitTags(s);const tags=[];if(s.nw)tags.push(`<span class="nwb">${T("NUEVO","NEW")}</span>`);if(s.ns>1)tags.push(`<span class="nsb">${T(`en ${s.ns} clústeres`,`on ${s.ns} clusters`)}</span>`);
   const m=String(s.c||"").match(NREF);if(m&&!st.pr.length)tags.push(`<span class="xtag xr">${e2(m[0].toUpperCase())}</span>`);
-  return card({...PC(s,a),call:s.call,a,t:s.t,f:s.f,band:s.band,mode:modeOf(s),tags:tags.concat(st.pr),byLbl:T("Publicado por","Spotted by"),by:pubBy(s),xs:st.xs,geo:geoOf(s.dx),old:a>60})}
+  return card({...PC(s,a),ref:s.ref||"",cmt:s.c||"",call:s.call,a,t:s.t,f:s.f,band:s.band,mode:modeOf(s),tags:tags.concat(st.pr),byLbl:T("Publicado por","Spotted by"),by:pubBy(s),xs:st.xs,geo:geoOf(s.dx),old:a>60})}
 function renderNear(){const box=$("near");if(!box||typeof SPOTS!=="function")return;const keep=[...box.children].filter(x=>x.matches&&x.matches("p.note"));
   const nr=SPOTS().filter(s=>spotKind(s)==="near").map(s=>({s,a:spotAge(s)})).sort((x,y)=>(x.a??1e9)-(y.a??1e9));
   box.innerHTML=(nr.length?nr.map(({s,a})=>nearRow(s,a)).join(""):`<div class="empty">${T(`Sin spots de España en ${CMSTXT()} ahora.`,`No spots from Spain in ${CMSTXT()} right now.`)}</div>`);keep.forEach(k=>box.appendChild(k))}

@@ -222,11 +222,11 @@ const cmtPos=c=>{c=String(c||"").toUpperCase();let m=c.match(/\b[A-R]{2}\d{2}(?:
 const SP={};
 /* 2.11.85: en los fines de semana de concurso grande (CQ WW…) la última hora de Spothole pasa de 6 MB y se descartaba
    entera («datos no válidos»); ahora, si no cabe o llega cortada, se pide una ventana más corta (20 y luego 10 minutos) */
-SP["Spothole"]=async()=>{let j=null,le=null;for(const ma of [3600,1200,600]){try{j=await req("https://spothole.app/api/v1/spots?max_age="+ma,"json",10000);break}catch(e){le=e;if(e&&e.name==="AbortError")break}}if(j==null)throw le||new Error("sin datos");if(!Array.isArray(j))j=j.spots||j.data||[];
+SP["Spothole"]=async()=>{let j=null,le=null;for(const ma of [1800,900]){try{j=await req("https://spothole.app/api/v1/spots?max_age="+ma,"json",10000);break}catch(e){le=e;if(e&&e.name==="AbortError")break}}if(j==null)throw le||new Error("sin datos");if(!Array.isArray(j))j=j.spots||j.data||[];
   /* 2.10.44: solo spots de clústeres, RBN y programas de activación; los de PSK Reporter no (sus condiciones de uso no están claras) */
   j=j.filter(s=>!/PSK/i.test(String(s&&s.source||"")));
   return j.map(s=>{const src=String(s.source||"");const refs=s.sig_refs?[].concat(s.sig_refs).map(x=>typeof x==="string"?x:(x&&x.id)||"").join(" "):"";
-    return {call:pick(s,"dx_call","dx","callsign"),f:toMHz(pick(s,"freq","frequency")),mode:s.mode,t:ptime(pick(s,"time","time_iso","spot_time")),by:pick(s,"de_call","spotter","de"),c:pick(s,"comment","info")||"",
+    return {call:pick(s,"dx_call","dx","callsign"),f:toMHz(pick(s,"freq","frequency")),mode:/band/i.test(String(s.mode_source||""))?"":s.mode,t:ptime(pick(s,"time","time_iso","spot_time")),by:pick(s,"de_call","spotter","de"),c:pick(s,"comment","info")||"",
       ref:refs?((s.sig?s.sig+" ":"")+refs):"",src:/RBN/i.test(src)?"RBN":/POTA/i.test(src)?"POTA":/SOTA/i.test(src)?"SOTA":"Spothole",
       dxpos:shPos(s),depos:[num(pick(s,"de_longitude","de_lon")),num(pick(s,"de_latitude","de_lat"))]}})};
 SP["HamQTH"]=async()=>{const t=await T("https://www.hamqth.com/dxc_csv.php?limit=200");return t.split("\n").map(l=>l.split("^")).filter(p=>p.length>=5).map(p=>({call:p[2],f:toMHz(p[1]),t:ptime(p[4]),by:p[0],c:p[3],src:"HamQTH"}))};

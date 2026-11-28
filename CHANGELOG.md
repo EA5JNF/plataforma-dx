@@ -5,6 +5,23 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.101 — 2026-11-28
+
+- ES: Modo de los spots: un spot sin modo ya no se da por SSB. Se deduce del comentario (CW, WPM, FT8…) y, si no lo dice, de la frecuencia según el plan de bandas de la IARU Región 1; durante un concurso solo de CW (CQ WW CW…), la parte baja de los segmentos de fonía cuenta como CW. Si Spothole solo adivinó el modo por la banda, decide la plataforma.
+- ES: Referencias con enlace también cuando la etiqueta solo dice el programa («POTA»): se toma la referencia del spot; si no la trae, el enlace va a la web del programa.
+- ES: «POTA, SOTA, WWFF…» lista también las activaciones que salen en el clúster, aunque la lista propia venga vacía o vieja (antes podía decir «Ningún activador» con un spot de POTA a la vista).
+- ES: «Mi log» / «Subir log» ya no aparece y desaparece: en pantallas anchas va en la línea, fuera de la parte que se redibuja.
+- ES: En el móvil: la línea de la estación muestra locator, modo, banda y potencia; la tira de índices se pliega en una línea (SFI, SSN, Kp y tormentas) que se abre al tocarla.
+- ES: El nombre de la entidad no se parte en dos líneas, y el pie de las tarjetas queda ordenado: «Ya la tengo» y «¿Lo oyes?» a la izquierda, «Anunciar» a la derecha.
+- ES: Spothole se pide en ventanas más cortas (30 y 15 minutos) para que no se quede «buscando» en fines de semana de concurso.
+- EN: Spot modes: a spot with no mode is no longer assumed to be SSB. It is worked out from the comment (CW, WPM, FT8…) and otherwise from the frequency using the IARU Region 1 band plan; during a CW-only contest (CQ WW CW…), the low end of the phone segments counts as CW. If Spothole only guessed the mode from the band, the platform decides.
+- EN: References are linked even when the tag only names the programme («POTA»): the reference is taken from the spot; if it has none, the link goes to the programme website.
+- EN: «POTA, SOTA, WWFF…» also lists the activations seen on the cluster, even when its own list is empty or old (before it could say «No activators» with a POTA spot in view).
+- EN: «My log» / «Upload log» no longer appears and disappears: on wide screens it sits in the line, outside the part that is redrawn.
+- EN: On phones: the station line shows locator, mode, band and power; the index strip folds into one line (SFI, SSN, Kp and storms) that opens on tap.
+- EN: Entity names no longer break across two lines, and card footers are tidy: «Got it» and «Do you hear it?» on the left, «Spot it» on the right.
+- EN: Spothole is requested in shorter windows (30 and 15 minutes) so it does not stay «searching» on contest weekends.
+
 ## 2.11.100 — 2026-11-28
 
 - ES: Las referencias de programas son enlaces en todas las tarjetas y en la lista: POTA, SOTA y WWFF llevan a la ficha de esa referencia; GMA (que incluye cumbres, castillos, faros y otras), a su ficha en cqgma.org; IOTA y LLOTA, a la web del programa, que no tiene una dirección fija por referencia.

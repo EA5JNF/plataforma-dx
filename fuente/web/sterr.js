@@ -125,7 +125,16 @@ function mk(id){const d=document.createElement("details");d.className="sterr";d.
 /* 2.11.52: al refrescar no se pisa lo que ya está igual, y «Ver el detalle por banda» se queda abierto si lo abriste */
 function put(el,h){if(!el)return;const dt=el.querySelector(".hfdet"),op=!!(dt&&dt.open);if(el.__h===h)return;el.__h=h;el.innerHTML=h;if(op){const n=el.querySelector(".hfdet");if(n)n.open=true}}
 function fill(d){const s=d.querySelector("summary");if(s)s.innerHTML=head();if(d.open){put(d.querySelector(".stb"),body())}}
-function place(){const sw=document.getElementById("sw");if(sw){let d=document.getElementById("st_ahora");if(!d)d=mk("st_ahora");if(sw.nextElementSibling!==d)sw.after(d);fill(d)}const old=document.getElementById("st_sol");if(old)old.remove();
+/* 2.11.101: en el teléfono, los índices se pliegan en una sola línea (SFI, SSN, Kp y tormentas) que se abre al tocarla */
+function swMini(sw){let m=document.getElementById("swmini");if(!m){m=document.createElement("button");m.type="button";m.id="swmini";m.className="swmini";
+    m.addEventListener("click",()=>{const o=document.documentElement.classList.toggle("swopen");try{localStorage.setItem("acracb_swopen",o?"1":"0")}catch(_){}m.setAttribute("aria-expanded",String(o))});
+    try{if(localStorage.getItem("acracb_swopen")==="1")document.documentElement.classList.add("swopen")}catch(_){}}
+  if(sw.previousElementSibling!==m)sw.before(m);
+  let g="";try{const S=storms();g=`G${S.g==null?"–":S.g} R${S.r==null?"–":S.r} S${S.s==null?"–":S.s}`}catch(_){}
+  const ssn=(L.space&&L.space.ssn!=null)?L.space.ssn:(L.ssn!=null?L.ssn:null);
+  const h=`<span class="swm-v"><b>SFI</b> ${nf(L.sfi,0)} · <b>SSN</b> ${ssn!=null?nf(ssn,0):"–"} · <b>Kp</b> ${nf(L.kp,0)} · ${g}</span><span class="swm-t"><span class="swm-o">${T("Ver índices","Show indices")}</span><span class="swm-c">${T("Ocultar","Hide")}</span></span>`;
+  if(m.dataset.h!==h){m.innerHTML=h;m.dataset.h=h}m.setAttribute("aria-expanded",String(document.documentElement.classList.contains("swopen")))}
+function place(){const sw=document.getElementById("sw");if(sw){try{if(typeof L!=="undefined"&&L)swMini(sw)}catch(_){}let d=document.getElementById("st_ahora");if(!d)d=mk("st_ahora");if(sw.nextElementSibling!==d)sw.after(d);fill(d)}const old=document.getElementById("st_sol");if(old)old.remove();
   const pb=document.getElementById("propbox");if(pb){put(pb,body());const fs=document.getElementById("s_prop");if(fs)fs.innerHTML=headTxt()}}
 window.ACRACB_afterDraw=window.ACRACB_afterDraw||[];window.ACRACB_afterDraw.push(()=>{try{place()}catch(e){}});
 function boot(){if(!document.querySelector('section.page[data-pg="sol"]'))return setTimeout(boot,500);place();setInterval(()=>{if(!document.hidden)try{place()}catch(e){}},15000);

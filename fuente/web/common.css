@@ -2190,3 +2190,29 @@ html body div#sw.sw>.chip:last-child .v{font-size:inherit}
 .hmc.hmv{font-weight:600;font-size:.85em}
 .tag.sftag{background:color-mix(in srgb,#3a8dff 18%,transparent)!important;color:color-mix(in srgb,#3a8dff 80%,var(--fg))!important;border:1px solid color-mix(in srgb,#3a8dff 45%,transparent)!important;font-size:.72em;padding:0 6px;border-radius:5px;white-space:nowrap}
 a.xtag{text-decoration:none;cursor:pointer}a.xtag:hover{text-decoration:underline}
+/* 2.11.101: el nombre de la entidad nunca se parte en dos líneas: si no cabe al lado del indicativo, pasa entero a la línea siguiente */
+.sc-call .cty,.sc-call .cs .cty,.cs .cty{white-space:nowrap}
+.sc-h .sc-call{display:inline-flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;row-gap:2px;min-width:0}
+.sline>#logbtn.qslog{font-family:var(--f-b,inherit)!important;font-size:.9rem!important;text-transform:none!important;letter-spacing:0!important;font-weight:400!important;order:4!important}
+/* 2.11.101: pie de tarjeta ordenado: «Ya la tengo» y «¿Lo oyes?» juntos a la izquierda, «Anunciar» a la derecha */
+html body .sc .ohr{justify-content:flex-start;flex-wrap:wrap;gap:8px 12px}
+html body .sc .ohr .alhave{order:0;margin-right:0}
+html body .sc .ohr .ohq{order:1}
+html body .sc .ohr>:not(.alhave):not(.ohq):not(.ohsp){order:2}
+html body .sc .ohr .ohsp{order:3;margin-left:auto}
+/* 2.11.101: en el móvil también el locator en la línea: locator, modo, banda y potencia */
+@media (max-width:640px){html body .qsbar .qs.qloc{display:inline-flex!important}html body .qsbar .qs.qlocm{display:none!important}html body .qsbar{flex-wrap:wrap;row-gap:6px}}
+.swmini{display:none}
+@media (max-width:600px){
+ .swmini{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;flex:1 1 100%;box-sizing:border-box;margin:0;padding:10px 12px;font:inherit;font-size:.86rem;color:var(--fg);text-align:left;cursor:pointer;
+  background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--accent);border-bottom:0;border-radius:10px 10px 0 0}
+ .swmini b{font:600 .66rem var(--f-m,monospace);letter-spacing:.06em;color:var(--muted)}
+ .swm-t{flex:none;color:var(--accent);font-weight:600;display:inline-flex;align-items:center;gap:5px}
+ .swm-t::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+ html.swopen .swm-t::after{transform:rotate(-135deg)}
+ .swm-c,html.swopen .swm-o{display:none}html.swopen .swm-c{display:inline}
+ html:not(.swopen) body div#sw.sw{display:none!important}
+ html body #swmini+#sw{margin-top:calc(-1 * var(--swgap,12px))!important;border-radius:0!important}
+ html:not(.swopen) body #swmini+#sw+#st_ahora{margin-top:calc(-1 * var(--swgap,12px))!important}
+ html.swopen body #swmini{border-radius:10px 10px 0 0}
+}
