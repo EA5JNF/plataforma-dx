@@ -5,6 +5,17 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.109 — 2026-11-28
+
+- ES: Modo noche rojo: botón junto al del tema (o tecla N). Tiñe todo de rojo oscuro para no perder la visión nocturna en el cuarto de radio; se recuerda.
+- ES: Atajos de teclado en el ordenador: A actualizar, 1–5 páginas, / buscar en el clúster, N modo rojo, ? ayuda.
+- ES: «Novedades de esta semana» para los socios, en lenguaje llano; sale una vez por versión y se cierra con «Entendido».
+- ES: «Avisar de un fallo» al pie de la página: abre el correo con la versión, la página, la pantalla y el navegador ya escritos.
+- EN: Red night mode: button next to the theme one (or key N). Tints everything dark red to keep night vision in the shack; remembered.
+- EN: Keyboard shortcuts on computers: A update, 1–5 pages, / search the cluster, N red mode, ? help.
+- EN: «What's new this week» for members, in plain words; shown once per version and closed with «Got it».
+- EN: «Report a problem» at the bottom of the page: opens an email with the version, page, screen and browser already filled in.
+
 ## 2.11.108 — 2026-11-28
 
 - ES: Una sola bienvenida: mientras sale «Tres pasos para que todo sea de tu estación», ya no aparece también «Empieza en 3 pasos».

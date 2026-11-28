@@ -1,0 +1,41 @@
+/* 2.11.109: modo noche rojo, atajos de teclado, novedades para socios y «Avisar de un fallo» */
+(function(){if(window.__x2)return;window.__x2=1;const EN=()=>window.ACRACB_LANG==="en",T=(e,n)=>EN()?n:e;
+const S={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}}};
+/* --- modo noche rojo: no deslumbra a oscuras y conserva la visión nocturna --- */
+function red(on){document.documentElement.classList.toggle("redn",on);S.set("acracb_red",on?"1":"0");const b=document.getElementById("redbtn");if(b){b.setAttribute("aria-pressed",String(on));b.title=on?T("Quitar el modo noche rojo","Turn off red night mode"):T("Modo noche rojo (para el cuarto de radio a oscuras)","Red night mode (for a dark shack)")}}
+if(S.get("acracb_red")==="1")document.documentElement.classList.add("redn");
+(function addBtn(){const th=document.getElementById("thbtn");if(!th)return setTimeout(addBtn,300);if(document.getElementById("redbtn"))return;
+  const b=document.createElement("button");b.id="redbtn";b.type="button";b.className="thbtn redbtn";
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2"/></svg><span class="rdot"></span>';
+  b.onclick=()=>red(!document.documentElement.classList.contains("redn"));th.after(b);red(document.documentElement.classList.contains("redn"))})();
+/* --- atajos de teclado (ordenador) --- */
+const KEYS=[["A",()=>{const b=document.querySelector(".updrow button,#upd button,#updbtn");if(b)b.click()},T("Actualizar","Update")],
+  ["1",()=>go("ahora"),T("Ahora","Now")],["2",()=>go("dx"),"DX"],["3",()=>go("mapa"),T("Mapa","Map")],["4",()=>go("sol"),T("Sol","Sun")],["5",()=>go("concursos"),T("Concursos","Contests")],
+  ["/",()=>{go("dx");setTimeout(()=>{const q=document.getElementById("srchq");if(q){q.focus();q.select&&q.select()}},250)},T("Buscar en el clúster","Search the cluster")],
+  ["N",()=>red(!document.documentElement.classList.contains("redn")),T("Modo noche rojo","Red night mode")],["?",()=>help(),T("Esta ayuda","This help")]];
+function go(p){try{window.go?window.go(p):null}catch(_){}}
+function help(){let d=document.getElementById("kbhelp");if(d){d.remove();return}d=document.createElement("div");d.id="kbhelp";d.className="kbhelp";d.setAttribute("role","dialog");
+  d.innerHTML=`<b>${T("Atajos de teclado","Keyboard shortcuts")}</b><dl>${KEYS.map(([k,,t])=>`<dt><kbd>${k}</kbd></dt><dd>${t}</dd>`).join("")}</dl><button type="button" class="lnk" id="kbx">${T("Cerrar","Close")}</button>`;
+  document.body.appendChild(d);document.getElementById("kbx").onclick=()=>d.remove()}
+document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
+  if(e.key==="Escape"){const d=document.getElementById("kbhelp");if(d)d.remove();return}
+  const k=KEYS.find(x=>x[0].toLowerCase()===String(e.key).toLowerCase());if(!k)return;e.preventDefault();k[1]()});
+/* --- novedades para socios: lo último, en lenguaje llano, solo una vez por versión --- */
+const NEWS=[["2.11.108",T("Novedades de esta semana","What's new this week"),[
+  T("En el móvil todo se pliega: los índices del Sol y la previsión caben en tres líneas; toca para ver más.","On phones everything folds: Sun indices and forecast fit in three lines; tap to see more."),
+  T("Los spots sin modo ya no salen como SSB: se deduce de la frecuencia (con «?» si es deducido).","Spots with no mode no longer show as SSB: it is worked out from the frequency (with «?» when deduced)."),
+  T("Las referencias POTA, SOTA, WWFF y GMA llevan a su ficha.","POTA, SOTA, WWFF and GMA references open their page."),
+  T("Potencias con las definiciones oficiales: QRP 5 W en CW y 10 W PEP en SSB; en concursos, 5 W.","Power with the official definitions: QRP 5 W on CW and 10 W PEP on SSB; in contests, 5 W."),
+  T("Modo noche rojo (botón junto al de tema) y atajos de teclado en el ordenador (pulsa ?).","Red night mode (button next to the theme one) and keyboard shortcuts on computers (press ?)."),
+  T("¿Algo falla? Usa «Avisar de un fallo» al pie de la página.","Something wrong? Use «Report a problem» at the bottom of the page.")]]];
+function news(){const v=NEWS[0][0];if(S.get("acracb_news")===v)return true;if(document.getElementById("newsbox"))return true;
+  const anchor=document.querySelector(".updrow");if(!anchor)return false;const d=document.createElement("div");d.id="newsbox";d.className="card newsbox";
+  d.innerHTML=`<div class="nbh"><b>${NEWS[0][1]}</b><button type="button" class="lnk" id="nbx">${T("Entendido","Got it")}</button></div><ul>${NEWS[0][2].map(x=>`<li>${x}</li>`).join("")}</ul>`;
+  anchor.before(d);document.getElementById("nbx").onclick=()=>{S.set("acracb_news",v);d.remove()};return true}
+/* --- avisar de un fallo: abre el correo con la versión, la pantalla y la página ya puestas --- */
+function report(){const v=(document.querySelector(".foot")||{}).textContent||"";const ver=(v.match(/\d+\.\d+\.\d+/)||[""])[0];
+  const pg=(document.querySelector("section.page.on")||{}).dataset||{};const body=[T("Describe el fallo:","Describe the problem:"),"","",T("— Datos para el desarrollo —","— Details for the developer —"),"Versión: "+ver,"Página: "+(pg.pg||""),"Pantalla: "+innerWidth+"×"+innerHeight,"Idioma: "+(EN()?"en":"es"),"Tema: "+document.documentElement.getAttribute("data-theme"),"Navegador: "+navigator.userAgent,"",T("Si puedes, adjunta una captura de pantalla.","If you can, attach a screenshot.")].join("\n");
+  location.href="mailto:"+(window.ACRACB_BUGMAIL||"")+"?subject="+encodeURIComponent(T("Plataforma DX: fallo","DX platform: problem")+" ("+ver+")")+"&body="+encodeURIComponent(body)}
+function repBtn(){const f=document.getElementById("ajf");if(!f)return false;if(document.getElementById("repbtn"))return true;f.insertAdjacentHTML("beforeend",` · <button type="button" class="lnk" id="repbtn">${T("Avisar de un fallo","Report a problem")}</button>`);document.getElementById("repbtn").onclick=report;return true}
+let n=0;(function tick(){const a=news(),b=repBtn();if(a&&b)return;if(++n<60)setTimeout(tick,500)})();
+})();

@@ -2247,3 +2247,13 @@ html body .caltab tr.calon>td{background:color-mix(in srgb,var(--ok) 10%,transpa
  #recw .sc:not(.scopen) .sc-d .note.sgn,#recw .sc:not(.scopen) .sc-d .sgnote{display:none}
  #recw .scmore{display:inline-flex;align-self:flex-start;margin:4px 0 2px;padding:0;border:0;background:none;font:inherit;font-size:.82rem;color:var(--accent);cursor:pointer}
  #recw .scmore .c,#recw .sc.scopen .scmore .o{display:none}#recw .sc.scopen .scmore .c{display:inline}}
+/* 2.11.109: modo noche rojo (conserva la visión nocturna en el cuarto de radio) */
+html.redn body{filter:grayscale(1) sepia(1) saturate(9) hue-rotate(-48deg) brightness(.7) contrast(1.15)}
+html.redn img,html.redn video{filter:none}
+.redbtn{position:relative}.redbtn .rdot{position:absolute;right:6px;bottom:6px;width:7px;height:7px;border-radius:50%;background:#e0362c}
+html.redn .redbtn{outline:2px solid #e0362c;outline-offset:1px}
+.kbhelp{position:fixed;right:16px;bottom:16px;z-index:9999;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;box-shadow:0 8px 30px rgba(0,0,0,.4);min-width:240px}
+.kbhelp dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:10px 0}.kbhelp dd{margin:0}
+.kbhelp kbd{display:inline-block;min-width:1.4em;text-align:center;padding:1px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;font:600 .85rem var(--f-m,monospace)}
+.newsbox{border-left:4px solid var(--accent);padding:12px 16px}.newsbox .nbh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.newsbox ul{margin:8px 0 0;padding-left:1.2em}.newsbox li{margin:3px 0}
