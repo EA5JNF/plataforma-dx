@@ -26,7 +26,9 @@ function welcome(){let seen=true;try{seen=!!localStorage.getItem("acracb_welcome
   const c=document.createElement("div");c.id="welc";c.className="card welc";c.setAttribute("role","note");
   c.innerHTML=`<p><b>${T("Tres pasos para que todo sea de tu estación","Three steps to make everything about your station")}</b></p><ol><li>${T("Tu locator","Your locator")}</li><li>${T("Tu antena, su altura y el suelo","Your antenna, its height and the ground")}</li><li>${T("Tu modo y tu potencia","Your mode and power")}</li></ol><div class="welb"><button type="button" class="btn primary" id="welgo">${T("Configurar mi estación","Set up my station")}</button><button type="button" class="btn" id="welno">${T("Ahora no","Not now")}</button></div>`;
   (sl.closest(".card")||sl).after(c);
-  const done=()=>{try{localStorage.setItem("acracb_welcome","1")}catch(_){}c.remove()};
+  /* 2.11.108: una sola bienvenida: mientras sale esta, la caja «Empieza en 3 pasos» no se muestra, y al cerrarla tampoco vuelve */
+  const st=document.getElementById("start");if(st)st.hidden=true;
+  const done=()=>{try{localStorage.setItem("acracb_welcome","1");localStorage.setItem("startOk","1")}catch(_){}c.remove();const s2=document.getElementById("start");if(s2)s2.hidden=true};
   $("welno").onclick=done;$("welgo").onclick=()=>{done();const b=$("stbtn"),p=$("stpanel");if(b&&p&&p.hidden)b.click();setTimeout(()=>{const q=document.querySelector("#stpanel .qs,#stpanel input,#stpanel select");if(q)q.focus()},150)};return true}
 let n=0;(function go(){const a=foot(),b=welcome();if(a&&b)return;if(++n<40)setTimeout(go,250)})();
 })();

@@ -2239,3 +2239,11 @@ html body .caltab tr.ctcalhl>td{background:color-mix(in srgb,var(--accent) 12%,t
 html body .caltab tr.ctcalhl>td:first-child{border-left:2px solid var(--accent)!important;border-radius:8px 0 0 8px}
 html body .caltab tr.ctcalhl>td:last-child{border-right:2px solid var(--accent)!important;border-radius:0 8px 8px 0}
 html body .caltab tr.calon>td{background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.mguess{display:inline-flex;align-items:flex-start;gap:1px}.mguess>i{font-style:normal;font-size:.7em;color:var(--muted);font-weight:700}
+.sthstale{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:5px;font:600 .68rem var(--f-m,monospace);letter-spacing:.04em;color:#fff;background:var(--bad);vertical-align:middle}
+.scmore{display:none}
+@media (max-width:600px){
+ #recw .sc:not(.scopen) .sc-d>dt:not(.k),#recw .sc:not(.scopen) .sc-d>dd:not(.k){display:none}
+ #recw .sc:not(.scopen) .sc-d .note.sgn,#recw .sc:not(.scopen) .sc-d .sgnote{display:none}
+ #recw .scmore{display:inline-flex;align-self:flex-start;margin:4px 0 2px;padding:0;border:0;background:none;font:inherit;font-size:.82rem;color:var(--accent);cursor:pointer}
+ #recw .scmore .c,#recw .sc.scopen .scmore .o{display:none}#recw .sc.scopen .scmore .c{display:inline}}

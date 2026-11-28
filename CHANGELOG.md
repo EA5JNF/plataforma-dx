@@ -5,6 +5,17 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.108 — 2026-11-28
+
+- ES: Una sola bienvenida: mientras sale «Tres pasos para que todo sea de tu estación», ya no aparece también «Empieza en 3 pasos».
+- ES: Los spots cuyo modo no viene en el spot llevan un «?» junto al modo, y al pasar el ratón explica que se ha deducido de la frecuencia o del comentario.
+- ES: Si los datos tienen más de 30 minutos, la barra «Sol y propagación» lo dice junto al título («datos de hace 2 h»), además del aviso de arriba.
+- ES: En el teléfono, las tarjetas de «Qué hacer ahora» muestran solo fiabilidad y señal; el resto, al tocar «Ver detalles».
+- EN: A single welcome: while «Three steps to make everything about your station» is shown, «Start in 3 steps» no longer appears as well.
+- EN: Spots whose mode is not given carry a «?» next to the mode, and on hover it explains it was worked out from the frequency or comment.
+- EN: If the data is over 30 minutes old, the «Sun and propagation» bar says so next to its title («data from 2 h ago»), as well as the warning above.
+- EN: On phones, «What to do now» cards show only reliability and signal; the rest on «Show details».
+
 ## 2.11.107 — 2026-11-28
 
 - ES: Calendario de concursos: el concurso resaltado se ve como un solo bloque, sin huecos entre celdas, y el que está en curso con fondo verde; los meses, alineados a la izquierda; el resumen dice «en curso: CQ WW DX CW» en vez de «próximo: …, en curso».

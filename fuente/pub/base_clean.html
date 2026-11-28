@@ -2165,7 +2165,7 @@ function renderContrast(){const el=$("contra");if(!el)return;const lh=localNow()
 /* ---------- ayudas para empezar ---------- */
 const PGHELP={facil:"Lo esencial en un vistazo: qué banda usar ahora, cuándo será mejor y hacia dónde apuntar.",ahora:"Tus bandas en este momento, qué hacer y si las fuentes coinciden.",mapa:"Dónde llega tu señal: elige qué ver (1), el modo (2), las bandas (3) y la hora (4).",dx:"Lo que se está oyendo ahora en los clústeres del mundo, con lo nuevo marcado.",concursos:"Plan de bandas hora a hora para el próximo concurso. Activa «Modo concursos» arriba.",sol:"El Sol hoy, cómo afecta a la radio y en qué punto del ciclo solar estamos.",balizas:"Las balizas NCDXF: si oyes una, el camino hacia ese lugar está abierto.",fichas:"Busca un país y mira su fiabilidad hora a hora y banda a banda.",metodo:"Cómo se calcula todo y de dónde salen los datos."};
 function renderPgHelp(){}
-function initStart(){const e=$("start");if(!e)return;if(store.get("startOk")==="1"){e.hidden=true;return}e.hidden=false;
+function initStart(){const e=$("start");if(!e)return;if(store.get("startOk")==="1"||$("welc")){e.hidden=true;return}e.hidden=false;
   e.innerHTML=`<div class="stt"><b>Empieza en 2 pasos</b><button class="lnk" id="stx">Entendido, no mostrar más</button></div><ol class="stl">
    <li><b>Tu estación:</b> pulsa «Editar estación» arriba y pon tu locator, modo, potencia y antena. Todo se recalcula para ti.</li>
    <li><b>Mira el resultado:</b> <button class="lnk" data-go="ahora">Ahora</button> te dice qué banda usar y hacia dónde apuntar; <button class="lnk" data-go="dx">DX</button>, quién está en el aire.</li></ol>`;
