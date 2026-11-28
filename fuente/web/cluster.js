@@ -488,6 +488,15 @@ function renderNear(){const box=$("near");if(!box||typeof SPOTS!=="function")ret
   const nr=SPOTS().filter(s=>spotKind(s)==="near").map(s=>({s,a:spotAge(s)})).sort((x,y)=>(x.a??1e9)-(y.a??1e9));
   box.innerHTML=(nr.length?nr.map(({s,a})=>nearRow(s,a)).join(""):`<div class="empty">${T(`Sin spots de España en ${CMSTXT()} ahora.`,`No spots from Spain in ${CMSTXT()} right now.`)}</div>`);keep.forEach(k=>box.appendChild(k))}
 
+/* 2.11.111: «El club en el aire»: los spots que han anunciado socios desde la plataforma (botón «Anunciar»), con las
+   mismas tarjetas que el resto. Sin registros: sale de la marca de origen del spot, no de una lista de socios. */
+function renderClub(){const box=$("club");if(!box||typeof SPOTS!=="function")return;
+  const cl=SPOTS().filter(s=>String(s.src||"").includes("ACRACB")).map(s=>({s,a:spotAge(s)})).sort((x,y)=>(x.a??1e9)-(y.a??1e9));
+  const who=new Set();cl.forEach(({s})=>(Array.isArray(s.by)?s.by:[s.by]).filter(Boolean).forEach(c=>who.add(String(c).toUpperCase())));
+  let ct="";try{const n=(window.ACRACB_ctNow?ACRACB_ctNow():[]).length;if(n&&cl.length)ct=T(` · ${n} concurso${n>1?"s":""} en marcha`,` · ${n} contest${n>1?"s":""} running`)}catch(_){}
+  try{setSum("club",cl.length?T(`${cl.length} spot${cl.length>1?"s":""} de ${who.size} socio${who.size>1?"s":""}`,`${cl.length} spot${cl.length>1?"s":""} from ${who.size} member${who.size>1?"s":""}`)+ct:T("Ningún spot de socios ahora","No member spots right now"))}catch(_){}
+  box.innerHTML=cl.length?cl.map(({s,a})=>nearRow(s,a)).join(""):`<div class="empty">${T("Ahora no hay spots de socios en el clúster. Cuando un socio anuncia una estación con «Anunciar», sale aquí para todos.","No member spots on the cluster right now. When a member posts a station with «Spot it», it shows here for everyone.")}</div>`}
+
 /* ---------- clúster ---------- */
 let LH=null;let CLALL=false,CLOPEN=false;try{CLALL=localStorage.getItem("acracb_clall")==="1"}catch(_){}
 document.addEventListener("click",ev=>{const f=ev.target.closest&&ev.target.closest("[data-clfor]");if(f){CLALL=f.dataset.clfor==="all";CLOPEN=false;try{localStorage.setItem("acracb_clall",CLALL?"1":"")}catch(_){}render();return}
@@ -659,7 +668,7 @@ function sufTag(call){const p=String(call||"").toUpperCase().split("/");if(p.len
     MA:["/MA",T("Barco fondeado (/MA): a bordo de un barco anclado","Maritime anchored (/MA): on board an anchored vessel")],
     AM:["/AM",T("Móvil aeronáutico (/AM): a bordo de una aeronave","Aeronautical mobile (/AM): on board an aircraft")],
     A:["/A",T("Dirección alternativa (/A): desde un segundo domicilio fijo","Alternative address (/A): from a second fixed location")],
-    QRP:["/QRP",T("Indica que transmite con baja potencia (QRP)","Says it is transmitting with low power (QRP)")],
+    QRP:["/QRP",T("Indica que transmite en QRP: 5 W o menos en CW y digitales, 10 W PEP o menos en SSB","Says it is transmitting QRP: 5 W or less on CW and digital, 10 W PEP or less on SSB")],
     QRPP:["/QRPP",T("Indica potencia muy baja (QRPp), normalmente 1 W o menos","Says very low power (QRPp), usually 1 W or less")],
     LH:["/LH",T("Desde un faro (uso habitual en actividades de faros)","From a lighthouse (common in lighthouse activities)")],
     B:["/B",T("Baliza: transmisor automático","Beacon: automatic transmitter")],
@@ -937,7 +946,7 @@ function srchInit(){const sec=document.querySelector('section[data-pg="dx"]');if
 window.ACRACB_search=q=>{const i=$("srchq");if(!i)return;i.value=q||"";$("srchx").hidden=!q;srchRun()};
 /* ---------- enganche ---------- */
 function hook(){if(window.__hkSide)return true;if(typeof window.renderSide!=="function")return false;window.__hkSide=1;const o=window.renderSide;
-  const w=function(){const r=o.apply(this,arguments);try{if(st.page==="dx"){render(st.mhour);renderNear();dxCards()}}catch(e){console.error(e)}return r};w.__cl=1;window.renderSide=w;return true}
+  const w=function(){const r=o.apply(this,arguments);try{if(st.page==="dx"){render(st.mhour);renderNear();renderClub();dxCards()}}catch(e){console.error(e)}return r};w.__cl=1;window.renderSide=w;return true}
 if(!hook()){const t=setInterval(()=>{if(hook())clearInterval(t)},200);setTimeout(()=>clearInterval(t),15000)}
 })();
 /* 2.10.19: vista compacta: una tarjeta se abre y se cierra al tocarla (sin afectar a botones ni enlaces de dentro) */

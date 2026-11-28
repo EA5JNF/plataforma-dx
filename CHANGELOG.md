@@ -5,6 +5,22 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.111
+
+- DX: nueva sección «El club en el aire» con los spots que anuncian los socios desde la plataforma, con las mismas tarjetas que el resto.
+- 6 m, 2 m y 70 cm: las líneas de Bandas, la tira del Sol y la tabla por banda usan ya la misma tropo, TEP y E esporádica que el panel V-UHF; ya no puede salir «Cerrada» en un sitio y «posible» en otro.
+- Antes de publicar se comprueba automáticamente que V-UHF dice lo mismo en todas las secciones.
+- TEP: la ventana de la tarde es de 17:00 a 23:00 en el texto y en el cálculo.
+- /QRP en la fila «Estación» con su definición exacta.
+- Novedades al abrir la web actualizadas.
+
+- DX: new «The club on the air» section with the spots members post from the platform, with the same cards as the rest.
+- 6 m, 2 m and 70 cm: the Bands lines, the Sun strip and the per-band table now use the same tropo, TEP and sporadic E as the V-UHF panel; one place can no longer say «Closed» while another says «possible».
+- Before publishing, an automatic check confirms that V-UHF says the same in every section.
+- TEP: the evening window is 17:00 to 23:00 in both the text and the calculation.
+- /QRP in the «Station» row with its exact definition.
+- Updated «What's new» box.
+
 ## 2.11.110
 
 - Tarjetas del clúster: nueva fila «Línea gris» con su amanecer o anochecer (ahora o en las próximas 3 horas) y si coincide con el tuyo.

@@ -99,9 +99,9 @@ function troState(){const k=troNowI();if(!TRO||k<0||!TRO.meP)return {l:"n",t:tro
 function auState(){const kp=+((typeof L!=="undefined"&&L.kp)||0);let kpm=kp;try{const f=L.kpfc;if(f&&f.blocks){const b0=Date.parse(f.base+"T00:00:00Z");f.blocks.forEach((d,i)=>d.forEach((v,j)=>{const t=b0+(i*24+j*3)*36e5;if(t+3*36e5>Date.now()&&t<Date.now()+12*36e5&&v!=null)kpm=Math.max(kpm,v)}))}}catch(e){}
   const la=me()[1];const need=la<42?7:la<48?6:5;
   return {l:kp>=need?"g":kpm>=need||kp>=need-2?"y":"r",kp,kpm,need,t:kp>=need?T(`Kp ${nf(kp,1)}: aurora posible en 6 y 2 m`,`Kp ${nf(kp,1)}: aurora possible on 6 and 2 m`):T(`Kp ${nf(kp,1)}; hace falta Kp ${need} desde tu latitud`,`Kp ${nf(kp,1)}; Kp ${need} needed from your latitude`)}}
-function tepState(){const now=new Date(),mo=now.getMonth(),lh=(now.getUTCHours()+me()[0]/15+24)%24;const sfi=+((typeof L!=="undefined"&&L.sfi)||0);const eq=[2,3,8,9,10].includes(mo),eve=lh>=16&&lh<=23,south=me()[1]<32;
+function tepState(){const now=new Date(),mo=now.getMonth(),lh=(now.getUTCHours()+me()[0]/15+24)%24;const sfi=+((typeof L!=="undefined"&&L.sfi)||0);const eq=[2,3,8,9,10].includes(mo),eve=lh>=17&&lh<23,south=me()[1]<32;
   const l=eq&&eve&&sfi>=110?(south?"g":"y"):eq&&sfi>=100?"y":"r";
-  return {l,eq,eve,sfi,south,t:!eq?T("Fuera de temporada (equinoccios)","Out of season (equinoxes)"):!eve?T("En temporada; mejor de 17 a 23 h","In season; best 17–23 h"):sfi<110?T(`En temporada, pero SFI ${sfi} es bajo`,`In season, but SFI ${sfi} is low`):T("Ventana de la tarde abierta","Evening window open")}}
+  return {l,eq,eve,sfi,south,t:!eq?T("Fuera de temporada (equinoccios)","Out of season (equinoxes)"):!eve?T("En temporada; mejor de 17:00 a 23:00","In season; best 17:00–23:00"):sfi<110?T(`En temporada, pero SFI ${sfi} es bajo`,`In season, but SFI ${sfi} is low`):T("Ventana de la tarde abierta","Evening window open")}}
 function msState(){const t=Date.now(),s=showerNow(t);const lh=(new Date().getUTCHours()+me()[0]/15+24)%24;let rad=null;
   if(s){rad=altaz(s.s[5],s.s[6],me(),t)}const act=s&&Math.abs(s.dd)<=2;const morning=lh>=2&&lh<=10;
   const l=act&&rad&&rad.el>=15?"g":act||morning?"y":"r";
@@ -158,7 +158,7 @@ function auPart(a){return `<p>${T(`Con tormentas geomagnéticas fuertes el óval
   <dl class="sc-d"><dt>Kp</dt><dd><b>${nf(a.kp,1)}</b> ${T("ahora","now")} · ${T("máximo previsto en 12 h","max forecast in 12 h")}: <b>${nf(a.kpm,1)}</b></dd>${typeof L!=="undefined"&&L.space&&L.space.aurora?`<dt>OVATION</dt><dd>${e2(window.ACRACB_tx?ACRACB_tx(L.space.aurora):L.space.aurora)}</dd>`:""}</dl>
   <p class="note">${T("Modo: CW o SSB con mucha voz; FT8 apenas funciona por la distorsión. Fuente: NOAA SWPC.","Mode: CW or SSB with clear speech; FT8 barely works because of the distortion. Source: NOAA SWPC.")}</p>`}
 function tepPart(t){return `<p>${T("La propagación transecuatorial (TEP) une estaciones a ambos lados del ecuador magnético, a 5.000–8.000 km, sobre todo en 6 m, al atardecer y cerca de los equinoccios, con flujo solar alto. Desde la Península es poco frecuente (estamos al límite norte); desde Canarias, mucho más.","Transequatorial propagation (TEP) links stations on both sides of the magnetic equator, 5,000–8,000 km apart, mostly on 6 m, in the evening and near the equinoxes, with high solar flux. From the Iberian Peninsula it is uncommon (we are at the northern edge); from the Canaries, much more frequent.")}</p>
-  <dl class="sc-d"><dt>${T("Temporada","Season")}</dt><dd>${t.eq?T("sí (marzo–abril o septiembre–noviembre)","yes (March–April or September–November)"):T("no","no")}</dd><dt>${T("Hora","Time")}</dt><dd>${t.eve?T("dentro de la ventana de 17 a 23 h","within the 17–23 h window"):T("fuera de la ventana de 17 a 23 h","outside the 17–23 h window")}</dd><dt>SFI</dt><dd>${t.sfi}${t.sfi>=110?"":" "+T("(conviene más de 110)","(above 110 is better)")}</dd><dt>${T("Hacia","Towards")}</dt><dd>${T("sur de África y Sudamérica (rumbos 160–220°)","southern Africa and South America (bearings 160–220°)")}</dd></dl>
+  <dl class="sc-d"><dt>${T("Temporada","Season")}</dt><dd>${t.eq?T("sí (marzo–abril o septiembre–noviembre)","yes (March–April or September–November)"):T("no","no")}</dd><dt>${T("Hora","Time")}</dt><dd>${t.eve?T("dentro de la ventana de 17:00 a 23:00","within the 17:00–23:00 window"):T("fuera de la ventana de 17:00 a 23:00","outside the 17:00–23:00 window")}</dd><dt>SFI</dt><dd>${t.sfi}${t.sfi>=110?"":" "+T("(conviene más de 110)","(above 110 is better)")}</dd><dt>${T("Hacia","Towards")}</dt><dd>${T("sur de África y Sudamérica (rumbos 160–220°)","southern Africa and South America (bearings 160–220°)")}</dd></dl>
   <p class="note">${T("Estimación por temporada, hora y flujo solar: la confirmación son los spots de 6 m a más de 5.000 km en el clúster.","Estimate by season, time and solar flux: the confirmation is 6 m spots over 5,000 km on the cluster.")}</p>`}
 function msPart(m){const t=Date.now();const s=m.s;const dirs=[[0,"N–S"],[45,"NE–SO"],[90,"E–O"],[135,"SE–NO"]];
   const hrs=Array.from({length:24},(_,i)=>t+i*36e5);let tbl="";
@@ -204,8 +204,8 @@ let OPEN=new Set();try{OPEN=new Set(JSON.parse(S.get("acracb_vuhfopen")||"[]"))}
    tropo o 6 m a larga distancia), la ficha de ese fenómeno lo refleja aunque la previsión no la esperase */
 function obsUp(S){const R={g:2,y:1};const up=(k,l,t)=>{const o=S[k];if(!o)return;if((R[l]||0)>(R[o.l]||0)){o.l=l;o.t=t;o.obs=1}};
   try{if(typeof vhfStatus!=="function")return S;[[10,"6 m"],[11,"2 m"],[12,"70 cm"]].forEach(([b,n])=>{const v=vhfStatus(b);if(!v)return;const lv=v[0],tx=String(v[1]||"");
-    if(/E esporádica/i.test(tx)&&!/Temporada/i.test(tx)){up("es",lv,T(`Spots de esporádica E en ${n} ahora`,`Sporadic E spots on ${n} now`));if(lv==="g")(S.es.obsB=S.es.obsB||[]).push(n)}
-    else if(/tropo/i.test(tx))up("tro",lv,T(`${n}: ${lv==="g"?"spots por tropo ahora":"tropo favorable"}`,`${n}: ${lv==="g"?"tropo spots now":"tropo favourable"}`));
+    if(/E esporádica/i.test(tx)&&!/Temporada|Posible/i.test(tx)){up("es",lv,T(`Spots de esporádica E en ${n} ahora`,`Sporadic E spots on ${n} now`));if(lv==="g")(S.es.obsB=S.es.obsB||[]).push(n)}
+    else if(/tropo/i.test(tx))up("tro",lv,/Abierta/.test(tx)?T(`${n}: spots por tropo ahora`,`${n}: tropo spots now`):lv==="g"?T(`${n}: conducto probable`,`${n}: duct likely`):T(`${n}: tropo favorable`,`${n}: tropo favourable`));
     else if(b===10&&/larga distancia|F2/i.test(tx))up("tep",lv,T("Spots de 6 m a larga distancia ahora","Long-distance 6 m spots now"))})}catch(e){}return S}
 function state(){return obsUp({es:esState(),tro:troState(),au:auState(),tep:tepState(),ms:msState(),eme:emeState()})}
 function render(){const v=document.getElementById("vhfo");if(!v)return;let box=document.getElementById("vuhf");
@@ -231,7 +231,7 @@ function wire(box,parts){box.querySelectorAll("details.vpart").forEach(d=>d.addE
   box.querySelectorAll("[data-val]").forEach(c=>c.onchange=()=>{if(c.checked)AL.add(c.dataset.val);else AL.delete(c.dataset.val);S.set("acracb_vuhfal",JSON.stringify([...AL]))})}
 function visible(){const d=document.getElementById("f_vhf");return d&&typeof st!=="undefined"&&st.page==="ahora"&&!d.hidden&&d.open}
 function tick(){if(document.visibilityState!=="visible")return;const vis=visible();if(vis||AL.size){if(vis&&OPEN.has("tro")&&(!TRO||Date.now()-TRO.at>3*36e5)&&!troBusy)troFetch();if(vis&&OPEN.has("ms"))msFetch();render()}}
-window.ACRACB_vuhf={render,state,moonAt,emeLoss,troFetch};
+window.ACRACB_vuhf={render,state,moonAt,emeLoss,troFetch,raw:()=>{const o={};try{o.es=esState()}catch(_){}try{o.tro=troState()}catch(_){}try{o.tep=tepState()}catch(_){}return o}};
 /* 2.11.94: las tres tarjetas de 6 m, 2 m y 70 cm alineadas: la cabecera de las tres tiene la misma altura, así el detalle
    empieza a la misma altura en todas (solo cuando van en columnas) */
 function eqVHF(){const v=document.getElementById("vhfo");if(!v)return;const ss=[...v.querySelectorAll(".sxl>.sxr>summary")];ss.forEach(x=>x.style.minHeight="");
