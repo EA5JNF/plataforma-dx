@@ -5,6 +5,18 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.110
+
+- Tarjetas del clúster: nueva fila «Línea gris» con su amanecer o anochecer (ahora o en las próximas 3 horas) y si coincide con el tuyo.
+- DXpediciones: nueva fila «Pile-up» con cómo entrar según el modo (split, Fox y Hound en FT8, una llamada y esperar), según el código de conducta DX.
+- Ajustes: «Mis escuchas en ADIF» descarga las estaciones que marcaste «Lo oigo» como informes de escucha (SWL), para tu programa de log.
+- Calendario de concursos: el resumen ya sale en inglés en la versión inglesa.
+
+- Cluster cards: new «Grey line» row with their sunrise or sunset (now or within 3 hours) and whether it matches yours.
+- DXpeditions: new «Pile-up» row on how to get through by mode (split, Fox and Hound on FT8, call once and wait), following the DX Code of Conduct.
+- Settings: «My listening reports as ADIF» downloads the stations you marked «I hear it» as SWL reports for your logging program.
+- Contest calendar: the summary now shows in English on the English version.
+
 ## 2.11.109 — 2026-11-28
 
 - ES: Modo noche rojo: botón junto al del tema (o tecla N). Tiñe todo de rojo oscuro para no perder la visión nocturna en el cuarto de radio; se recuerda.
