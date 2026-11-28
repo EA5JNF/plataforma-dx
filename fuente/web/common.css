@@ -2216,3 +2216,7 @@ html body .sc .ohr .ohsp{order:3;margin-left:auto}
  html:not(.swopen) body #swmini+#sw+#st_ahora{margin-top:calc(-1 * var(--swgap,12px))!important}
  html.swopen body #swmini{border-radius:10px 10px 0 0}
 }
+/* 2.11.104: en el teléfono, las fichas de la barra en 2 × 2 para que nada se corte; el texto largo de V-UHF puede ir en dos líneas */
+@media (max-width:640px){html body details.sterr .sth-chips{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html body details.sterr .sthc{min-width:0;overflow:hidden}html body details.sterr .sthc small{white-space:normal}
+ html body details.sterr .sthvu b{white-space:normal;line-height:1.15}}

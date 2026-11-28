@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.104 — 2026-11-28
+
+- ES: En el teléfono, las fichas de «Sol y propagación» van en 2 × 2: ya no se cortan «Esta noche» ni «6 m, 2 m y 70 cm».
+- EN: On phones, the «Sun and propagation» tiles are laid out 2 × 2: «Tonight» and «6 m, 2 m and 70 cm» are no longer cut off.
+
 ## 2.11.103 — 2026-11-28
 
 - ES: GFZ Hp30 ya no sale como «antiguo» sin motivo: el GFZ lo publica casi en tiempo real pero con retraso de hasta un par de horas; ahora se pide un día entero (se toma el último valor) y cuenta como actual hasta 3 horas, como el Kp.
