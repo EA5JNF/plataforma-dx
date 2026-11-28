@@ -2231,3 +2231,11 @@ html body .sc .ohr .ohsp{order:3;margin-left:auto}
  html body details.sterr .sth-go{border-radius:50%;width:34px!important;height:34px;padding:0;justify-content:center}
 }
 @media (min-width:601px){html body div#sw.sw>.chip:nth-child(3) .v{font-size:var(--swvs,1.05rem)!important}html body div#sw.sw>.chip .v{--swvs:1.05rem}}@media (min-width:1600px){html body div#sw.sw>.chip .v,html body div#sw.sw>.chip:nth-child(3) .v{font-size:1.2rem!important}}
+/* 2.11.107: calendario: el concurso resaltado sin huecos entre celdas y con el borde redondeado bien dibujado; meses alineados a la izquierda */
+html body .caltab{border-collapse:separate;border-spacing:0}
+html body .caltab tr.calm td{text-align:left!important}
+html body .caltab tr.ctcalhl{outline:0!important;background:none!important}
+html body .caltab tr.ctcalhl>td{background:color-mix(in srgb,var(--accent) 12%,transparent)!important;border-top:2px solid var(--accent)!important;border-bottom:2px solid var(--accent)!important}
+html body .caltab tr.ctcalhl>td:first-child{border-left:2px solid var(--accent)!important;border-radius:8px 0 0 8px}
+html body .caltab tr.ctcalhl>td:last-child{border-right:2px solid var(--accent)!important;border-radius:0 8px 8px 0}
+html body .caltab tr.calon>td{background:color-mix(in srgb,var(--ok) 10%,transparent)}

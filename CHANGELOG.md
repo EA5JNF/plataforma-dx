@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.107 — 2026-11-28
+
+- ES: Calendario de concursos: el concurso resaltado se ve como un solo bloque, sin huecos entre celdas, y el que está en curso con fondo verde; los meses, alineados a la izquierda; el resumen dice «en curso: CQ WW DX CW» en vez de «próximo: …, en curso».
+- EN: Contest calendar: the highlighted contest shows as a single block, with no gaps between cells, and the running one with a green background; months aligned left; the summary says «running: CQ WW DX CW» instead of «next: …, running».
+
 ## 2.11.106 — 2026-11-28
 
 - ES: Tira de índices en tableta y ordenador: todas las cifras del mismo tamaño (la de llamaradas salía más grande).
