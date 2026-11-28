@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.105 — 2026-11-28
+
+- ES: En el teléfono, «Sol y propagación» plegado ocupa dos líneas: «Ahora 20 m · Esta noche 40 m · Mañana 20 m · V-UHF…», con un botón redondo para desplegar la previsión completa. En tableta y ordenador, igual que antes.
+- EN: On phones, the folded «Sun and propagation» takes two lines: «Now 20 m · Tonight 40 m · Tomorrow 20 m · V-UHF…», with a round button to open the full forecast. Tablets and computers are unchanged.
+
 ## 2.11.104 — 2026-11-28
 
 - ES: En el teléfono, las fichas de «Sol y propagación» van en 2 × 2: ya no se cortan «Esta noche» ni «6 m, 2 m y 70 cm».

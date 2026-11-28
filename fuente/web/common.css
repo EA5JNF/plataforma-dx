@@ -2220,3 +2220,13 @@ html body .sc .ohr .ohsp{order:3;margin-left:auto}
 @media (max-width:640px){html body details.sterr .sth-chips{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  html body details.sterr .sthc{min-width:0;overflow:hidden}html body details.sterr .sthc small{white-space:normal}
  html body details.sterr .sthvu b{white-space:normal;line-height:1.15}}
+.sth-line{display:none}
+@media (max-width:600px){
+ html body details.sterr .sth-chips,html body details.sterr .sth-q{display:none!important}
+ html body details.sterr .sth-line{display:block;font-size:.86rem;line-height:1.45;color:var(--muted);margin-top:4px}
+ html body details.sterr .sth-line b{font-weight:700;color:var(--fg)}
+ html body details.sterr>summary{flex-wrap:nowrap;align-items:center;gap:10px}
+ html body details.sterr .sth-go{width:auto!important;padding:7px 12px;font-size:.82rem;flex:none}
+ html body details.sterr .sth-go .sth-o,html body details.sterr .sth-go .sth-c{display:none!important}
+ html body details.sterr .sth-go{border-radius:50%;width:34px!important;height:34px;padding:0;justify-content:center}
+}
