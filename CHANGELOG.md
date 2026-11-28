@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.102 — 2026-11-28
+
+- ES: Mapa: los nombres de países no se montan sobre las distancias de los anillos (2.500 km, 5.000 km…) ni sobre el rótulo del óvalo auroral; el que choca se oculta.
+- EN: Map: country names no longer sit on top of the ring distances (2,500 km, 5,000 km…) or the auroral oval label; the clashing one is hidden.
+
 ## 2.11.101 — 2026-11-28
 
 - ES: Modo de los spots: un spot sin modo ya no se da por SSB. Se deduce del comentario (CW, WPM, FT8…) y, si no lo dice, de la frecuencia según el plan de bandas de la IARU Región 1; durante un concurso solo de CW (CQ WW CW…), la parte baja de los segmentos de fonía cuenta como CW. Si Spothole solo adivinó el modo por la banda, decide la plataforma.

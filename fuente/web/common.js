@@ -154,10 +154,11 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   /* 2.10.42: sin tirones al abrir el mapa. Antes cada etiqueta se movía a cada sitio posible y se medía allí (hasta 8
      medidas por etiqueta, con la página recalculada en cada una: más de 1.700 con muchos spots, casi 2 s en un móvil).
      Ahora se mide cada etiqueta una sola vez, todas a la vez, y los demás sitios se calculan; al final se escribe el elegido. */
-  const ml=[...svg.querySelectorAll("text.ml")].filter(t=>t.style.display!=="none").map(t=>({t,v:parseFloat(t.textContent)||0})).sort((a,b)=>b.v-a.v);const mk=[];
+  const ml=[...svg.querySelectorAll("text.ml")].filter(t=>t.style.display!=="none").map(t=>({t,v:parseFloat(t.textContent)||0})).sort((a,b)=>b.v-a.v);/* 2.11.102: los nombres de países no se montan sobre las distancias de los anillos ni el rótulo del óvalo auroral */const mk=[...svg.querySelectorAll("text.ringl,text.aurl")].filter(t=>t.style.display!=="none").map(t=>t.getBoundingClientRect()).filter(r=>r.width);
   const mlr=ml.map(o=>o.t.getBoundingClientRect());const mlHide=[];
   ml.forEach((o,i)=>{const r=mlr[i];if(!r.width)return;if(mk.some(k=>r.left<k.right&&r.right>k.left&&r.top<k.bottom&&r.bottom>k.top)){mlHide.push(o.t);return}mk.push(r)});
   mlHide.forEach(t=>t.style.display="none");
+  {const rr=[...svg.querySelectorAll("text.ringl,text.aurl")].map(t=>t.getBoundingClientRect()).filter(r=>r.width);svg.querySelectorAll("text.gl").forEach(t=>{t.style.visibility="";if(!rr.length)return;const r=t.getBoundingClientRect();if(r.width&&rr.some(k=>r.left<k.right&&r.right>k.left&&r.top<k.bottom&&r.bottom>k.top))t.style.visibility="hidden"})}
   /* 2.11.83: las etiquetas no se ponen encima de los marcadores (círculos de destino, tu estación, triángulos de activaciones) */
   svg.querySelectorAll("circle.mk,circle.tx,path.mkt").forEach(c=>{if(c.style.display==="none")return;const r=c.getBoundingClientRect();if(r.width&&r.width<60)keep.push(r)});
   const all=[...svg.querySelectorAll("text.dxx"),...svg.querySelectorAll("text.spotl")];
