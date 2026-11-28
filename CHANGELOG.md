@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.103 — 2026-11-28
+
+- ES: GFZ Hp30 ya no sale como «antiguo» sin motivo: el GFZ lo publica casi en tiempo real pero con retraso de hasta un par de horas; ahora se pide un día entero (se toma el último valor) y cuenta como actual hasta 3 horas, como el Kp.
+- EN: GFZ Hp30 no longer shows as «old» for no reason: GFZ publishes it in near real time but up to a couple of hours late; now a whole day is requested (the latest value is used) and it counts as current for up to 3 hours, like Kp.
+
 ## 2.11.102 — 2026-11-28
 
 - ES: Mapa: los nombres de países no se montan sobre las distancias de los anillos (2.500 km, 5.000 km…) ni sobre el rótulo del óvalo auroral; el que choca se oculta.

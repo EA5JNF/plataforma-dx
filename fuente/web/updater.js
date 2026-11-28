@@ -130,8 +130,10 @@ SRC["GFZ Potsdam"]=async()=>{const d=new Date(),y=new Date(Date.now()-864e5),f=x
   const q=`/app/json/?start=${f(y)}T00:00:00Z&end=${f(d)}T23:59:59Z&index=Kp`;let j;
   /* GFZ se ha mudado a kp.gfz.de: primero por el intermediario; si el intermediario aún no la conoce, directamente */
   try{j=await J("https://kp.gfz.de"+q)}catch(e){j=await req1("https://kp.gfz.de"+q,"json",TOUT)}const v=(j.Kp||[]).filter(x=>x!=null);return v.length?v[v.length-1]:null};
+/* 2.11.103: el GFZ publica el Hp30 casi en tiempo real pero con retraso de hasta un par de horas: se pide un día entero
+   (se toma el último valor) y cuenta como «actual» hasta 3 horas, como el Kp */
 /* 2.8.29: índice Hp30 del GFZ (cada media hora, CC BY 4.0): avisa antes que el Kp de 3 horas */
-SRC["GFZ Hp30"]=async()=>{const d=new Date(),y=new Date(Date.now()-6*36e5),f=x=>x.toISOString().slice(0,19)+"Z";
+SRC["GFZ Hp30"]=async()=>{const d=new Date(),y=new Date(Date.now()-24*36e5),f=x=>x.toISOString().slice(0,19)+"Z";
   const q=`/app/json/?start=${f(y)}&end=${f(d)}&index=Hp30`;let j;try{j=await J("https://kp.gfz.de"+q)}catch(e){j=await req1("https://kp.gfz.de"+q,"json",TOUT)}
   const v=j.Hp30||[],t=j.datetime||[];for(let i=v.length-1;i>=0;i--)if(v[i]!=null&&v[i]>=0)return {v:+v[i],t:t[i]||null};return null};
 /* 2.8.29: absorción en la capa D (NOAA D-RAP): frecuencia más alta con 1 dB de absorción, rejilla de 2° × 4° */
@@ -422,7 +424,7 @@ function setBtn(on,auto){const b=$("updbtn");if(!b)return;b.hidden=false;b.disab
    actual, antiguo (se sigue mostrando el último dato bueno, avisando) o desconocido (nunca llegó: no se pone un cero) */
 const GKEY="acracb_srcgood";let GOOD={};try{GOOD=JSON.parse(S.get(GKEY)||"{}")||{}}catch(e){GOOD={}}
 function goodSet(n){GOOD[n]=Date.now();try{S.set(GKEY,JSON.stringify(GOOD))}catch(e){}}
-const EXPM=n=>/ciclo|manchas|SILSO|27 días/.test(n)?2880:/flujo|WWV|3 días|Potsdam/.test(n)?720:/Kp|escalas|avisos|regiones|DONKI/.test(n)?180:/Hp30|Spothole avisos/.test(n)?60:30;
+const EXPM=n=>/ciclo|manchas|SILSO|27 días/.test(n)?2880:/flujo|WWV|3 días|Potsdam/.test(n)?720:/Kp|escalas|avisos|regiones|DONKI|Hp30/.test(n)?180:/Spothole avisos/.test(n)?60:30;
 const TL=(a,b)=>window.ACRACB_LANG==="en"?b:a;
 /* sin dato propio en este aparato, el que se ve es el que trae la plataforma al publicarse: su edad es la de ese dato */
 const BOOTT=(()=>{try{return Date.parse(L.updatedUTC)||null}catch(e){return null}})();
