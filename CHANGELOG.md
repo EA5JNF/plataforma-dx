@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.106 — 2026-11-28
+
+- ES: Tira de índices en tableta y ordenador: todas las cifras del mismo tamaño (la de llamaradas salía más grande).
+- EN: Index strip on tablets and computers: all figures the same size (the flare one was larger).
+
 ## 2.11.105 — 2026-11-28
 
 - ES: En el teléfono, «Sol y propagación» plegado ocupa dos líneas: «Ahora 20 m · Esta noche 40 m · Mañana 20 m · V-UHF…», con un botón redondo para desplegar la previsión completa. En tableta y ordenador, igual que antes.

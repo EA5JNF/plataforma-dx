@@ -2230,3 +2230,4 @@ html body .sc .ohr .ohsp{order:3;margin-left:auto}
  html body details.sterr .sth-go .sth-o,html body details.sterr .sth-go .sth-c{display:none!important}
  html body details.sterr .sth-go{border-radius:50%;width:34px!important;height:34px;padding:0;justify-content:center}
 }
+@media (min-width:601px){html body div#sw.sw>.chip:nth-child(3) .v{font-size:var(--swvs,1.05rem)!important}html body div#sw.sw>.chip .v{--swvs:1.05rem}}@media (min-width:1600px){html body div#sw.sw>.chip .v,html body div#sw.sw>.chip:nth-child(3) .v{font-size:1.2rem!important}}
