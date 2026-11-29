@@ -2323,3 +2323,13 @@ html.vl .sc.scl.old>.l-age{color:var(--muted);opacity:.75}
 html:fullscreen{background:var(--bg);overflow-y:auto}
 html:-webkit-full-screen{background:var(--bg);overflow-y:auto}
 html:fullscreen::backdrop{background:var(--bg)}
+
+/* 2.11.130: «Otras bandas abiertas» desplegables: la barra es la cabecera y debajo sale su listado del clúster */
+.ez .ezbd>summary.ezbr{grid-template-columns:3.2em 1fr 2.6em 8.5em;list-style:none;cursor:pointer;border-radius:6px;padding:2px 4px;margin:0 -4px}
+.ez .ezbd>summary.ezbr::-webkit-details-marker{display:none}
+.ez .ezbd>summary.ezbr:hover{background:color-mix(in srgb,var(--fg) 5%,transparent)}
+.ez .ezbd .ezbs{font-size:.8rem;color:var(--accent);white-space:nowrap;text-align:right}
+.ez .ezbd .ezbs::after{content:" ▸";display:inline-block;transition:transform .15s}
+.ez .ezbd[open] .ezbs::after{transform:rotate(90deg)}
+.ez .ezbd>.ezlist{margin:6px 0 10px}
+@media (max-width:560px){.ez .ezbd>summary.ezbr{grid-template-columns:2.9em 1fr 2.4em 2.6em;gap:8px}.ez .ezbd .ezbsl{display:none}}

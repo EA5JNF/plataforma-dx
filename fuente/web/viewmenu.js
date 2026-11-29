@@ -48,7 +48,8 @@ let RT=0;
 function reflow(){cancelAnimationFrame(RT);RT=requestAnimationFrame(()=>setTimeout(()=>{
   const tops=[...document.querySelectorAll("details.fold,.card,section.page")].filter(e=>e.getClientRects().length);
   const ref=tops.find(e=>e.getBoundingClientRect().bottom>90),y0=ref?ref.getBoundingClientRect().top:0;
-  try{refresh()}catch(e){}try{window.ACRACB_clrender&&ACRACB_clrender()}catch(e){}try{renderAlerts()}catch(e){}try{window.renderAlBar&&renderAlBar()}catch(e){}
+  /* 2.11.131: cambiar de vista solo cambia cómo se dibuja: se repinta lo que ves con lo ya calculado, sin rehacer el modelo de propagación */
+  try{if(typeof renderTop==="function"&&typeof renderPage==="function"){renderTop();renderPage()}else refresh()}catch(e){try{refresh()}catch(_){}}try{window.ACRACB_clrender&&ACRACB_clrender()}catch(e){}try{if(st.page==="dx")renderAlerts()}catch(e){}try{window.renderAlBar&&renderAlBar()}catch(e){}
   if(ref){const d=ref.getBoundingClientRect().top-y0;if(Math.abs(d)>2)window.scrollBy(0,d)}},0))}
 (window.ACRACB_tb=window.ACRACB_tb||[]).push(()=>btn());function btn(){if(document.getElementById("viewbtn"))return true;const z=document.getElementById("zoombtn");if(!z)return false;
   const b=document.createElement("button");b.id="viewbtn";b.type="button";b.className="thbtn viewbtn vbtn";b.setAttribute("aria-haspopup","dialog");b.setAttribute("aria-expanded","false");

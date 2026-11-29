@@ -5,6 +5,18 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.131
+
+- Vista (completa, compacta, tarjetas y lista): el cambio es inmediato. Antes rehacía el modelo de propagación entero; ahora solo vuelve a dibujar lo que ves con lo ya calculado.
+
+- View (full, compact, cards and list): switching is immediate. It used to recompute the whole propagation model; it now only redraws what you see with what is already computed.
+
+## 2.11.130
+
+- Tarjeta «Ahora»: cada banda de «Otras bandas abiertas» se despliega con su listado del clúster, igual que la banda principal y solo en tu modo. Al lado de la barra se ve cuántas estaciones hay (en el móvil, la cifra).
+
+- «Now» card: each band in «Other open bands» unfolds with its own cluster list, like the main band and only in your mode. Next to the bar you see how many stations there are (on mobile, the number).
+
 ## 2.11.129
 
 - Vista: nueva opción «Pantalla: Normal | Completa». Toda la plataforma ocupa la pantalla entera, sin barras del navegador ni del sistema, como el mapa. También con la tecla F (y Esc para salir).
