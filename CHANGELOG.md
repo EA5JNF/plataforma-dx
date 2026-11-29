@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.118
+
+- Tarjeta «Ahora»: «149 destinos» y «37 estaciones de estos destinos» parecían contradecirse. Ahora dice «zonas abiertas» (las zonas del mundo a las que el modelo da camino) y «En el clúster: 37 estaciones en 12 de esas 149 zonas». «Otras bandas abiertas» y «Próximas 12 horas» también cuentan zonas.
+
+- «Now» card: «149 destinations» and «37 stations from these destinations» looked contradictory. It now says «open zones» (the world zones the model gives a path to) and «On the cluster: 37 stations in 12 of those 149 zones». «Other open bands» and «Next 12 hours» also count zones.
+
 ## 2.11.117
 
 - Modo de los spots corregido por la frecuencia: si una fuente dice SSB pero la estación está en un segmento solo de CW (IARU Región 1), o en la parte baja de fonía durante un concurso solo de CW como el CQ WW CW, sale como CW, salvo que el comentario diga expresamente fonía. Vale para tarjetas, filtros, mapa y recuentos.
