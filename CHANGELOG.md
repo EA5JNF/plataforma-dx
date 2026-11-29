@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.135
+
+- Vista de lista en el móvil: la banda cabe entera también en 6 m, 2 m y 70 cm (antes «70 …»), y en las pantallas más estrechas (320 px) frecuencia, modo, banda, porcentaje y hora tienen columnas medidas para su dato más largo (1296.200, 70 cm, 100 %, 44 min): nada se corta ni se sale, y las filas quedan alineadas entre sí.
+
+- List view on mobile: the band fits in full also for 6 m, 2 m and 70 cm (it showed «70 …»), and on the narrowest screens (320 px) frequency, mode, band, percentage and time have columns sized for their longest value (1296.200, 70 cm, 100 %, 44 min): nothing is cut or overflows, and rows line up with each other.
+
 ## 2.11.134
 
 - Tarjeta «Ahora», listados del clúster (banda principal y otras bandas), en móvil y ordenador: columnas alineadas sin las rayas sueltas que salían cortadas bajo cada dato, todo dentro del recuadro, y la cifra con su flecha sin pegarse al borde.
