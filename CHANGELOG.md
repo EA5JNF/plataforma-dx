@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.145
+
+- Modo rojo: los interruptores «VOACAP» y «Clúster» de Ahora no se leían (texto oscuro sobre fondo rojo). Ahora llevan el mismo diseño que fuera del modo rojo: texto y punto rojos sobre fondo tenue cuando están encendidos, rojo apagado cuando no, sin verde ni azul.
+
+- Red mode: the «VOACAP» and «Cluster» switches in Now were unreadable (dark text on a red background). They now have the same design as outside red mode: red text and dot on a faint background when on, dim red when off, with no green or blue.
+
 ## 2.11.144
 
 - Ahora: los botones «VOACAP» y «Clúster» pasan a la cabecera de la tarjeta, junto a la hora, como dos interruptores discretos (punto relleno = encendido). Sin fila aparte ni rótulo, en tema claro, oscuro y rojo.

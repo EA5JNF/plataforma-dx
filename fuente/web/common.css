@@ -2364,3 +2364,7 @@ html.redn button:not(.thbtn):is([aria-pressed="true"],[aria-selected="true"],[ar
 .ez .ezsw button[aria-pressed="true"]::before{background:currentColor}
 :root[data-theme="light"] .ez .ezsw button[aria-pressed="true"]{color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 12%,transparent)!important}
 :root[data-theme="light"] .ez .ezsw button[aria-pressed="false"]{color:var(--muted)!important;background:transparent!important}
+/* 2.11.145: en modo rojo, los interruptores de Ahora con el mismo diseño (texto y punto rojos sobre fondo tenue), legibles */
+html.redn .ez .ezsw button[aria-pressed="true"]{background:rgba(215,0,0,.22)!important;color:rgb(255,0,0)!important;border-color:transparent!important}
+html.redn .ez .ezsw button[aria-pressed="false"]{background:transparent!important;color:rgb(140,0,0)!important}
+html.redn[data-theme="light"] .ez .ezsw button[aria-pressed="true"],html.redn:not([data-theme="dark"]) .ez .ezsw button[aria-pressed="true"]{color:rgb(255,0,0)!important}
