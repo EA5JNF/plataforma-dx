@@ -5,6 +5,18 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.120
+
+- Seguridad: en la lista de entidades oídas, las fuentes y los modos de los spots se pintaban sin escapar; un spot manipulado podía meter código en la página. Corregido y comprobado con spots trampa en todas las secciones.
+- Seguridad: los enlaces externos y Telegram se abren sin dar a la página nueva acceso a la plataforma. Política de seguridad básica: sin objetos incrustados ni cambio de la dirección base.
+- «Avisar de un fallo»: ya no se sale de la plataforma al abrir Telegram.
+- Batería: cuatro comprobaciones periódicas (botón de anunciar, spots de socios, aviso de concursos extranjeros, foco del mapa) se detienen con la pantalla oculta.
+
+- Security: in the heard entities list, spot sources and modes were rendered unescaped; a crafted spot could inject code into the page. Fixed and tested with trap spots across every section.
+- Security: external links and Telegram open without giving the new page access to the platform. Basic security policy: no embedded objects and no base address change.
+- «Report a problem» no longer leaves the platform when opening Telegram.
+- Battery: four periodic checks (post button, member spots, foreign contest notice, map focus) stop while the screen is hidden.
+
 ## 2.11.119
 
 - «Zonas» en toda la plataforma: lo que el modelo de propagación cuenta (las zonas del mundo con camino abierto) se llama igual en todas partes: Ahora, Sol y propagación, Hora a hora, mapa, ficha y explorador de zonas, concursos, ayuda y glosario. «Estaciones» queda solo para lo que hay en el clúster.

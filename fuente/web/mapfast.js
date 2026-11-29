@@ -92,6 +92,6 @@ window.ACRACB_mapFocus=function(o){try{const t=o&&o.id?T(o.id):null,p=(o&&o.p)||
 /* el mapa se redibuja a menudo: la ruta se vuelve a poner sola; se quita al dejar la página del mapa */
 function watch(){const el=document.getElementById("map");if(!el)return setTimeout(watch,500);
   new MutationObserver(()=>{if(FOC&&!el.querySelector("g.mfocus"))setTimeout(()=>draw(false),0)}).observe(el,{childList:true});
-  setInterval(()=>{if(FOC&&st.page!=="mapa")FOC=null},2000)}
+  setInterval(()=>{if(!document.hidden&&FOC&&st.page!=="mapa")FOC=null},2000)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",watch);else watch();
 })();

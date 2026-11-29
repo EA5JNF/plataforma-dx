@@ -44,5 +44,5 @@ function banner(){const s=document.getElementById("srch");const on=LIST.map(x=>(
 window.ACRACB_ctForNow=()=>LIST.map(x=>({x,s:next(x)})).filter(r=>live(r.s)).map(r=>({n:r.x.n,en:r.s.b,who:T(r.x.who[0],r.x.who[1])}));
 function go(){try{card()}catch(_){}try{banner()}catch(_){}}
 let n=0;(function w(){go();if(!(document.getElementById("ctfor")&&(document.getElementById("srch")||n>40))&&++n<80)setTimeout(w,300)})();
-setInterval(go,6e4);setInterval(()=>{if(!document.getElementById("ctforb")){try{banner()}catch(_){}}},2000);document.addEventListener("ACRACB:lang",go);
+setInterval(()=>{if(!document.hidden)go()},6e4);setInterval(()=>{if(!document.hidden&&!document.getElementById("ctforb")){try{banner()}catch(_){}}},2000);document.addEventListener("ACRACB:lang",go);
 })();

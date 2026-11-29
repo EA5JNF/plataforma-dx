@@ -42,7 +42,7 @@ function report(){const v=(document.querySelector(".foot")||{}).textContent||"";
   /* 2.11.112: por Telegram a EA5JNF. Telegram no deja poner el texto en el enlace a un chat personal: se copia al portapapeles */
   const txt=T("Plataforma DX: fallo","DX platform: problem")+" ("+ver+")\n\n"+body;let ok=false;
   const fb=()=>{try{const t=document.createElement("textarea");t.value=txt;t.style.cssText="position:fixed;opacity:0;top:0";document.body.appendChild(t);t.select();ok=document.execCommand("copy");t.remove()}catch(_){}};
-  const go=()=>{const w=window.open("https://t.me/"+TG,"_blank","noopener");if(!w)location.href="https://t.me/"+TG;
+  const go=()=>{let w=null;try{w=window.open("https://t.me/"+TG,"_blank");if(w)w.opener=null}catch(_){}if(!w)location.href="https://t.me/"+TG;
     const b=document.getElementById("repbtn");if(b){let n=document.getElementById("repnote");if(!n){n=document.createElement("span");n.id="repnote";n.className="repnote";b.after(n)}
       n.textContent=ok?T(" · Informe copiado: pégalo en el chat de Telegram y cuenta qué falla."," · Report copied: paste it in the Telegram chat and say what is wrong."):T(" · Cuenta en el chat qué falla, en qué página y con qué pantalla."," · Say in the chat what is wrong, on which page and screen.");setTimeout(()=>n.remove(),15000)}};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>{ok=true;go()},()=>{fb();go()});else{fb();go()}}
