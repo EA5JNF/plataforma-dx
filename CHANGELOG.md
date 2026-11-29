@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.132
+
+- Modo rojo (claro y oscuro): lo seleccionado (Modo DX, pestañas, opciones de Vista…) se ve igual en los dos, con fondo rojo vivo y texto negro. En rojo claro quedaba un fondo rojo apagado con texto negro que no se leía.
+- Modo rojo en iPhone: la bandera de la cabecera y las demás imágenes propias se recolorean a rojo píxel a píxel (Safari no aplicaba el filtro y salían a color). Las imágenes de otros sitios llevan un filtro rojo atenuado. Comprobado: ni un píxel verde ni azul.
+
+- Red mode (light and dark): selected items (DX mode, tabs, View options…) look the same in both, with a bright red background and black text. In red light mode a dull red background with black text was unreadable.
+- Red mode on iPhone: the header flag and other own images are recoloured to red pixel by pixel (Safari did not apply the filter and they showed in colour). Images from other sites get a dimmed red filter. Checked: not a single green or blue pixel.
+
 ## 2.11.131
 
 - Vista (completa, compacta, tarjetas y lista): el cambio es inmediato. Antes rehacía el modelo de propagación entero; ahora solo vuelve a dibujar lo que ves con lo ya calculado.

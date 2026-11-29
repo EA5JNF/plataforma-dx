@@ -2256,7 +2256,8 @@ html body .caltab tr.calon>td{background:color-mix(in srgb,var(--ok) 10%,transpa
 /* 2.11.109: modo noche rojo (conserva la visión nocturna en el cuarto de radio) */
 /* 2.11.122: modo noche rojo como tema (rednight.js). Solo las imágenes llevan filtro, cada una el suyo: se calcula una
    vez y no al desplazar. Luminosidad a rojo, el mismo criterio que el resto de colores. */
-html.redn img,html.redn video,html.redn canvas{filter:url(#rnimg)}
+html.redn img[data-rnx],html.redn video,html.redn canvas{filter:grayscale(1) brightness(.6) sepia(1) hue-rotate(-45deg) saturate(8)}
+html.redn img:not([data-rn]):not([data-rnx]){visibility:hidden}
 
 .redbtn{position:relative}.redbtn .rdot{position:absolute;right:6px;bottom:6px;width:7px;height:7px;border-radius:50%;background:#e0362c}
 html.redn .redbtn{outline:2px solid rgb(224,0,0);outline-offset:1px}
@@ -2333,3 +2334,8 @@ html:fullscreen::backdrop{background:var(--bg)}
 .ez .ezbd[open] .ezbs::after{transform:rotate(90deg)}
 .ez .ezbd>.ezlist{margin:6px 0 10px}
 @media (max-width:560px){.ez .ezbd>summary.ezbr{grid-template-columns:2.9em 1fr 2.4em 2.6em;gap:8px}.ez .ezbd .ezbsl{display:none}}
+
+/* 2.11.132: modo rojo (claro y oscuro): lo seleccionado se ve igual en los dos, fondo rojo vivo y texto negro.
+   En rojo claro, al invertirse, quedaba fondo rojo apagado con texto negro y no se leía. */
+html.redn button:not(.thbtn):is([aria-pressed="true"],[aria-selected="true"],[aria-checked="true"]){background:rgb(215,0,0)!important;color:rgb(0,0,0)!important;border-color:rgb(255,0,0)!important;box-shadow:none!important}
+html.redn button:not(.thbtn):is([aria-pressed="true"],[aria-selected="true"],[aria-checked="true"]) *{color:inherit!important}

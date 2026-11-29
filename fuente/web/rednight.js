@@ -42,14 +42,26 @@ function sheet(){const iv=inv(),k=iv?"l":"d";if(!CACHE[k]){const out=[];for(cons
   if(el.textContent!==CACHE[k])el.textContent=CACHE[k]}
 /* --- colores puestos por el código: atributo style y fill/stroke del SVG --- */
 const ORIG=new WeakMap(),MINE=new WeakMap(),ATTR=["fill","stroke","stop-color","color"];
-function fixEl(el,iv){const o=ORIG.get(el)||{};let did=false;
+function fixEl(el,iv){if(el.tagName==="IMG"){redImg(el);return}const o=ORIG.get(el)||{};let did=false;
   const sa=el.getAttribute&&el.getAttribute("style");
   if(sa&&hasCol(sa)&&sa!==(MINE.get(el)||{}).style){o.style=sa;const n=conv(sa,iv);el.setAttribute("style",n);(MINE.get(el)||MINE.set(el,{}).get(el)).style=n;did=true}
   for(const a of ATTR){const v=el.getAttribute&&el.getAttribute(a);if(v&&hasCol(v)&&v!==(MINE.get(el)||{})[a]){o[a]=v;const n=conv(v,iv);el.setAttribute(a,n);(MINE.get(el)||MINE.set(el,{}).get(el))[a]=n;did=true}}
   if(did){ORIG.set(el,o);el.setAttribute("data-rn","")}}
-const SEL="[style],[fill],[stroke],[stop-color],font[color]";
+const SEL="[style],[fill],[stroke],[stop-color],font[color],img";
+/* 2.11.132: imágenes. El filtro SVG no funciona en Safari del iPhone (las banderas salían a color), así que las imágenes
+   propias (banderas y similares) se recolorean de verdad, píxel a píxel, a rojo según su luminosidad, una vez por imagen
+   (se guarda). Las de otros sitios (fotos del Sol), que el navegador no deja leer, llevan el filtro más rojo posible. */
+const IMC=new Map(),IORIG=new WeakMap(),IMINE=new WeakMap();
+function redImg(img){const src=img.getAttribute("src")||"";if(!src||src===IMINE.get(img))return;
+  const go=()=>{try{if(IMC.has(src)){const v=IMC.get(src);if(v==="x"){img.setAttribute("data-rnx","");return}IORIG.set(img,src);IMINE.set(img,v);img.setAttribute("src",v);img.setAttribute("data-rn","");return}
+    const w=Math.min(img.naturalWidth||0,512),h=Math.round((img.naturalHeight||0)*(w/(img.naturalWidth||1)));if(!w||!h)return;
+    const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.drawImage(img,0,0,w,h);const d=x.getImageData(0,0,w,h),a=d.data;
+    for(let i=0;i<a.length;i+=4){const L=(0.2126*a[i]+0.7152*a[i+1]+0.0722*a[i+2]);a[i]=Math.round(255*Math.pow(L/255,0.9));a[i+1]=0;a[i+2]=0}
+    x.putImageData(d,0,0);const v=c.toDataURL("image/png");IMC.set(src,v);IORIG.set(img,src);IMINE.set(img,v);img.setAttribute("src",v);img.setAttribute("data-rn","")}
+   catch(e){IMC.set(src,"x");img.setAttribute("data-rnx","")}};
+  if(img.complete&&img.naturalWidth)go();else img.addEventListener("load",go,{once:true})}
 function fixTree(root,iv){if(root.nodeType!==1)return;if(root.matches&&root.matches(SEL))fixEl(root,iv);root.querySelectorAll&&root.querySelectorAll(SEL).forEach(e=>fixEl(e,iv))}
-function restore(){document.querySelectorAll("[data-rn]").forEach(el=>{const o=ORIG.get(el);if(o){const m=MINE.get(el)||{};
+function restore(){document.querySelectorAll("img[data-rnx]").forEach(el=>el.removeAttribute("data-rnx"));document.querySelectorAll("[data-rn]").forEach(el=>{if(el.tagName==="IMG"){const o=IORIG.get(el);if(o&&el.getAttribute("src")===IMINE.get(el))el.setAttribute("src",o);IORIG.delete(el);IMINE.delete(el);el.removeAttribute("data-rn");return}const o=ORIG.get(el);if(o){const m=MINE.get(el)||{};
   if(o.style!=null&&el.getAttribute("style")===m.style)el.setAttribute("style",o.style);
   for(const a of ATTR)if(o[a]!=null&&el.getAttribute(a)===m[a])el.setAttribute(a,o[a])}
   ORIG.delete(el);MINE.delete(el);el.removeAttribute("data-rn")})}
@@ -58,7 +70,7 @@ function flush(){QT=0;const iv=inv();for(const n of Q)if(n.isConnected)fixTree(n
 function watch(on){if(OBS){OBS.disconnect();OBS=null}if(!on)return;
   OBS=new MutationObserver(ms=>{for(const m of ms){if(m.type==="childList")m.addedNodes.forEach(n=>{if(n.nodeType===1)Q.add(n)});else if(m.target.nodeType===1)Q.add(m.target)}
     if(!QT)QT=requestAnimationFrame(flush)});
-  OBS.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["style","fill","stroke","stop-color"]})}
+  OBS.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["style","fill","stroke","stop-color","src"]})}
 /* --- aplicar y quitar --- */
 let ON=false;
 /* la barra de Safari y la de estado toman el color de theme-color: en rojo, negro */
