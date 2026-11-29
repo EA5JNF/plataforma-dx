@@ -71,6 +71,8 @@ function defs(){if(document.getElementById("rnsvg"))return;document.body.insertA
 function boot(){if(!document.body)return setTimeout(boot,30);defs();apply();
   new MutationObserver(()=>{if(H.classList.contains("redn")!==ON||(ON&&apply.iv!==inv()))apply()}).observe(H,{attributes:true,attributeFilter:["class","data-theme"]})}
 /* las hojas de estilo cambian poco, pero si llega una nueva (p. ej. tras actualizar), se vuelve a convertir */
+/* para el cambio de tema: devolver los colores originales antes de sustituirlos (se vuelven a convertir en seguida) */
+window.ACRACB_redRestore=()=>{if(ON){restore();apply.iv=null}};
 window.ACRACB_redRefresh=()=>{for(const k in CACHE)delete CACHE[k];if(ON)sheet()};
 boot();
 })();

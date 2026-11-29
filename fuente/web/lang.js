@@ -32,8 +32,8 @@ function langBtn(){if(document.getElementById("langbtn"))return;const th=documen
   if(WEB){a.href=EN?ESURL+"?es":ENURL;a.addEventListener("click",()=>S.set("acracb_lang",to))}
   else{a.href=PUB+(EN?"":"en.html");a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("data-ext","")}
   if(th)host.insertBefore(a,th);else host.appendChild(a)}
-function go(){langBtn();if(!document.getElementById("langbtn"))setTimeout(go,300)}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(go,30));else setTimeout(go,30);
+function go(){langBtn();if(!document.getElementById("langbtn"))setTimeout(go,16)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
 })();
 
 /* ---- 2.8.24: versión inglesa sin restos en español en los datos ----

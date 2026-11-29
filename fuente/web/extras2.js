@@ -5,10 +5,10 @@ const S={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,
 function red(on){document.documentElement.classList.toggle("redn",on);S.set("acracb_red",on?"1":"0");const b=document.getElementById("redbtn");if(b){b.setAttribute("aria-pressed",String(on));b.title=on?T("Quitar el modo noche rojo","Turn off red night mode"):T("Modo noche rojo (para el cuarto de radio a oscuras)","Red night mode (for a dark shack)")}}
 if(S.get("acracb_red")==="1")document.documentElement.classList.add("redn");
 
-(function addBtn(){const th=document.getElementById("thbtn");if(!th)return setTimeout(addBtn,300);if(document.getElementById("redbtn"))return;
+(window.ACRACB_tb=window.ACRACB_tb||[]).push(()=>{if(!document.getElementById("redbtn"))addBtn()});function addBtn(){const th=document.getElementById("thbtn");if(!th)return setTimeout(addBtn,16);if(document.getElementById("redbtn"))return;
   const b=document.createElement("button");b.id="redbtn";b.type="button";b.className="thbtn redbtn";
   b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2"/></svg><span class="rdot"></span>';
-  b.onclick=()=>red(!document.documentElement.classList.contains("redn"));th.after(b);red(document.documentElement.classList.contains("redn"))})();
+  b.onclick=()=>red(!document.documentElement.classList.contains("redn"));th.after(b);red(document.documentElement.classList.contains("redn"))}addBtn();
 /* --- atajos de teclado (ordenador) --- */
 const KEYS=[["A",()=>{const b=document.querySelector(".updrow button,#upd button,#updbtn");if(b)b.click()},T("Actualizar","Update")],
   ["1",()=>go("ahora"),T("Ahora","Now")],["2",()=>go("dx"),"DX"],["3",()=>go("mapa"),T("Mapa","Map")],["4",()=>go("sol"),T("Sol","Sun")],["5",()=>go("concursos"),T("Concursos","Contests")],
@@ -50,3 +50,13 @@ const TG="fred41277";
 function repBtn(){const f=document.getElementById("ajf");if(!f)return false;if(document.getElementById("repbtn"))return true;f.insertAdjacentHTML("beforeend",` · <button type="button" class="lnk" id="repbtn" title="${T("Abre un chat de Telegram con EA5JNF y copia los datos de tu pantalla para pegarlos","Opens a Telegram chat with EA5JNF and copies your screen details to paste")}">${T("Avisar de un fallo","Report a problem")}</button>`);document.getElementById("repbtn").onclick=report;return true}
 let n=0;(function tick(){const a=news(),b=repBtn();if(a&&b)return;if(++n<60)setTimeout(tick,500)})();
 })();
+/* 2.11.126: las páginas que tardan la primera vez (Mapa: el mapa del mundo proyectado; Sol: el mapa de balizas; DX: la
+   lista) se preparan en los ratos libres después de cargar. Así la primera visita a cada página ya es rápida; las
+   siguientes ya lo eran, porque se guarda lo calculado. Se hace de una en una y solo si no estás en esa página. */
+(function warm(){const ric=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:4000}):setTimeout(f,300);
+  const jobs=[()=>{if(typeof st!=="undefined"&&st.page!=="mapa"&&typeof drawMap==="function")drawMap()},
+    ()=>{if(typeof bcnLand==="function"&&typeof d3!=="undefined"){const W=720,H=360;bcnLand(W,H,d3.geoEquirectangular().fitSize([W,H],{type:"Sphere"}))}},
+    ()=>{try{if(window.ACRACB_grey&&Array.isArray(L.dx))L.dx.forEach(d=>{if(isFinite(d.lon)&&isFinite(d.lat))ACRACB_grey.short([d.lon,d.lat])})}catch(_){}},
+    ()=>{if(typeof st!=="undefined"&&st.page!=="dx"&&typeof renderSide==="function")renderSide()}];
+  let i=0;const step=()=>{if(i>=jobs.length)return;if(document.hidden)return setTimeout(step,2000);try{jobs[i]()}catch(_){}i++;ric(step)};
+  setTimeout(()=>ric(step),3000)})();

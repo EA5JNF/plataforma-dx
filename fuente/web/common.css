@@ -1333,7 +1333,7 @@ html.vc .ctnowbn>span:not(.ctm){display:none}
    ancho del propio listado (no de la pantalla), así que valen también dentro de columnas estrechas. */
 .sclh{display:none}
 html.vl :is(div,section):has(> .sc.scl){display:block!important;columns:auto!important;container-type:inline-size}
-html.vl .sclh,html.vl .sc.scl{--lcols:6ch 8ch 5.6em 4.6ch minmax(8ch,10ch) minmax(7em,1fr) minmax(8em,1.5fr) minmax(6.5em,.8fr) 8ch 7ch 5ch 9.5em var(--lx,1.1em);
+html.vl .sclh,html.vl .sc.scl{--lcols:6ch 8ch 5.6em 4.6ch minmax(8ch,10ch) minmax(7em,15em) minmax(6.5em,9em) 8ch 7ch 5ch minmax(8em,1fr) 9.5em var(--lx,1.1em);
   display:grid!important;grid-template-columns:var(--lcols);column-gap:10px;align-items:center;font-size:.92em}
 html.vl .sclh{padding:6px 10px;color:var(--muted);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:2}
 html.vl .sclh>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 .72em var(--f-m,monospace);letter-spacing:.06em;text-transform:uppercase}
@@ -1360,12 +1360,18 @@ html.vl .sc.scl.old{opacity:.62}
 .scl.scx .sc-d{display:grid}
 .scl .l-cfull{display:flex;flex-wrap:wrap;gap:4px 6px;white-space:normal}.scl .l-cfull .l-ct{white-space:normal}
 .scl .l-ohx{display:none;grid-column:1/-1}
+/* 2.11.126: «Comentario» pasa al final de la fila (antes de «¿Lo oyes?»): el hueco que deja cuando no hay comentario
+   queda a la derecha y no en medio de los datos */
+html.vl .sclh>*,html.vl .sc.scl>*{order:3}
+html.vl .sclh>:is(.l-age,.l-f,.l-m,.l-b,.l-call,.l-cty,.l-by,.l-az,.l-km,.l-p),html.vl .sc.scl>:is(.l-age,.l-f,.l-m,.l-b,.l-call,.l-cty,.l-by,.l-az,.l-km,.l-p){order:0}
+html.vl .sclh>.l-tags,html.vl .sc.scl>.l-tags{order:1}
+html.vl .sclh>:is(.l-oh,.l-x),html.vl .sc.scl>:is(.l-oh,.l-x){order:2}
 /* listado mediano (tableta, columnas): sin «Le oyen» ni rumbo en la fila; se ven al desplegar */
 @container (max-width:1060px){
- html.vl .sclh,html.vl .sc.scl{--lcols:6ch 8ch 5.6em 4.6ch minmax(8ch,10ch) minmax(6em,1fr) minmax(7em,1.4fr) 7ch 5ch 9.5em var(--lx,1.1em)}
+ html.vl .sclh,html.vl .sc.scl{--lcols:6ch 8ch 5.6em 4.6ch minmax(8ch,10ch) minmax(6em,15em) 7ch 5ch minmax(7em,1fr) 9.5em var(--lx,1.1em)}
  .scl>.l-by,.sclh>.l-by,.scl>.l-az,.sclh>.l-az{display:none}}
 @container (max-width:780px){
- html.vl .sclh,html.vl .sc.scl{--lcols:5.5ch 8ch 5.4em 4.6ch minmax(8ch,9ch) minmax(5em,1fr) minmax(5em,1fr) 6.5ch 5ch var(--lx,1.1em);column-gap:8px}
+ html.vl .sclh,html.vl .sc.scl{--lcols:5.5ch 8ch 5.4em 4.6ch minmax(8ch,9ch) minmax(5em,1fr) 6.5ch 5ch minmax(5em,1fr) var(--lx,1.1em);column-gap:8px}
  .scl>.l-oh,.sclh>.l-oh{display:none}
  .scl.scx .l-ohx{display:block;margin-top:6px}}
 /* móvil: dos líneas por estación, también alineadas entre filas */
@@ -1779,14 +1785,14 @@ html.vc .sc.ohc:not(.scx) .ohsp{display:none!important}
  html.vl .sc.scl>.l-tags>.xtag,html.vl .sc.scl>.l-tags>.nwb,html.vl .sc.scl>.l-tags>.nsb{max-width:none!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important}
 }
 @container (min-width:1241px){
- html.vl .sclh,html.vl .sc.scl{--lcols:6ch 8ch 5.6em 4.6ch minmax(9ch,12.5ch) minmax(7em,1fr) minmax(8em,1.5fr) minmax(6.5em,.8fr) 8ch 7ch 5ch 9.5em var(--lx,1.1em)}
+ html.vl .sclh,html.vl .sc.scl{--lcols:6ch 8ch 5.6em 4.6ch minmax(9ch,12.5ch) minmax(7em,15em) minmax(6.5em,9em) 8ch 7ch 5ch minmax(8em,1fr) 9.5em var(--lx,1.1em)}
 }
 @container (min-width:901px) and (max-width:1240px){
- html.vl .sclh,html.vl .sc.scl{--lcols:6ch 8ch 5.6em 4.6ch minmax(9ch,12.5ch) minmax(6em,1fr) minmax(7em,1.4fr) 7ch 5ch 9.5em var(--lx,1.1em)}
+ html.vl .sclh,html.vl .sc.scl{--lcols:6ch 8ch 5.6em 4.6ch minmax(9ch,12.5ch) minmax(6em,15em) 7ch 5ch minmax(7em,1fr) 9.5em var(--lx,1.1em)}
  .scl>.l-by,.sclh>.l-by,.scl>.l-az,.sclh>.l-az{display:none!important}
 }
 @container (min-width:701px) and (max-width:900px){
- html.vl .sclh,html.vl .sc.scl{--lcols:5.5ch 8ch 5.4em 4.6ch minmax(9ch,12ch) minmax(5em,1fr) minmax(5em,1fr) 6.5ch 5ch var(--lx,1.1em);column-gap:8px}
+ html.vl .sclh,html.vl .sc.scl{--lcols:5.5ch 8ch 5.4em 4.6ch minmax(9ch,12ch) minmax(5em,1fr) 6.5ch 5ch minmax(5em,1fr) var(--lx,1.1em);column-gap:8px}
  .scl>.l-by,.sclh>.l-by,.scl>.l-az,.sclh>.l-az,.scl>.l-oh,.sclh>.l-oh{display:none!important}
  .scl.scx .l-ohx{display:block;margin-top:6px}
 }
@@ -2292,3 +2298,9 @@ html.vc .sc-f>.sc-br,html.vl .sc-f>.sc-br{display:none}
 html.vc #dxl{gap:6px}
 html.vl #dxl{display:block!important}
 html.vl #dxl>.sc{margin:0 0 5px!important}
+
+/* 2.11.126: «Frecuencias y cómo trabajarlo» del mismo tamaño que el resto de la tarjeta y que «Ver detalles» */
+details.satx>summary{font-size:.82rem!important;font-family:inherit!important;letter-spacing:0!important;text-transform:none!important;line-height:1.4!important;padding:6px 0 2px!important}
+/* 2.11.127: en modo rojo la noche del mapa siempre oscurece (en rojo claro, al invertirse los colores, aclaraba la zona
+   de noche y parecía de día) */
+html.redn #map .night{fill:#000!important;fill-opacity:.5!important;stroke:none!important}

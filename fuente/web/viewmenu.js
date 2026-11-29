@@ -37,7 +37,7 @@ function reflow(){cancelAnimationFrame(RT);RT=requestAnimationFrame(()=>setTimeo
   const ref=tops.find(e=>e.getBoundingClientRect().bottom>90),y0=ref?ref.getBoundingClientRect().top:0;
   try{refresh()}catch(e){}try{window.ACRACB_clrender&&ACRACB_clrender()}catch(e){}try{renderAlerts()}catch(e){}try{window.renderAlBar&&renderAlBar()}catch(e){}
   if(ref){const d=ref.getBoundingClientRect().top-y0;if(Math.abs(d)>2)window.scrollBy(0,d)}},0))}
-function btn(){if(document.getElementById("viewbtn"))return true;const z=document.getElementById("zoombtn");if(!z)return false;
+(window.ACRACB_tb=window.ACRACB_tb||[]).push(()=>btn());function btn(){if(document.getElementById("viewbtn"))return true;const z=document.getElementById("zoombtn");if(!z)return false;
   const b=document.createElement("button");b.id="viewbtn";b.type="button";b.className="thbtn viewbtn vbtn";b.setAttribute("aria-haspopup","dialog");b.setAttribute("aria-expanded","false");
   z.parentElement.insertBefore(b,z);paintBtn();
   b.addEventListener("click",ev=>{ev.stopPropagation();const m=document.getElementById("viewmenu");if(m&&!m.hidden)close();else open()});return true}
@@ -48,5 +48,5 @@ document.addEventListener("click",ev=>{const t=ev.target;if(!t.closest)return;co
   if(!t.closest("#viewmenu")&&!t.closest("#viewbtn"))close()});
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"){const m=document.getElementById("viewmenu");if(m&&!m.hidden){close();const b=document.getElementById("viewbtn");b&&b.focus()}}});
 ["resize","scroll"].forEach(e=>window.addEventListener(e,()=>{const m=document.getElementById("viewmenu"),b=document.getElementById("viewbtn");if(m&&!m.hidden&&b)place(m,b)},{passive:true}));
-(function tryB(n){if(!btn()&&n<40)setTimeout(()=>tryB(n+1),150)})(0);
+(function tryB(n){if(!btn()&&n<400)setTimeout(()=>tryB(n+1),16)})(0);
 })();

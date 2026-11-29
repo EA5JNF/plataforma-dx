@@ -14,11 +14,19 @@ function sunEl(p,t){const d=(t/864e5)+2440587.5-2451545.0;const g=(357.529+0.985
   const gmst=((18.697374558+24.06570982441908*d)%24+24)%24;const ha=(gmst*15+p[0])*R-ra,la=p[1]*R;
   return Math.asin(Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(ha))/R}
 const LO=-15,HI=3;
-function windows(a,b,t0,hours){const out=[];let cur=null;for(let t=t0;t<=t0+hours*36e5;t+=6e4){const ea=sunEl(a,t),eb=sunEl(b,t);
-  const ok=ea>=LO&&ea<=HI&&eb>=LO&&eb<=HI;if(ok&&!cur)cur={a:t,ka:ea<sunEl(a,t+6e5)?"am":"pm",kb:eb<sunEl(b,t+6e5)?"am":"pm"};if(!ok&&cur){cur.b=t;out.push(cur);cur=null}}
+/* 2.11.126: más rápido (la lista de DXpediciones se abría lenta): tus alturas del Sol se calculan una vez para todas las
+   estaciones, la del otro extremo solo cuando tú ya estás en la franja, y amaneceres y anocheceres se buscan cada 5 min y
+   se afinan al minuto. Mismo resultado al minuto que antes. */
+const MEE=new Map();
+function elSeries(p,t0,hours){const k=p.join(",")+"|"+t0+"|"+hours;if(MEE.has(k))return MEE.get(k);if(MEE.size>8)MEE.clear();const n=hours*60,a=new Float32Array(n+11);for(let i=0;i<=n+10;i++)a[i]=sunEl(p,t0+i*6e4);MEE.set(k,a);return a}
+function windows(a,b,t0,hours){const out=[];let cur=null;const A=elSeries(a,t0,hours),n=hours*60;for(let i=0;i<=n;i++){const t=t0+i*6e4,ea=A[i];
+  let ok=ea>=LO&&ea<=HI,eb=null;if(ok){eb=sunEl(b,t);ok=eb>=LO&&eb<=HI}
+  if(ok&&!cur)cur={a:t,ka:ea<A[Math.min(i+10,n+10)]?"am":"pm",kb:eb<sunEl(b,t+6e5)?"am":"pm"};if(!ok&&cur){cur.b=t;out.push(cur);cur=null}}
   if(cur){cur.b=t0+hours*36e5;out.push(cur)}return out.filter(w=>w.b-w.a>=4*6e4)}
-function events(p,t0,hours){const out=[];let prev=sunEl(p,t0);for(let t=t0+6e4;t<=t0+hours*36e5;t+=6e4){const e=sunEl(p,t);
-  if(prev<-0.833&&e>=-0.833)out.push({t,k:"rise"});if(prev>=-0.833&&e<-0.833)out.push({t,k:"set"});prev=e}return out}
+function events(p,t0,hours){const out=[],H=-0.833,end=t0+hours*36e5,S=5*6e4;let prev=sunEl(p,t0);
+  for(let t=t0+S;t<=end+S-1;t+=S){const tt=Math.min(t,end),e=sunEl(p,tt);
+    if((prev<H&&e>=H)||(prev>=H&&e<H)){let pv=prev;for(let u=tt-S+6e4;u<=tt;u+=6e4){const x=sunEl(p,u);if(pv<H&&x>=H){out.push({t:u,k:"rise"});break}if(pv>=H&&x<H){out.push({t:u,k:"set"});break}pv=x}}
+    prev=e;if(tt>=end)break}return out}
 const hm=t=>new Date(t).toISOString().slice(11,16);
 const loc=t=>{try{return new Date(t).toLocaleTimeString(EN()?"en-GB":"es-ES",{hour:"2-digit",minute:"2-digit"})}catch(e){return ""}};
 const kk=k=>k==="am"?T("su amanecer","their sunrise"):T("su anochecer","their sunset");
@@ -26,7 +34,7 @@ const kme=k=>k==="am"?T("tu amanecer","your sunrise"):T("tu anochecer","your sun
 const MEMO=new Map();
 function calc(p){const me=(typeof TXP!=="undefined"&&TXP)||[-0.67,38.63];const t0=Math.floor(Date.now()/6e5)*6e5;const k=me.join(",")+"|"+p.join(",")+"|"+t0;
   if(MEMO.has(k))return MEMO.get(k);if(MEMO.size>300)MEMO.clear();
-  const r={w:windows(me,p,t0,24),me:events(me,t0,24),dx:events(p,t0,24)};MEMO.set(k,r);return r}
+  const r={w:windows(me,p,t0,24),me:(()=>{const k2="me|"+me.join(",")+"|"+t0;if(!MEMO.has(k2))MEMO.set(k2,events(me,t0,24));return MEMO.get(k2)})(),dx:events(p,t0,24)};MEMO.set(k,r);return r}
 /* texto corto para tarjetas (2.10.1: primero tu hora y qué coincide con qué) */
 const kshort=w=>T(`${w.ka==="am"?"tu amanecer":"tu anochecer"} con su ${w.kb==="am"?"amanecer":"anochecer"}`,`your ${w.ka==="am"?"sunrise":"sunset"} with their ${w.kb==="am"?"sunrise":"sunset"}`);
 function short(p){if(!p||!isFinite(p[0])||!isFinite(p[1]))return "";const r=calc(p);const now=Date.now();

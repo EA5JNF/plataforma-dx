@@ -31,7 +31,12 @@ function setTheme(t,save){document.documentElement.setAttribute("data-theme",t);
   const m=document.querySelector('meta[name="theme-color"]');if(m){const c=t==="light"?"#ffffff":"#0a0e13";if(document.documentElement.classList.contains("redn"))m.dataset.rn=c;else m.setAttribute("content",c)}
   /* 2.11.125: los colores de banda se leen siempre SIN el modo rojo (antes, si cambiaba el tema con el modo rojo puesto,
      se quedaban en rojo para siempre hasta recargar) */
-  try{if(typeof BC!=="undefined"&&Array.isArray(BC)){const rs=document.getElementById("rednsty");const was=rs?rs.disabled:false;if(rs)rs.disabled=true;let cs;try{cs=getComputedStyle(document.documentElement);const v=["--b160","--b80","--b40","--b20","--b17","--b15","--b12","--b10","--b60","--b30","--b6","--b2","--b70"].map(x=>cs.getPropertyValue(x).trim());if(v[0]&&!/^rgba?\(\d+,\s*0,\s*0/.test(v[0]))BC.splice(0,BC.length,...v)}finally{if(rs)rs.disabled=was}}}catch(e){}
+  try{if(typeof BC!=="undefined"&&Array.isArray(BC)){const OLD=BC.slice();const rs=document.getElementById("rednsty");const was=rs?rs.disabled:false;if(rs)rs.disabled=true;let cs;try{cs=getComputedStyle(document.documentElement);const v=["--b160","--b80","--b40","--b20","--b17","--b15","--b12","--b10","--b60","--b30","--b6","--b2","--b70"].map(x=>cs.getPropertyValue(x).trim());if(v[0]&&!/^rgba?\(\d+,\s*0,\s*0/.test(v[0]))BC.splice(0,BC.length,...v)}finally{if(rs)rs.disabled=was}
+    /* 2.11.126: cambio instantáneo de los colores de banda: se sustituye cada color del tema anterior por el del nuevo
+       directamente en lo ya dibujado (antes había que esperar a redibujar la página) */
+    try{const M=new Map();OLD.forEach((o,i)=>{const n=BC[i];if(o&&n&&o.toLowerCase()!==n.toLowerCase())M.set(o.toLowerCase(),n)});
+      if(M.size){if(window.ACRACB_redRestore)ACRACB_redRestore();const re=new RegExp([...M.keys()].map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|"),"gi");
+        document.querySelectorAll("[style],[fill],[stroke]").forEach(el=>{for(const at of ["style","fill","stroke"]){const v=el.getAttribute(at);if(v&&re.test(v)){re.lastIndex=0;el.setAttribute(at,v.replace(re,m=>M.get(m.toLowerCase())||m))}re.lastIndex=0}})}}catch(_){}}}catch(e){}
   /* 2.11.125: cambiar de tema solo cambia colores: se repinta sin rehacer el modelo de propagación (antes se recalculaba todo),
      y después del dibujado, para que el botón responda al instante */
   if(save){requestAnimationFrame(()=>setTimeout(()=>{try{if(typeof renderTop==="function"&&typeof renderPage==="function"){renderTop();renderPage()}else if(typeof refresh==="function")refresh()}catch(e){try{refresh()}catch(_){}}},0))}}
@@ -107,8 +112,9 @@ document.addEventListener("click",e=>{const x=e.target.closest("[data-openlog]")
 function hook(){
   try{const r0=refresh;refresh=function(){const v=r0.apply(this,arguments);try{if(typeof renderLog==="function")renderLog()}catch(e){}try{logBtn()}catch(e){}try{longVals()}catch(e){}return v}}catch(e){}
   try{const a0=applyLive;applyLive=function(n){const v=a0.apply(this,arguments);try{ACRACB_normEnt()}catch(e){}return v}}catch(e){}
-  loadLog();ACRACB_normEnt();themeBtn();logBtn();try{refresh()}catch(e){}clampAll()}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(hook,0));else setTimeout(hook,0);
+  /* 2.11.126: primero los botones de la cabecera y después, ya dibujados, el recálculo (antes iban detrás de él) */
+  themeBtn();for(let k=0;k<2;k++)(window.ACRACB_tb||[]).forEach(f=>{try{f()}catch(_){}});loadLog();ACRACB_normEnt();logBtn();requestAnimationFrame(()=>setTimeout(()=>{try{refresh()}catch(e){}clampAll()},0))}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hook);else hook();
 })();
 
 /* ---- pantallas muy grandes y televisores: se amplía todo (nítido: todo es texto y SVG) ----
@@ -126,7 +132,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   /* el texto normal tiene un tamaño fijo en píxeles según el ancho de pantalla: se multiplica por lo mismo para que todo crezca igual */
   var bd=document.body;if(bd){bd.style.fontSize="";if(u>1){var base=parseFloat(getComputedStyle(bd).fontSize)||16;bd.style.fontSize=(Math.round(base*u*10)/10)+"px"}}
   var b=document.getElementById("zoombtn");if(b){var p=Math.round(uf()*100);b.title=(EN?"Text and screen size: ":"Tamaño de letra y pantalla: ")+p+" %"+(EN?" (tap to change)":" (pulsa para cambiar)");b.setAttribute("aria-label",b.title);b.dataset.z=p>100?p:"";b.querySelector("small").textContent=p>100?p:""}}
- function btn(){if(document.getElementById("zoombtn"))return true;var th=document.getElementById("thbtn");if(!th)return false;
+ (window.ACRACB_tb=window.ACRACB_tb||[]).push(()=>btn()); function btn(){if(document.getElementById("zoombtn"))return true;var th=document.getElementById("thbtn");if(!th)return false;
   var b=document.createElement("button");b.id="zoombtn";b.type="button";b.className="thbtn zoombtn";b.innerHTML='<span aria-hidden="true">Aa</span><small></small>';
   b.onclick=function(){var i=STEPS.indexOf(uf());try{localStorage.setItem("acracb_zoom",String(STEPS[(i+1)%STEPS.length]))}catch(e){}fit()};
   th.parentElement.insertBefore(b,th);fit();return true}
@@ -224,7 +230,7 @@ window.CSF=function(call){try{const c=esc(call),e=callEnt(call);if(!e||e.mm)retu
  function apply(){var c=cur()==="compact";document.documentElement.classList.toggle("vc",c);var b=document.getElementById("viewbtn");
   if(b){b.setAttribute("aria-pressed",String(c));b.title=c?(EN?"Compact view (tap for full view)":"Vista compacta (pulsa para la completa)"):(EN?"Full view (tap for compact view)":"Vista completa (pulsa para la compacta)");b.setAttribute("aria-label",b.title)}}
  apply();
- function btn(){if(document.getElementById("viewbtn"))return true;var z=document.getElementById("zoombtn");if(!z)return false;
+ (window.ACRACB_tb=window.ACRACB_tb||[]).push(()=>btn()); function btn(){if(document.getElementById("viewbtn"))return true;var z=document.getElementById("zoombtn");if(!z)return false;
   var b=document.createElement("button");b.id="viewbtn";b.type="button";b.className="thbtn viewbtn";
   b.innerHTML='<svg class="vfull" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/></svg><svg class="vcomp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>';
   b.onclick=function(){try{localStorage.setItem(K,cur()==="compact"?"full":"compact")}catch(e){}apply();try{window.ACRACB_clrender&&ACRACB_clrender()}catch(e){}};

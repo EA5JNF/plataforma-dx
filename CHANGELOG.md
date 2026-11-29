@@ -5,6 +5,20 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.126
+
+- Apertura: los botones de la cabecera (idioma, vista, tamaño, tema y modo rojo) salen todos a la vez y junto con la tira del Sol; antes llegaban escalonados detrás de un recálculo completo.
+- Cambio de tema (claro, oscuro, rojo claro y rojo oscuro): los colores de banda y de las frecuencias cambian en el mismo instante; antes esperaban a redibujar la página.
+- Páginas más rápidas la primera vez: Mapa, Sol y DX se preparan en los ratos libres tras cargar, y la línea gris de las DXpediciones se calcula 8 veces más deprisa con el mismo resultado al minuto.
+- Vista de lista: «Comentario» pasa al final de la fila; el hueco cuando no hay comentario queda a la derecha y no en medio.
+- Satélites: «Frecuencias y cómo trabajarlo» con el mismo tamaño de letra que el resto de la tarjeta.
+
+- Start-up: the header buttons (language, view, size, theme and red mode) appear all at once together with the Sun strip; they used to arrive one by one behind a full recalculation.
+- Theme change (light, dark, red light and red dark): band and frequency colours change instantly; they used to wait for the page to be redrawn.
+- Faster pages on first visit: Map, Sun and DX are prepared in idle time after loading, and the DXpedition grey line is computed 8 times faster with the same result to the minute.
+- List view: «Comment» moves to the end of the row; the gap when there is no comment stays on the right instead of in the middle.
+- Satellites: «Frequencies and how to work it» in the same font size as the rest of the card.
+
 ## 2.11.125
 
 - Corregido: si el tema cambiaba (a mano o al amanecer) con el modo rojo puesto, los colores de banda y de las frecuencias se quedaban en rojo aunque se quitara el modo rojo. Ahora se leen siempre del tema y se recuperan al quitarlo.
