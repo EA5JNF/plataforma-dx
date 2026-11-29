@@ -355,12 +355,15 @@ let LIVET=0;function liveSrc(){if(LIVET)return;LIVET=setTimeout(()=>{LIVET=0;if(
   const EN=window.ACRACB_LANG==="en";status(EN?`Querying the sources… ${done} of ${v.length} answered (${ok} with data)`:`Consultando las fuentes… ${done} de ${v.length} han contestado (${ok} con datos)`,"updst-run");renderSrc()},150)}
 function lateMerge(){if(MERGEQ)return;const ps=Object.values(PEND);if(!ps.length)return;MERGEQ=true;
   Promise.allSettled(ps).then(()=>{const go=()=>{if(BUSY)return setTimeout(go,500);MERGEQ=false;updateAll(true,true)};go()})}
+/* 2.11.121: como mucho 8 consultas a la vez (antes, unas 25 de golpe): en el móvil con poca cobertura no se atasca la red
+   y la radio del teléfono no se queda a plena potencia con todas abiertas a la vez */
+const GATE={n:0,q:[],max:8};const gated=async f=>{if(GATE.n>=GATE.max)await new Promise(ok=>GATE.q.push(ok));else GATE.n++;try{return await f()}finally{const nx=GATE.q.shift();if(nx)nx();else GATE.n--}};
 async function updateAll(auto,merge){if(BUSY)return;BUSY=true;const t0=merge?LASTRUN:Date.now();if(!merge){LASTRUN=t0;setBtn(true,auto);status(auto?"Actualización automática en curso…":"Buscando datos en todas las fuentes a la vez…","updst-run")}
   const dl=new Promise(ok=>setTimeout(ok,DL,RES));
   const run=async(tab,n)=>{if(merge){const r=RES[n];return [n,r?r.v:null]}
     if(PEND[n]){LAST[n]={ok:false,late:true,ms:0,err:"sigue buscando"};return [n,null]}
     const s=Date.now();LAST[n]={ok:false,late:true,wait:true,ms:0,err:"consultando…"};liveSrc();
-    const p=(async()=>{try{const v=await tab[n]();LAST[n]={ok:v!=null&&!(Array.isArray(v)&&!v.length&&tab===SRC&&n!=="NASA DONKI"&&n!=="NOAA avisos"),ms:Date.now()-s,note:v&&v.__note||""};if(LAST[n].ok)goodSet(n);RES[n]={v};liveSrc();return v}
+    const p=(async()=>{try{const v=await gated(()=>tab[n]());LAST[n]={ok:v!=null&&!(Array.isArray(v)&&!v.length&&tab===SRC&&n!=="NASA DONKI"&&n!=="NOAA avisos"),ms:Date.now()-s,note:v&&v.__note||""};if(LAST[n].ok)goodSet(n);RES[n]={v};liveSrc();return v}
       catch(e){if(e&&e.nd)LAST[n]={ok:false,nd:true,ms:Date.now()-s,err:e.nd};else LAST[n]={ok:false,ms:Date.now()-s,err:e&&e.name==="AbortError"?"sin respuesta":/^HTTP \d+/.test(e&&e.message||"")?"respondió "+e.message.replace("HTTP ","error "):(e instanceof TypeError?"conexión rechazada":"datos no válidos")};RES[n]={v:null};liveSrc();return null}
       finally{delete PEND[n]}})();
     PEND[n]=p;const r=await Promise.race([p,dl]);
@@ -458,6 +461,10 @@ const bgOK=()=>{try{return !!(window.ACRACB_notifOn&&ACRACB_notifOn()&&!(window.
 const every=()=>!vis()?18e4:Date.now()-ACT>3e5?6e5:POWER==="ac"?6e4:POWER==="bat"?18e4:TOUCH?18e4:6e4;window.ACRACB_every=()=>every()/6e4;window.ACRACB_lowPower=()=>POWER==="bat"||(POWER==null&&TOUCH);
 const powerTxt=()=>{const e=$("updst");if(!e||!/^Datos del /.test(e.textContent))return;e.textContent=e.textContent.replace(/\. Se actualizan solos.*$/,freqTxt())};
 const freqTxt=()=>POWER==="ac"?". Se actualizan solos cada minuto (el aparato está enchufado) y también al pulsar Actualizar.":POWER==="bat"?". Se actualizan solos cada 3 minutos (para ahorrar batería) y al momento al pulsar Actualizar.":TOUCH?". Se actualizan solos cada 3 minutos (para ahorrar batería) y al momento al pulsar Actualizar.":". Se actualizan solos cada minuto y también al pulsar Actualizar.";
+/* 2.11.121: sin cobertura se dice claramente (se ven los últimos datos guardados) y al volver se actualiza en seguida */
+addEventListener("offline",()=>{try{status(window.ACRACB_LANG==="en"?"No connection: showing the last data saved on this device.":"Sin conexión: ves los últimos datos guardados en este dispositivo.","updst-err")}catch(_){}});
+addEventListener("online",()=>{try{if(!BUSY&&vis())sched(1500)}catch(_){}});
+setTimeout(()=>{if(navigator.onLine===false)try{status(window.ACRACB_LANG==="en"?"No connection: showing the last data saved on this device.":"Sin conexión: ves los últimos datos guardados en este dispositivo.","updst-err")}catch(_){}},2500);
 function sched(ms){clearTimeout(TMR);TMR=setTimeout(()=>{if((!vis()&&!bgOK())||BUSY||(navigator.onLine===false)){if(vis()||bgOK())sched();return}updateAll(true)},ms==null?every():ms)}
 window.ACRACB_updSched=()=>{if(!BUSY){const g=Date.now()-LASTRUN,e=every();sched(g>=e?800:e-g)}};
 document.addEventListener("visibilitychange",()=>{if(vis()&&!BUSY){const g=Date.now()-LASTRUN,e=every();sched(g>=e?800:e-g)}else if(!vis()){clearTimeout(TMR);if(bgOK())sched()}});

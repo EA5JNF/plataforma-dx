@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.121
+
+- Red: como mucho 8 consultas a las fuentes a la vez (antes unas 25 de golpe). Con poca cobertura no se atasca la conexión y la radio del móvil trabaja menos.
+- Sin conexión: la plataforma avisa de que ves los últimos datos guardados y, al volver la cobertura, actualiza en seguida.
+- Arranque: «Hora a hora» y «Bandas» se calculan cuando el dispositivo está libre y por separado; la página responde antes en móviles modestos.
+
+- Network: at most 8 source queries at once (previously about 25 in one burst). With poor coverage the connection does not clog and the phone's radio works less.
+- Offline: the platform says you are seeing the last saved data and updates as soon as coverage returns.
+- Start-up: «Hour by hour» and «Bands» are computed when the device is idle, one after the other; the page responds sooner on modest phones.
+
 ## 2.11.120
 
 - Seguridad: en la lista de entidades oídas, las fuentes y los modos de los spots se pintaban sin escapar; un spot manipulado podía meter código en la página. Corregido y comprobado con spots trampa en todas las secciones.
