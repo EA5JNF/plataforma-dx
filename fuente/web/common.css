@@ -2248,7 +2248,7 @@ html body .caltab tr.calon>td{background:color-mix(in srgb,var(--ok) 10%,transpa
  #recw .scmore{display:inline-flex;align-self:flex-start;margin:4px 0 2px;padding:0;border:0;background:none;font:inherit;font-size:.82rem;color:var(--accent);cursor:pointer}
  #recw .scmore .c,#recw .sc.scopen .scmore .o{display:none}#recw .sc.scopen .scmore .c{display:inline}}
 /* 2.11.109: modo noche rojo (conserva la visión nocturna en el cuarto de radio) */
-html.redn body{filter:grayscale(1) sepia(1) saturate(9) hue-rotate(-48deg) brightness(.7) contrast(1.15)}
+html.redn body{filter:url(#redk)}html.redn[data-theme="light"] body{filter:url(#redl)}
 html.redn img,html.redn video{filter:none}
 .redbtn{position:relative}.redbtn .rdot{position:absolute;right:6px;bottom:6px;width:7px;height:7px;border-radius:50%;background:#e0362c}
 html.redn .redbtn{outline:2px solid #e0362c;outline-offset:1px}

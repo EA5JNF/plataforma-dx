@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.112
+
+- Modo noche rojo: el rojo sale de la luminosidad de cada color, así que el texto de las etiquetas seleccionadas ya no se funde con su fondo; en el tema claro el fondo también queda oscuro.
+- «Avisar de un fallo» abre un chat de Telegram con EA5JNF y copia al portapapeles la versión, la página, la pantalla y el navegador, para pegarlos en el chat.
+
+- Red night mode: the red now comes from each colour's brightness, so the text of selected labels no longer blends into its background; in the light theme the background also turns dark.
+- «Report a problem» opens a Telegram chat with EA5JNF and copies the version, page, screen and browser to the clipboard, to paste in the chat.
+
 ## 2.11.111
 
 - DX: nueva sección «El club en el aire» con los spots que anuncian los socios desde la plataforma, con las mismas tarjetas que el resto.
