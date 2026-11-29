@@ -69,7 +69,7 @@ const RESCUE=new Set(["services.swpc.noaa.gov","spothole.app","www.hamqth.com","
 try{const v=JSON.parse(localStorage.getItem("acracb_via2")||"null");if(v&&Date.now()-v.t<864e5)(v.h||[]).forEach(h=>{if(RESCUE.has(h))VIA2.add(h)})}catch(e){}
 const saveVia2=()=>{try{localStorage.setItem("acracb_via2",JSON.stringify({t:Date.now(),h:[...VIA2]}))}catch(e){}};
 async function req1(url,type,tm){const ac=new AbortController();const t=setTimeout(()=>ac.abort(),tm);
-  try{const r=await fetch(url,{signal:ac.signal,cache:"no-store",mode:"cors",credentials:"omit",referrerPolicy:"no-referrer"});if(!r.ok)throw new Error("HTTP "+r.status);
+  try{/* 2.11.136: lo que pasa por el intermediario se reutiliza mientras él lo marca como vigente (10 min): menos peticiones al Worker */const r=await fetch(url,{signal:ac.signal,cache:url.startsWith(PROXY)?"default":"no-store",mode:"cors",credentials:"omit",referrerPolicy:"no-referrer"});if(!r.ok)throw new Error("HTTP "+r.status);
     /* límite de tamaño: una fuente que devuelva algo enorme (por error o a propósito) se descarta sin colgar la página */
     if((+r.headers.get("content-length")||0)>MAXR)throw new Error("datos no válidos");const x=await r.text();if(x.length>MAXR)throw new Error("datos no válidos");
     return type==="json"?JSON.parse(x,SAFE):x}
@@ -80,6 +80,8 @@ async function req(url,type,tm){let h="";try{h=new URL(url).hostname}catch(e){}
   if(VIA.has(h)||VIA2.has(h))return req1(PROXY+encodeURIComponent(url),type,15000);
   try{return await req1(url,type,tm||TOUT)}
   catch(e){if(!RESCUE.has(h))throw e;
+    /* la respuesta llegó pero no vale (demasiado grande, cortada o error de la fuente): pedirla otra vez por el intermediario no lo arregla */
+    if(e&&e.name!=="AbortError"&&/datos no válidos|^HTTP [45]\d\d|JSON|Unexpected/i.test(String(e.message||"")))throw e;
     if(e&&e.name==="AbortError")return req1(PROXY+encodeURIComponent(url),type,15000);
     const v=await req1(PROXY+encodeURIComponent(url),type,15000);VIA2.add(h);saveVia2();return v}}
 const J=u=>req(u,"json"),T=u=>req(u,"text");
@@ -224,7 +226,15 @@ const cmtPos=c=>{c=String(c||"").toUpperCase();let m=c.match(/\b[A-R]{2}\d{2}(?:
 const SP={};
 /* 2.11.85: en los fines de semana de concurso grande (CQ WW…) la última hora de Spothole pasa de 6 MB y se descartaba
    entera («datos no válidos»); ahora, si no cabe o llega cortada, se pide una ventana más corta (20 y luego 10 minutos) */
-SP["Spothole"]=async()=>{let j=null,le=null;for(const ma of [1800,900]){try{j=await req("https://spothole.app/api/v1/spots?max_age="+ma,"json",10000);break}catch(e){le=e;if(e&&e.name==="AbortError")break}}if(j==null)throw le||new Error("sin datos");if(!Array.isArray(j))j=j.spots||j.data||[];
+/* 2.11.136: con un concurso grande (CQ WW CW) hasta la media hora de Spothole pasaba de 6 MB y se perdía, y el rescate
+   por el intermediario volvía a descargar lo mismo. Ahora se piden ventanas cortas (10, 5 y 2 min) con tope de spots, y el
+   intermediario solo se usa si falla la red, no si la respuesta es demasiado grande o la fuente da error */
+let SHNL=false;
+SP["Spothole"]=async()=>{let j=null,le=null;for(const ma of [600,300,120]){const u="https://spothole.app/api/v1/spots?max_age="+ma;
+    try{j=await req(u+(SHNL?"":"&limit=600"),"json",9000);break}
+    catch(e){le=e;if(e&&e.name==="AbortError")break;
+      /* si Spothole no acepta el tope de spots, se repite sin él y se recuerda */
+      if(!SHNL&&/^HTTP 4\d\d/.test(String(e.message||""))){SHNL=true;try{j=await req(u,"json",9000);break}catch(e2){le=e2;if(e2&&e2.name==="AbortError")break}}}}if(j==null)throw le||new Error("sin datos");if(!Array.isArray(j))j=j.spots||j.data||j.items||[];if(!Array.isArray(j))j=[];
   /* 2.10.44: solo spots de clústeres, RBN y programas de activación; los de PSK Reporter no (sus condiciones de uso no están claras) */
   j=j.filter(s=>!/PSK/i.test(String(s&&s.source||"")));
   return j.map(s=>{const src=String(s.source||"");const refs=s.sig_refs?[].concat(s.sig_refs).map(x=>typeof x==="string"?x:(x&&x.id)||"").join(" "):"";

@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.136
+
+- Spothole: con un concurso grande (CQ WW CW) su respuesta pasaba de 6 MB y se perdía entera; además se volvía a descargar por el intermediario. Ahora se piden ventanas cortas (10, 5 y 2 minutos) con un tope de spots, y si Spothole no admite el tope se repite sin él. Probado con respuesta enorme, con rechazo del tope y con respuesta normal: en los tres casos llegan los spots y sin descargas repetidas.
+- Intermediario (Worker): solo se usa de rescate si falla la red, no cuando la respuesta es demasiado grande o la fuente da error. Lo que pasa por él se reutiliza 10 minutos en el dispositivo, y los spots de los socios se consultan cada 30 s (antes 15 s): menos de la mitad de peticiones al Worker.
+
+- Spothole: during a big contest (CQ WW CW) its response exceeded 6 MB and was lost entirely; it was also downloaded again through the relay. Short windows (10, 5 and 2 minutes) with a spot cap are now requested, and if Spothole rejects the cap the request is repeated without it. Tested with a huge response, with the cap rejected and with a normal response: spots arrive in all three cases, with no repeated downloads.
+- Relay (Worker): it is only used as a rescue when the network fails, not when the response is too large or the source returns an error. What goes through it is reused for 10 minutes on the device, and member spots are checked every 30 s (previously 15 s): less than half the requests to the Worker.
+
 ## 2.11.135
 
 - Vista de lista en el móvil: la banda cabe entera también en 6 m, 2 m y 70 cm (antes «70 …»), y en las pantallas más estrechas (320 px) frecuencia, modo, banda, porcentaje y hora tienen columnas medidas para su dato más largo (1296.200, 70 cm, 100 %, 44 min): nada se corta ni se sale, y las filas quedan alineadas entre sí.

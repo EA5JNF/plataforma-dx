@@ -51,7 +51,8 @@ function putMine(){if(document.hidden)return;try{if(typeof L==="undefined"||!L||
 /* 2.11.44: cada 15 s mientras se usa la plataforma; si pasan 5 minutos sin tocar nada, cada 2 minutos; con la página oculta,
    nada. Así el intermediario no pasa del límite diario del plan gratuito de Cloudflare aunque muchos socios la dejen abierta */
 let ACTV=Date.now(),LASTP=0;["pointerdown","keydown","wheel","touchstart","scroll"].forEach(ev=>addEventListener(ev,()=>{const idle=Date.now()-ACTV>3e5;ACTV=Date.now();if(idle)pullRec()},{passive:true}));
-function tickRec(){if(document.hidden)return;const gap=Date.now()-ACTV>3e5?12e4:15e3;if(Date.now()-LASTP>=gap-500){LASTP=Date.now();pullRec()}}
+/* 2.11.136: cada 30 s con la plataforma en uso (antes 15 s) y cada 2 min si no se toca: la mitad de peticiones al Worker */
+function tickRec(){if(document.hidden)return;const gap=Date.now()-ACTV>3e5?12e4:3e4;if(Date.now()-LASTP>=gap-500){LASTP=Date.now();pullRec()}}
 setInterval(putMine,15000);setTimeout(putMine,4000);setInterval(tickRec,15000);setTimeout(()=>{LASTP=Date.now();pullRec()},3000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){LASTP=Date.now();pullRec()}});
 /* etiqueta «Socio» en las tarjetas y filas del clúster: un spot comunicado por un socio no es una predicción ni una
    observación automática de la red */
