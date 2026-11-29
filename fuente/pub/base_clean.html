@@ -2604,7 +2604,7 @@ function easyCard(title,lh,e){if(!e)return `<div class="ez"><div class="ezt">${t
    <details class="why"><summary>Ver por qué</summary><p>Frecuencias: ${segTxt(e.b)}.</p><p><b>Con quién:</b> ${top.slice(0,8).map(x=>esc(x.t.name.split(" (")[0])).join(", ")}${conts.length?" ("+conts.join(", ")+")":""}.</p><p>${aimTxt(az,lp,e.b)}</p><p class="note">${e.b<=2?"Banda de noche: de día el sol la apaga.":e.b>=5?"Banda de día: funciona mientras hay sol en el camino.":"Funciona de día y buena parte de la noche."}</p></details></div>`}
 function withStd(fn){const keep={};["ant","antsel","eq","sph","pile","coax","calon"].forEach(id=>keep[id]=id==="calon"?$(id).checked:$(id).value);$("antsel").value="std";$("eq").value="100";$("sph").value="12";$("pile").value="0";$("coax").value="0.63";$("calon").checked=false;CACHE.clear();SPK=null;
   try{return fn()}finally{Object.entries(keep).forEach(([id,v])=>{if(id==="calon")$(id).checked=v;else $(id).value=v});CACHE.clear();SPK=null}}
-function renderEasy(){renderEasy0();const z=$("easy")&&$("easy").querySelector(".ezg");if(z)z.insertAdjacentHTML("beforeend",easyVHF());renderGlos()}
+function renderEasy(){renderEasy0();const z=$("easy")&&$("easy").querySelector(".ezg");if(z&&(typeof EZV!=="object"||EZV.voa))z.insertAdjacentHTML("beforeend",easyVHF());renderGlos()}
 let EZG=0;
 function ezHours(now){const a=[];for(let x=now+1;x<now+12;x++)a.push(x%24);for(const x of [20,21,22,23,0,1,2,5,6,7])if(!a.includes(x))a.push(x);return a}
 function ezDone(lh){return MZ.has("ez|"+lh+"|"+MOD()+"|"+st.mode)}

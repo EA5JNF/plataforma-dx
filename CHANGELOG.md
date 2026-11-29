@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.143
+
+- Ahora: botones «Qué ver», como en el mapa: «Predicción VOACAP» y «Clúster». Al abrir la plataforma salen los dos encendidos (como hasta ahora). Solo con la predicción: banda, zonas abiertas, fiabilidad y próximas horas, sin datos del clúster. Solo con el clúster: la banda con más estaciones en el clúster ahora mismo (en tu modo, o en todos con «Todos los modos»), cuántas estaciones y países, el último spot y las otras bandas activas, cada una con su lista por países. Siempre queda al menos uno encendido.
+
+- Now: «Show» buttons, as on the map: «VOACAP prediction» and «Cluster». When the platform opens both are on (as before). Prediction only: band, open zones, reliability and next hours, without cluster data. Cluster only: the band with the most stations on the cluster right now (in your mode, or in all of them with «All modes»), how many stations and countries, the latest spot and the other active bands, each with its list by country. At least one always stays on.
+
 ## 2.11.142
 
 - Mapa: la predicción VOACAP ya no aparece sola. Si se enciende desde Ahora («Ver en el mapa»), se apaga al salir del mapa; al abrir la plataforma, o al volver a ella tras más de 10 minutos en segundo plano, siempre está apagada. Solo sigue encendida si la enciendes tú en el mapa, y solo mientras usas la plataforma.
