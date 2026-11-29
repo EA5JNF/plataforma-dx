@@ -6,6 +6,7 @@ R=[("D3.js 7 (partes: geo, selección, zoom, transiciones)","Mike Bostock","ISC"
 ("satellite.js 5.0.0","Shashwat Kandadai y colaboradores","MIT","satellite-js.txt","lib/satellite-5.0.0.min.js"),
 ("world-atlas (mapa de Natural Earth, dominio público)","Michael Bostock","ISC","world-atlas.txt","mapa"),
 ("world-countries (nombres de países y capitales del mapa)","Mohammed Le Doze","ODbL 1.0","world-countries-ODbL.txt","lib/geolbl-*.js"),
+("flag-icons 7.6 (bandera de España con escudo, en la cabecera)","Panayiotis Lipiridis y colaboradores","MIT","flag-icons.txt","bandera de España con escudo"),
 ("country-flag-icons (banderas)","catamphetamine","MIT","country-flag-icons.txt","banderas"),
 ("fast-dxcc (entidades DXCC a partir de cty.dat de AD1C)","Jakob Kordež","MIT","fast-dxcc.txt","lib/dxccdata-*.js"),
 ("@ham2k/lib-dxcc-data","Sebastian Delmont, KI2D","MIT","ham2k-dxcc-data.txt","lib/dxccdata-*.js"),

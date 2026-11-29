@@ -1288,7 +1288,7 @@ html.vc .page .card.fold>summary .fsum{font-size:.8rem}
 .alsub{margin:2px 0 6px;font-size:.82rem;color:var(--muted);line-height:1.35}
 .clexp{margin:2px 0 10px!important;font-size:.88rem}
 /* 2.10.17: avisos DX */
-.xtag.alnew{background:var(--good,#2e7d32);color:#fff;border-color:transparent}
+.xtag.alnew{color:var(--ok);border-color:currentColor;background:rgba(61,220,132,.14)}
 .xtag.allog{border-color:var(--accent);color:var(--accent)}
 .eqslt{color:var(--fg);border-color:var(--line)}
 /* 2.10.18: sin repeticiones en el Resumen: 6 m/2 m/70 cm está en V-UHF y en el panel; las DXpediciones en el aire, en el Aviso DX y en DX */
@@ -2266,3 +2266,14 @@ html.redn{color-scheme:dark}html.redn ::selection{background:rgb(120,0,0);color:
 .swm-v i{font-style:normal;white-space:nowrap}
 /* en teléfonos el «Ver índices» se queda en la flecha, para que los cinco datos quepan en una línea */
 @media (max-width:440px){.swm-o,.swm-c,html.swopen .swm-c{display:none}.swm-t{padding:6px 2px 6px 8px}.swmini{gap:6px}}
+
+/* 2.11.124: puntos de nivel en la línea corta de índices, discretos y con los mismos colores que la tira completa */
+.swm-v .swd{display:inline-block;width:.42em;height:.42em;border-radius:50%;margin-right:.32em;vertical-align:.14em;text-decoration:none;opacity:.9}
+.swm-v .swd.g{background:#2e9d5b}.swm-v .swd.y{background:#d08a1c}.swm-v .swd.r{background:#d64545}
+
+/* 2.11.124: en las tarjetas, frecuencia, modo y banda en una línea y las etiquetas (entidad nueva, banda nueva, POTA,
+   clústeres…) siempre en la siguiente, todas con el mismo estilo: así las tarjetas tienen la misma estructura y no se
+   descuadran según quepa o no la etiqueta. En las vistas compacta y de lista no cambia nada. */
+.sc-f>.sc-br{flex-basis:100%;height:0;margin:0;padding:0}
+html.vc .sc-f>.sc-br,html.vl .sc-f>.sc-br{display:none}
+:root[data-theme="light"] .xtag.alnew{color:#1b6b34;background:rgba(46,157,91,.10)}

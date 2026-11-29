@@ -102,7 +102,7 @@ function body(){if(typeof L==="undefined"||!L)return "";const sp=L.space||{};con
   /* 2.11.85: los tres momentos como fichas (antes, tres frases): la banda en grande con su color, cuántos destinos, y las otras abiertas */
   const tile=(lab,hr,i)=>{const top=momTop(H,i);if(!top)return `<div class="hft hft0"><span class="hftl">${lab}<small>${hr}</small></span><b class="hftb">${T("cerrado","closed")}</b><span class="hftn">${T("casi nada abierto","almost nothing open")}</span></div>`;
     const more=H.filter(x=>x!==top&&x[i]>=40).map(x=>x[0].replace(/\s*m$/,""));
-    return `<div class="hft"><span class="hftl">${lab}<small>${hr}</small></span><b class="hftb" style="color:${BC[top[5]]}">${top[0]}</b><span class="hftn">${top[i]} ${T("zonas","zones")}</span>${more.length?`<span class="hfto">${T("también","also")} ${lst(more)} m</span>`:""}</div>`};
+    return `<div class="hft"><span class="hftl">${lab}<small>${hr}</small></span><b class="hftb" style="color:${BC[top[5]]}">${top[0]}</b><span class="hftn">${top[i]} ${T("zonas","zones")}</span>${more.length?`<span class="hfto">${T("también","also")} ${lst(more)}&nbsp;m</span>`:""}</div>`};
   const hfS=`<div class="hfsum">${tile(T("Ahora","Now"),`${String(nowH).padStart(2,"0")}:00`,4)}${momOrder(nowH).map(m=>tile(m.sh,m.hr,m.i)).join("")}</div>`;
   /* 2.11.68: columnas por orden de hora (ahora, y después la 1 h o las 13 h según cuál llegue antes) y como mapa de calor:
      cada casilla con su número de destinos y un fondo más intenso cuantos más hay; una banda cerrada es un «—» discreto,
@@ -139,7 +139,9 @@ function swMini(sw){let m=document.getElementById("swmini");if(!m){m=document.cr
   const ssn=(L.space&&L.space.ssn!=null)?L.space.ssn:(L.ssn!=null?L.ssn:null);
   /* 2.11.116: también el índice A, el mismo dato que en la tira completa */
   const av0=(L.space||{}).a,av=av0!=null&&av0!==""&&!isNaN(+av0)?Math.round(+av0):null;
-  const h=`<span class="swm-v"><i><b>SFI</b> ${nf(L.sfi,0)}</i> · <i><b>SSN</b> ${ssn!=null?nf(ssn,0):"–"}</i> · <i><b>Kp</b> ${nf(L.kp,0)}</i> · <i><b>A</b> ${av!=null?nf(av,0):"–"}</i> · <i>${g}</i></span><span class="swm-t"><span class="swm-o">${T("Ver índices","Show indices")}</span><span class="swm-c">${T("Ocultar","Hide")}</span></span>`;
+  /* 2.11.124: el mismo punto de color (bueno, regular, malo) que cada índice lleva en la tira completa: se lee de ella */
+  const lvOf=re=>{const c=[...sw.querySelectorAll(".chip")].find(x=>re.test(((x.querySelector(".k")||{}).textContent||"").trim()));const l=c?["g","y","r"].find(k=>c.classList.contains(k)):"";return l?`<s class="swd ${l}" aria-hidden="true"></s>`:""};
+  const h=`<span class="swm-v"><i>${lvOf(/^SFI/i)}<b>SFI</b> ${nf(L.sfi,0)}</i> · <i>${lvOf(/^SSN/i)}<b>SSN</b> ${ssn!=null?nf(ssn,0):"–"}</i> · <i>${lvOf(/^Kp/i)}<b>Kp</b> ${nf(L.kp,0)}</i> · <i>${lvOf(/^(Índice A|A index|A)$/i)}<b>A</b> ${av!=null?nf(av,0):"–"}</i> · <i>${lvOf(/^(Tormentas|Storms)/i)}${g}</i></span><span class="swm-t"><span class="swm-o">${T("Ver índices","Show indices")}</span><span class="swm-c">${T("Ocultar","Hide")}</span></span>`;
   if(m.dataset.h!==h){m.innerHTML=h;m.dataset.h=h}m.setAttribute("aria-label",T("Índices del Sol: ver u ocultar todos","Sun indices: show or hide all"));m.setAttribute("aria-expanded",String(document.documentElement.classList.contains("swopen")))}
 function place(){const sw=document.getElementById("sw");if(sw){try{if(typeof L!=="undefined"&&L)swMini(sw)}catch(_){}let d=document.getElementById("st_ahora");if(!d)d=mk("st_ahora");if(sw.nextElementSibling!==d)sw.after(d);fill(d)}const old=document.getElementById("st_sol");if(old)old.remove();
   const pb=document.getElementById("propbox");if(pb){put(pb,body());const fs=document.getElementById("s_prop");if(fs)fs.innerHTML=headTxt()}}

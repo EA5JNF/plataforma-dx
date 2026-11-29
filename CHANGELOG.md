@@ -5,6 +5,20 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.124
+
+- Línea corta de índices: cada valor lleva su punto de color discreto (bueno, regular, malo), el mismo que en la tira completa.
+- Previsión por momentos: «también 40 m» ya no parte el número y la «m» en dos líneas.
+- Tarjetas del clúster y de avisos: frecuencia, modo y banda en una línea y las etiquetas (entidad nueva, entidad sin confirmar, banda nueva, POTA, clústeres…) siempre en la siguiente, todas con el mismo estilo. Ya no se descuadran según quepan o no.
+- Tarjeta «Ahora»: la lista del clúster muestra solo estaciones en tu modo principal (el elegido arriba) y lo dice: «En el clúster, en SSB: …».
+- Cabecera: bandera de España constitucional, con escudo, más grande, en proporción 3:2 y con el escudo donde marca la norma. Basada en flag-icons (MIT), citada en Licencias.
+
+- Short index line: each value carries its discreet colour dot (good, fair, poor), the same as in the full strip.
+- Forecast by moment: «also 40 m» no longer splits the number and the «m» across two lines.
+- Cluster and alert cards: frequency, mode and band on one line and tags (new entity, unconfirmed entity, new band, POTA, clusters…) always on the next, all in the same style. They no longer misalign depending on whether they fit.
+- «Now» card: the cluster list shows only stations in your main mode (the one chosen at the top) and says so: «On the cluster, on SSB: …».
+- Header: constitutional Spanish flag, with coat of arms, larger, in 3:2 proportion and with the coat of arms where the regulation places it. Based on flag-icons (MIT), credited in Licences.
+
 ## 2.11.123
 
 - Modo noche rojo: comprobado píxel a píxel que no sale nada de luz verde ni azul. El borde del propio botón tenía un toque de verde; corregido.
