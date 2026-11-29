@@ -36,6 +36,7 @@
   /* al cambiar de sección cambia lo que vale: se vuelve a pintar con lo de esa sección */
   const _go=go;window.go=go=function(){const b=CMS().join();const r=_go.apply(this,arguments);if(CMS().join()!==b)after();return r};
   /* cambiar el modo de arriba borra las elecciones de las secciones */
-  document.addEventListener("change",ev=>{if(ev.target&&ev.target.id==="modesel"){OV={};setTimeout(after,0)}},true);
+  /* 2.11.137: el recálculo completo ya lo hace refresh(); aquí solo el listado del clúster, para no calcularlo todo dos veces */
+  document.addEventListener("change",ev=>{if(ev.target&&ev.target.id==="modesel"){OV={};setTimeout(()=>{try{if(window.ACRACB_clrender)ACRACB_clrender()}catch(_){}},0)}},true);
   window.ACRACB_cmsScope=()=>({scope:scope(),ov:JSON.parse(JSON.stringify(OV)),cms:CMS()});
 })();

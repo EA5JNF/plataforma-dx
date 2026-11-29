@@ -361,9 +361,10 @@ function syncAll(){return;const m=document.getElementById("modesel");if(!m)retur
   else if(!a&&m.value==="all"){let b="ssb";try{b=MOD()}catch(_){}m.value=b;try{store.set("c_modesel",b)}catch(_){}}}
 /* 2.10.20: elegir en la lista un modo concreto deja solo ese modo; elegir «Todos los modos» los enciende todos */
 document.addEventListener("change",ev=>{const m=ev.target;if(!m||m.id!=="modesel")return;
-  if(m.value==="all"){if(!allOn()){try{setAllCM(true)}catch(_){}}}
-  else{try{store.set("c_modebase",m.value)}catch(_){}try{CACHE.clear()}catch(_){}if(!mineOn()){try{setAllCM(false)}catch(_){}}}
-  try{renderSide()}catch(_){}},true);
+  /* 2.11.137: «Mi modo / Todos» ya lo da el modo de arriba (modescope); no se recalcula aquí a mitad del toque */
+  if(m.value!=="all"){try{store.set("c_modebase",m.value)}catch(_){}try{CACHE.clear()}catch(_){}}
+  /* 2.11.137: la columna lateral la repinta refresh() con el resto, una sola vez */
+  },true);
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-recm]");if(!b)return;const want=b.dataset.recm==="1";
   /* antes se alternaba: con una mezcla de modos, «Mi modo» encendía todos. Ahora cada botón pone exactamente lo que dice */
   if(want?!allOn():!mineOn()){try{setAllCM(want)}catch(_){}}syncAll();try{renderSide()}catch(_){}});

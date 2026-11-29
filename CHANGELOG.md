@@ -5,6 +5,18 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.137
+
+- «Todos los modos»: el botón de arriba dice «Todos» (antes seguía diciendo «SSB» y parecía que no se había elegido), y en Ahora el clúster de la banda principal y de las otras bandas abiertas lista todos los modos («En el clúster, en todos los modos: …»); antes solo listaba SSB.
+- Barra «Sol y propagación»: se rehace en cuanto cambias de modo, banda, potencia o antena. Antes se quedaba con la banda del modo anterior (por ejemplo «Ahora 40 m» en CW, cuando era 10 m) hasta 15 s después.
+- Cambiar de modo es más rápido: el menú se cierra y el botón cambia al instante, y el recálculo se hace una sola vez (antes la columna lateral y las predicciones se calculaban hasta tres veces en cada cambio).
+- Mapa: la predicción VOACAP sale siempre apagada al abrir la plataforma; se enciende solo si la tocas.
+
+- «All modes»: the button at the top says «All» (it still said «SSB», so it looked as if nothing had been chosen), and in Now the cluster lists for the main band and the other open bands show every mode («On the cluster, on all modes: …»); before they only listed SSB.
+- «Sun and propagation» bar: it is redrawn as soon as you change mode, band, power or antenna. Before it kept the band of the previous mode (for example «Now 40 m» in CW, when it was 10 m) for up to 15 s.
+- Changing mode is faster: the menu closes and the button changes instantly, and the recalculation runs once (before, the side column and the predictions were computed up to three times on every change).
+- Map: the VOACAP prediction is always off when the platform opens; it only turns on if you tap it.
+
 ## 2.11.136
 
 - Spothole: con un concurso grande (CQ WW CW) su respuesta pasaba de 6 MB y se perdía entera; además se volvía a descargar por el intermediario. Ahora se piden ventanas cortas (10, 5 y 2 minutos) con un tope de spots, y si Spothole no admite el tope se repite sin él. Probado con respuesta enorme, con rechazo del tope y con respuesta normal: en los tres casos llegan los spots y sin descargas repetidas.

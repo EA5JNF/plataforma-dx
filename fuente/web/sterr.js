@@ -149,6 +149,9 @@ window.ACRACB_afterDraw=window.ACRACB_afterDraw||[];window.ACRACB_afterDraw.push
 function boot(){if(!document.querySelector('section.page[data-pg="sol"]'))return setTimeout(boot,500);place();setInterval(()=>{if(!document.hidden)try{place()}catch(e){}},15000);
   /* 2.11.18: la cabecera se rehace también en cuanto llega la previsión de la zona o termina una actualización,
      sin esperar al siguiente repaso */
-  window.ACRACB_stPlace=()=>{try{place()}catch(e){}};document.addEventListener("visibilitychange",()=>{if(!document.hidden)window.ACRACB_stPlace()})}
+  window.ACRACB_stPlace=()=>{try{place()}catch(e){}};
+  /* 2.11.137: la barra «Sol y propagación» se rehace tras cada recálculo (modo, banda, potencia, antena…);
+     antes se quedaba con la banda del modo anterior hasta el siguiente repaso de 15 s */
+  try{const r0=refresh;if(typeof r0==="function"&&!r0.__st){let q=0;const w=function(){const v=r0.apply(this,arguments);if(!q)q=setTimeout(()=>{q=0;try{place()}catch(_){}},0);return v};w.__st=1;refresh=w}}catch(_){}document.addEventListener("visibilitychange",()=>{if(!document.hidden)window.ACRACB_stPlace()})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 })();
