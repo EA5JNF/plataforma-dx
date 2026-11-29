@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.122
+
+- Modo noche rojo rehecho como tema, sin capas ni filtros sobre la pantalla: al activarlo, cada color de la plataforma se convierte una sola vez a rojo según su luminosidad (los colores vivos de las bandas siguen brillantes; en el tema claro se invierte para que el fondo sea negro). Se activa en unos 30 ms, desplazarse no cuesta nada extra y al quitarlo todo vuelve a su color original. Las banderas e imágenes llevan su propio filtro, calculado una vez.
+- Al cambiar de tema, los colores de banda de la barra del Sol se repintan en seguida (antes se quedaban los del tema anterior).
+
+- Red night mode rebuilt as a theme, with no layers or filters over the screen: when turned on, every colour on the platform is converted once to red by its brightness (vivid band colours stay bright; in the light theme it is inverted so the background is black). It turns on in about 30 ms, scrolling costs nothing extra and turning it off restores every original colour. Flags and images have their own filter, computed once.
+- When switching theme, the band colours in the Sun bar are repainted at once (they used to keep the previous theme's colours).
+
 ## 2.11.121
 
 - Red: como mucho 8 consultas a las fuentes a la vez (antes unas 25 de golpe). Con poca cobertura no se atasca la conexión y la radio del móvil trabaja menos.

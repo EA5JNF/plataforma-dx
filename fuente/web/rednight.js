@@ -1,0 +1,72 @@
+/* 2.11.122: modo noche rojo como TEMA, no como filtro.
+   Antes: una capa encima con backdrop-filter, que obliga a recalcular toda la pantalla en cada fotograma al desplazar.
+   Ahora: al activarlo se convierte UNA vez cada color de las hojas de estilo a rojo según su luminosidad (como cambiar de
+   tema claro a oscuro), y los colores que pone el código (bandas, mapa, insignias) se convierten solo cuando se dibujan.
+   Las imágenes (banderas, mapas del Sol) llevan un filtro propio, que el navegador calcula una vez y no al desplazar.
+   El tema claro se invierte (lo claro pasa a oscuro), para que el fondo sea siempre negro.
+   Al quitarlo, todo vuelve exactamente a su color original. */
+(function(){
+const H=document.documentElement;
+/* --- colores --- */
+const cv=document.createElement("canvas").getContext("2d");
+const MEMO=new Map();
+function parse(c){try{cv.fillStyle="#000";cv.fillStyle=c;const v=cv.fillStyle;if(v[0]==="#")return [parseInt(v.slice(1,3),16),parseInt(v.slice(3,5),16),parseInt(v.slice(5,7),16),1];
+  const m=v.match(/rgba?\(([^)]+)\)/);if(m){const p=m[1].split(",").map(Number);return [p[0],p[1],p[2],p[3]==null?1:p[3]]}}catch(_){}return null}
+function toRed(c,inv){const k=(inv?"i":"d")+c;if(MEMO.has(k))return MEMO.get(k);let out=c;const p=parse(c);
+  if(p){let L=(0.2126*p[0]+0.7152*p[1]+0.0722*p[2])/255;
+    /* en el tema oscuro, un color vivo (azul o morado de una banda) tiene poca luminosidad y se apagaría: cuenta también
+       su intensidad, para que lo que se veía brillante siga brillante */
+    if(inv)L=1-L;else L=Math.max(L,0.8*Math.max(p[0],p[1],p[2])/255);const r=Math.round(255*Math.pow(L,0.9));out=p[3]<1?`rgba(${r},0,0,${+p[3].toFixed(3)})`:`rgb(${r},0,0)`}
+  MEMO.set(k,out);return out}
+const NAMED="white|black|red|green|blue|yellow|orange|gray|grey|silver|gold|navy|teal|lime|cyan|magenta|purple|pink|brown|maroon|olive|aqua|fuchsia|crimson|tomato|coral|salmon|khaki|violet|indigo|lightgray|lightgrey|darkgray|darkgrey|whitesmoke|gainsboro";
+const TOK=new RegExp(`#[0-9a-fA-F]{3,8}\\b|rgba?\\([^()]*\\)|hsla?\\([^()]*\\)|\\b(?:${NAMED})\\b`,"g");
+const conv=(v,inv)=>String(v).replace(TOK,m=>toRed(m,inv));
+const hasCol=v=>{TOK.lastIndex=0;return TOK.test(v)};
+const PROPS=/^(color|background|background-color|background-image|border|border-(top|right|bottom|left)(-color)?|border-color|outline|outline-color|box-shadow|text-shadow|fill|stroke|stop-color|flood-color|caret-color|text-decoration|text-decoration-color|column-rule-color|accent-color|-webkit-text-fill-color|-webkit-text-stroke-color)$/;
+const inv=()=>H.getAttribute("data-theme")==="light";
+/* --- hojas de estilo: una conversión por tema, guardada --- */
+function splitSel(s){const out=[];let d=0,cur="";for(const ch of s){if(ch==="("||ch==="[")d++;else if(ch===")"||ch==="]")d--;if(ch===","&&d===0){out.push(cur);cur=""}else cur+=ch}out.push(cur);return out.map(x=>x.trim()).filter(Boolean)}
+function selRed(sel){return splitSel(sel).map(x=>{if(/^:root\b/.test(x))return x.replace(/^:root/,"html.redn");if(/^html\b/.test(x))return x.replace(/^html/,"html.redn");return "html.redn "+x}).join(",")}
+function rulesOf(list,iv,out){for(const r of list){try{
+  /* cada regla convertida lleva una clase más que la original (html.redn): así gana a su original y conserva el orden
+     entre reglas. Por eso también se copian las que usan variables (los valores ya son rojos por las variables) y se
+     respeta la prioridad (!important) que tenía cada una. */
+  if(r.type===1){let d="",lit=false;const st=r.style;for(let i=0;i<st.length;i++){const p=st[i],v=st.getPropertyValue(p);if(!v)continue;const cp=p.startsWith("--")||PROPS.test(p);if(!cp)continue;const hv=hasCol(v);if(!hv&&!/var\(/.test(v))continue;if(hv)lit=true;d+=`${p}:${hv?conv(v,iv):v}${st.getPropertyPriority(p)?" !important":""};`}if(!lit&&!/var\(/.test(d))d="";
+    if(d&&!/redn/.test(r.selectorText))out.push(`${selRed(r.selectorText)}{${d}}`)}
+  else if(r.type===4){const a=[];rulesOf(r.cssRules,iv,a);if(a.length)out.push(`@media ${r.media.mediaText}{${a.join("")}}`)}
+  else if(r.type===12){const a=[];rulesOf(r.cssRules,iv,a);if(a.length)out.push(`@supports ${r.conditionText}{${a.join("")}}`)}
+}catch(_){}}}
+const CACHE={};
+function sheet(){const iv=inv(),k=iv?"l":"d";if(!CACHE[k]){const out=[];for(const s of document.styleSheets){if(s.ownerNode&&s.ownerNode.id==="rednsty")continue;try{rulesOf(s.cssRules,iv,out)}catch(_){}}CACHE[k]=out.join("\n")}
+  let el=document.getElementById("rednsty");if(!el){el=document.createElement("style");el.id="rednsty";document.head.appendChild(el)}
+  if(el.textContent!==CACHE[k])el.textContent=CACHE[k]}
+/* --- colores puestos por el código: atributo style y fill/stroke del SVG --- */
+const ORIG=new WeakMap(),MINE=new WeakMap(),ATTR=["fill","stroke","stop-color","color"];
+function fixEl(el,iv){const o=ORIG.get(el)||{};let did=false;
+  const sa=el.getAttribute&&el.getAttribute("style");
+  if(sa&&hasCol(sa)&&sa!==(MINE.get(el)||{}).style){o.style=sa;const n=conv(sa,iv);el.setAttribute("style",n);(MINE.get(el)||MINE.set(el,{}).get(el)).style=n;did=true}
+  for(const a of ATTR){const v=el.getAttribute&&el.getAttribute(a);if(v&&hasCol(v)&&v!==(MINE.get(el)||{})[a]){o[a]=v;const n=conv(v,iv);el.setAttribute(a,n);(MINE.get(el)||MINE.set(el,{}).get(el))[a]=n;did=true}}
+  if(did){ORIG.set(el,o);el.setAttribute("data-rn","")}}
+const SEL="[style],[fill],[stroke],[stop-color],font[color]";
+function fixTree(root,iv){if(root.nodeType!==1)return;if(root.matches&&root.matches(SEL))fixEl(root,iv);root.querySelectorAll&&root.querySelectorAll(SEL).forEach(e=>fixEl(e,iv))}
+function restore(){document.querySelectorAll("[data-rn]").forEach(el=>{const o=ORIG.get(el);if(o){const m=MINE.get(el)||{};
+  if(o.style!=null&&el.getAttribute("style")===m.style)el.setAttribute("style",o.style);
+  for(const a of ATTR)if(o[a]!=null&&el.getAttribute(a)===m[a])el.setAttribute(a,o[a])}
+  ORIG.delete(el);MINE.delete(el);el.removeAttribute("data-rn")})}
+let OBS=null,Q=new Set(),QT=0;
+function flush(){QT=0;const iv=inv();for(const n of Q)if(n.isConnected)fixTree(n,iv);Q.clear()}
+function watch(on){if(OBS){OBS.disconnect();OBS=null}if(!on)return;
+  OBS=new MutationObserver(ms=>{for(const m of ms){if(m.type==="childList")m.addedNodes.forEach(n=>{if(n.nodeType===1)Q.add(n)});else if(m.target.nodeType===1)Q.add(m.target)}
+    if(!QT)QT=requestAnimationFrame(flush)});
+  OBS.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["style","fill","stroke","stop-color"]})}
+/* --- aplicar y quitar --- */
+let ON=false;
+function apply(){const on=H.classList.contains("redn");if(on){sheet();if(!ON||apply.iv!==inv()){if(ON)restore();fixTree(document.body,inv());apply.iv=inv()}watch(true)}
+  else if(ON){watch(false);restore();const el=document.getElementById("rednsty");if(el)el.textContent=""}ON=on}
+function defs(){if(document.getElementById("rnsvg"))return;document.body.insertAdjacentHTML("beforeend",'<svg id="rnsvg" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true" focusable="false"><filter id="rnimg" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter></svg>')}
+function boot(){if(!document.body)return setTimeout(boot,30);defs();apply();
+  new MutationObserver(()=>{if(H.classList.contains("redn")!==ON||(ON&&apply.iv!==inv()))apply()}).observe(H,{attributes:true,attributeFilter:["class","data-theme"]})}
+/* las hojas de estilo cambian poco, pero si llega una nueva (p. ej. tras actualizar), se vuelve a convertir */
+window.ACRACB_redRefresh=()=>{for(const k in CACHE)delete CACHE[k];if(ON)sheet()};
+boot();
+})();

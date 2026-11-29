@@ -2248,13 +2248,9 @@ html body .caltab tr.calon>td{background:color-mix(in srgb,var(--ok) 10%,transpa
  #recw .scmore{display:inline-flex;align-self:flex-start;margin:4px 0 2px;padding:0;border:0;background:none;font:inherit;font-size:.82rem;color:var(--accent);cursor:pointer}
  #recw .scmore .c,#recw .sc.scopen .scmore .o{display:none}#recw .sc.scopen .scmore .c{display:inline}}
 /* 2.11.109: modo noche rojo (conserva la visión nocturna en el cuarto de radio) */
-/* 2.11.113: modo noche rojo con dos capas encima de todo (no filtra la página: así lo fijo, lo pegajoso, el mapa y las fichas
-   funcionan igual que sin él). La primera pasa a grises por luminosidad; la segunda multiplica por rojo. En el tema claro
-   se invierte antes, para que el fondo quede oscuro. Las capas no reciben toques. */
-html.redn::before,html.redn::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2147483646}
-html.redn::before{-webkit-backdrop-filter:grayscale(1);backdrop-filter:grayscale(1)}
-html.redn[data-theme="light"]::before{-webkit-backdrop-filter:invert(1) grayscale(1);backdrop-filter:invert(1) grayscale(1)}
-html.redn::after{background:#ff1a00;mix-blend-mode:multiply;z-index:2147483647}
+/* 2.11.122: modo noche rojo como tema (rednight.js). Solo las imágenes llevan filtro, cada una el suyo: se calcula una
+   vez y no al desplazar. Luminosidad a rojo, el mismo criterio que el resto de colores. */
+html.redn img,html.redn video,html.redn canvas{filter:url(#rnimg)}
 
 .redbtn{position:relative}.redbtn .rdot{position:absolute;right:6px;bottom:6px;width:7px;height:7px;border-radius:50%;background:#e0362c}
 html.redn .redbtn{outline:2px solid #e0362c;outline-offset:1px}
