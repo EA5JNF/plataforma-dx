@@ -2253,7 +2253,9 @@ html body .caltab tr.calon>td{background:color-mix(in srgb,var(--ok) 10%,transpa
 html.redn img,html.redn video,html.redn canvas{filter:url(#rnimg)}
 
 .redbtn{position:relative}.redbtn .rdot{position:absolute;right:6px;bottom:6px;width:7px;height:7px;border-radius:50%;background:#e0362c}
-html.redn .redbtn{outline:2px solid #e0362c;outline-offset:1px}
+html.redn .redbtn{outline:2px solid rgb(224,0,0);outline-offset:1px}
+/* controles del sistema (desplegables, barras de desplazamiento, selectores) en oscuro y sin luz blanca */
+html.redn{color-scheme:dark}html.redn ::selection{background:rgb(120,0,0);color:rgb(255,0,0)}html.redn input,html.redn textarea{caret-color:rgb(255,0,0)}
 .kbhelp{position:fixed;right:16px;bottom:16px;z-index:9999;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;box-shadow:0 8px 30px rgba(0,0,0,.4);min-width:240px}
 .kbhelp dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:10px 0}.kbhelp dd{margin:0}
 .kbhelp kbd{display:inline-block;min-width:1.4em;text-align:center;padding:1px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;font:600 .85rem var(--f-m,monospace)}

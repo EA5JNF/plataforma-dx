@@ -28,7 +28,7 @@ toTop();
 /* ---------- tema claro / oscuro ---------- */
 function setTheme(t,save){document.documentElement.setAttribute("data-theme",t);
   const b=$("thbtn");if(b){b.setAttribute("aria-label",t==="light"?"Cambiar a modo oscuro":"Cambiar a modo claro");b.title=b.getAttribute("aria-label")}
-  const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="light"?"#ffffff":"#0a0e13");
+  const m=document.querySelector('meta[name="theme-color"]');if(m){const c=t==="light"?"#ffffff":"#0a0e13";if(document.documentElement.classList.contains("redn"))m.dataset.rn=c;else m.setAttribute("content",c)}
   try{if(typeof BC!=="undefined"&&Array.isArray(BC)){const cs=getComputedStyle(document.documentElement);const v=["--b160","--b80","--b40","--b20","--b17","--b15","--b12","--b10","--b60","--b30","--b6","--b2","--b70"].map(x=>cs.getPropertyValue(x).trim());if(v[0])BC.splice(0,BC.length,...v)}}catch(e){}
   if(save){try{if(typeof refresh==="function")refresh()}catch(e){}}}
 /* 2.4.1: tema automático según el sol en tu locator: claro de día y oscuro de noche (el sol a más de 3° bajo el horizonte).

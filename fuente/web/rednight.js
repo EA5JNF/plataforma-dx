@@ -61,7 +61,9 @@ function watch(on){if(OBS){OBS.disconnect();OBS=null}if(!on)return;
   OBS.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["style","fill","stroke","stop-color"]})}
 /* --- aplicar y quitar --- */
 let ON=false;
-function apply(){const on=H.classList.contains("redn");if(on){sheet();if(!ON||apply.iv!==inv()){if(ON)restore();fixTree(document.body,inv());apply.iv=inv()}watch(true)}
+/* la barra de Safari y la de estado toman el color de theme-color: en rojo, negro */
+function meta(on){const m=document.querySelector('meta[name="theme-color"]');if(!m)return;if(on){if(m.dataset.rn==null)m.dataset.rn=m.getAttribute("content")||"";m.setAttribute("content","#000000")}else if(m.dataset.rn!=null){m.setAttribute("content",m.dataset.rn);delete m.dataset.rn}}
+function apply(){const on=H.classList.contains("redn");meta(on);if(on){sheet();if(!ON||apply.iv!==inv()){if(ON)restore();fixTree(document.body,inv());apply.iv=inv()}watch(true)}
   else if(ON){watch(false);restore();const el=document.getElementById("rednsty");if(el)el.textContent=""}ON=on}
 function defs(){if(document.getElementById("rnsvg"))return;document.body.insertAdjacentHTML("beforeend",'<svg id="rnsvg" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true" focusable="false"><filter id="rnimg" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter></svg>')}
 function boot(){if(!document.body)return setTimeout(boot,30);defs();apply();

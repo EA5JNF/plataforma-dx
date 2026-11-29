@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.123
+
+- Modo noche rojo: comprobado píxel a píxel que no sale nada de luz verde ni azul. El borde del propio botón tenía un toque de verde; corregido.
+- En modo rojo, la barra de Safari y la de estado pasan a negro, y los controles del sistema (desplegables, barras de desplazamiento, selección de texto, cursor) se muestran oscuros y en rojo.
+
+- Red night mode: checked pixel by pixel that no green or blue light is emitted. The button's own outline had a touch of green; fixed.
+- In red mode, the Safari and status bars turn black, and system controls (drop-downs, scrollbars, text selection, cursor) are shown dark and in red.
+
 ## 2.11.122
 
 - Modo noche rojo rehecho como tema, sin capas ni filtros sobre la pantalla: al activarlo, cada color de la plataforma se convierte una sola vez a rojo según su luminosidad (los colores vivos de las bandas siguen brillantes; en el tema claro se invierte para que el fondo sea negro). Se activa en unos 30 ms, desplazarse no cuesta nada extra y al quitarlo todo vuelve a su color original. Las banderas e imágenes llevan su propio filtro, calculado una vez.
