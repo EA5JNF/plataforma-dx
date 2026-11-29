@@ -2304,3 +2304,18 @@ details.satx>summary{font-size:.82rem!important;font-family:inherit!important;le
 /* 2.11.127: en modo rojo la noche del mapa siempre oscurece (en rojo claro, al invertirse los colores, aclaraba la zona
    de noche y parecía de día) */
 html.redn #map .night{fill:#000!important;fill-opacity:.5!important;stroke:none!important}
+/* 2.11.128: vista de lista. Comentario en dos columnas fijas: la etiqueta (POTA, SOTA, LLOTA…) siempre en el mismo sitio
+   y el texto del comentario empezando siempre a la misma altura, alineado entre filas, con letra discreta.
+   Las estaciones sin actividad reciente ya no se ven desvaídas: solo su «hace…» va en gris. */
+@container (min-width:561px){
+ html.vl .sc.scl>.l-tags{display:grid!important;grid-template-columns:11.5em minmax(0,1fr);column-gap:10px;row-gap:3px;align-items:center;justify-items:start}
+ html.vl .sc.scl>.l-tags>:is(.xtag,.nwb,.nsb,.tag,.agr){grid-column:1;margin:0!important}
+ html.vl .sc.scl>.l-tags>.l-ct{grid-column:2;grid-row:1/span 4;display:block!important;font-size:.86em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ html.vl .sc.scl.scx>.l-tags>.l-ct{white-space:normal}
+}
+html.vl .sc.scl.old{opacity:1!important}
+html.vl .sc.scl.old>.l-age{color:var(--muted);opacity:.75}
+/* 2.11.128: el mismo criterio en toda la plataforma (tarjetas, lista, compacta, DXpediciones, listado de spots):
+   una estación sin actividad reciente se lee igual de bien; solo su «hace…» va en gris */
+.sc.old,.sp.old,html.vc .sc.old,html.vl .sc.scl.old{opacity:1!important}
+.sc.old .sc-age,.sp.old .sage,html.vl .sc.scl.old>.l-age{color:var(--muted)!important;opacity:.75}

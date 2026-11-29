@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.128
+
+- Vista de lista: el comentario va en dos columnas fijas, la etiqueta (POTA, SOTA, LLOTA, WCA…) siempre en el mismo sitio y el texto empezando a la misma altura en todas las filas, con letra discreta.
+- Vista de lista: las estaciones sin actividad reciente ya no se ven desvaídas; solo su «hace…» va en gris.
+- Incluye los arreglos de 2.11.127: clústeres primero al abrir y opción «Lista» en el botón «Vista».
+
+- List view: the comment sits in two fixed columns, the tag (POTA, SOTA, LLOTA, WCA…) always in the same place and the text starting at the same point on every row, in a discreet font.
+- List view: stations without recent activity no longer look faded; only their «… ago» is grey.
+- Includes the 2.11.127 fixes: clusters first on opening and the «List» option in the «View» button.
+
 ## 2.11.127
 
 - Corregido: al abrir, las listas de estaciones (clúster, avisos, cerca…) se veían vacías unos segundos. Con la cola de consultas de 2.11.121 los clústeres llegaban detrás de las fuentes del Sol; ahora van los primeros y sin cola.
