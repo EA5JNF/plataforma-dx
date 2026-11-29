@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.134
+
+- Tarjeta «Ahora», listados del clúster (banda principal y otras bandas), en móvil y ordenador: columnas alineadas sin las rayas sueltas que salían cortadas bajo cada dato, todo dentro del recuadro, y la cifra con su flecha sin pegarse al borde.
+
+- «Now» card, cluster lists (main band and other bands), on mobile and desktop: aligned columns without the broken lines under each value, everything inside the box, and the count with its arrow clear of the edge.
+
 ## 2.11.133
 
 - Vista de lista: la etiqueta del comentario (POTA, SOTA, LLOTA…) quedaba más alta que el resto de la fila. Ahora etiqueta, indicativo y texto están centrados a la misma altura.
