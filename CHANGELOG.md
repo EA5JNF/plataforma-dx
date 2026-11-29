@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.144
+
+- Ahora: los botones «VOACAP» y «Clúster» pasan a la cabecera de la tarjeta, junto a la hora, como dos interruptores discretos (punto relleno = encendido). Sin fila aparte ni rótulo, en tema claro, oscuro y rojo.
+
+- Now: the «VOACAP» and «Cluster» buttons move to the card header, next to the time, as two discreet switches (filled dot = on). No separate row or label, in light, dark and red themes.
+
 ## 2.11.143
 
 - Ahora: botones «Qué ver», como en el mapa: «Predicción VOACAP» y «Clúster». Al abrir la plataforma salen los dos encendidos (como hasta ahora). Solo con la predicción: banda, zonas abiertas, fiabilidad y próximas horas, sin datos del clúster. Solo con el clúster: la banda con más estaciones en el clúster ahora mismo (en tu modo, o en todos con «Todos los modos»), cuántas estaciones y países, el último spot y las otras bandas activas, cada una con su lista por países. Siempre queda al menos uno encendido.

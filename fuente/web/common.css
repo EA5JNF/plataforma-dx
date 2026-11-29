@@ -2354,7 +2354,13 @@ html.redn button:not(.thbtn):is([aria-pressed="true"],[aria-selected="true"],[ar
 /* 2.11.135: la banda de la vista de lista cabe entera también en 6 m, 2 m y 70 cm, en todas las anchuras */
 .scl .l-b{white-space:nowrap;overflow:visible!important;text-overflow:clip!important;padding-right:.5ch}
 @container (max-width:340px){html.vl .sc.scl>.l-age{overflow:visible!important;text-overflow:clip!important;white-space:nowrap;text-align:right;justify-self:end}html.vl .sc.scl>:is(.l-f,.l-m,.l-b,.l-p,.l-age){font-size:.8em}html.vl .sc.scl>.l-b{padding-right:0!important}html.vl .sc.scl>.l-p{justify-self:end;text-align:right;padding-right:0!important}html.vl .sc.scl>.l-f{overflow:visible!important;text-overflow:clip!important}}
-/* 2.11.143: «Qué ver» en Ahora, como en el mapa */
-.ezswr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
-.ezswr .ezl{margin:0;font:600 .7rem var(--f-m,monospace);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.ezsw button{min-height:40px}
+/* 2.11.144: «VOACAP / Clúster» en Ahora: dos interruptores discretos en la cabecera de la tarjeta */
+.ez .ezhd{display:flex;align-items:center;justify-content:space-between;gap:6px 8px;flex-wrap:wrap;margin-bottom:6px}
+.ez .ezhd .ezt{margin:0}
+.ez .ezsw{margin:0;gap:2px;padding:2px;background:transparent}
+.ez .ezsw button{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;font:600 .68rem var(--f-m,monospace);letter-spacing:.04em;text-transform:uppercase;min-height:28px;border-radius:999px;color:var(--muted);background:transparent!important}
+.ez .ezsw button::before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor;box-sizing:border-box}
+.ez .ezsw button[aria-pressed="true"]{color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 14%,transparent)!important}
+.ez .ezsw button[aria-pressed="true"]::before{background:currentColor}
+:root[data-theme="light"] .ez .ezsw button[aria-pressed="true"]{color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 12%,transparent)!important}
+:root[data-theme="light"] .ez .ezsw button[aria-pressed="false"]{color:var(--muted)!important;background:transparent!important}
