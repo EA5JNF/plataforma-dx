@@ -2277,3 +2277,18 @@ html.redn{color-scheme:dark}html.redn ::selection{background:rgb(120,0,0);color:
 .sc-f>.sc-br{flex-basis:100%;height:0;margin:0;padding:0}
 html.vc .sc-f>.sc-br,html.vl .sc-f>.sc-br{display:none}
 :root[data-theme="light"] .xtag.alnew{color:#1b6b34;background:rgba(46,157,91,.10)}
+
+/* 2.11.125: tarjetas de DXpediciones iguales.
+   A) misma estructura: el país siempre en su línea bajo el indicativo y la fila «Línea gris» siempre presente.
+   B) misma altura por fila: cuadrícula en vez de columnas sueltas, y «Ya la tengo» (y «¿Lo oyes?») abajo del todo,
+   alineados entre tarjetas de la misma fila. */
+#dxl{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;align-items:stretch!important;column-width:auto}
+#dxl>.dxc{align-self:stretch!important}
+#dxl>.sc{margin:0!important;break-inside:auto}
+#dxl>.dxoffh,#dxl>.llmore,#dxl>.note{grid-column:1/-1}
+#dxl>.dxc{display:flex;flex-direction:column}
+#dxl>.dxc>.sc-d+*{margin-top:auto}
+#dxl .dxc .sc-call .cs>.cty::before{content:"";display:block;height:2px}
+html.vc #dxl{gap:6px}
+html.vl #dxl{display:block!important}
+html.vl #dxl>.sc{margin:0 0 5px!important}

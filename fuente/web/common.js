@@ -29,8 +29,12 @@ toTop();
 function setTheme(t,save){document.documentElement.setAttribute("data-theme",t);
   const b=$("thbtn");if(b){b.setAttribute("aria-label",t==="light"?"Cambiar a modo oscuro":"Cambiar a modo claro");b.title=b.getAttribute("aria-label")}
   const m=document.querySelector('meta[name="theme-color"]');if(m){const c=t==="light"?"#ffffff":"#0a0e13";if(document.documentElement.classList.contains("redn"))m.dataset.rn=c;else m.setAttribute("content",c)}
-  try{if(typeof BC!=="undefined"&&Array.isArray(BC)){const cs=getComputedStyle(document.documentElement);const v=["--b160","--b80","--b40","--b20","--b17","--b15","--b12","--b10","--b60","--b30","--b6","--b2","--b70"].map(x=>cs.getPropertyValue(x).trim());if(v[0])BC.splice(0,BC.length,...v)}}catch(e){}
-  if(save){try{if(typeof refresh==="function")refresh()}catch(e){}}}
+  /* 2.11.125: los colores de banda se leen siempre SIN el modo rojo (antes, si cambiaba el tema con el modo rojo puesto,
+     se quedaban en rojo para siempre hasta recargar) */
+  try{if(typeof BC!=="undefined"&&Array.isArray(BC)){const rs=document.getElementById("rednsty");const was=rs?rs.disabled:false;if(rs)rs.disabled=true;let cs;try{cs=getComputedStyle(document.documentElement);const v=["--b160","--b80","--b40","--b20","--b17","--b15","--b12","--b10","--b60","--b30","--b6","--b2","--b70"].map(x=>cs.getPropertyValue(x).trim());if(v[0]&&!/^rgba?\(\d+,\s*0,\s*0/.test(v[0]))BC.splice(0,BC.length,...v)}finally{if(rs)rs.disabled=was}}}catch(e){}
+  /* 2.11.125: cambiar de tema solo cambia colores: se repinta sin rehacer el modelo de propagación (antes se recalculaba todo),
+     y después del dibujado, para que el botón responda al instante */
+  if(save){requestAnimationFrame(()=>setTimeout(()=>{try{if(typeof renderTop==="function"&&typeof renderPage==="function"){renderTop();renderPage()}else if(typeof refresh==="function")refresh()}catch(e){try{refresh()}catch(_){}}},0))}}
 /* 2.4.1: tema automático según el sol en tu locator: claro de día y oscuro de noche (el sol a más de 3° bajo el horizonte).
    El botón cambia a mano y esa elección dura hasta el siguiente amanecer o anochecer; luego vuelve a lo automático. */
 const TR=Math.PI/180;

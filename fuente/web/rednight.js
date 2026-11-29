@@ -64,7 +64,9 @@ let ON=false;
 /* la barra de Safari y la de estado toman el color de theme-color: en rojo, negro */
 function meta(on){const m=document.querySelector('meta[name="theme-color"]');if(!m)return;if(on){if(m.dataset.rn==null)m.dataset.rn=m.getAttribute("content")||"";m.setAttribute("content","#000000")}else if(m.dataset.rn!=null){m.setAttribute("content",m.dataset.rn);delete m.dataset.rn}}
 function apply(){const on=H.classList.contains("redn");meta(on);if(on){sheet();if(!ON||apply.iv!==inv()){if(ON)restore();fixTree(document.body,inv());apply.iv=inv()}watch(true)}
-  else if(ON){watch(false);restore();const el=document.getElementById("rednsty");if(el)el.textContent=""}ON=on}
+  else if(ON){watch(false);restore();const el=document.getElementById("rednsty");if(el)el.textContent="";
+    /* al quitarlo, los colores de banda vuelven a leerse del tema y se repinta (por si quedó alguno convertido) */
+    setTimeout(()=>{try{const cs=getComputedStyle(H);const v=["--b160","--b80","--b40","--b20","--b17","--b15","--b12","--b10","--b60","--b30","--b6","--b2","--b70"].map(x=>cs.getPropertyValue(x).trim());if(typeof BC!=="undefined"&&v[0])BC.splice(0,BC.length,...v);if(typeof renderTop==="function")renderTop();if(typeof renderPage==="function")renderPage()}catch(_){}},0)}ON=on}
 function defs(){if(document.getElementById("rnsvg"))return;document.body.insertAdjacentHTML("beforeend",'<svg id="rnsvg" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true" focusable="false"><filter id="rnimg" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter></svg>')}
 function boot(){if(!document.body)return setTimeout(boot,30);defs();apply();
   new MutationObserver(()=>{if(H.classList.contains("redn")!==ON||(ON&&apply.iv!==inv()))apply()}).observe(H,{attributes:true,attributeFilter:["class","data-theme"]})}

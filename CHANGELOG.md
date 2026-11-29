@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.125
+
+- Corregido: si el tema cambiaba (a mano o al amanecer) con el modo rojo puesto, los colores de banda y de las frecuencias se quedaban en rojo aunque se quitara el modo rojo. Ahora se leen siempre del tema y se recuperan al quitarlo.
+- Más rápido: cambiar de tema ya no rehace el modelo de propagación (solo cambian colores); el selector de modo, potencia y antena responde al momento y recalcula justo después, por partes; el modo rojo se prepara al cargar para que el primer toque sea inmediato.
+- DXpediciones: todas las tarjetas con la misma estructura (país en su línea, «Línea gris» siempre presente) y la misma altura por fila, con «Ya la tengo» alineado abajo.
+
+- Fixed: if the theme changed (by hand or at sunrise) while red mode was on, band and frequency colours stayed red even after turning red mode off. They are now always read from the theme and restored when it is turned off.
+- Faster: switching theme no longer recomputes the propagation model (only colours change); the mode, power and antenna selectors respond at once and recompute right after, in chunks; red mode is prepared on load so the first tap is immediate.
+- DXpeditions: all cards share the same structure (country on its own line, «Grey line» always present) and the same height per row, with «Got it» aligned at the bottom.
+
 ## 2.11.124
 
 - Línea corta de índices: cada valor lleva su punto de color discreto (bueno, regular, malo), el mismo que en la tira completa.

@@ -2500,6 +2500,10 @@ function go(pg,noScroll){if(pg==="balizas"){go("sol",noScroll);try{selTab("sol",
   try{history.replaceState(null,"","#"+pg)}catch(e){}if(typeof renderPage==="function"&&$("eqnote").textContent)renderPage();if(!noScroll){const n=document.querySelector(".nav");if(n&&n.getBoundingClientRect().top<0)n.scrollIntoView({block:"start"})}}
 document.querySelectorAll(".nav button,#subnav button").forEach(b=>b.onclick=()=>{if(b.dataset.pg==="mapa")mapNow();go(b.dataset.pg)});document.querySelectorAll(".mtile").forEach(b=>b.onclick=()=>go(b.dataset.go));
 /* ---------- refresco general ---------- */
+/* 2.11.125: los cambios de ajustes (modo, potencia, antena…) se ven al momento y el recálculo va justo después del
+   siguiente dibujado, agrupando cambios seguidos (p. ej. al escribir la altura). Antes el selector se quedaba congelado
+   hasta acabar todo el cálculo. */
+let RFS=0;function refreshSoon(){try{MZ.clear()}catch(_){}if(RFS)return;RFS=requestAnimationFrame(()=>{RFS=setTimeout(()=>{RFS=0;refresh()},0)})}
 function refresh(){CACHE.clear();RS=null;SPK=null;TXP=locToLL($("loc").value);
   $("locline").textContent=TXP[1].toFixed(3)+"° "+(TXP[1]>=0?"N":"S")+", "+Math.abs(TXP[0]).toFixed(3)+"° "+(TXP[0]>=0?"E":"O");{const d=distJS(TXP,BASEQ);$("locw").textContent=d>400?`A ${fk(d)} km de Alicante: rumbos, distancias y sol son exactos, pero la ionosfera calculada es la del este de España; la previsión pierde precisión.`:""}
   const P=+$("eq").value;$("sfiv").textContent=$("sfi").value+" (SSN ≈ "+Math.round(ssnFrom(+$("sfi").value))+")";$("kpv").textContent=$("kpauto").checked?`previsión NOAA (ahora ${L.kp})`:$("kp").value;
@@ -2512,7 +2516,7 @@ let WARM=0;function warmCache(){const id=++WARM;const T=TG(),B=[...new Set([...B
 let TLT=0;
 function renderPage(){const p=st.page;document.body.dataset.page=p;renderPgHelp();
   renderSum();if(p==="ahora"){renderEasy();renderVHF();clearTimeout(TLT);TLT=setTimeout(()=>{if(st.page!=="ahora")return;renderQTH();renderSide();/* 2.11.121: «Hora a hora» y «Bandas» se calculan cuando el móvil está libre, cada una por separado: la página responde antes */idle(()=>{if(st.page==="ahora"){renderTL();idle(()=>{if(st.page==="ahora")renderContrast()})}})},0)}else if(p==="mapa")drawMap();else if(p==="dx"){renderSide();renderAlerts();limitList($("spots"),12,"spots");limitList($("dxl"),8,"DXpediciones")}else if(p==="concursos"){renderContestLazy()}else if(p==="sol"){renderBcn();renderSpace();spaceExplain();renderCycle();renderCotejo();renderSolar();renderOutlook()}else if(p==="balizas")renderBcn();else if(p==="fichas"){const at=curTab("fichas");if(at==="f_explo"||!at)renderExplorer();if(at==="f_info")renderInfo();if(at==="f_tbl")renderView()};setTimeout(foldSums,60)}
-["modesel","eq","site","thr","rx","nz","hz","sfi","kp","vh","hxh","sph","d80h","d160h","dph","efh","ybh","quh","ocfh","g5h","lwh","antsel","gnd","coax","coaxl","swr","proc","pile","lnz","opw"].forEach(id=>{const f=()=>{store.set("c_"+id,$(id).value);refresh()};$(id).addEventListener($(id).tagName==="SELECT"?"change":"input",f)});
+["modesel","eq","site","thr","rx","nz","hz","sfi","kp","vh","hxh","sph","d80h","d160h","dph","efh","ybh","quh","ocfh","g5h","lwh","antsel","gnd","coax","coaxl","swr","proc","pile","lnz","opw"].forEach(id=>{const f=()=>{store.set("c_"+id,$(id).value);refreshSoon()};$(id).addEventListener($(id).tagName==="SELECT"?"change":"input",f)});
 ["kpauto","ionoon","calon"].forEach(id=>{const v=store.get(id);if(v!==null)$(id).checked=v==="1";$(id).addEventListener("change",()=>{store.set(id,$(id).checked?"1":"0");refresh()})});
 /* 2.10.18: cambiar la hora no borra los cálculos ya hechos (antes se recalculaba todo en cada paso del deslizador) */
 const hourGo=()=>{if(st.page==="mapa")drawMap();else renderPage()};
