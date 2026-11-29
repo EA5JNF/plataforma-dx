@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.117
+
+- Modo de los spots corregido por la frecuencia: si una fuente dice SSB pero la estación está en un segmento solo de CW (IARU Región 1), o en la parte baja de fonía durante un concurso solo de CW como el CQ WW CW, sale como CW, salvo que el comentario diga expresamente fonía. Vale para tarjetas, filtros, mapa y recuentos.
+- Un spot sin modo conocido ya no cuenta como SSB al filtrar.
+
+- Spot mode corrected by frequency: if a source says SSB but the station is in a CW-only segment (IARU Region 1), or in the low phone segment during a CW-only contest such as CQ WW CW, it shows as CW, unless the comment explicitly says phone. Applies to cards, filters, map and counts.
+- A spot with unknown mode no longer counts as SSB when filtering.
+
 ## 2.11.116
 
 - Línea corta de índices del móvil: añadido el índice A (SFI, SSN, Kp, A y tormentas). En teléfonos, «Ver índices» se queda en la flecha para que todo quepa en una línea, y si no cabe se parte entre dato y dato.

@@ -78,7 +78,7 @@ function wire(box){
    cabecera: indicativo · bandera · país ........ hora
    línea de frecuencia: frecuencia (MHz) · modo · banda · etiquetas
    secciones con su título a la izquierda: Le oyen · Split/QSL · Rumbo · Distancia · Nota */
-function modeOf(s){if(s.mode)return s.mode;try{if(typeof guessMode==="function"&&!guessMode(s))return "";const k=spotMode(s);return k==="ssb"?"SSB":k==="otro"?"":k.toUpperCase()}catch(e){return ""}}
+function modeOf(s){if(s.mode){try{if(window.ACRACB_modeFix)return ACRACB_modeFix(s)||s.mode}catch(_){}return s.mode}try{if(typeof guessMode==="function"&&!guessMode(s))return "";const k=spotMode(s);return k==="ssb"?"SSB":k==="otro"?"":k.toUpperCase()}catch(e){return ""}}
 /* 2.4.3: distancias sobre el elipsoide WGS84 (Vincenty), no sobre una esfera: error de metros en lugar de hasta un 0,5 %.
    El camino largo es la vuelta completa por el mismo círculo máximo (su longitud real en el elipsoide) menos el corto. */
 const WA=6378137,WF=1/298.257223563,WB=WA*(1-WF),WE2=WF*(2-WF),RD=Math.PI/180;

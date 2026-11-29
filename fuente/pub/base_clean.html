@@ -997,6 +997,8 @@ const MZ=new Map();let MZm=Math.floor(Date.now()/6e4);setInterval(()=>{if(docume
 function memo(k,f){const v=MZ.get(k);if(v!==undefined||MZ.has(k))return v;const r=f();MZ.set(k,r);return r}
 const V=JSON.parse(document.getElementById('voa').textContent);
 const L=JSON.parse(document.getElementById('live').textContent);
+/* 2.11.117: modos corregidos por la frecuencia (ver modeFix) desde el primer momento */
+try{(L.spots||[]).forEach(x=>{if(x&&x.mode){const m=modeFix(x);if(m)x.mode=m}})}catch(_){}
 function fmtF(f){if(f==null||f==="")return f;let n=parseFloat(String(f).replace(",","."));if(!isFinite(n))return f;if(n>1000)n/=1000;const s4=n.toFixed(4);return s4.endsWith("0")?n.toFixed(3):s4}
 function SSNV(){const v=L.space&&L.space.ssn;return v!=null&&v!==""&&!isNaN(+v)?Math.round(+v):Math.round(ssnFrom(L.sfi))}
 const FBND=[[1.8,2],[3.5,4],[5.25,5.45],[7,7.3],[10.1,10.15],[14,14.35],[18.068,18.168],[21,21.45],[24.89,24.99],[28,29.7],[50,54],[144,146],[430,440]];
@@ -1064,7 +1066,15 @@ function guessMode(s){const c=String((s&&s.c)||"").toUpperCase(),src=String((s&&
     if(cw&&[[1.838,1.870],[3.570,3.620],[7.040,7.080],[14.070,14.120],[21.070,21.150],[28.070,28.200]].some(([a,b])=>k>=a&&k<b))return "CW"}catch(e){}
   const PH=[[1.840,2.000],[3.600,3.800],[7.050,7.200],[14.100,14.350],[18.110,18.168],[21.150,21.450],[24.930,24.990],[28.300,29.700],[50.100,52.000]];
   if(PH.some(([a,b])=>k>=a&&k<=b))return "SSB";return ""}
-function spotMode(s){const m=String((s&&s.mode)||guessMode(s)||"").toUpperCase().trim();if(!m||m==="SSB"||m==="USB"||m==="LSB"||m==="PHONE")return "ssb";if(m==="AM")return "am";if(m==="FM")return "fm";if(m.includes("SSTV"))return "sstv";if(m.includes("JT65"))return "jt65";if(m.includes("JS8"))return "js8";if(m==="CW")return "cw";if(m.includes("RTTY"))return "rtty";if(m.includes("PSK"))return "psk";if(m==="FT8")return "ft8";if(m==="FT4")return "ft4";return "otro"}
+/* 2.11.117: el modo que llega de la fuente («SSB») a menudo sale del plan de bandas de quien lo publica, no de oírlo.
+   Si la frecuencia está en un segmento solo de CW (IARU Región 1), o en la parte baja de fonía durante un concurso solo
+   de CW, y el comentario no dice expresamente fonía, es CW. Una sola regla para tarjetas, filtros, mapa y recuentos. */
+function modeFix(s){const m=String((s&&s.mode)||"").toUpperCase().trim();
+  if(!m)return guessMode(s);
+  if(/^(SSB|USB|LSB|PHONE|AM|FM)$/.test(m)&&!/\b(SSB|USB|LSB|PHONE|FONÍA|AM|FM)\b/.test(String((s&&s.c)||"").toUpperCase())){const g=guessMode(Object.assign({},s,{mode:""}));if(g==="CW"||g==="FT8"||g==="FT4")return g}
+  return m}
+window.ACRACB_modeFix=modeFix;
+function spotMode(s){const m=String(modeFix(s)||"").toUpperCase().trim();if(!m)return "otro";if(m==="SSB"||m==="USB"||m==="LSB"||m==="PHONE")return "ssb";if(m==="AM")return "am";if(m==="FM")return "fm";if(m.includes("SSTV"))return "sstv";if(m.includes("JT65"))return "jt65";if(m.includes("JS8"))return "js8";if(m==="CW")return "cw";if(m.includes("RTTY"))return "rtty";if(m.includes("PSK"))return "psk";if(m==="FT8")return "ft8";if(m==="FT4")return "ft4";return "otro"}
 const BANDS=["160 m","80 m","40 m","20 m","17 m","15 m","12 m","10 m","60 m","30 m","6 m","2 m","70 cm"],MHZ=[1.84,3.7,7.1,14.2,18.13,21.3,24.95,28.5,5.36,10.12,50.15,145,435],BKEY=["160M","80M","40M","20M","17M","15M","12M","10M","60M","30M","6M","2M","70CM"];
 const VUHF=b=>b>=11;
 const P60=10*Math.log10(15/100);

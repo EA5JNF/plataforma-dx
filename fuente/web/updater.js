@@ -309,6 +309,7 @@ function buildCluster(prev,res,dxcalls){const t0=Date.now(),raw=[],ok=[];for(con
     if(g.skim&&[...g.srcs].every(x=>x==="RBN"))note.push("oído por skimmer (RBN)");
     /* 2.11.114: si lo ha oído el Reverse Beacon, no es fonía: sus skimmers solo decodifican CW, RTTY y FT8/FT4 */
     let md=modeFrom(g.f,g.c.join(" "),g.mode);if(g.srcs.has("RBN")&&(!md||/^(SSB|USB|LSB|PHONE|AM|FM)$/i.test(md))){const cc=g.c.join(" ");md=/RTTY/i.test(cc)?"RTTY":/FT4/i.test(cc)?"FT4":/FT8/i.test(cc)?"FT8":"CW"}
+    try{if(md&&window.ACRACB_modeFix){const m2=ACRACB_modeFix({mode:md,f:fmtF(g.f),c:g.c.join(" ")});if(m2)md=m2}}catch(_){}
     spots.push({call:g.call,f:fmtF(g.f),band:g.band,mode:md,t:new Date(g.t).toISOString().slice(11,16),by:g.by,from:g.from,dx,dxcc,kind,cont,c:note.join(" · "),nw,ns,src:[...new Set([...g.srcs].concat(old&&old.src||[]))].slice(0,4),utc:iso(g.t),dxp:!!g.dxpos,eu:!!g.eu,_t:+g.t});
     if(nw)nn++;if(ns>1)cf++}
   /* 2.8.33: los spots aún vigentes de la actualización anterior se conservan aunque esta vez no los traiga ninguna fuente
