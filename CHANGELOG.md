@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.114
+
+- Tarjetas de POTA, SOTA, WWFF y otros programas: «Spot de» pasa a «Publicado por», con bandera y país del que lo publica y el programa de origen, igual que en el resto de tarjetas.
+- Spots oídos por el Reverse Beacon: ya no pueden salir como SSB. Sus skimmers solo decodifican CW, RTTY y FT8/FT4; si no dice otro modo, es CW.
+
+- POTA, SOTA, WWFF and other program cards: «Spot de» becomes «Spotted by», with the spotter's flag and country and the source program, like every other card.
+- Spots heard by the Reverse Beacon can no longer show as SSB. Its skimmers only decode CW, RTTY and FT8/FT4; if no other mode is given, it is CW.
+
 ## 2.11.113
 
 - Modo noche rojo rehecho: ahora es una capa encima de toda la pantalla que no recibe toques. Cubre también las pestañas fijas del iPhone, que se quedaban en azul y dorado, y el mapa y sus fichas funcionan igual que sin él.
