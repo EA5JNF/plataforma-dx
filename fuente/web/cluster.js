@@ -406,7 +406,7 @@ function zoneEv(dx,band,myAdj,key){spotIndex();const sk=SIXK+"|"+TXP.join(",");i
 window.ACRACB_live=(t,lh,b,p,extra)=>{if(t.lat==null||t.lon==null||b==null)return p;let now;try{now=localNow()}catch(_){return p}
   let dh=Math.abs(lh-now);dh=Math.min(dh,24-dh);const wh=Math.max(0,1-dh/2);if(!wh)return p;
   let myAdj=0;try{myAdj=MD().adj+(extra||0)}catch(_){}const z=zoneEv([t.lon,t.lat],b,myAdj,t.id);
-  /* evidencia en contra: si los que te rodean están oyendo mucho DX en esta banda y nadie oye nada de un destino donde
+  /* evidencia en contra: si los que te rodean están oyendo mucho DX en esta banda y nadie oye nada de una zona donde
      normalmente hay actividad, lo más probable es que esa dirección esté cerrada. Se baja con prudencia, como mucho a la mitad. */
   {const tw=window.ACRACB_own&&ACRACB_own(t.id,[t.lon,t.lat],b,"tx");if(tw){const w=tw.w*wh;if(tw.h){p=p+(.9-p)*w}else p=p*(1-.25*w)}}
   {const ow=window.ACRACB_own&&ACRACB_own(t.id,[t.lon,t.lat],b);if(ow){const w=ow.w*wh;if(ow.h){const cap=.45+.5*ow.fs;return cap>p?p+(cap-p)*w:p}return p*(1-.7*w)}}

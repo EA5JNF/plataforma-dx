@@ -181,7 +181,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   /* si «Caminos» o «Saltos» están encendidos pero no hay nada que dibujar, se dice por qué en vez de dejar el mapa sin nada */
   try{const wrap=svg.parentNode;let n=wrap.querySelector(".mnote");const ly=(typeof st!=="undefined"&&st.ly)||{};const en=window.ACRACB_LANG==="en";
    const want=st.mapOn&&(ly.arcs||ly.hops),got=svg.querySelectorAll("path.arc,path.lparc,circle.hop").length;
-   const msg=want&&!got?(en?"No destination reaches 15 % on this band and hour, so there are no paths or hops to draw. Try another band or hour.":"Ningún destino llega al 15 % en esta banda y hora, así que no hay caminos ni saltos que dibujar. Prueba otra banda u otra hora."):"";
+   const msg=want&&!got?(en?"No destination reaches 15 % on this band and hour, so there are no paths or hops to draw. Try another band or hour.":"Ninguna zona llega al 15 % en esta banda y hora, así que no hay caminos ni saltos que dibujar. Prueba otra banda u otra hora."):"";
    if(msg){if(!n){n=document.createElement("div");n.className="mnote";wrap.appendChild(n)}n.textContent=msg;n.hidden=false}else if(n)n.hidden=true}catch(e){}
   }finally{busy=false}}
  let tm=null;const later=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{run()}catch(e){}},60)};

@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.119
+
+- «Zonas» en toda la plataforma: lo que el modelo de propagación cuenta (las zonas del mundo con camino abierto) se llama igual en todas partes: Ahora, Sol y propagación, Hora a hora, mapa, ficha y explorador de zonas, concursos, ayuda y glosario. «Estaciones» queda solo para lo que hay en el clúster.
+
+- «Zones» across the platform: what the propagation model counts (the world zones with an open path) has the same name everywhere: Now, Sun and propagation, Hour by hour, map, zone sheet and explorer, contests, help and glossary. «Stations» is kept only for what is on the cluster.
+
 ## 2.11.118
 
 - Tarjeta «Ahora»: «149 destinos» y «37 estaciones de estos destinos» parecían contradecirse. Ahora dice «zonas abiertas» (las zonas del mundo a las que el modelo da camino) y «En el clúster: 37 estaciones en 12 de esas 149 zonas». «Otras bandas abiertas» y «Próximas 12 horas» también cuentan zonas.

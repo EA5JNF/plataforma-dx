@@ -2,7 +2,7 @@
    una tabla CSV «frecuencia MHz, azimut, elevación, ganancia dBi». Debe estar calculado sobre suelo real y a tu altura,
    porque se usa tal cual: no se le añade otro reflejo del suelo. En cada banda se usa la frecuencia del patrón más
    cercana (como mucho a un 12 %); en las bandas que el patrón no cubre, esta antena no transmite.
-   Giratoria: se supone apuntada hacia cada destino (se toma la dirección de máxima ganancia). Fija: se usa el rumbo real
+   Giratoria: se supone apuntada hacia cada zona (se toma la dirección de máxima ganancia). Fija: se usa el rumbo real
    de cada destino respecto a hacia dónde apunta. Todo se guarda solo en este aparato. */
 (function(){
   if(typeof ANT!=="object"||typeof gAnt!=="function")return;
@@ -58,7 +58,7 @@
     const bs=bandsOf();const rows=bs.map(b=>{const G=fFor(b);const pk=[5,10,20,30].map(e=>nf(maxAt(G,e),1)).join(" · ");return `<div class="patr"><span>${BANDS[b]}</span><span>${pk}</span></div>`}).join("");
     return `<p><b>${P.name}</b> · ${bs.length?T(`cubre ${bs.map(b=>BANDS[b]).join(", ")}`,`covers ${bs.map(b=>BANDS[b]).join(", ")}`):T("no cubre ninguna banda de HF","covers no HF band")}.</p>
       ${bs.length?`<div class="patt"><div class="patr path"><span>${T("Banda","Band")}</span><span>${T("dBi máx. a 5° · 10° · 20° · 30°","max dBi at 5° · 10° · 20° · 30°")}</span></div>${rows}</div>`:""}
-      <div class="patc"><label><input type="radio" name="patfx" value="rot"${P.fixed?"":" checked"}> ${T("Giratoria: apunta a cada destino","Rotatable: points at each destination")}</label>
+      <div class="patc"><label><input type="radio" name="patfx" value="rot"${P.fixed?"":" checked"}> ${T("Giratoria: apunta a cada zona","Rotatable: points at each zone")}</label>
       <label><input type="radio" name="patfx" value="fix"${P.fixed?" checked":""}> ${T("Fija, apuntando a","Fixed, pointing at")} <input type="number" class="pathd" min="0" max="359" step="1" value="${+P.head||0}" aria-label="${T("Rumbo al que apunta","Bearing it points to")}">°</label></div>
       <p class="note">${T("Para usarla, elígela en «Tipo de antena»: aparece al final de la lista.","To use it, choose it in «Antenna type»: it appears at the end of the list.")}</p>
       <button type="button" class="btn patdel">${T("Quitar el patrón","Remove the pattern")}</button>`}
