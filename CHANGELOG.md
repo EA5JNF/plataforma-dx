@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.142
+
+- Mapa: la predicción VOACAP ya no aparece sola. Si se enciende desde Ahora («Ver en el mapa»), se apaga al salir del mapa; al abrir la plataforma, o al volver a ella tras más de 10 minutos en segundo plano, siempre está apagada. Solo sigue encendida si la enciendes tú en el mapa, y solo mientras usas la plataforma.
+
+- Map: the VOACAP prediction no longer appears by itself. If it is turned on from Now («See on the map»), it turns off when you leave the map; when the platform opens, or when you return to it after more than 10 minutes in the background, it is always off. It only stays on if you turn it on yourself on the map, and only while you are using the platform.
+
 ## 2.11.141
 
 - Actualización automática: la plataforma abierta mira cada 10 minutos (y cada vez que vuelves a ella) si hay una versión nueva y se pone al día sola, sin recargar a mano. Lo hace cuando no molesta: al dejarla en segundo plano o tras 2 minutos sin tocarla, nunca mientras escribes o con una ventana abierta. Vuelve a la misma pestaña y al mismo punto de la página, y tus ajustes no cambian.
