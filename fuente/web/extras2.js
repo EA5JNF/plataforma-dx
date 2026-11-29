@@ -4,10 +4,7 @@ const S={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,
 /* --- modo noche rojo: no deslumbra a oscuras y conserva la visión nocturna --- */
 function red(on){document.documentElement.classList.toggle("redn",on);S.set("acracb_red",on?"1":"0");const b=document.getElementById("redbtn");if(b){b.setAttribute("aria-pressed",String(on));b.title=on?T("Quitar el modo noche rojo","Turn off red night mode"):T("Modo noche rojo (para el cuarto de radio a oscuras)","Red night mode (for a dark shack)")}}
 if(S.get("acracb_red")==="1")document.documentElement.classList.add("redn");
-/* 2.11.112: el rojo sale de la luminosidad de cada color (filtro SVG), no de saturar: así un texto claro sobre un fondo de
-   color nunca se funde con él. En el tema claro se invierte la luminosidad, para que el fondo quede oscuro también. */
-(function rf(){if(document.getElementById("redsvg"))return;if(!document.body)return setTimeout(rf,50);const L="0.2126 0.7152 0.0722",N="-0.2126 -0.7152 -0.0722";
-  document.body.insertAdjacentHTML("afterbegin",`<svg id="redsvg" width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="redk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${L} 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter><filter id="redl" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${N} 0 1  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter></svg>`)})();
+
 (function addBtn(){const th=document.getElementById("thbtn");if(!th)return setTimeout(addBtn,300);if(document.getElementById("redbtn"))return;
   const b=document.createElement("button");b.id="redbtn";b.type="button";b.className="thbtn redbtn";
   b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2"/></svg><span class="rdot"></span>';

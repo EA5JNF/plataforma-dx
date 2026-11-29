@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.113
+
+- Modo noche rojo rehecho: ahora es una capa encima de toda la pantalla que no recibe toques. Cubre también las pestañas fijas del iPhone, que se quedaban en azul y dorado, y el mapa y sus fichas funcionan igual que sin él.
+
+- Red night mode rebuilt: it is now a layer over the whole screen that does not take taps. It also covers the iPhone's sticky tabs, which stayed blue and gold, and the map and its cards work the same as without it.
+
 ## 2.11.112
 
 - Modo noche rojo: el rojo sale de la luminosidad de cada color, así que el texto de las etiquetas seleccionadas ya no se funde con su fondo; en el tema claro el fondo también queda oscuro.
