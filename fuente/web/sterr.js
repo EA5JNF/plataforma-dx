@@ -135,8 +135,10 @@ function swMini(sw){let m=document.getElementById("swmini");if(!m){m=document.cr
   if(sw.previousElementSibling!==m)sw.before(m);
   let g="";try{const S=storms();g=`G${S.g==null?"–":S.g} R${S.r==null?"–":S.r} S${S.s==null?"–":S.s}`}catch(_){}
   const ssn=(L.space&&L.space.ssn!=null)?L.space.ssn:(L.ssn!=null?L.ssn:null);
-  const h=`<span class="swm-v"><b>SFI</b> ${nf(L.sfi,0)} · <b>SSN</b> ${ssn!=null?nf(ssn,0):"–"} · <b>Kp</b> ${nf(L.kp,0)} · ${g}</span><span class="swm-t"><span class="swm-o">${T("Ver índices","Show indices")}</span><span class="swm-c">${T("Ocultar","Hide")}</span></span>`;
-  if(m.dataset.h!==h){m.innerHTML=h;m.dataset.h=h}m.setAttribute("aria-expanded",String(document.documentElement.classList.contains("swopen")))}
+  /* 2.11.116: también el índice A, el mismo dato que en la tira completa */
+  const av0=(L.space||{}).a,av=av0!=null&&av0!==""&&!isNaN(+av0)?Math.round(+av0):null;
+  const h=`<span class="swm-v"><i><b>SFI</b> ${nf(L.sfi,0)}</i> · <i><b>SSN</b> ${ssn!=null?nf(ssn,0):"–"}</i> · <i><b>Kp</b> ${nf(L.kp,0)}</i> · <i><b>A</b> ${av!=null?nf(av,0):"–"}</i> · <i>${g}</i></span><span class="swm-t"><span class="swm-o">${T("Ver índices","Show indices")}</span><span class="swm-c">${T("Ocultar","Hide")}</span></span>`;
+  if(m.dataset.h!==h){m.innerHTML=h;m.dataset.h=h}m.setAttribute("aria-label",T("Índices del Sol: ver u ocultar todos","Sun indices: show or hide all"));m.setAttribute("aria-expanded",String(document.documentElement.classList.contains("swopen")))}
 function place(){const sw=document.getElementById("sw");if(sw){try{if(typeof L!=="undefined"&&L)swMini(sw)}catch(_){}let d=document.getElementById("st_ahora");if(!d)d=mk("st_ahora");if(sw.nextElementSibling!==d)sw.after(d);fill(d)}const old=document.getElementById("st_sol");if(old)old.remove();
   const pb=document.getElementById("propbox");if(pb){put(pb,body());const fs=document.getElementById("s_prop");if(fs)fs.innerHTML=headTxt()}}
 window.ACRACB_afterDraw=window.ACRACB_afterDraw||[];window.ACRACB_afterDraw.push(()=>{try{place()}catch(e){}});

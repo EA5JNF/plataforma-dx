@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.116
+
+- Línea corta de índices del móvil: añadido el índice A (SFI, SSN, Kp, A y tormentas). En teléfonos, «Ver índices» se queda en la flecha para que todo quepa en una línea, y si no cabe se parte entre dato y dato.
+
+- Short index line on mobile: A index added (SFI, SSN, Kp, A and storms). On phones, «Show indices» becomes just the arrow so everything fits on one line; if it does not, it breaks between values.
+
 ## 2.11.115
 
 - Versión inglesa: la definición de QRP del glosario salía en español en algunas pantallas.
