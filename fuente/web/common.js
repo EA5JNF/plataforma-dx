@@ -259,7 +259,9 @@ window.ACRACB_afterDraw=window.ACRACB_afterDraw||[];
   const base=drawMap;let inClick=false,pend=0,busy=false;
   document.addEventListener("click",e=>{const t=e.target;if(t&&t.closest&&t.closest('section[data-pg="mapa"]')&&!t.closest("#map")){inClick=true;setTimeout(()=>{inClick=false},0)}},true);
   const run=()=>{if(busy)return;busy=true;try{const on=typeof st!=="undefined"&&st.ly&&st.ly.voa;if(on)window.ACRACB_NOLIVE=true;try{base()}finally{if(on)window.ACRACB_NOLIVE=false}
-    for(const f of window.ACRACB_afterDraw){try{f()}catch(e){console.error(e)}}}finally{busy=false}};
+    /* 2.11.139: los añadidos se aplican seguidos mientras quepan en 10 ms; el resto, en el turno siguiente */
+    const A=window.ACRACB_afterDraw.slice(),t0=performance.now();let i=0;const more=()=>{const t1=performance.now();while(i<A.length){try{A[i++]()}catch(e){console.error(e)}if(i<A.length&&performance.now()-t1>10)return setTimeout(more,0)}};
+    while(i<A.length){try{A[i++]()}catch(e){console.error(e)}if(i<A.length&&performance.now()-t0>10){setTimeout(more,0);break}}}finally{busy=false}};
   const w=function(){const ev=window.event;if(inClick||(ev&&(ev.type==="click"||ev.type==="change"||ev.type==="input"))){/* 2.10.18: primero se pinta el botón pulsado y después se dibuja el mapa (antes el dibujo iba antes de pintar y el botón tardaba en responder) */if(!pend)pend=requestAnimationFrame(()=>setTimeout(()=>{pend=0;run()},0));return}run()};
   w.__core=w.__fast=w.__iss=w.__fino=w.__ok=w.__pure=1;window.drawMap=w})();
 /* ---- 2.8.28: menú principal y pestañas de los submenús del mismo ancho ----

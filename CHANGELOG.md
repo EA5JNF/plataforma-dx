@@ -5,6 +5,20 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.139
+
+- La pantalla ya no se queda bloqueada al cambiar de modo, banda, potencia, antena, tipo de operación (DX o concurso) ni al pasar de pestaña: lo que hay que calcular se hace a trozos de pocos milisegundos entre fotograma y fotograma, y cada bloque se pinta en su propio turno. Medido en un teléfono lento simulado (4 veces más lento que un ordenador): cambiar de modo, banda o potencia pasa de bloquear entre 100 y 260 ms a no bloquear nada; DX, Sol, Concursos y modo concurso, de 100–150 ms a nada.
+- Lo que no se ve no se calcula: la tabla QRP solo cuando su ficha está abierta, y el listado del clúster solo en la pestaña DX.
+- Datos de las zonas VOACAP: se descomprimen en segundo plano, fuera de la pantalla.
+- Modo rojo: hojas, colores e imágenes se preparan antes, en ratos libres. Encenderlo pasa de 230 ms a unos 60 ms, y apagarlo ya no bloquea.
+- Balizas: el contorno de tierras se crea una vez y se reutiliza (antes se volvía a leer entero cada 10 s, con más gasto de batería).
+
+- The screen no longer freezes when changing mode, band, power, antenna, operating type (DX or contest) or tab: the calculations run in slices of a few milliseconds between frames, and each block is drawn on its own turn. Measured on a simulated slow phone (4 times slower than a computer): changing mode, band or power goes from blocking 100–260 ms to not blocking at all; DX, Sun, Contests and contest mode, from 100–150 ms to nothing.
+- What is not visible is not calculated: the QRP table only when its card is open, and the cluster list only on the DX tab.
+- VOACAP area data is decompressed in the background, off the screen thread.
+- Red mode: sheets, colors and images are prepared in advance, in idle moments. Turning it on goes from 230 ms to about 60 ms, and turning it off no longer blocks.
+- Beacons: the land outline is created once and reused (it used to be read in full every 10 s, using more battery).
+
 ## 2.11.138
 
 - Cambiar de modo, banda o potencia bloquea menos la pantalla: lo secundario (escuchas del ADIF, avisos, tarjeta QRP, registro) se pinta un instante después, en otro fotograma. Medido en un teléfono lento simulado: cambio de modo de 260 ms a 110 ms de bloqueo máximo, y de 666 ms a 319 ms de trabajo total; banda de 140 ms a 98 ms.

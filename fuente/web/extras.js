@@ -59,7 +59,16 @@ const QRPF=[["160 m","1.836","—"],["80 m","3.560","3.690"],["40 m","7.030","7.
 /* 2.10.4: QRP completo: qué bandas abren ahora con 5 W en cada modo (mismo modelo que el resto de la plataforma),
    cuánto pierdes frente a tu potencia, antenas, operativa, lugares y trucos. */
 let QW=5;const QWS=()=>(typeof QRPW==="function"&&QRPW()===10?[1,5,10]:[1,2,5]);
-function qrpCard(){const el=$("qrpbox");if(!el)return;if(!QWS().includes(QW))QW=5;const EN=window.ACRACB_LANG==="en",T=(a,b)=>EN?b:a;const eq=$("eq");const P=Math.max(1,+(eq&&eq.value)||100);
+/* 2.11.139: la tabla QRP (3 modos × bandas × zonas) solo se calcula con la ficha abierta y a trozos de 6 ms */
+let QG=0,QD=1;function qrpVis(el){const d=el.closest("details");if(d&&!d.open)return false;const pg=el.closest("section.page");return !pg||!pg.dataset.pg||typeof st!=="object"||pg.dataset.pg===st.page}
+function qrpCard(){const el=$("qrpbox");if(!el)return;const d=el.closest("details");if(d&&!d.__qh){d.__qh=1;d.addEventListener("toggle",()=>{if(d.open&&QD)qrpCard()})}
+  if(!window.__qgo&&typeof go==="function"){window.__qgo=1;const g0=go;window.go=go=function(){const v=g0.apply(this,arguments);if(QD)setTimeout(()=>{if(QD)qrpCard()},0);return v}}
+  if(!qrpVis(el)){QD=1;return}QD=0;const g=++QG;let jobs=[];
+  try{if(!QWS().includes(QW))QW=5;const lh=localNow(),TGM=TG().filter(t=>t.km>=800),eq=$("eq"),P=Math.max(1,+(eq&&eq.value)||100),dP=-10*Math.log10(P/QW);
+    for(const b of BI().filter(b=>b<=10))for(const k of ["cw","ssb","ft8"])jobs.push([b,(MODES[k].adj-MD().adj)+dP]);
+    let j=0,ti=0;const step=()=>{if(g!==QG)return;const t0=performance.now();while(j<jobs.length){if(performance.now()-t0>6)return setTimeout(step,0);const t=TGM[ti];if(t)prob(t,lh,jobs[j][0],false,jobs[j][1]);if(++ti>=TGM.length){ti=0;j++}}
+      try{qrpCard0()}catch(e){}};step()}catch(e){qrpCard0()}}
+function qrpCard0(){const el=$("qrpbox");if(!el)return;if(!QWS().includes(QW))QW=5;const EN=window.ACRACB_LANG==="en",T=(a,b)=>EN?b:a;const eq=$("eq");const P=Math.max(1,+(eq&&eq.value)||100);
   let grid="",best=[];try{const lh=localNow(),TGM=TG().filter(t=>t.km>=800),bands=BI().filter(b=>b<=10),mods=[["cw","CW"],["ssb","SSB"],["ft8","FT8"]];
     const dP=-10*Math.log10(P/QW);
     const cell=(b,k)=>{const ex=(MODES[k].adj-MD().adj)+dP;let n=0,top=null,tp=0;for(const t of TGM){const r=prob(t,lh,b,false,ex);const p=r.p;if(p>=.3){n++;if(p>tp){tp=p;top=t}}}return {n,top,tp}};
@@ -225,8 +234,10 @@ document.addEventListener("click",ev=>{if(ev.target.closest&&ev.target.closest("
 
 /* =================== arranque =================== */
 function all(){try{meteorNote()}catch(e){}try{qrpCard()}catch(e){}try{renderHeard()}catch(e){}try{notifUI()}catch(e){}}
+/* 2.11.139: tras un recálculo, cada pieza en su propio turno */
+function allSoon(){[meteorNote,qrpCard,renderHeard,notifUI].forEach((f,i)=>setTimeout(()=>{try{f()}catch(e){}},i*20))}
 function hook(){
-  try{const r0=refresh;refresh=function(){const v=r0.apply(this,arguments);/* 2.11.137: lo secundario, cuando el móvil está libre */if(!all.q)all.q=setTimeout(()=>{all.q=0;all()},60);return v}}catch(e){}
+  try{const r0=refresh;refresh=function(){const v=r0.apply(this,arguments);/* 2.11.137: lo secundario, cuando el móvil está libre */if(!all.q)all.q=setTimeout(()=>{all.q=0;allSoon()},60);return v}}catch(e){}
   try{const a0=renderAlerts;renderAlerts=function(){const v=a0.apply(this,arguments);try{checkNotify()}catch(e){}try{notifUI()}catch(e){}return v}}catch(e){}
   all();try{checkNotify()}catch(e){}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(hook,20));else setTimeout(hook,20);

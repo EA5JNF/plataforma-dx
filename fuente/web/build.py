@@ -322,7 +322,8 @@ if '<b>1</b>Mapa</div>' not in s:
     R('<div class="mrt"><b>6</b>Mapa</div>', '<div class="mrt"><b>1</b>Mapa</div>')
     R('elige qué ver (1), el modo (2), las bandas (3) y la hora (4).', 'elige qué ver (2), el modo (3), las bandas (4) y la hora (5).')
 # 2.1.1: la parte DX de renderSide (DXpediciones, clúster y actividad cercana) solo se calcula cuando se ve la página DX
-R('  // DX\n  $("dxl").innerHTML=', '  // DX\n  if(st.page!=="dx")return;\n  $("dxl").innerHTML=')
+R('  // DX\n  $("dxl").innerHTML=', '  // DX\n  if(st.page!=="dx")return;\n  /* 2.11.139: la lista DX va en su propio turno */setTimeout(()=>{if(st.page!=="dx")return;\n  $("dxl").innerHTML=')
+R('</p>`:"");\n}\n/* ---------- línea de 24 h', '</p>`:"");},0)\n}\n/* ---------- línea de 24 h')
 # 2.1.2: robustez. Guardado que avisa si el dispositivo está lleno; ADIF con tamaño máximo
 R('const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};',
   'const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}};')
@@ -643,6 +644,20 @@ w_en = re.sub(r'<b class="fver">Versión ([^<·]+) · (\d\d)/(\d\d)/(\d{4})', la
 assert '<b class="fver">Version ' in w_en
 w_es = webify(w_es, "es"); w_en = webify(w_en, "en")
 import shutil; shutil.copy(os.path.join(W, "sw.js"), os.path.join(W, "out", "sw.js"))
+# 2.11.139: el descompresor LZMA de las zonas VOACAP también como trabajador aparte (lib/lzw.js): descomprime sin bloquear la pantalla
+def _lzw():
+    h = open(os.path.join(W, "hubs.js"), encoding="utf-8").read(); a = h.index("function unlzma(src,maxOut)"); j = h.index("{", a); d = 0
+    while True:
+        ch = h[j]
+        if ch == "{": d += 1
+        elif ch == "}":
+            d -= 1
+            if d == 0: break
+        j += 1
+    src = h[a:j + 1]
+    os.makedirs(os.path.join(W, "out", "lib"), exist_ok=True)
+    open(os.path.join(W, "out", "lib", "lzw.js"), "w", encoding="utf-8").write(src + '\nonmessage=function(e){var d=e.data;try{var o=unlzma(d.b,d.m);postMessage({id:d.id,o:o},[o.buffer])}catch(x){postMessage({id:d.id,e:String(x&&x.message||x)})}};\n')
+_lzw()
 print("traducciones", n1, n2)
 os.makedirs(os.path.join(W, "out"), exist_ok=True)
 open(os.path.join(W, "out", "index.html"), "w", encoding="utf-8").write(w_es)

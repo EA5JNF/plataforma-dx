@@ -34,9 +34,9 @@
       p.innerHTML=one?T(`Predicción y clúster en ${m}, el modo de arriba. Toca otros modos para verlos en el mapa.`,`Prediction and cluster in ${m}, the mode at the top. Tap other modes to see them on the map.`)
         :T(`Predicción en ${m}, el modo de arriba · clúster en el mapa: ${c}`,`Prediction in ${m}, the mode at the top · cluster on the map: ${c}`)}}}catch(_){}return r};
   /* al cambiar de sección cambia lo que vale: se vuelve a pintar con lo de esa sección */
-  const _go=go;window.go=go=function(){const b=CMS().join();const r=_go.apply(this,arguments);if(CMS().join()!==b)after();return r};
+  const _go=go;window.go=go=function(){const b=CMS().join();const r=_go.apply(this,arguments);/* 2.11.139: la página nueva ya se pinta justo después; aquí solo lo ligero */if(CMS().join()!==b){try{CACHE.clear()}catch(_){}setTimeout(()=>{try{renderAlBar()}catch(_){}try{renderBandSeg()}catch(_){}},0)}return r};
   /* cambiar el modo de arriba borra las elecciones de las secciones */
   /* 2.11.137: el recálculo completo ya lo hace refresh(); aquí solo el listado del clúster, para no calcularlo todo dos veces */
-  document.addEventListener("change",ev=>{if(ev.target&&ev.target.id==="modesel"){OV={};setTimeout(()=>{try{if(window.ACRACB_clrender)ACRACB_clrender()}catch(_){}},0)}},true);
+  document.addEventListener("change",ev=>{if(ev.target&&ev.target.id==="modesel"){OV={};setTimeout(()=>{try{if(window.ACRACB_clrender&&st.page==="dx")ACRACB_clrender()}catch(_){}},0)}},true);
   window.ACRACB_cmsScope=()=>({scope:scope(),ov:JSON.parse(JSON.stringify(OV)),cms:CMS()});
 })();

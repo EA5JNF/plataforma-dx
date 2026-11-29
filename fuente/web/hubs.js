@@ -76,8 +76,12 @@ const R=Math.PI/180;
 function dist(a,b){const p1=a[1]*R,p2=b[1]*R,dl=(b[0]-a[0])*R;return 6371*Math.acos(Math.max(-1,Math.min(1,Math.sin(p1)*Math.sin(p2)+Math.cos(p1)*Math.cos(p2)*Math.cos(dl))))}
 function nearest(p){let best=null,bd=1e9;for(const h of LIST){const d=dist(p,[h.lon,h.lat]);if(d<bd){bd=d;best=h}}return [best,bd]}
 const MAXB=4e6;/* ningún archivo de zona pasa de ~1 MB: lo que sea mayor se rechaza */
+/* 2.11.139: descomprime en un trabajador aparte (lib/lzw.js) para no bloquear la pantalla; si no se puede, aquí mismo */
+let LZW=null,LZN=0;const LZP=new Map();
+function lzWorker(){if(LZW!==null)return LZW;try{LZW=new Worker("lib/lzw.js");LZW.onmessage=e=>{const d=e.data,p=LZP.get(d.id);if(!p)return;LZP.delete(d.id);d.e?p[1](new Error(d.e)):p[0](d.o)};LZW.onerror=()=>{const w=LZW;LZW=false;try{w.terminate()}catch(_){}LZP.forEach((p,id)=>p[2]());LZP.clear()}}catch(e){LZW=false}return LZW}
+function unlzmaW(b,m){const w=lzWorker();if(!w)return Promise.resolve(unlzma(b,m));const copy=b.slice();return new Promise((ok,ko)=>{const id=++LZN;LZP.set(id,[ok,ko,()=>{try{ok(unlzma(copy,m))}catch(e){ko(e)}}]);try{w.postMessage({id,b,m},[b.buffer])}catch(e){LZP.delete(id);try{ok(unlzma(copy,m))}catch(x){ko(x)}}})}
 async function gz(url,want){const r=await fetch(url,{credentials:"omit"});if(!r.ok)throw new Error("HTTP "+r.status);const cl=+r.headers.get("content-length")||0;if(cl>MAXB)throw new Error("grande");
-  const b=new Uint8Array(await r.arrayBuffer());if(b.length>MAXB)throw new Error("grande");const out=/\.lzma$/.test(url)?unlzma(b,want||MAXB):await gunz(b);if(want&&out.length!==want)throw new Error("tamaño");return out}
+  const b=new Uint8Array(await r.arrayBuffer());if(b.length>MAXB)throw new Error("grande");const out=/\.lzma$/.test(url)?await unlzmaW(b,want||MAXB):await gunz(b);if(want&&out.length!==want)throw new Error("tamaño");return out}
 async function gunz(b){if(b[0]!==0x1f||b[1]!==0x8b)return b;/* el servidor ya lo descomprimió */
   try{if(typeof DecompressionStream!=="undefined"){const s=new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"));return new Uint8Array(await new Response(s).arrayBuffer())}}catch(e){}
   return fflate.gunzipSync(b)}

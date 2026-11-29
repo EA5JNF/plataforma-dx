@@ -20,7 +20,8 @@ function toRed(c,inv){const k=(inv?"i":"d")+c;if(MEMO.has(k))return MEMO.get(k);
   MEMO.set(k,out);return out}
 const NAMED="white|black|red|green|blue|yellow|orange|gray|grey|silver|gold|navy|teal|lime|cyan|magenta|purple|pink|brown|maroon|olive|aqua|fuchsia|crimson|tomato|coral|salmon|khaki|violet|indigo|lightgray|lightgrey|darkgray|darkgrey|whitesmoke|gainsboro";
 const TOK=new RegExp(`#[0-9a-fA-F]{3,8}\\b|rgba?\\([^()]*\\)|hsla?\\([^()]*\\)|\\b(?:${NAMED})\\b`,"g");
-const conv=(v,inv)=>String(v).replace(TOK,m=>toRed(m,inv));
+/* 2.11.139: cada texto de estilo se convierte una sola vez (muchos elementos comparten el mismo) */
+const CMEMO=new Map();const conv=(v,inv)=>{const k=(inv?"i":"d")+v;let r=CMEMO.get(k);if(r===undefined){r=String(v).replace(TOK,m=>toRed(m,inv));if(CMEMO.size>20000)CMEMO.clear();CMEMO.set(k,r)}return r};
 const hasCol=v=>{TOK.lastIndex=0;return TOK.test(v)};
 const PROPS=/^(color|background|background-color|background-image|border|border-(top|right|bottom|left)(-color)?|border-color|outline|outline-color|box-shadow|text-shadow|fill|stroke|stop-color|flood-color|caret-color|text-decoration|text-decoration-color|column-rule-color|accent-color|-webkit-text-fill-color|-webkit-text-stroke-color)$/;
 const inv=()=>H.getAttribute("data-theme")==="light";
@@ -52,19 +53,24 @@ const SEL="[style],[fill],[stroke],[stop-color],font[color],img";
    propias (banderas y similares) se recolorean de verdad, píxel a píxel, a rojo según su luminosidad, una vez por imagen
    (se guarda). Las de otros sitios (fotos del Sol), que el navegador no deja leer, llevan el filtro más rojo posible. */
 const IMC=new Map(),IORIG=new WeakMap(),IMINE=new WeakMap();
+function imgConv(img){const w=Math.min(img.naturalWidth||0,512),h=Math.round((img.naturalHeight||0)*(w/(img.naturalWidth||1)));if(!w||!h)return null;
+  const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.drawImage(img,0,0,w,h);const d=x.getImageData(0,0,w,h),a=d.data;
+  for(let i=0;i<a.length;i+=4){const L=(0.2126*a[i]+0.7152*a[i+1]+0.0722*a[i+2]);a[i]=Math.round(255*Math.pow(L/255,0.9));a[i+1]=0;a[i+2]=0}
+  x.putImageData(d,0,0);return c.toDataURL("image/png")}
 function redImg(img){const src=img.getAttribute("src")||"";if(!src||src===IMINE.get(img))return;
   const go=()=>{try{if(IMC.has(src)){const v=IMC.get(src);if(v==="x"){img.setAttribute("data-rnx","");return}IORIG.set(img,src);IMINE.set(img,v);img.setAttribute("src",v);img.setAttribute("data-rn","");return}
-    const w=Math.min(img.naturalWidth||0,512),h=Math.round((img.naturalHeight||0)*(w/(img.naturalWidth||1)));if(!w||!h)return;
-    const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.drawImage(img,0,0,w,h);const d=x.getImageData(0,0,w,h),a=d.data;
-    for(let i=0;i<a.length;i+=4){const L=(0.2126*a[i]+0.7152*a[i+1]+0.0722*a[i+2]);a[i]=Math.round(255*Math.pow(L/255,0.9));a[i+1]=0;a[i+2]=0}
-    x.putImageData(d,0,0);const v=c.toDataURL("image/png");IMC.set(src,v);IORIG.set(img,src);IMINE.set(img,v);img.setAttribute("src",v);img.setAttribute("data-rn","")}
+    /* 2.11.139: si no estaba preparada, mientras se convierte lleva el filtro rojo; la conversión va en otro turno */
+    img.setAttribute("data-rnx","");setTimeout(()=>{try{if(!ON||(img.getAttribute("src")||"")!==src)return;const v=imgConv(img);if(!v)return;IMC.set(src,v);IORIG.set(img,src);IMINE.set(img,v);img.setAttribute("src",v);img.setAttribute("data-rn","");img.removeAttribute("data-rnx")}catch(e){IMC.set(src,"x")}},0)}
    catch(e){IMC.set(src,"x");img.setAttribute("data-rnx","")}};
   if(img.complete&&img.naturalWidth)go();else img.addEventListener("load",go,{once:true})}
 function fixTree(root,iv){if(root.nodeType!==1)return;if(root.matches&&root.matches(SEL))fixEl(root,iv);root.querySelectorAll&&root.querySelectorAll(SEL).forEach(e=>fixEl(e,iv))}
-function restore(){document.querySelectorAll("img[data-rnx]").forEach(el=>el.removeAttribute("data-rnx"));document.querySelectorAll("[data-rn]").forEach(el=>{if(el.tagName==="IMG"){const o=IORIG.get(el);if(o&&el.getAttribute("src")===IMINE.get(el))el.setAttribute("src",o);IORIG.delete(el);IMINE.delete(el);el.removeAttribute("data-rn");return}const o=ORIG.get(el);if(o){const m=MINE.get(el)||{};
+function restoreSoon(){const L=[...document.querySelectorAll("img[data-rnx],[data-rn]")];let i=0;const step=()=>{if(ON)return;const t0=performance.now();while(i<L.length&&performance.now()-t0<6)restoreEl(L[i++]);if(i<L.length)setTimeout(step,0)};step()}
+function restoreEl(el){if(el.hasAttribute("data-rnx")&&el.tagName==="IMG"){el.removeAttribute("data-rnx");if(!el.hasAttribute("data-rn"))return}
+  if(el.tagName==="IMG"){const o=IORIG.get(el);if(o&&el.getAttribute("src")===IMINE.get(el))el.setAttribute("src",o);IORIG.delete(el);IMINE.delete(el);el.removeAttribute("data-rn");return}const o=ORIG.get(el);if(o){const m=MINE.get(el)||{};
   if(o.style!=null&&el.getAttribute("style")===m.style)el.setAttribute("style",o.style);
   for(const a of ATTR)if(o[a]!=null&&el.getAttribute(a)===m[a])el.setAttribute(a,o[a])}
-  ORIG.delete(el);MINE.delete(el);el.removeAttribute("data-rn")})}
+  ORIG.delete(el);MINE.delete(el);el.removeAttribute("data-rn")}
+function restore(){document.querySelectorAll("img[data-rnx],[data-rn]").forEach(restoreEl)}
 let OBS=null,Q=new Set(),QT=0;
 function flush(){QT=0;const iv=inv();for(const n of Q)if(n.isConnected)fixTree(n,iv);Q.clear()}
 function watch(on){if(OBS){OBS.disconnect();OBS=null}if(!on)return;
@@ -76,15 +82,30 @@ let ON=false;
 /* la barra de Safari y la de estado toman el color de theme-color: en rojo, negro */
 function meta(on){const m=document.querySelector('meta[name="theme-color"]');if(!m)return;if(on){if(m.dataset.rn==null)m.dataset.rn=m.getAttribute("content")||"";m.setAttribute("content","#000000")}else if(m.dataset.rn!=null){m.setAttribute("content",m.dataset.rn);delete m.dataset.rn}}
 function apply(){const on=H.classList.contains("redn");meta(on);if(on){sheet();if(!ON||apply.iv!==inv()){if(ON)restore();fixTree(document.body,inv());apply.iv=inv()}watch(true)}
-  else if(ON){watch(false);restore();const el=document.getElementById("rednsty");if(el)el.textContent="";
+  else if(ON){watch(false);/* 2.11.139: al salir, los colores originales se devuelven a trozos (salir del rojo no necesita ser de golpe) */restoreSoon();const el=document.getElementById("rednsty");if(el)el.textContent="";
     /* al quitarlo, los colores de banda vuelven a leerse del tema y se repinta (por si quedó alguno convertido) */
     setTimeout(()=>{try{const cs=getComputedStyle(H);const v=["--b160","--b80","--b40","--b20","--b17","--b15","--b12","--b10","--b60","--b30","--b6","--b2","--b70"].map(x=>cs.getPropertyValue(x).trim());if(typeof BC!=="undefined"&&v[0])BC.splice(0,BC.length,...v);if(typeof renderTop==="function")renderTop();if(typeof renderPage==="function")renderPage()}catch(_){}},0)}ON=on}
 function defs(){if(document.getElementById("rnsvg"))return;document.body.insertAdjacentHTML("beforeend",'<svg id="rnsvg" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true" focusable="false"><filter id="rnimg" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter></svg>')}
-function boot(){if(!document.body)return setTimeout(boot,30);defs();apply();
+/* 2.11.139: lo que el modo rojo necesita (hojas convertidas de los dos temas, colores de cada elemento e imágenes)
+   se prepara antes, a trozos de 6 ms en ratos libres: al pulsar el botón solo queda aplicarlo */
+let PG=0;function prep(){const g=++PG;let ki=0,si=0,ri=0,out=[],SS=null,els=null,ei=0,ims=null,ii=0;
+  const step=()=>{if(g!==PG)return;const t0=performance.now();const over=()=>performance.now()-t0>6;
+    while(ki<2){const iv=ki===1,k=iv?"l":"d";if(CACHE[k]){ki++;SS=null;si=0;ri=0;out=[];continue}
+      if(!SS)SS=[...document.styleSheets].filter(x=>!(x.ownerNode&&x.ownerNode.id==="rednsty"));
+      if(si>=SS.length){CACHE[k]=out.join("\n");ki++;SS=null;si=0;ri=0;out=[];continue}
+      let R=null;try{R=SS[si].cssRules}catch(_){}if(!R||ri>=R.length){si++;ri=0;continue}
+      rulesOf([R[ri++]],iv,out);if(over())return setTimeout(step,0)}
+    if(!els)els=[...document.querySelectorAll(SEL)];const iv=inv();
+    while(ei<els.length){const el=els[ei++];if(el.tagName!=="IMG"){const sa=el.getAttribute("style");if(sa&&hasCol(sa))conv(sa,iv);for(const a of ATTR){const v=el.getAttribute(a);if(v&&hasCol(v))conv(v,iv)}}if(over())return setTimeout(step,0)}
+    if(!ims)ims=[...document.images];
+    while(ii<ims.length){const im=ims[ii++];const src=im.getAttribute("src")||"";if(!src||IMC.has(src)||!im.complete||src===IMINE.get(im))continue;try{const v=imgConv(im);if(v)IMC.set(src,v)}catch(_){IMC.set(src,"x")}return setTimeout(step,0)}};
+  setTimeout(step,0)}
+const prepSoon=()=>{const f=()=>{if(!ON)prep()};if(window.requestIdleCallback)requestIdleCallback(f,{timeout:3000});else setTimeout(f,1500)};
+function boot(){if(!document.body)return setTimeout(boot,30);defs();apply();setTimeout(prepSoon,2500);setInterval(()=>{if(!document.hidden&&!ON)prepSoon()},60000);
   new MutationObserver(()=>{if(H.classList.contains("redn")!==ON||(ON&&apply.iv!==inv()))apply()}).observe(H,{attributes:true,attributeFilter:["class","data-theme"]})}
 /* las hojas de estilo cambian poco, pero si llega una nueva (p. ej. tras actualizar), se vuelve a convertir */
 /* para el cambio de tema: devolver los colores originales antes de sustituirlos (se vuelven a convertir en seguida) */
 window.ACRACB_redRestore=()=>{if(ON){restore();apply.iv=null}};
-window.ACRACB_redRefresh=()=>{for(const k in CACHE)delete CACHE[k];if(ON)sheet()};
+window.ACRACB_redRefresh=()=>{for(const k in CACHE)delete CACHE[k];if(ON)sheet();else prepSoon()};
 boot();
 })();

@@ -145,13 +145,15 @@ function swMini(sw){let m=document.getElementById("swmini");if(!m){m=document.cr
   if(m.dataset.h!==h){m.innerHTML=h;m.dataset.h=h}m.setAttribute("aria-label",T("Índices del Sol: ver u ocultar todos","Sun indices: show or hide all"));m.setAttribute("aria-expanded",String(document.documentElement.classList.contains("swopen")))}
 function place(){const sw=document.getElementById("sw");if(sw){try{if(typeof L!=="undefined"&&L)swMini(sw)}catch(_){}let d=document.getElementById("st_ahora");if(!d)d=mk("st_ahora");if(sw.nextElementSibling!==d)sw.after(d);fill(d)}const old=document.getElementById("st_sol");if(old)old.remove();
   const pb=document.getElementById("propbox");if(pb){put(pb,body());const fs=document.getElementById("s_prop");if(fs)fs.innerHTML=headTxt()}}
-window.ACRACB_afterDraw=window.ACRACB_afterDraw||[];window.ACRACB_afterDraw.push(()=>{try{place()}catch(e){}});
-function boot(){if(!document.querySelector('section.page[data-pg="sol"]'))return setTimeout(boot,500);place();setInterval(()=>{if(!document.hidden)try{place()}catch(e){}},15000);
+window.ACRACB_afterDraw=window.ACRACB_afterDraw||[];window.ACRACB_afterDraw.push(()=>{try{window.ACRACB_stPlace?ACRACB_stPlace():place()}catch(e){}});
+function boot(){if(!document.querySelector('section.page[data-pg="sol"]'))return setTimeout(boot,500);place();setInterval(()=>{if(!document.hidden)try{window.ACRACB_stPlace()}catch(e){}},15000);
   /* 2.11.18: la cabecera se rehace también en cuanto llega la previsión de la zona o termina una actualización,
      sin esperar al siguiente repaso */
-  window.ACRACB_stPlace=()=>{try{place()}catch(e){}};
+  /* 2.11.139: siempre en diferido y con sus horas calculadas antes a trozos: nunca bloquea */
+  let q=0;const sched=()=>{if(q)return;q=setTimeout(()=>{const go=()=>{q=0;try{place()}catch(_){}};try{let h=12;try{h=localNow()}catch(_){}if(typeof warmHours==="function")warmHours([h,13,1],go);else go()}catch(_){go()}},0)};
+  window.ACRACB_stPlace=sched;
   /* 2.11.137: la barra «Sol y propagación» se rehace tras cada recálculo (modo, banda, potencia, antena…);
      antes se quedaba con la banda del modo anterior hasta el siguiente repaso de 15 s */
-  try{const r0=refresh;if(typeof r0==="function"&&!r0.__st){let q=0;const w=function(){const v=r0.apply(this,arguments);if(!q)q=setTimeout(()=>{q=0;try{place()}catch(_){}},0);return v};w.__st=1;refresh=w}}catch(_){}document.addEventListener("visibilitychange",()=>{if(!document.hidden)window.ACRACB_stPlace()})}
+  try{const r0=refresh;if(typeof r0==="function"&&!r0.__st){const w=function(){const v=r0.apply(this,arguments);sched();return v};w.__st=1;refresh=w}}catch(_){}document.addEventListener("visibilitychange",()=>{if(!document.hidden)window.ACRACB_stPlace()})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 })();

@@ -947,7 +947,8 @@ function srchInit(){const sec=document.querySelector('section[data-pg="dx"]');if
 window.ACRACB_search=q=>{const i=$("srchq");if(!i)return;i.value=q||"";$("srchx").hidden=!q;srchRun()};
 /* ---------- enganche ---------- */
 function hook(){if(window.__hkSide)return true;if(typeof window.renderSide!=="function")return false;window.__hkSide=1;const o=window.renderSide;
-  const w=function(){const r=o.apply(this,arguments);try{if(st.page==="dx"){render(st.mhour);renderNear();renderClub();dxCards()}}catch(e){console.error(e)}return r};w.__cl=1;window.renderSide=w;return true}
+  /* 2.11.139: en DX, cada bloque en su turno: la pestaña no se bloquea */let HG=0;
+  const w=function(){const r=o.apply(this,arguments);if(st.page==="dx"){const g=++HG,fs=[()=>render(st.mhour),renderNear,renderClub,dxCards];let i=0;const n=()=>{if(g!==HG||st.page!=="dx")return;const f=fs[i++];if(!f)return;try{f()}catch(e){console.error(e)}setTimeout(n,0)};setTimeout(n,0)}return r};w.__cl=1;window.renderSide=w;return true}
 if(!hook()){const t=setInterval(()=>{if(hook())clearInterval(t)},200);setTimeout(()=>clearInterval(t),15000)}
 })();
 /* 2.10.19: vista compacta: una tarjeta se abre y se cierra al tocarla (sin afectar a botones ni enlaces de dentro) */
