@@ -1,3 +1,4 @@
+window.__vmenu=1;
 /* ---- ACRACB 2.10.35: menú «Vista» ----
    Antes había dos botones de solo icono en la cabecera (completa/compacta y tarjetas/lista): no se sabía cuál era cuál
    ni en qué estado estaban, y al cambiar solo se redibujaba el clúster (el resto seguía igual hasta la siguiente

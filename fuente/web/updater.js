@@ -357,20 +357,21 @@ function lateMerge(){if(MERGEQ)return;const ps=Object.values(PEND);if(!ps.length
   Promise.allSettled(ps).then(()=>{const go=()=>{if(BUSY)return setTimeout(go,500);MERGEQ=false;updateAll(true,true)};go()})}
 /* 2.11.121: como mucho 8 consultas a la vez (antes, unas 25 de golpe): en el móvil con poca cobertura no se atasca la red
    y la radio del teléfono no se queda a plena potencia con todas abiertas a la vez */
-const GATE={n:0,q:[],max:8};const gated=async f=>{if(GATE.n>=GATE.max)await new Promise(ok=>GATE.q.push(ok));else GATE.n++;try{return await f()}finally{const nx=GATE.q.shift();if(nx)nx();else GATE.n--}};
+const GATE={n:0,q:[],max:6};const gated=async f=>{if(GATE.n>=GATE.max)await new Promise(ok=>GATE.q.push(ok));else GATE.n++;try{return await f()}finally{const nx=GATE.q.shift();if(nx)nx();else GATE.n--}};
 async function updateAll(auto,merge){if(BUSY)return;BUSY=true;const t0=merge?LASTRUN:Date.now();if(!merge){LASTRUN=t0;setBtn(true,auto);status(auto?"Actualización automática en curso…":"Buscando datos en todas las fuentes a la vez…","updst-run")}
   const dl=new Promise(ok=>setTimeout(ok,DL,RES));
   const run=async(tab,n)=>{if(merge){const r=RES[n];return [n,r?r.v:null]}
     if(PEND[n]){LAST[n]={ok:false,late:true,ms:0,err:"sigue buscando"};return [n,null]}
     const s=Date.now();LAST[n]={ok:false,late:true,wait:true,ms:0,err:"consultando…"};liveSrc();
-    const p=(async()=>{try{const v=await gated(()=>tab[n]());LAST[n]={ok:v!=null&&!(Array.isArray(v)&&!v.length&&tab===SRC&&n!=="NASA DONKI"&&n!=="NOAA avisos"),ms:Date.now()-s,note:v&&v.__note||""};if(LAST[n].ok)goodSet(n);RES[n]={v};liveSrc();return v}
+    const p=(async()=>{try{const v=await (tab===SRC?gated(()=>tab[n]()):tab[n]());LAST[n]={ok:v!=null&&!(Array.isArray(v)&&!v.length&&tab===SRC&&n!=="NASA DONKI"&&n!=="NOAA avisos"),ms:Date.now()-s,note:v&&v.__note||""};if(LAST[n].ok)goodSet(n);RES[n]={v};liveSrc();return v}
       catch(e){if(e&&e.nd)LAST[n]={ok:false,nd:true,ms:Date.now()-s,err:e.nd};else LAST[n]={ok:false,ms:Date.now()-s,err:e&&e.name==="AbortError"?"sin respuesta":/^HTTP \d+/.test(e&&e.message||"")?"respondió "+e.message.replace("HTTP ","error "):(e instanceof TypeError?"conexión rechazada":"datos no válidos")};RES[n]={v:null};liveSrc();return null}
       finally{delete PEND[n]}})();
     PEND[n]=p;const r=await Promise.race([p,dl]);
     if(r===RES&&PEND[n]){LAST[n]={ok:false,late:true,ms:DL,err:"sigue buscando"};return [n,null]}
     return [n,r===RES?null:r]};
   if(!merge){for(const k in LAST)delete LAST[k];for(const k in RES)delete RES[k]}
-  const [a,b]=await Promise.all([Promise.all(Object.keys(SRC).map(n=>run(SRC,n))),Promise.all(Object.keys(SP).map(n=>run(SP,n)))]);
+  /* 2.11.128: los clústeres salen los primeros y sin cola (con la cola de 2.11.121 llegaban tarde y las listas se veían vacías al abrir) */
+  const bP=Promise.all(Object.keys(SP).map(n=>run(SP,n)));const [a,b]=await Promise.all([Promise.all(Object.keys(SRC).map(n=>run(SRC,n))),bP]);
   const R=Object.fromEntries(a),C=Object.fromEntries(b);
   const N=JSON.parse(JSON.stringify(L));delete N.alert;const vals={},add=(k,s,v)=>{if(v!=null&&v!=="")(vals[k]=vals[k]||[]).push([s,v])};
   const W=R["NOAA WWV"]||{},K=R["NOAA Kp"]||{},WD=R["NOAA viento"]||{},XR=R["NOAA rayos X"]||{},SC=R["NOAA escalas"]||{},TD=R["NOAA 3 días"]||{};

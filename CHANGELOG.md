@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.127
+
+- Corregido: al abrir, las listas de estaciones (clúster, avisos, cerca…) se veían vacías unos segundos. Con la cola de consultas de 2.11.121 los clústeres llegaban detrás de las fuentes del Sol; ahora van los primeros y sin cola.
+- Corregido: vuelve la opción «Lista» del botón «Vista» (completa, compacta y lista). Desde 2.11.126 aparecía en su lugar el interruptor antiguo, que solo cambiaba entre completa y compacta.
+- Modo rojo: la zona de noche del mapa siempre se ve más oscura que la de día. En rojo claro, al invertirse los colores, se aclaraba y parecía de día.
+
+- Fixed: on opening, the station lists (cluster, alerts, nearby…) looked empty for a few seconds. With the query queue of 2.11.121 the clusters arrived behind the Sun sources; they now go first and unqueued.
+- Fixed: the «List» option of the «View» button (full, compact and list) is back. Since 2.11.126 the old switch, which only toggled full and compact, appeared instead.
+- Red mode: the night side of the map is always darker than the day side. In red light mode, with colours inverted, it turned lighter and looked like daytime.
+
 ## 2.11.126
 
 - Apertura: los botones de la cabecera (idioma, vista, tamaño, tema y modo rojo) salen todos a la vez y junto con la tira del Sol; antes llegaban escalonados detrás de un recálculo completo.
