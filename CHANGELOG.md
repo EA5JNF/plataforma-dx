@@ -5,6 +5,18 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.129
+
+- Vista: nueva opción «Pantalla: Normal | Completa». Toda la plataforma ocupa la pantalla entera, sin barras del navegador ni del sistema, como el mapa. También con la tecla F (y Esc para salir).
+- Coherente con el mapa: con la plataforma a pantalla completa, el mapa se amplía dentro de ella y al cerrarlo sigues a pantalla completa; cambiar de página tampoco la quita.
+- En iPhone, donde Safari no permite poner una web a pantalla completa, la opción explica cómo verla sin barras: añadirla a la pantalla de inicio. Si ya está abierta así, lo dice.
+- El mismo criterio en toda la plataforma: ninguna estación sin actividad reciente se ve desvaída (tarjetas, compacta, lista, DXpediciones y listado de spots); solo su «hace…» va en gris.
+
+- View: new «Screen: Normal | Full» option. The whole platform fills the screen, with no browser or system bars, like the map. Also with the F key (and Esc to leave).
+- Consistent with the map: with the platform in full screen, the map expands inside it and closing it keeps you in full screen; changing page does not leave it either.
+- On iPhone, where Safari does not allow a website to go full screen, the option explains how to see it without bars: add it to the Home Screen. If it is already open that way, it says so.
+- The same rule everywhere: no station without recent activity looks faded (cards, compact, list, DXpeditions and spot list); only its «… ago» is grey.
+
 ## 2.11.128
 
 - Vista de lista: el comentario va en dos columnas fijas, la etiqueta (POTA, SOTA, LLOTA, WCA…) siempre en el mismo sitio y el texto empezando a la misma altura en todas las filas, con letra discreta.

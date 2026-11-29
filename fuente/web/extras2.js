@@ -13,7 +13,7 @@ if(S.get("acracb_red")==="1")document.documentElement.classList.add("redn");
 const KEYS=[["A",()=>{const b=document.querySelector(".updrow button,#upd button,#updbtn");if(b)b.click()},T("Actualizar","Update")],
   ["1",()=>go("ahora"),T("Ahora","Now")],["2",()=>go("dx"),"DX"],["3",()=>go("mapa"),T("Mapa","Map")],["4",()=>go("sol"),T("Sol","Sun")],["5",()=>go("concursos"),T("Concursos","Contests")],
   ["/",()=>{go("dx");setTimeout(()=>{const q=document.getElementById("srchq");if(q){q.focus();q.select&&q.select()}},250)},T("Buscar en el clúster","Search the cluster")],
-  ["N",()=>red(!document.documentElement.classList.contains("redn")),T("Modo noche rojo","Red night mode")],["?",()=>help(),T("Esta ayuda","This help")]];
+  ["N",()=>red(!document.documentElement.classList.contains("redn")),T("Modo noche rojo","Red night mode")],["F",()=>{if(window.ACRACB_fs)ACRACB_fs()},T("Pantalla completa","Full screen")],["?",()=>help(),T("Esta ayuda","This help")]];
 function go(p){try{window.go?window.go(p):null}catch(_){}}
 function help(){let d=document.getElementById("kbhelp");if(d){d.remove();return}d=document.createElement("div");d.id="kbhelp";d.className="kbhelp";d.setAttribute("role","dialog");
   d.innerHTML=`<b>${T("Atajos de teclado","Keyboard shortcuts")}</b><dl>${KEYS.map(([k,,t])=>`<dt><kbd>${k}</kbd></dt><dd>${t}</dd>`).join("")}</dl><button type="button" class="lnk" id="kbx">${T("Cerrar","Close")}</button>`;

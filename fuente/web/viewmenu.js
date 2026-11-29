@@ -15,12 +15,24 @@ const isC=()=>{try{return ACRACB_view()==="compact"}catch(e){return false}},isL=
 function label(){return (isC()?T("Compacta","Compact"):T("Completa","Full"))+" · "+(isL()?T("Lista","List"):T("Tarjetas","Cards"))}
 function paintBtn(){const b=document.getElementById("viewbtn");if(!b)return;b.innerHTML=(isL()?IC_LIST:IC_CARDS)+`<span class="vbt">${T("Vista","View")}</span>`;
   b.classList.toggle("vbon",isC()||isL());b.title=T("Vista: ","View: ")+label()+T(" (pulsa para cambiarla)"," (tap to change)");b.setAttribute("aria-label",b.title)}
+/* 2.11.129: pantalla completa de toda la plataforma, como la del mapa. En iPhone Safari no la permite en una web: se explica
+   cómo abrirla sin barras (añadida a la pantalla de inicio). Si ya se abre así, no hace falta. */
+const FSE=()=>document.fullscreenElement||document.webkitFullscreenElement||null;
+const fsOn=()=>FSE()===document.documentElement;
+const fsCan=()=>{const d=document.documentElement;return !!((d.requestFullscreen||d.webkitRequestFullscreen)&&(document.fullscreenEnabled!==false||document.webkitFullscreenEnabled))};
+const STD=()=>{try{return matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||navigator.standalone===true}catch(e){return false}};
+const IOS=()=>/iPhone|iPod/.test(navigator.userAgent);
+function fsSet(on){const d=document.documentElement;try{if(on&&!fsOn()){const r=d.requestFullscreen||d.webkitRequestFullscreen;const p=r.call(d,{navigationUI:"hide"});if(p&&p.catch)p.catch(()=>{})}else if(!on&&FSE()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}}catch(e){}}
+window.ACRACB_fs=v=>fsSet(v==null?!fsOn():!!v);window.ACRACB_fsOn=fsOn;
+["fullscreenchange","webkitfullscreenchange"].forEach(ev=>document.addEventListener(ev,()=>{document.documentElement.classList.toggle("pfs",fsOn());const m=document.getElementById("viewmenu");if(m&&!m.hidden)m.innerHTML=menuHTML()}));
 function menuHTML(){const opt=(k,v,on,tx)=>`<button type="button" role="radio" aria-checked="${on}" data-vm="${k}:${v}">${tx}</button>`;
   return `<p class="vmh">${T("Cómo se ve la plataforma","How the platform looks")}</p>
   <div class="vmg"><span class="vml" id="vml1">${T("Detalle","Detail")}</span><div class="vmseg" role="radiogroup" aria-labelledby="vml1">${opt("view","full",!isC(),T("Completa","Full"))}${opt("view","compact",isC(),T("Compacta","Compact"))}</div>
   <small>${isC()?T("Lo esencial de un vistazo, sin explicaciones.","The essentials at a glance, without explanations."):T("Todo, con sus explicaciones y desplegables.","Everything, with its explanations and folds.")}</small></div>
   <div class="vmg"><span class="vml" id="vml2">${T("Estaciones","Stations")}</span><div class="vmseg" role="radiogroup" aria-labelledby="vml2">${opt("list","0",!isL(),T("Tarjetas","Cards"))}${opt("list","1",isL(),T("Lista","List"))}</div>
-  <small>${isL()?T("Una fila por estación, como un clúster web. Toca una fila para ver sus detalles.","One row per station, like a web cluster. Tap a row to see its details."):T("Una tarjeta por estación, con todos sus datos.","One card per station, with all its data.")}</small></div>`}
+  <small>${isL()?T("Una fila por estación, como un clúster web. Toca una fila para ver sus detalles.","One row per station, like a web cluster. Tap a row to see its details."):T("Una tarjeta por estación, con todos sus datos.","One card per station, with all its data.")}</small></div>
+  <div class="vmg"><span class="vml" id="vml3">${T("Pantalla","Screen")}</span>${STD()?`<small>${T("Ya la tienes abierta como aplicación, a pantalla completa y sin barras del navegador.","You already have it open as an app, full screen and without browser bars.")}</small>`:fsCan()?`<div class="vmseg" role="radiogroup" aria-labelledby="vml3">${opt("fs","0",!fsOn(),T("Normal","Normal"))}${opt("fs","1",fsOn(),T("Completa","Full"))}</div>
+  <small>${fsOn()?T("Sin barras del navegador ni del sistema. Sal con Esc, con la tecla F o aquí.","No browser or system bars. Leave with Esc, the F key or here."):T("Toda la plataforma ocupa la pantalla entera, como el mapa. Tecla F.","The whole platform fills the screen, like the map. F key.")}</small>`:`<small>${IOS()?T("En el iPhone, Safari no deja poner una web a pantalla completa. Para verla así: botón Compartir y «Añadir a pantalla de inicio»; ábrela desde ese icono y se verá sin barras.","On iPhone, Safari does not let a website go full screen. To see it that way: Share button and «Add to Home Screen»; open it from that icon and it shows without bars."):T("Este navegador no permite la pantalla completa. Puedes instalarla como aplicación desde su menú para verla sin barras.","This browser does not allow full screen. You can install it as an app from its menu to see it without bars.")}</small>`}</div>`}
 function place(m,b){const r=b.getBoundingClientRect(),vw=document.documentElement.clientWidth;const w=Math.min(340,vw-16);m.style.width=w+"px";
   let x=r.right-w;if(x<8)x=8;if(x+w>vw-8)x=vw-8-w;m.style.left=x+"px";m.style.top=(r.bottom+6)+"px"}
 function open(){const b=document.getElementById("viewbtn");if(!b)return;let m=document.getElementById("viewmenu");
@@ -43,7 +55,7 @@ function reflow(){cancelAnimationFrame(RT);RT=requestAnimationFrame(()=>setTimeo
   z.parentElement.insertBefore(b,z);paintBtn();
   b.addEventListener("click",ev=>{ev.stopPropagation();const m=document.getElementById("viewmenu");if(m&&!m.hidden)close();else open()});return true}
 document.addEventListener("click",ev=>{const t=ev.target;if(!t.closest)return;const o=t.closest("#viewmenu [data-vm]");
-  if(o){const [k,v]=o.dataset.vm.split(":");if(k==="view")ACRACB_view(v);else ACRACB_list(v==="1");paintBtn();
+  if(o){const [k,v]=o.dataset.vm.split(":");if(k==="fs"){fsSet(v==="1");return}if(k==="view")ACRACB_view(v);else ACRACB_list(v==="1");paintBtn();
     const m=document.getElementById("viewmenu");if(m){m.innerHTML=menuHTML();const f=m.querySelector(`[data-vm="${k}:${v}"]`);if(f)try{f.focus({preventScroll:true})}catch(e){}}
     reflow();return}
   if(!t.closest("#viewmenu")&&!t.closest("#viewbtn"))close()});

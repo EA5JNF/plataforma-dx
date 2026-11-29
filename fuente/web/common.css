@@ -2319,3 +2319,7 @@ html.vl .sc.scl.old>.l-age{color:var(--muted);opacity:.75}
    una estación sin actividad reciente se lee igual de bien; solo su «hace…» va en gris */
 .sc.old,.sp.old,html.vc .sc.old,html.vl .sc.scl.old{opacity:1!important}
 .sc.old .sc-age,.sp.old .sage,html.vl .sc.scl.old>.l-age{color:var(--muted)!important;opacity:.75}
+/* 2.11.129: plataforma a pantalla completa: mismo fondo que siempre (no negro) y se sigue desplazando */
+html:fullscreen{background:var(--bg);overflow-y:auto}
+html:-webkit-full-screen{background:var(--bg);overflow-y:auto}
+html:fullscreen::backdrop{background:var(--bg)}
