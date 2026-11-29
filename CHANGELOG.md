@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.140
+
+- Modo rojo: al apagarlo, la bandera y parte de los colores (por ejemplo las bandas de la barra «Sol y propagación») se quedaban en rojo. Ahora todo vuelve a sus colores. Comprobado al encender y apagar, al hacerlo muy seguido y con cambio de tema en medio: cero elementos e imágenes en rojo después de apagarlo.
+
+- Red mode: when it was turned off, the flag and some colors (for example the bands in the «Sun and propagation» bar) stayed red. Everything now returns to its colors. Tested turning it on and off, doing so very quickly, and with a theme change in between: zero elements and images left red after turning it off.
+
 ## 2.11.139
 
 - La pantalla ya no se queda bloqueada al cambiar de modo, banda, potencia, antena, tipo de operación (DX o concurso) ni al pasar de pestaña: lo que hay que calcular se hace a trozos de pocos milisegundos entre fotograma y fotograma, y cada bloque se pinta en su propio turno. Medido en un teléfono lento simulado (4 veces más lento que un ordenador): cambiar de modo, banda o potencia pasa de bloquear entre 100 y 260 ms a no bloquear nada; DX, Sol, Concursos y modo concurso, de 100–150 ms a nada.

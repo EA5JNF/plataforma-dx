@@ -64,7 +64,7 @@ function redImg(img){const src=img.getAttribute("src")||"";if(!src||src===IMINE.
    catch(e){IMC.set(src,"x");img.setAttribute("data-rnx","")}};
   if(img.complete&&img.naturalWidth)go();else img.addEventListener("load",go,{once:true})}
 function fixTree(root,iv){if(root.nodeType!==1)return;if(root.matches&&root.matches(SEL))fixEl(root,iv);root.querySelectorAll&&root.querySelectorAll(SEL).forEach(e=>fixEl(e,iv))}
-function restoreSoon(){const L=[...document.querySelectorAll("img[data-rnx],[data-rn]")];let i=0;const step=()=>{if(ON)return;const t0=performance.now();while(i<L.length&&performance.now()-t0<6)restoreEl(L[i++]);if(i<L.length)setTimeout(step,0)};step()}
+function restoreSoon(){const L=[...document.querySelectorAll("img[data-rnx],[data-rn]")];let i=0;const step=()=>{if(H.classList.contains("redn"))return;const t0=performance.now();while(i<L.length&&performance.now()-t0<6)restoreEl(L[i++]);if(i<L.length)setTimeout(step,0)};step()}
 function restoreEl(el){if(el.hasAttribute("data-rnx")&&el.tagName==="IMG"){el.removeAttribute("data-rnx");if(!el.hasAttribute("data-rn"))return}
   if(el.tagName==="IMG"){const o=IORIG.get(el);if(o&&el.getAttribute("src")===IMINE.get(el))el.setAttribute("src",o);IORIG.delete(el);IMINE.delete(el);el.removeAttribute("data-rn");return}const o=ORIG.get(el);if(o){const m=MINE.get(el)||{};
   if(o.style!=null&&el.getAttribute("style")===m.style)el.setAttribute("style",o.style);
