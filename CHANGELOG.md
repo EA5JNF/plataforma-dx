@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.141
+
+- Actualización automática: la plataforma abierta mira cada 10 minutos (y cada vez que vuelves a ella) si hay una versión nueva y se pone al día sola, sin recargar a mano. Lo hace cuando no molesta: al dejarla en segundo plano o tras 2 minutos sin tocarla, nunca mientras escribes o con una ventana abierta. Vuelve a la misma pestaña y al mismo punto de la página, y tus ajustes no cambian.
+
+- Automatic update: the open platform checks every 10 minutes (and every time you return to it) whether a new version exists and updates itself, with no manual reload. It does so when it does not get in the way: when you send it to the background or after 2 minutes without touching it, never while you are typing or with a window open. It returns to the same tab and the same point on the page, and your settings do not change.
+
 ## 2.11.140
 
 - Modo rojo: al apagarlo, la bandera y parte de los colores (por ejemplo las bandas de la barra «Sol y propagación») se quedaban en rojo. Ahora todo vuelve a sus colores. Comprobado al encender y apagar, al hacerlo muy seguido y con cambio de tema en medio: cero elementos e imágenes en rojo después de apagarlo.

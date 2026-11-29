@@ -16,7 +16,7 @@ try{if("scrollRestoration" in history)history.scrollRestoration="manual"}catch(e
    quitaban tras el primer uso y, al volver a la pestaña, se reiniciaban sin volver a escucharse: la página podía subir
    sola mientras hacías scroll. */
 let touched=false;const T0=Date.now();["touchstart","touchmove","wheel","keydown","mousedown","pointerdown"].forEach(ev=>addEventListener(ev,()=>{touched=true},{passive:true,capture:true}));
-function toTop(){[0,200,600,1200,2500].forEach(t=>setTimeout(()=>{if(!touched&&scrollY>0&&Date.now()-T0<4000)scrollTo(0,0)},t))}
+function toTop(){[0,200,600,1200,2500].forEach(t=>setTimeout(()=>{/* 2.11.141: tras una actualización automática se vuelve al punto donde estabas, no arriba */let up=false;try{up=sessionStorage.getItem("acracb_upd_y")!=null}catch(_){}if(!up&&!touched&&scrollY>0&&Date.now()-T0<4000)scrollTo(0,0)},t))}
 toTop();
 /* 2.11.16: cuando una parte de la página se redibuja, la altura puede encoger un instante y el navegador sube la vista;
    mientras se redibuja se sujeta la altura que estabas viendo (sin medir nada, para no forzar ese salto) */
