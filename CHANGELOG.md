@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.133
+
+- Vista de lista: la etiqueta del comentario (POTA, SOTA, LLOTA…) quedaba más alta que el resto de la fila. Ahora etiqueta, indicativo y texto están centrados a la misma altura.
+
+- List view: the comment tag (POTA, SOTA, LLOTA…) sat higher than the rest of the row. Tag, callsign and text are now centred at the same height.
+
 ## 2.11.132
 
 - Modo rojo (claro y oscuro): lo seleccionado (Modo DX, pestañas, opciones de Vista…) se ve igual en los dos, con fondo rojo vivo y texto negro. En rojo claro quedaba un fondo rojo apagado con texto negro que no se leía.

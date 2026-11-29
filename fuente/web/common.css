@@ -2310,8 +2310,9 @@ html.redn #map .night{fill:#000!important;fill-opacity:.5!important;stroke:none!
    Las estaciones sin actividad reciente ya no se ven desvaídas: solo su «hace…» va en gris. */
 @container (min-width:561px){
  html.vl .sc.scl>.l-tags{display:grid!important;grid-template-columns:11.5em minmax(0,1fr);column-gap:10px;row-gap:3px;align-items:center;justify-items:start}
- html.vl .sc.scl>.l-tags>:is(.xtag,.nwb,.nsb,.tag,.agr){grid-column:1;margin:0!important}
- html.vl .sc.scl>.l-tags>.l-ct{grid-column:2;grid-row:1/span 4;display:block!important;font-size:.86em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ html.vl .sc.scl>.l-tags>:is(.xtag,.nwb,.nsb,.tag,.agr){grid-column:1;margin:0!important;align-self:center;position:static!important;top:auto!important;vertical-align:middle}
+ html.vl .sc.scl>.l-tags{align-self:center}
+ html.vl .sc.scl>.l-tags>.l-ct{grid-column:2;grid-row:1;align-self:center;display:block!important;font-size:.86em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
  html.vl .sc.scl.scx>.l-tags>.l-ct{white-space:normal}
 }
 html.vl .sc.scl.old{opacity:1!important}
