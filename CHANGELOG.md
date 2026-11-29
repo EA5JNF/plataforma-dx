@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.115
+
+- Versión inglesa: la definición de QRP del glosario salía en español en algunas pantallas.
+
+- English version: the glossary's QRP definition showed in Spanish on some screens.
+
 ## 2.11.114
 
 - Tarjetas de POTA, SOTA, WWFF y otros programas: «Spot de» pasa a «Publicado por», con bandera y país del que lo publica y el programa de origen, igual que en el resto de tarjetas.
