@@ -110,7 +110,7 @@ function logBtn(){const st=$("stbtn");if(!st)return;let b=$("logbtn");if(!b){b=d
   try{window.ACRACB_qsSum&&ACRACB_qsSum()}catch(e){}}
 document.addEventListener("click",e=>{const x=e.target.closest("[data-openlog]");if(x){e.preventDefault();ACRACB_openLog()}});
 function hook(){
-  try{const r0=refresh;refresh=function(){const v=r0.apply(this,arguments);try{if(typeof renderLog==="function")renderLog()}catch(e){}try{logBtn()}catch(e){}try{longVals()}catch(e){}return v}}catch(e){}
+  try{const r0=refresh;refresh=function(){const v=r0.apply(this,arguments);/* 2.11.137: después, en otro fotograma */clearTimeout(window.__rlq);window.__rlq=setTimeout(()=>{try{if(typeof renderLog==="function")renderLog()}catch(e){}try{logBtn()}catch(e){}try{longVals()}catch(e){}},30);return v}}catch(e){}
   try{const a0=applyLive;applyLive=function(n){const v=a0.apply(this,arguments);try{ACRACB_normEnt()}catch(e){}return v}}catch(e){}
   /* 2.11.126: primero los botones de la cabecera y después, ya dibujados, el recálculo (antes iban detrás de él) */
   themeBtn();for(let k=0;k<2;k++)(window.ACRACB_tb||[]).forEach(f=>{try{f()}catch(_){}});loadLog();ACRACB_normEnt();logBtn();requestAnimationFrame(()=>setTimeout(()=>{try{refresh()}catch(e){}clampAll()},0))}

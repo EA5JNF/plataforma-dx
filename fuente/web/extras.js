@@ -226,7 +226,7 @@ document.addEventListener("click",ev=>{if(ev.target.closest&&ev.target.closest("
 /* =================== arranque =================== */
 function all(){try{meteorNote()}catch(e){}try{qrpCard()}catch(e){}try{renderHeard()}catch(e){}try{notifUI()}catch(e){}}
 function hook(){
-  try{const r0=refresh;refresh=function(){const v=r0.apply(this,arguments);all();return v}}catch(e){}
+  try{const r0=refresh;refresh=function(){const v=r0.apply(this,arguments);/* 2.11.137: lo secundario, cuando el móvil está libre */if(!all.q)all.q=setTimeout(()=>{all.q=0;all()},60);return v}}catch(e){}
   try{const a0=renderAlerts;renderAlerts=function(){const v=a0.apply(this,arguments);try{checkNotify()}catch(e){}try{notifUI()}catch(e){}return v}}catch(e){}
   all();try{checkNotify()}catch(e){}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(hook,20));else setTimeout(hook,20);

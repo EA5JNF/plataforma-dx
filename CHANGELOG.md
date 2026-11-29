@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.138
+
+- Cambiar de modo, banda o potencia bloquea menos la pantalla: lo secundario (escuchas del ADIF, avisos, tarjeta QRP, registro) se pinta un instante después, en otro fotograma. Medido en un teléfono lento simulado: cambio de modo de 260 ms a 110 ms de bloqueo máximo, y de 666 ms a 319 ms de trabajo total; banda de 140 ms a 98 ms.
+
+- Changing mode, band or power blocks the screen less: secondary items (ADIF heard stations, alerts, QRP card, log) are drawn a moment later, in another frame. Measured on a simulated slow phone: mode change from 260 ms to 110 ms maximum block, and from 666 ms to 319 ms total work; band from 140 ms to 98 ms.
+
 ## 2.11.137
 
 - «Todos los modos»: el botón de arriba dice «Todos» (antes seguía diciendo «SSB» y parecía que no se había elegido), y en Ahora el clúster de la banda principal y de las otras bandas abiertas lista todos los modos («En el clúster, en todos los modos: …»); antes solo listaba SSB.
