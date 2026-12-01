@@ -112,8 +112,8 @@ function ezFut(ts,h,b){const it=ts.slice(0,8).map(x=>`<button type="button" clas
 function ezCount(ts,b){let n=0;ezSpots(ts,b).forEach(o=>n+=o.a.length);return n}
 function ezGo(h,b,id,nv){try{st.mhour=+h;const mh=$("mh");if(mh)mh.value=st.mhour;st.mbs=[+b];st.mapOn=true;/* 2.11.142: la predicción se enciende solo para esta visita al mapa */if(nv){st.ly.spots=true}else if(!st.ly.voa){st.ly.voa=true;st.voaTmp=true}renderBandSeg();go("mapa");refresh();if(id)setTimeout(()=>{try{if(!(window.ACRACB_mapFocus&&ACRACB_mapFocus({id})))openPop({k:"t",id})}catch(e){}},350)}catch(e){console.error(e)}}
 document.addEventListener("click",ev=>{const t=ev.target.closest&&ev.target.closest(".ezdest,.ezmapb");if(!t)return;ev.preventDefault();ezGo(t.dataset.ezh,t.dataset.ezb,t.dataset.ezt||null,!!t.dataset.eznv)});
-/* 2.11.143: en Ahora se elige qué ver, como en el mapa: predicción VOACAP, clúster o las dos (al abrir, las dos) */
-const EZV={voa:true,cl:true};
+/* 2.11.143: en Ahora se elige qué ver, como en el mapa: predicción VOACAP, clúster o las dos (2.11.146: al abrir, solo el clúster) */
+const EZV={voa:false,cl:true};
 function ezSw(){const EN=window.ACRACB_LANG==="en";return `<div class="recm seg ezsw" role="group" aria-label="${EN?"What to show in Now":"Qué ver en Ahora"}"><button type="button" data-ezsw="voa" aria-pressed="${EZV.voa}" title="${EN?"VOACAP prediction":"Predicción VOACAP"}">VOACAP</button><button type="button" data-ezsw="cl" aria-pressed="${EZV.cl}">${EN?"Cluster":"Clúster"}</button></div>`}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-ezsw]");if(!b)return;const k=b.dataset.ezsw,o=k==="voa"?"cl":"voa";if(EZV[k]&&!EZV[o])return;EZV[k]=!EZV[k];try{renderEasy()}catch(e){console.error(e)}});
 /* lo que oye ahora el clúster, por bandas (en tu modo, o en todos con «Todos los modos») */
