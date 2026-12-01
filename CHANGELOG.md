@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.148
+
+- Ahora con «Clúster»: solo cuenta HF, igual que la predicción y la barra «Sol y propagación» de arriba. Antes podía salir 2 m como mejor banda por la actividad local de V-UHF, que tiene su propia pestaña.
+- Qué hacer ahora, con menos texto: la señal va en una línea por sentido («Le oirás ▬ S1», «Te oirá ▬ S1») y el veredicto lo da el color; un único consejo va como frase («Si no, recorre 20 m hacia…») sin numerar; «Por qué» en vez de «Por qué: lo que dice el clúster y las condiciones».
+- Modo rojo: al salir, cualquier imagen que siga en rojo recupera la suya, aunque se haya vuelto a crear mientras estaba encendido (la bandera nunca se queda roja).
+
+- Now with «Cluster»: only HF is counted, like the prediction and the «Sun and propagation» bar at the top. Before, 2 m could come out as the best band because of local V-UHF activity, which has its own tab.
+- What to do now, with less text: the signal goes on one line per direction («You hear ▬ S1», «Hears you ▬ S1») and the colour gives the verdict; a single tip is a sentence («If not, tune 20 m towards…») without numbering; «Why» instead of the long heading.
+- Red mode: when leaving it, any image still red gets its own back, even if it was re-created while red mode was on (the flag never stays red).
+
 ## 2.11.147
 
 - Ahora, con menos texto y más ordenado:

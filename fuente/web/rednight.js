@@ -52,7 +52,10 @@ const SEL="[style],[fill],[stroke],[stop-color],font[color],img";
 /* 2.11.132: imágenes. El filtro SVG no funciona en Safari del iPhone (las banderas salían a color), así que las imágenes
    propias (banderas y similares) se recolorean de verdad, píxel a píxel, a rojo según su luminosidad, una vez por imagen
    (se guarda). Las de otros sitios (fotos del Sol), que el navegador no deja leer, llevan el filtro más rojo posible. */
-const IMC=new Map(),IORIG=new WeakMap(),IMINE=new WeakMap();
+/* 2.11.148: además del original de cada imagen, se recuerda qué imagen roja corresponde a cada original:
+   al salir del modo rojo, cualquier imagen que siga en rojo (aunque se haya vuelto a crear) recupera la suya */
+const IMC0=new Map(),IMCR=new Map(),IORIG=new WeakMap(),IMINE=new WeakMap();
+const IMC={has:k=>IMC0.has(k),get:k=>IMC0.get(k),set:(k,v)=>{IMC0.set(k,v);if(v&&v!=="x")IMCR.set(v,k);return IMC}};
 function imgConv(img){const w=Math.min(img.naturalWidth||0,512),h=Math.round((img.naturalHeight||0)*(w/(img.naturalWidth||1)));if(!w||!h)return null;
   const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.drawImage(img,0,0,w,h);const d=x.getImageData(0,0,w,h),a=d.data;
   for(let i=0;i<a.length;i+=4){const L=(0.2126*a[i]+0.7152*a[i+1]+0.0722*a[i+2]);a[i]=Math.round(255*Math.pow(L/255,0.9));a[i+1]=0;a[i+2]=0}
@@ -64,13 +67,14 @@ function redImg(img){const src=img.getAttribute("src")||"";if(!src||src===IMINE.
    catch(e){IMC.set(src,"x");img.setAttribute("data-rnx","")}};
   if(img.complete&&img.naturalWidth)go();else img.addEventListener("load",go,{once:true})}
 function fixTree(root,iv){if(root.nodeType!==1)return;if(root.matches&&root.matches(SEL))fixEl(root,iv);root.querySelectorAll&&root.querySelectorAll(SEL).forEach(e=>fixEl(e,iv))}
-function restoreSoon(){const L=[...document.querySelectorAll("img[data-rnx],[data-rn]")];let i=0;const step=()=>{if(H.classList.contains("redn"))return;const t0=performance.now();while(i<L.length&&performance.now()-t0<6)restoreEl(L[i++]);if(i<L.length)setTimeout(step,0)};step()}
+function restoreSoon(){/* las imágenes, primero y de golpe (son pocas): la bandera nunca se queda roja */imgSweep();const L=[...document.querySelectorAll("[data-rn]")];let i=0;const step=()=>{if(H.classList.contains("redn"))return;const t0=performance.now();while(i<L.length&&performance.now()-t0<6)restoreEl(L[i++]);if(i<L.length)setTimeout(step,0);else setTimeout(()=>{if(!H.classList.contains("redn"))imgSweep()},1500)};step()}
 function restoreEl(el){if(el.hasAttribute("data-rnx")&&el.tagName==="IMG"){el.removeAttribute("data-rnx");if(!el.hasAttribute("data-rn"))return}
   if(el.tagName==="IMG"){const o=IORIG.get(el);if(o&&el.getAttribute("src")===IMINE.get(el))el.setAttribute("src",o);IORIG.delete(el);IMINE.delete(el);el.removeAttribute("data-rn");return}const o=ORIG.get(el);if(o){const m=MINE.get(el)||{};
   if(o.style!=null&&el.getAttribute("style")===m.style)el.setAttribute("style",o.style);
   for(const a of ATTR)if(o[a]!=null&&el.getAttribute(a)===m[a])el.setAttribute(a,o[a])}
   ORIG.delete(el);MINE.delete(el);el.removeAttribute("data-rn")}
-function restore(){document.querySelectorAll("img[data-rnx],[data-rn]").forEach(restoreEl)}
+function imgSweep(){document.querySelectorAll("img").forEach(im=>{const v=im.getAttribute("src");if(v&&IMCR.has(v)){im.setAttribute("src",IMCR.get(v));IORIG.delete(im);IMINE.delete(im)}im.removeAttribute("data-rn");im.removeAttribute("data-rnx")})}
+function restore(){document.querySelectorAll("img[data-rnx],[data-rn]").forEach(restoreEl);imgSweep()}
 let OBS=null,Q=new Set(),QT=0;
 function flush(){QT=0;const iv=inv();for(const n of Q)if(n.isConnected)fixTree(n,iv);Q.clear()}
 function watch(on){if(OBS){OBS.disconnect();OBS=null}if(!on)return;

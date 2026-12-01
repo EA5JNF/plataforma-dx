@@ -2394,3 +2394,8 @@ html.redn[data-theme="light"] .ez .ezsw button[aria-pressed="true"],html.redn:no
 .eztl .ezm{font-size:.58rem;padding:1px 6px;vertical-align:2px}
 @media (max-width:360px){.eztl .ezh{min-width:3.9rem;font-size:.78rem}.eztl .ezb{flex-basis:2.6rem}}
 .eztl .ezm.ezstar{border:0;padding:0;font-size:.95rem;color:var(--accent);vertical-align:0;letter-spacing:0}
+/* 2.11.148: «Qué hacer ahora» con menos texto */
+.recstep{margin:6px 0 0}
+/* 2.11.148: señal en una línea por sentido: «Le oirás ▬ S1» */
+.sc-d .sgl{grid-template-columns:5em 52px max-content!important;margin:1px 0 3px!important}
+.sc-d .sgl .sgk{grid-column:auto!important;white-space:nowrap}
