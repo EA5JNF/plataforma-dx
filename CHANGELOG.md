@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.149
+
+- Ahora con «Clúster»: debajo de «Otras bandas» (HF) hay un apartado propio «V-UHF · estaciones» con 6 m, 2 m y 70 cm, cada banda con su barra y su lista desplegable por países. HF sigue mandando en la tarjeta principal.
+- Con VOACAP y Clúster encendidos, las casillas de V-UHF dicen además cuántas estaciones oye el clúster en cada banda.
+
+- Now with «Cluster»: below «Other bands» (HF) there is a separate «V-UHF · stations» section with 6 m, 2 m and 70 cm, each band with its bar and expandable list by country. HF still leads the main card.
+- With VOACAP and Cluster both on, the V-UHF boxes also show how many stations the cluster hears on each band.
+
 ## 2.11.148
 
 - Ahora con «Clúster»: solo cuenta HF, igual que la predicción y la barra «Sol y propagación» de arriba. Antes podía salir 2 m como mejor banda por la actividad local de V-UHF, que tiene su propia pestaña.
