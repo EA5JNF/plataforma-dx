@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.150
+
+- Ahora, «V-UHF · estaciones»: salen siempre las tres bandas, 6 m, 2 m y 70 cm. Las que el clúster no oye en ese momento aparecen atenuadas con 0, en vez de desaparecer.
+
+- Now, «V-UHF · stations»: the three bands, 6 m, 2 m and 70 cm, are always shown. Those the cluster does not hear at that moment appear dimmed with 0 instead of disappearing.
+
 ## 2.11.149
 
 - Ahora con «Clúster»: debajo de «Otras bandas» (HF) hay un apartado propio «V-UHF · estaciones» con 6 m, 2 m y 70 cm, cada banda con su barra y su lista desplegable por países. HF sigue mandando en la tarjeta principal.

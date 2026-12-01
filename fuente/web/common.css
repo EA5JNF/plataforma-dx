@@ -2403,3 +2403,6 @@ html.redn[data-theme="light"] .ez .ezsw button[aria-pressed="true"],html.redn:no
 .ez .ezvu{margin-top:12px}
 .ezvhf .ezvc .ezvn{color:var(--accent)!important;font-weight:600}
 .ezvhf .ezvc .ezvn b{font-size:.9rem}
+.ez .ezvu .ezb0r{opacity:.55}
+.ez .ezvu .ezb0r .ezbs::after,.ez .ezvu .ezb0r summary::after{visibility:hidden}
+.ez .ezvu .ezb0r summary{pointer-events:none;cursor:default}
