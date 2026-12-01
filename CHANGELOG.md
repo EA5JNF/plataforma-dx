@@ -5,6 +5,26 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.153
+
+- Mismos datos en el teléfono y en el ordenador, en toda la plataforma (comprobado pestaña a pestaña con los mismos datos). En el teléfono se ocultaban:
+  - Concursos → Calendario: el horario de cada concurso (ahora va bajo el nombre) y «días» abreviado a «d».
+  - Sol → Balizas: el país de cada baliza.
+  - Sol → Sol ahora: la explicación de cada imagen.
+  - Ahora → Bandas: el estado («cerrada», «muy poco») y la palabra «spots».
+  - DX: la ayuda «país, continente y antigüedad» del buscador.
+- Ahora → Términos: los términos que salen dependen del minuto, no del azar, así que son los mismos en todos los dispositivos.
+- Solo cambia la presentación (columnas o desplegables), y las instrucciones que dependen del sistema, como activar las notificaciones.
+
+- Same data on phone and computer across the whole platform (checked tab by tab with the same data). On the phone these were hidden:
+  - Contests → Calendar: each contest's schedule (now under the name) and «days» shortened to «d».
+  - Sun → Beacons: each beacon's country.
+  - Sun → Sun now: the explanation of each image.
+  - Now → Bands: the status («closed», «very little») and the word «spots».
+  - DX: the search help «country, continent and age».
+- Now → Terms: the terms shown depend on the minute, not on chance, so they are the same on every device.
+- Only the layout changes (columns or expandable sections), plus instructions that depend on the system, such as enabling notifications.
+
 ## 2.11.152
 
 - Ahora → Resumen muestra lo mismo en el teléfono y en el ordenador. En «Qué hacer ahora», el ordenador enseñaba más recomendaciones a la vista y todos los detalles de cada tarjeta (publicado por, rumbo, distancia, línea gris…), y el teléfono solo la primera y lo esencial. Ahora, en los dos: la primera recomendación con fiabilidad y señal, el resto con «Ver detalles» y «Ver N recomendaciones más». Comprobado con los mismos datos: el texto de la sección es idéntico en los dos tamaños.

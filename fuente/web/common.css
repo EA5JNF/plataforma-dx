@@ -1538,7 +1538,7 @@ html,body,.sc,.scl,.sc *{-webkit-tap-highlight-color:transparent}
 .swal li small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
 .swrg{margin:12px 0 0;line-height:1.5}.swrg small{color:var(--muted)}
 .swim{display:grid;grid-template-columns:repeat(3,minmax(0,300px));gap:12px}
-@media (max-width:640px){.swim{gap:8px}.swim .swd{display:none}.swim figcaption{font-size:.78rem}}
+@media (max-width:640px){.swim{gap:8px}.swim .swd{font-size:.74rem}.swim figcaption{font-size:.78rem}}
 .swim figure{margin:0;min-width:0}.swim img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:10px;background:#000;object-fit:cover}
 .swim figcaption{font-size:.84rem;line-height:1.4;margin-top:6px;color:var(--muted)}.swim figcaption b{color:var(--fg)}.swim figcaption small{display:block;margin-top:2px}
 .sc-via{display:block;color:var(--muted);font-size:.85em;white-space:normal;overflow-wrap:anywhere;margin-top:2px}
@@ -1885,7 +1885,7 @@ html.vc .sc.ohc:not(.scx) .ohsp{display:none!important}
  #srch>#srf{grid-column:2!important;grid-row:auto!important;justify-self:end;margin:0!important}
  #srch>#srf>summary{white-space:nowrap;padding:8px 2px;line-height:22px}
  #srch>#srf[open]{grid-column:1/-1!important;grid-row:auto!important;justify-self:stretch}
- #srch>#srf .srfh{display:none}
+ #srch>#srf .srfh{font-size:.8em}
 }
 /* 2.11.46: concursos en el aire que no puntúan desde EA */
 .ctfor h2{margin:0 0 4px}

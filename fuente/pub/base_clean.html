@@ -538,7 +538,7 @@ details.tblwrap>summary{cursor:pointer;list-style:none}details.tblwrap>summary::
 .start{border-left:4px solid var(--accent)}.stt{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.stl{margin:8px 0 0;padding-left:20px}.stl li{margin:4px 0}
 .pghelp{margin:-4px 0 12px;color:var(--muted);font-size:.9rem}
 @media (max-width:600px){.cplab{font-size:.68rem}.ccr{grid-template-columns:62px 1fr 44px}}
-@media (max-width:600px){.ctab{min-width:0!important}.ctab tr{display:grid;grid-template-columns:44px 64px 40px 40px 1fr;gap:0 6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--border)}.ctab th,.ctab td{padding:0!important;border:0!important;font-size:.78rem}.ctab th{font-size:.62rem;letter-spacing:.02em}.ctab .ww{display:none}.ctab td:last-child .agr{white-space:normal;font-size:.66rem}}
+@media (max-width:600px){.ctab{min-width:0!important}.ctab tr{display:grid;grid-template-columns:44px 64px 40px 40px 1fr;gap:0 6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--border)}.ctab th,.ctab td{padding:0!important;border:0!important;font-size:.78rem}.ctab th{font-size:.62rem;letter-spacing:.02em}.ctab td:last-child .agr{white-space:normal;font-size:.66rem}}
 /* cabecera en una línea, menú de 5 y texto plegado */
 .sline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 4px;padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,.02)}
 .ssum{flex:1 1 220px;font-size:.92rem;line-height:1.45}.stbtn{flex:0 0 auto}
@@ -628,10 +628,10 @@ body.noscroll{overflow:hidden}
 @media (max-width:640px){.cpop{padding:0}.cpan{border-radius:0;min-height:100%;padding:14px}.cpc{font-size:1.5rem}}
 .calf{margin:0 0 10px;flex-wrap:wrap}.caltab td{vertical-align:top}.caltab .cald{white-space:nowrap;font-weight:600}
 .caltab tr.calon td{background:rgba(61,220,132,.07)}.caltab tr.calure td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
-@media (max-width:640px){.caltab th:nth-child(4),.caltab td:nth-child(4){display:none}.caltab td,.caltab th{font-size:.8rem;padding:6px 4px}}
+.calhm{display:none}@media (max-width:640px){.caltab td,.caltab th{font-size:.8rem;padding:6px 4px}/* 2.11.153: el horario, bajo el nombre (la misma información que en el ordenador, sin columna que se corte) */.caltab th:nth-child(4),.caltab td:nth-child(4){display:none}.caltab .calhm{display:block;color:var(--muted);font-size:.92em;margin-top:2px}}
 .caltab tr.calm td{font:600 .7rem var(--f-m,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);padding-top:14px!important;border-bottom:1px solid var(--line)}
 @media (max-width:640px){.caltab th:nth-child(1),.caltab td.cald{width:58px}.caltab td:nth-child(3){font-size:.72rem}}
-.caltab .dm{display:none}@media (max-width:640px){.caltab .dd{display:none}.caltab .dm{display:inline}.caltab td:last-child,.caltab th:last-child{white-space:nowrap;text-align:right}}
+.caltab .dm{display:none}@media (max-width:640px){.caltab td:last-child,.caltab th:last-child{white-space:nowrap;text-align:right}}
 @media (max-width:640px){.caltab td:nth-child(3){max-width:54px;overflow-wrap:anywhere}.caltab td,.caltab th{padding:6px 3px!important}}
 /* hora a hora */
 .tl2{display:block!important}
@@ -671,9 +671,9 @@ body.noscroll{overflow:hidden}
 @media (max-width:640px){.bnows{grid-template-columns:1fr 1fr}.btab .bpc{width:38px;padding:4px 2px!important}.bp{min-width:28px;font-size:.72rem;padding:2px 3px}.btab td:first-child{max-width:150px}}
 .bnow{min-width:0;overflow:hidden}.bnow .cs,.bnow .note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .btab{width:100%}.btab td:first-child{white-space:normal}.btab td:first-child .note{white-space:normal;overflow-wrap:anywhere}
-@media (max-width:640px){.btab .cty{display:none}.btab td:first-child{max-width:none;width:auto}.btab th:first-child{width:auto}}
+@media (max-width:640px){.btab .cty{display:block;font-size:.78em}.btab td:first-child{max-width:none;width:auto;min-width:10.5em}.btab th:first-child{width:auto}}
 .btab{table-layout:fixed}.btab th:not(:first-child){width:58px;text-align:center}
-@media (max-width:640px){.btab th:not(:first-child){width:36px;font-size:.6rem;padding:4px 1px!important}.btab td{padding:5px 2px!important}}
+@media (max-width:640px){.btab th:not(:first-child){width:36px;font-size:.6rem;padding:4px 1px!important}.btab td{padding:5px 2px!important}}@media (max-width:420px){.btab th:not(:first-child){width:30px}.btab .bpc{width:30px}.btab .bp{min-width:0;padding:2px 1px;font-size:.68rem}.btab td:first-child{min-width:0}}
 /* ===== organización del espacio en cualquier pantalla ===== */
 /* cabecera: el botón «Cambiar» siempre en la misma línea que el resumen */
 .sline{flex-wrap:nowrap!important}.ssum{min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -2333,7 +2333,7 @@ function renderCCal(){const el=$("ccal");if(!el)return;if(CALSEL==null){const md
   <div class="scroll"><table class="bt caltab"><tr><th>Fechas</th><th>Concurso</th><th>Modo</th><th>Horario (UTC)</th><th>Faltan</th></tr>${rows.map(({c,d},i)=>{const days=Math.ceil((d.st-now)/864e5);const on=d.st<=now;const mk=d.st.getUTCFullYear()*12+d.st.getUTCMonth(),pm=i?rows[i-1].d.st.getUTCFullYear()*12+rows[i-1].d.st.getUTCMonth():-1;
     const mh=mk!==pm?`<tr class="calm"><td colspan="5">${d.st.toLocaleDateString("es-ES",{month:"long",year:"numeric",timeZone:"UTC"})}</td></tr>`:"";const en1=new Date(d.en.getTime()-864e5);
     const dt=c[5]===2?String(d.sat.getUTCDate()):(d.st.getUTCMonth()===en1.getUTCMonth()?`${d.st.getUTCDate()}–${en1.getUTCDate()}`:`${fmt(d.st)}–${fmt(en1)}`);
-    const plan=c[6]&&CONTESTS[c[6]];return mh+`<tr class="${on?"calon":""}${c[7]?" calure":""}"><td class="cald">${dt}</td><td><b>${esc(c[0])}</b>${c[7]?' <span class="agr">EA</span>':""}${plan?` <button class="lnk" data-cplan="${c[6]}">ver plan</button>`:""}</td><td>${esc(c[1])}</td><td class="note">${esc(c[4])}</td><td>${on?'<span class="agr ok">en curso</span>':days<=7?`<span class="agr dif">${days}<span class="dd"> día${days===1?"":"s"}</span><span class="dm"> d</span></span>`:`${days}<span class="dd"> días</span><span class="dm"> d</span>`}</td></tr>`}).join("")}</table></div>
+    const plan=c[6]&&CONTESTS[c[6]];return mh+`<tr class="${on?"calon":""}${c[7]?" calure":""}"><td class="cald">${dt}</td><td><b>${esc(c[0])}</b>${c[7]?' <span class="agr">EA</span>':""}<span class="calhm">${esc(c[4])} UTC</span>${plan?` <button class="lnk" data-cplan="${c[6]}">ver plan</button>`:""}</td><td>${esc(c[1])}</td><td class="note">${esc(c[4])}</td><td>${on?'<span class="agr ok">en curso</span>':days<=7?`<span class="agr dif">${days}<span class="dd"> día${days===1?"":"s"}</span><span class="dm"> d</span></span>`:`${days}<span class="dd"> días</span><span class="dm"> d</span>`}</td></tr>`}).join("")}</table></div>
   ${rowsAll>rows.length||CALALL?`<button type="button" class="btn llmore" data-calall>${CALALL?"Ver solo los próximos 3 meses":`Ver el resto del año (${rowsAll-rows.length} concursos más)`}</button>`:""}
   <p class="note">Fechas calculadas con la regla de cada concurso (qué fin de semana del mes) a partir de las bases oficiales de cada concurso y de la URE. Compruébalas en las bases oficiales antes de cada edición: alguna puede cambiar.</p>`;
   el.querySelectorAll("[data-cf]").forEach(b=>b.onclick=()=>{CALSEL=b.dataset.cf;try{localStorage.setItem("calf",CALSEL)}catch(e){}renderCCal()});el.querySelectorAll("[data-calall]").forEach(b=>b.onclick=()=>{CALALL=!CALALL;renderCCal()});
@@ -2658,14 +2658,14 @@ const GLOS=[["Banda","el «canal grande» de la radio (40 m, 20 m, 15 m…). 160
  ["FT8","un modo digital que se maneja con el ordenador: cada mensaje dura 15 segundos y se descifra aunque la señal no se oiga a oído."],
  ["Fox/Hound","la forma en que muchas DXpediciones trabajan en FT8: la expedición (fox) contesta a varias estaciones (hounds) a la vez."],
  ["Baliza","un emisor automático que transmite siempre igual. Si la oyes, esa dirección está abierta."]];
-let GLSEED=Math.floor(Math.random()*1e6);
+/* 2.11.153: los términos que salen dependen del minuto (UTC), no del azar: el mismo en todos los dispositivos */let GLOFF=0,GLSEED=Math.floor(Date.now()/60000);
 function renderGlos(){const el=$("glos");if(!el)return;const want=new Set();if(kpAt(localNow())>=4)["QSB","Índice K o Kp"].forEach(x=>want.add(x));if(SPOTS().some(x=>/split|up/i.test(x.c)))want.add("Split");if((L.dx||[]).length)want.add("DXpedición");
   const el0=sunEl(TXP,localNow());if(el0>-6&&el0<6)want.add("Línea gris");if(st.mode==="contest")["Concurso","Multiplicador"].forEach(x=>want.add(x));
   const rest=GLOS.filter(g=>!want.has(g[0]));let r=GLSEED;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};rest.sort(()=>rnd()-.5);
   const pick=[...GLOS.filter(g=>want.has(g[0])).slice(0,2),...rest].slice(0,5);
   el.innerHTML=`<div class="ezt">Palabras que oirás en la radio</div><ul>${pick.map(([k,v])=>`<li><b>${k}</b>: ${v}</li>`).join("")}</ul><p class="note" style="margin:6px 0 0">Cambian cada minuto. <button class="btn" id="glosnext">Otras palabras</button></p>`;
-  $("glosnext").onclick=()=>{GLSEED=Math.floor(Math.random()*1e6);renderGlos()}}
-setInterval(()=>{if(document.hidden)return;if(st.page==="ahora"){GLSEED=Math.floor(Math.random()*1e6);renderGlos()}},60000);
+  $("glosnext").onclick=()=>{GLOFF++;GLSEED=Math.floor(Date.now()/60000)+GLOFF*7919;renderGlos()}}
+setInterval(()=>{if(document.hidden)return;if(st.page==="ahora"){GLSEED=Math.floor(Date.now()/60000)+GLOFF*7919;renderGlos()}},60000);
 /* ---------- tu QTH ---------- */
 function renderQTH(){const lhn=localNow()+new Date().getMinutes()/60,se=sunEvents(TXP),el=sunElF(TXP,lhn),fo=foF2est(localNow()),alt=+$("altin").value;
   const ib=TXP[1]>35.5&&TXP[1]<44&&TXP[0]>-10&&TXP[0]<4.5;const anti=[TXP[0]>0?TXP[0]-180:TXP[0]+180,-TXP[1]],an=nearestT(anti,0),ad=distJS(anti,[an.lon,an.lat]);
