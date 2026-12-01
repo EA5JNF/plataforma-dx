@@ -324,7 +324,7 @@ window.ACRACB_afterDraw=window.ACRACB_afterDraw||[];
   let ALL=false;
   function trim(){if(!W)return;const cs=[...W.querySelectorAll("#rec .sc")];let b=W.querySelector(".recmore");
     /* 2.11.95: a todo el ancho caben varias tarjetas por fila: se enseñan tantas como columnas (1, 2 o 3) */
-    const N=innerWidth>=1800?3:innerWidth>=1100?2:1;
+    /* 2.11.152: la misma cantidad en el teléfono y en el ordenador */const N=1;
     if(cs.length<=N){if(b)b.remove();cs.forEach(c=>c.hidden=false);return}
     cs.forEach((c,i)=>{c.hidden=!ALL&&i>=N});W.classList.toggle("recall",ALL);
     if(!b){b=document.createElement("button");b.type="button";b.className="btn llmore recmore";b.addEventListener("click",()=>{ALL=!ALL;trim()})}

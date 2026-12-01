@@ -2247,12 +2247,13 @@ html body .caltab tr.ctcalhl>td:last-child{border-right:2px solid var(--accent)!
 html body .caltab tr.calon>td{background:color-mix(in srgb,var(--ok) 10%,transparent)}
 .mguess{display:inline-flex;align-items:flex-start;gap:1px}.mguess>i{font-style:normal;font-size:.7em;color:var(--muted);font-weight:700}
 .sthstale{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:5px;font:600 .68rem var(--f-m,monospace);letter-spacing:.04em;color:#fff;background:var(--bad);vertical-align:middle}
+/* 2.11.152: «Qué hacer ahora» igual en el teléfono y en el ordenador: lo esencial (fiabilidad y señal) y el resto con «Ver detalles» */
 .scmore{display:none}
-@media (max-width:600px){
+
  #recw .sc:not(.scopen) .sc-d>dt:not(.k),#recw .sc:not(.scopen) .sc-d>dd:not(.k){display:none}
  #recw .sc:not(.scopen) .sc-d .note.sgn,#recw .sc:not(.scopen) .sc-d .sgnote{display:none}
  #recw .scmore{display:inline-flex;align-self:flex-start;margin:4px 0 2px;padding:0;border:0;background:none;font:inherit;font-size:.82rem;color:var(--accent);cursor:pointer}
- #recw .scmore .c,#recw .sc.scopen .scmore .o{display:none}#recw .sc.scopen .scmore .c{display:inline}}
+ #recw .scmore .c,#recw .sc.scopen .scmore .o{display:none}#recw .sc.scopen .scmore .c{display:inline}
 /* 2.11.109: modo noche rojo (conserva la visión nocturna en el cuarto de radio) */
 /* 2.11.122: modo noche rojo como tema (rednight.js). Solo las imágenes llevan filtro, cada una el suyo: se calcula una
    vez y no al desplazar. Luminosidad a rojo, el mismo criterio que el resto de colores. */

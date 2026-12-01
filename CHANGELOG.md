@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.152
+
+- Ahora → Resumen muestra lo mismo en el teléfono y en el ordenador. En «Qué hacer ahora», el ordenador enseñaba más recomendaciones a la vista y todos los detalles de cada tarjeta (publicado por, rumbo, distancia, línea gris…), y el teléfono solo la primera y lo esencial. Ahora, en los dos: la primera recomendación con fiabilidad y señal, el resto con «Ver detalles» y «Ver N recomendaciones más». Comprobado con los mismos datos: el texto de la sección es idéntico en los dos tamaños.
+
+- Now → Summary shows the same on phone and computer. In «What to do now», the computer showed more suggestions at once and every detail of each card (posted by, bearing, distance, grey line…), while the phone showed only the first one and the essentials. Now both show the first suggestion with reliability and signal, and the rest behind «Show details» and «Show N more suggestions». Checked with the same data: the section text is identical at both sizes.
+
 ## 2.11.151
 
 - Ahora, «V-UHF · estaciones»: vuelve a mostrar solo las bandas en las que el clúster oye estaciones (como en la 2.11.149).
