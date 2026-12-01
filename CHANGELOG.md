@@ -5,6 +5,22 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.147
+
+- Ahora, con menos texto y más ordenado:
+  - Tarjeta principal: junto a la banda, solo las cifras clave (calidad y fiabilidad, zonas y rumbo; o estaciones, países y último spot) y debajo una línea con los países. Fuera la rejilla «Con quién / Fiabilidad / Apunta a / Modo».
+  - El listado del clúster se abre con un botón corto («Ver las 8 estaciones», «Clúster: 8 estaciones · 8/36 zonas»).
+  - «Otras bandas» y «Ver por qué» más discretos.
+  - Próximas 12 horas: una línea por tramo (hora, banda, zonas); la mejor, con una estrella. El detalle, al desplegar.
+  - V-UHF: tres casillas (6 m, 2 m, 70 cm) con su estado, en vez de tres frases.
+
+- Now, with less text and tidier:
+  - Main card: next to the band, only the key figures (quality and reliability, zones and bearing; or stations, countries and latest spot), with one line of countries below. The «Who / Reliability / Point to / Mode» grid is gone.
+  - The cluster list opens with a short button («See the 8 stations», «Cluster: 8 stations · 8/36 zones»).
+  - «Other bands» and «See why» are more discreet.
+  - Next 12 hours: one line per slot (time, band, zones); the best one with a star. Details when expanded.
+  - V-UHF: three boxes (6 m, 2 m, 70 cm) with their status, instead of three sentences.
+
 ## 2.11.146
 
 - Ahora: al abrir la plataforma sale encendido «Clúster» y apagado «VOACAP» (lo que oye el clúster ahora mismo). La predicción se enciende con su interruptor.

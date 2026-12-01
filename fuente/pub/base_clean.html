@@ -1892,8 +1892,9 @@ function vhfStatus(b){const mo=new Date().getUTCMonth(),es=ESMES[mo],sp=vhfSpots
 function renderVHF(){const el=$("vhfo");if(!el)return;
   /* 2.11.79: una línea por banda con su estado, como Sol → Previsión; cerrada en gris (en VHF es lo normal); qué hacer y el detalle, al tocar */
   el.innerHTML=`<div class="sxl">`+[10,11,12].map(b=>{const [lv,t,a,pr]=vhfStatus(b);const q=lv==="r"?"n":lv;return `<details class="sxr lv-${q}"><summary><b><span style="color:${BC[b]}">●</span> ${BANDS[b]}: ${t}</b><span class="lvp">${lv==="r"?"Cerrada":LVN[lv]}</span>${lv!=="r"&&pr?`<span class="sxp">${pr}</span>`:""}</summary>${lv==="r"&&pr?`<p>${pr}</p>`:""}<p class="note">${a}</p></details>`}).join("")+`</div>`}
-function easyVHF(){const r=[10,11,12].map(b=>{const [lv,t]=vhfStatus(b);return `<p><b style="color:${BC[b]}">${BANDS[b]}</b>: <span class="lv-${lv}" style="background:none;border:0;padding:0">${t}</span>.</p>`}).join("");
-  return `<div class="ez"><div class="ezt">6 m, 2 m y 70 cm ahora</div>${r}</div>`}
+/* 2.11.147: V-UHF en tres casillas (banda y estado), sin frases */
+function easyVHF(){const r=[10,11,12].map(b=>{const [lv,t]=vhfStatus(b);return `<div class="ezvc"><b style="color:${BC[b]}">${BANDS[b]}</b><span class="lv-${lv}">${t}</span></div>`}).join("");
+  return `<div class="ez ezvhf"><div class="ezt">V-UHF</div><div class="ezvg">${r}</div></div>`}
 
 /* ---------- concursos ---------- */
 const SEGSSB=[[0,"1.810–2.000 (según tu licencia)","1.800–2.000","1.800–2.000","SSB entre 1.840 y 1.900. Las mejores horas son la media hora antes de tu amanecer, hacia Norteamérica."],

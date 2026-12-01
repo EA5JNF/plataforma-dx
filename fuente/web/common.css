@@ -2368,3 +2368,29 @@ html.redn button:not(.thbtn):is([aria-pressed="true"],[aria-selected="true"],[ar
 html.redn .ez .ezsw button[aria-pressed="true"]{background:rgba(215,0,0,.22)!important;color:rgb(255,0,0)!important;border-color:transparent!important}
 html.redn .ez .ezsw button[aria-pressed="false"]{background:transparent!important;color:rgb(140,0,0)!important}
 html.redn[data-theme="light"] .ez .ezsw button[aria-pressed="true"],html.redn:not([data-theme="dark"]) .ez .ezsw button[aria-pressed="true"]{color:rgb(255,0,0)!important}
+/* 2.11.147: Ahora con menos texto: la cifra clave junto a la banda, una línea de países y nada de rótulos repetidos */
+.ez.eznow .eznh{margin-bottom:4px}
+.ez.eznow .eznq{gap:2px}
+.ez.eznow .ezpc{color:var(--muted);font-weight:600;margin-left:4px}
+.ez.eznow .eznn{color:var(--muted)}
+.ez.eznow .eznn b{color:var(--ink,inherit)}
+.ez .ezwho{margin:2px 0 10px;color:var(--muted);font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ez .ezwt{margin:0 0 8px;white-space:normal}
+.ez.eznow .ezsm{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font:600 .8rem var(--f-b,inherit);color:var(--accent);list-style:none}
+.ez.eznow .ezsm::-webkit-details-marker{display:none}
+.ez.eznow .ezsm::after{content:"▾";font-size:.75em;transition:transform .15s}
+.ez.eznow details[open]>.ezsm::after{transform:rotate(180deg)}
+.ez.eznow .ezalt{padding-top:10px;border-top:1px solid var(--line)}
+.ezvhf .ezvg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ezvhf .ezvc{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;min-width:0}
+.ezvhf .ezvc b{font-size:1.05rem}
+.ezvhf .ezvc span{font-size:.78rem;color:var(--muted);background:none!important;border:0!important;padding:0!important;line-height:1.25}
+.eztl .ezx{flex:1 1 auto}
+.eztl .ezh{flex:0 0 auto;min-width:4.6rem}
+.ez.eznow details.why>summary{font:600 .78rem var(--f-b,inherit);letter-spacing:0;text-transform:none;color:var(--muted)}
+.eztl .ezr{flex-wrap:nowrap}
+.eztl .ezx{overflow:hidden}
+.eztl .ezn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eztl .ezm{font-size:.58rem;padding:1px 6px;vertical-align:2px}
+@media (max-width:360px){.eztl .ezh{min-width:3.9rem;font-size:.78rem}.eztl .ezb{flex-basis:2.6rem}}
+.eztl .ezm.ezstar{border:0;padding:0;font-size:.95rem;color:var(--accent);vertical-align:0;letter-spacing:0}
