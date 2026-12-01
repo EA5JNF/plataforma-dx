@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.151
+
+- Ahora, «V-UHF · estaciones»: vuelve a mostrar solo las bandas en las que el clúster oye estaciones (como en la 2.11.149).
+
+- Now, «V-UHF · stations»: it again shows only the bands where the cluster hears stations (as in 2.11.149).
+
 ## 2.11.150
 
 - Ahora, «V-UHF · estaciones»: salen siempre las tres bandas, 6 m, 2 m y 70 cm. Las que el clúster no oye en ese momento aparecen atenuadas con 0, en vez de desaparecer.
