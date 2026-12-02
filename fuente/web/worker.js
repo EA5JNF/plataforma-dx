@@ -1,4 +1,4 @@
-// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 8.6
+// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 8.7
 import { connect } from "cloudflare:sockets";
 // Dos funciones, separadas:
 //  1) Recepción: lee las webs públicas de la lista PERMITIDAS y se las pasa a la plataforma (solo GET, ver abajo).
@@ -209,9 +209,20 @@ async function porTelnet(n, de, dx, f, info) {
     const eco = new RegExp("DX de[^\\n]*\\b" + dx.replace(/[^A-Z0-9]/g, "") + "\\b", "i");
     await espera(new RegExp(eco.source + "|sorry|not (allowed|registered)|need to (be )?regist|invalid|error", "i"), 10000, desde);
     const resp = buf.slice(desde);
+    if (/sorry|not allowed|not registered|need to (be )?regist|invalid|error/i.test(resp)) { try { await manda("bye"); } catch (e) {} return { ok: false, msg: resp.replace(/\s+/g, " ").trim().slice(0, 60) || "lo rechazó" }; }
+    let visto = eco.test(resp) || /DX de/i.test(resp);
+    // 8.7: si el nodo no lo devolvió, se le pregunta si lo tiene («sh/dx»). Pasa con SpottedHam: el mismo spot le llega
+    // antes por la red de clústeres (desde WA9PIE o EA7JXH), así que el nuestro lo toma por repetido y no lo devuelve,
+    // aunque el spot sí está publicado en él
+    if (!visto) {
+      const d2 = buf.length, q = dx.replace(/[^A-Z0-9/]/g, "").replace(/\//g, "\\/");
+      await manda(`sh/dx 5 ${dx}`);
+      await espera(new RegExp("\\d\\.\\d\\s+" + q + "\\b", "i"), 6000, d2);
+      const re = new RegExp("(\\d+\\.\\d)\\s+" + q + "\\b", "gi"); const txt = buf.slice(d2); let m;
+      while ((m = re.exec(txt))) if (Math.abs(parseFloat(m[1]) - f) <= 1) { visto = true; break; }
+    }
     try { await manda("bye"); } catch (e) {}
-    if (/sorry|not allowed|not registered|need to (be )?regist|invalid|error/i.test(resp)) return { ok: false, msg: resp.replace(/\s+/g, " ").trim().slice(0, 60) || "lo rechazó" };
-    return { ok: true, visto: eco.test(resp) || /DX de/i.test(resp), msg: "ok" };
+    return { ok: true, visto, msg: "ok" };
   } catch (e) { return { ok: false, msg: "no respondió" };
   } finally { try { sock && sock.close(); } catch (e) {} }
 }
