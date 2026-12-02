@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.160
+
+- Reconocimiento completo a quienes hacen posible la plataforma: autores de WSPR (Joe Taylor, K1JT), WSPRnet (Bruce Walker, W1BW) y wspr.live; creadores del Reverse Beacon Network (Felipe Ceglia, PY1NB, y Pete Smith, N4ZR) y los operadores de skimmers; responsables de los nodos SpottedHam (Robert Campbell, KM6HBH), WA9PIE-2 y EA7JXH, y autores de DXSpider (Dirk Koopman, G1TLH) y CC Cluster (Lee Sawkins, VE7CC). «Made with Natural Earth» con NACIS, enlaces a EA7JXH, DXSpider, country-files.com, NCDXF, IMO y la licencia ODbL. La página de licencias añade Open-Meteo y las citas de GFZ, y ya no nombra fuentes retiradas.
+
+- Full acknowledgement of those who make the platform possible: the authors of WSPR (Joe Taylor, K1JT), WSPRnet (Bruce Walker, W1BW) and wspr.live; the creators of the Reverse Beacon Network (Felipe Ceglia, PY1NB, and Pete Smith, N4ZR) and the skimmer operators; the people behind the SpottedHam (Robert Campbell, KM6HBH), WA9PIE-2 and EA7JXH nodes, and the authors of DXSpider (Dirk Koopman, G1TLH) and CC Cluster (Lee Sawkins, VE7CC). «Made with Natural Earth» with NACIS, links to EA7JXH, DXSpider, country-files.com, NCDXF, IMO and the ODbL license. The licenses page adds Open-Meteo and the GFZ citations, and no longer names retired sources.
+
 ## 2.11.159
 
 - Créditos completados según lo que pide cada fuente: enlace «Weather data by Open-Meteo.com» e indicación de que sus datos se transforman; GFZ con su nombre oficial y las citas de los índices Kp y Hp30 (Matzka et al. 2021 y 2024, con DOI); enlaces a WSPRnet, wspr.live, Reverse Beacon Network, Spothole, SpottedHam, CelesTrak, SatNOGS DB y GeoNames, y a la licencia CC BY 4.0 de GeoNames. Corregidos dos restos en español en la versión inglesa de los créditos.

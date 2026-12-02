@@ -789,5 +789,17 @@
  "Matzka, J., Stolle, C., Yamazaki, Y., Bronkalla, O. y Morschhauser, A.": "Matzka, J., Stolle, C., Yamazaki, Y., Bronkalla, O. and Morschhauser, A.",
  "Matzka, J. y otros": "Matzka, J. et al.",
  "POTA, SOTA, WWFF y otros": "POTA, SOTA, WWFF and others",
- ", a través de cities.json": ", via cities.json"
+ ", a través de cities.json": ", via cities.json",
+ ", que permite usar sus datos siempre que el resultado sea gratuito: señales WSPR recibidas en Europa, banda a banda, y esporádica E en 6 y 2 m. El modo WSPR es obra de Joe Taylor, K1JT": ", which allows its data to be used as long as the result is free: WSPR signals received in Europe, band by band, and sporadic E on 6 and 2 m. The WSPR mode is the work of Joe Taylor, K1JT",
+ "WSPRnet lo creó y lo mantiene Bruce Walker, W1BW, y wspr.live lo mantienen voluntarios. Gracias a todas las estaciones que transmiten y reciben WSPR.": "WSPRnet was created and is maintained by Bruce Walker, W1BW, and wspr.live is run by volunteers. Thanks to every station that transmits and receives WSPR.",
+ ": escuchas automáticas de CW y RTTY, a través de Spothole y de HamQTH. Creada por Felipe Ceglia, PY1NB, y Pete Smith, N4ZR, alojada en DXWatch.com y sostenida por los radioaficionados que aportan las escuchas de sus skimmers.": ": automatic CW and RTTY reception reports, via Spothole and HamQTH. Created by Felipe Ceglia, PY1NB, and Pete Smith, N4ZR, hosted by DXWatch.com and sustained by the radio amateurs who contribute their skimmers' reports.",
+ "Nodos que reciben los spots de los socios y los reparten por la red, gratis y sin registro:": "Nodes that receive members' spots and pass them on to the network, free and without registration:",
+ "KM6HBH-1, de Robert Campbell, KM6HBH": "KM6HBH-1, by Robert Campbell, KM6HBH",
+ "DXSpider, enlazado con nodos de todo el mundo": "DXSpider, linked to nodes worldwide",
+ ". Programas de clúster:": ". Cluster software:",
+ ", de Dirk Koopman, G1TLH, y": ", by Dirk Koopman, G1TLH, and",
+ ", de Lee Sawkins, VE7CC.": ", by Lee Sawkins, VE7CC.",
+ "dominio público, proyecto de voluntarios con el apoyo de NACIS": "public domain, a volunteer project supported by NACIS",
+ "Mapa:": "Map:",
+ "licencia ODbL": "ODbL license"
 }

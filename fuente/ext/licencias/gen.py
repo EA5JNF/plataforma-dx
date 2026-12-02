@@ -16,7 +16,8 @@ R=[("D3.js 7 (partes: geo, selección, zoom, transiciones)","Mike Bostock","ISC"
 ("Saira Condensed","The Saira Project Authors (Omnibus-Type)","SIL Open Font License 1.1","saira-condensed-OFL.txt","fonts/")]
 D=[("SatNOGS DB (estado de satélites y transmisores)","Libre Space Foundation","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/","datos/satnogs.json: se puede reutilizar bajo la misma licencia"),
 ("GeoNames (coordenadas de capitales, a través de cities.json)","GeoNames","CC BY 4.0","https://creativecommons.org/licenses/by/4.0/",""),
-("GFZ Potsdam (índices Kp y Hp30)","GFZ Helmholtz Centre for Geosciences","CC BY 4.0","https://creativecommons.org/licenses/by/4.0/",""),
+("GFZ (índices Kp y Hp30)","GFZ Helmholtz Centre for Geosciences","CC BY 4.0","https://creativecommons.org/licenses/by/4.0/","Kp: doi.org/10.5880/Kp.0001 y doi.org/10.1029/2020SW002641; Hp30: doi.org/10.5880/Hpo.0003"),
+("Open-Meteo (perfiles para la previsión de tropo)","Open-Meteo.com, con datos de los servicios meteorológicos nacionales","CC BY 4.0","https://creativecommons.org/licenses/by/4.0/","Weather data by Open-Meteo.com; datos modificados (gradiente de refractividad)"),
 ("WDC-SILSO (manchas solares)","Royal Observatory of Belgium","CC BY-NC 4.0","https://creativecommons.org/licenses/by-nc/4.0/","uso no comercial, como esta plataforma"),
 ("VOACAP (voacapl)","NTIA/ITS, dominio público; voacapl de Jim Watson, M0DNS","GPL","https://www.gnu.org/licenses/gpl-3.0.html","solo se publican resultados calculados, no el programa")]
 e=html.escape
@@ -33,8 +34,8 @@ page=f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="
 <table><tr><th>Elemento</th><th>Autor</th><th>Licencia</th><th>Texto completo</th></tr>{r}</table>
 <h2>Datos de terceros con licencia abierta</h2>
 <table><tr><th>Fuente</th><th>Titular</th><th>Licencia</th><th>Nota</th></tr>{d}</table>
-<p class="n">El resto de fuentes (NOAA, NASA, BOM, KC2G, HamQSL, clústeres DX, POTA, SOTA, WWFF, NG3K, Club Log, LoTW, eQSL…) se citan en «Fuentes y agradecimientos» y sus datos son de sus titulares.</p>
+<p class="n">El resto de fuentes (NOAA, NASA, ESA, CelesTrak, WSPRnet y wspr.live, Reverse Beacon Network, Spothole, HamQTH, los nodos SpottedHam, WA9PIE-2 y EA7JXH, NCDXF, IMO, Natural Earth…) se citan en «Fuentes y agradecimientos» y sus datos son de sus titulares.</p>
 <h2 id="en">English</h2>
-<p>© 2026 ACRACB, all rights reserved over the DX Platform's own material. Original idea, design and development: Alfredo, EA5JNF. The items on this page do not: they remain under their own license, whose full text is linked above, and may be reused on its terms. Data under open licenses: SatNOGS DB (CC BY-SA 4.0, the copy in datos/satnogs.json may be reused under the same license), GeoNames and GFZ (CC BY 4.0), WDC-SILSO (CC BY-NC 4.0, non-commercial use) and VOACAP (public domain; voacapl under GPL, only computed results are published). Other sources are listed in “Sources and thanks”; their data belongs to their owners.</p>
+<p>© 2026 ACRACB, all rights reserved over the DX Platform's own material. Original idea, design and development: Alfredo, EA5JNF. The items on this page do not: they remain under their own license, whose full text is linked above, and may be reused on its terms. Data under open licenses: SatNOGS DB (CC BY-SA 4.0, the copy in datos/satnogs.json may be reused under the same license), GeoNames, GFZ and Open-Meteo (CC BY 4.0), WDC-SILSO (CC BY-NC 4.0, non-commercial use) and VOACAP (public domain; voacapl under GPL, only computed results are published). Other sources are listed in “Sources and thanks”; their data belongs to their owners.</p>
 </body></html>"""
 o=os.path.join(os.path.dirname(__file__),"index.html");open(o,"w",encoding="utf-8").write(page)
