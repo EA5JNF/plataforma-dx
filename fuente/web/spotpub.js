@@ -33,7 +33,7 @@ let MYI={t:0,s:new Set()};function myIds(){if(Date.now()-MYI.t>1000)MYI={t:Date.
 function mineAll(){try{return (JSON.parse(get(KMINE)||"[]")||[]).filter(x=>Date.now()-x.ts<36e5)}catch(_){return []}}
 const saveMine=a=>put(KMINE,JSON.stringify(a.slice(-20)));
 const ESTX={pendiente:["enviándose","sending"],enviado:["enviado, sin confirmar","sent, unconfirmed"],aceptado:["aceptado","accepted"]};
-const estTxt=v=>{v=String(v||"");if(/^error/.test(v))return T("error","error")+v.slice(5);const t=ESTX[v];return t?T(t[0],t[1]):esc(v)};
+const estTxt=v=>{v=String(v||"");if(/^error/.test(v))return T("error","error")+v.slice(5);if(/^enviado\|/.test(v))return T(ESTX.enviado[0],ESTX.enviado[1])+" ("+T("el nodo contestó","the node replied")+": «"+esc(v.slice(8))+"»)";const t=ESTX[v];return t?T(t[0],t[1]):esc(v)};
 function mkSpot(m){try{const b=(BRK.find(r=>m.f>=r[1]&&m.f<=r[2])||[])[0];if(b==null)return null;const dx=window.ACRACB_areaPos?ACRACB_areaPos(m.dx):null;if(!dx)return null;
   const e=(typeof callEnt==="function")?callEnt(m.dx):null,d=new Date(m.ts);let from=[0,0];try{if(typeof TXP!=="undefined"&&TXP)from=TXP}catch(_){}
   const md=m.modo||(/\bCW\b/i.test(m.info)?"CW":/FT8/i.test(m.info)?"FT8":/FT4/i.test(m.info)?"FT4":/RTTY/i.test(m.info)?"RTTY":"");
@@ -42,7 +42,7 @@ function mkSpot(m){try{const b=(BRK.find(r=>m.f>=r[1]&&m.f<=r[2])||[])[0];if(b==
 let REC=[],recOK=false,recOff=false;
 async function pullRec(){if(recOff||document.hidden)return;try{const r=await fetch(RELAY+"/recientes",{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});
   if(r.status===404||r.status===405){recOff=true;return}if(!r.ok)return;const j=await r.json();if(!Array.isArray(j))return;
-  REC=j.filter(x=>x&&typeof x.dx==="string"&&isFinite(+x.f)&&isFinite(+x.ts)&&Date.now()-x.ts<36e5).map(x=>({id:/^[0-9a-f-]{36}$/.test(x.id||"")?x.id:null,de:String(x.de||"").slice(0,15),dx:x.dx.slice(0,15),f:+x.f,info:String(x.info||"").slice(0,30),modo:typeof x.modo==="string"?x.modo.slice(0,8):"",ts:+x.ts,estado:x.estado&&typeof x.estado==="object"?x.estado:{}}));
+  REC=j.filter(x=>x&&typeof x.dx==="string"&&isFinite(+x.f)&&isFinite(+x.ts)&&Date.now()-x.ts<36e5).map(x=>({id:/^[0-9a-f-]{36}$/.test(x.id||"")?x.id:null,de:String(x.de||"").slice(0,20),dx:x.dx.slice(0,20),f:+x.f,info:String(x.info||"").slice(0,30),modo:typeof x.modo==="string"?x.modo.slice(0,8):"",ts:+x.ts,estado:x.estado&&typeof x.estado==="object"?x.estado:{}}));
   recOK=true;putMine();showMine()}catch(_){}}
 function putMine(){if(document.hidden)return;try{if(typeof L==="undefined"||!L||!Array.isArray(L.spots))return;const k=x=>String(x.call).toUpperCase()+"|"+Math.round(parseFloat(x.f)*500);
   const mine=mineAll(),ids=new Set(REC.map(x=>x.id).concat(mine.map(x=>x.id)).filter(Boolean));let ch=0;

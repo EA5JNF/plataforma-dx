@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.162
+
+- Si un clúster externo no confirma el spot, «Tus spots» muestra lo que contestó el nodo, para saber por qué. Los indicativos largos ya no se recortan en la lista. Necesita el Worker 8.9, que además pregunta dos veces al nodo antes de darlo por no confirmado.
+
+- If an external cluster does not confirm the spot, «Your spots» shows what the node replied, to know why. Long callsigns are no longer cut in the list. Requires Worker 8.9, which also asks the node twice before marking it unconfirmed.
+
 ## 2.11.161
 
 - Anunciar spot acepta indicativos especiales largos (PA26SSANTA, OL2026SANTA, GB1000BAD): hasta 20 caracteres y sufijo de hasta 8. Antes los daba por incorrectos. Necesita el Worker 8.8.

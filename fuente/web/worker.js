@@ -1,4 +1,4 @@
-// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 8.8
+// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 8.9
 import { connect } from "cloudflare:sockets";
 // Dos funciones, separadas:
 //  1) Recepción: lee las webs públicas de la lista PERMITIDAS y se las pasa a la plataforma (solo GET, ver abajo).
@@ -55,6 +55,7 @@ function valida(u) {
 //      UPDATE spots SET retirado = 1 WHERE id = 'identificador';
 //  · Sin registro: el spot solo se acepta desde la propia web, uno cada 30 s por conexión, y el mismo spot (mismo DX,
 //    ±1 kHz) no se repite en 10 minutos. Los errores quedan en los registros del Worker (Observability).
+// 8.9: si un nodo no confirma, se le pregunta dos veces («sh/dx») y su respuesta se guarda junto al estado, para ver qué contesta.
 // 8.8: indicativos especiales largos (PA26SSANTA, OL2026SANTA, GB1000BAD): hasta 20 caracteres y sufijo de hasta 8.
 const INDICATIVO = /^(?=.{3,20}$)([A-Z0-9]{1,4}\/)?[A-Z0-9]{1,3}[0-9][A-Z0-9]{0,7}[A-Z](\/[A-Z0-9]{1,4})?$/;
 const json = (o, status, origen) => { const h = cabeceras(origen); h.set("Content-Type", "application/json; charset=utf-8"); h.set("Cache-Control", "no-store"); return new Response(JSON.stringify(o), { status, headers: h }); };
@@ -166,7 +167,7 @@ async function difunde(env, sp, activos) {
   const estado = Object.assign({}, sp.estado);
   await Promise.all(activos.map(async x => {
     const r = await porTelnet(x, sp.de, sp.dx, sp.f, sp.info);
-    estado[x.nombre] = r.ok ? (r.visto ? "aceptado" : "enviado") : "error: " + r.msg;
+    estado[x.nombre] = r.ok ? (r.visto ? "aceptado" : "enviado|" + String(r.msg || "").slice(0, 140)) : "error: " + r.msg;
     if (!r.ok) console.warn("difusión", x.nombre, sp.id, r.msg);
   }));
   try { await cambiaSpot(env, sp.id, { estado }); } catch (e) { console.error("estado no guardado", sp.id, String(e)); }
@@ -206,24 +207,27 @@ async function porTelnet(n, de, dx, f, info) {
       while (Date.now() < lim && !fin) { if (/>\s*$/.test(buf)) break; if (buf.length === n) { quieto += 100; if (quieto >= 1500) break; } else { quieto = 0; n = buf.length; } await new Promise(z => setTimeout(z, 100)); } }
     const desde = buf.length;
     await manda(`dx ${f.toFixed(1)} ${dx} ${info}`.trim());
-    // 8.5: hasta 10 s para ver el spot devuelto (antes 4 s); cuenta como visto cualquier línea «DX de» con el indicativo anunciado
+    // 8.5: cuenta como visto cualquier línea «DX de» con el indicativo anunciado. 8.9: se espera 7 s (antes 10) para dejar tiempo a «sh/dx»
     const eco = new RegExp("DX de[^\\n]*\\b" + dx.replace(/[^A-Z0-9]/g, "") + "\\b", "i");
-    await espera(new RegExp(eco.source + "|sorry|not (allowed|registered)|need to (be )?regist|invalid|error", "i"), 10000, desde);
+    await espera(new RegExp(eco.source + "|sorry|not (allowed|registered)|need to (be )?regist|invalid|error", "i"), 7000, desde);
     const resp = buf.slice(desde);
     if (/sorry|not allowed|not registered|need to (be )?regist|invalid|error/i.test(resp)) { try { await manda("bye"); } catch (e) {} return { ok: false, msg: resp.replace(/\s+/g, " ").trim().slice(0, 60) || "lo rechazó" }; }
     let visto = eco.test(resp) || /DX de/i.test(resp);
     // 8.7: si el nodo no lo devolvió, se le pregunta si lo tiene («sh/dx»). Pasa con SpottedHam: el mismo spot le llega
     // antes por la red de clústeres (desde WA9PIE o EA7JXH), así que el nuestro lo toma por repetido y no lo devuelve,
     // aunque el spot sí está publicado en él
-    if (!visto) {
-      const d2 = buf.length, q = dx.replace(/[^A-Z0-9/]/g, "").replace(/\//g, "\\/");
+    // 8.9: dos preguntas, de 5 s cada una; si sigue sin aparecer, se guarda lo que contestó el nodo (sin indicadores ni espacios de más)
+    const q = dx.replace(/[^A-Z0-9/]/g, "").replace(/\//g, "\\/");
+    for (let i = 0; i < 2 && !visto && !fin; i++) {
+      const d2 = buf.length;
       await manda(`sh/dx 5 ${dx}`);
-      await espera(new RegExp("\\d\\.\\d\\s+" + q + "\\b", "i"), 6000, d2);
+      await espera(new RegExp("\\d\\.\\d\\s+" + q + "\\b", "i"), 5000, d2);
       const re = new RegExp("(\\d+\\.\\d)\\s+" + q + "\\b", "gi"); const txt = buf.slice(d2); let m;
       while ((m = re.exec(txt))) if (Math.abs(parseFloat(m[1]) - f) <= 1) { visto = true; break; }
     }
+    const nota = visto ? "ok" : buf.slice(desde).replace(/\S+ de \S+\s+\d{1,2}-\w{3}-\d{4}\s+\d{4}Z[^>\n]*>/g, " ").replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(-140) || "sin respuesta";
     try { await manda("bye"); } catch (e) {}
-    return { ok: true, visto, msg: "ok" };
+    return { ok: true, visto, msg: nota };
   } catch (e) { return { ok: false, msg: "no respondió" };
   } finally { try { sock && sock.close(); } catch (e) {} }
 }
