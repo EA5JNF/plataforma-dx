@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.156
+
+- Anunciar spot: «Tus spots de la última hora» sale arriba, junto a los indicativos, en un desplegable con el número de spots y su botón «Retirar». En la pestaña DX, junto a «Anunciar spot», aparece «Mis spots N» cuando has anunciado alguno en la última hora: abre directamente esa lista.
+- Al retirar se avisa de lo que hace: lo quita del clúster de la plataforma al momento; en los clústeres externos (SpottedHam, WA9PIE, EA7JXH) un spot ya difundido no se puede borrar.
+- Intermediario (Worker) 8.7: si SpottedHam no devuelve el spot, le pregunta si lo tiene (sh/dx) y, si está, lo da por aceptado.
+
+- Post spot: «Your spots from the last hour» now sits at the top, next to the callsigns, in an expandable section with the number of spots and its «Remove» button. On the DX tab, next to «Post spot», «My spots N» appears when you have posted any in the last hour and opens that list directly.
+- Removing now explains what it does: it takes the spot off the platform cluster at once; on external clusters (SpottedHam, WA9PIE, EA7JXH) a spot already sent cannot be deleted.
+- Relay (Worker) 8.7: if SpottedHam does not echo the spot, it asks whether it has it (sh/dx) and, if so, marks it accepted.
+
 ## 2.11.155
 
 - Código de socio. En «Anunciar un spot» hay un apartado opcional «Código de socio»: el club da a cada socio un código personal, que se comprueba con el intermediario y se guarda solo en ese dispositivo. Los spots enviados con el código correcto salen marcados como «Socio». Los anunciados desde la plataforma sin código salen como «Plataforma».

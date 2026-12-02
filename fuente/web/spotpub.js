@@ -61,8 +61,10 @@ setInterval(putMine,15000);setTimeout(putMine,4000);setInterval(tickRec,15000);s
   const w=function(s,inline){const t=f.apply(this,arguments)||"";if(!(s&&s.src&&s.src.includes("ACRACB")))return t;return s.soc?`<span class="xtag xsoc" title="${T("Comunicado por un socio del club, verificado con su código","Reported by a club member, verified with their code")}">${T("Socio","Member")}</span>`+t:`<span class="xtag xplat" title="${T("Anunciado desde la plataforma, sin código de socio","Posted from the platform, without a member code")}">${T("Plataforma","Platform")}</span>`+t};w.__socio=1;window.ACRACB_tags=w})();
 
 /* tus spots de la última hora, con su estado y el botón para retirarlos */
-function showMine(){const box=$("spmine");if(!box)return;const a=mineAll();if(!a.length){box.hidden=true;box.innerHTML="";return}
-  box.hidden=false;box.innerHTML=`<p class="spmh">${T("Tus spots de la última hora","Your spots from the last hour")}</p>`+a.slice().reverse().map(m=>{const r=REC.find(x=>x.id===m.id),est=(r&&r.estado)||m.estado||{};
+/* 2.11.156: «Tus spots» en un desplegable arriba, junto a los indicativos, y con un botón «Mis spots» en la pestaña DX */
+function showMine(){const box=$("spmine"),ls=$("spminel");try{mbtn()}catch(_){}if(!box||!ls)return;const a=mineAll();if(!a.length){box.hidden=true;ls.innerHTML="";return}
+  box.hidden=false;$("spmines").innerHTML=`${T("Tus spots de la última hora","Your spots from the last hour")} <b>${a.length}</b>`;
+  ls.innerHTML=`<p class="note spmn">${T("«Retirar» lo quita del clúster de la plataforma al momento. En los clústeres externos (SpottedHam, WA9PIE, EA7JXH) no se puede borrar un spot ya difundido: si estaba mal, anuncia el correcto.","«Remove» takes it off the platform cluster at once. On external clusters (SpottedHam, WA9PIE, EA7JXH) a spot already sent cannot be deleted: if it was wrong, post the correct one.")}</p>`+a.slice().reverse().map(m=>{const r=REC.find(x=>x.id===m.id),est=(r&&r.estado)||m.estado||{};
     const ext=Object.entries(est).filter(([k,v])=>v!=="deshabilitado").map(([k,v])=>`${esc(k)}: ${estTxt(v)}`).join(" · ");
     return `<div class="spmi"><span><b>${esc(m.dx)}</b> ${(m.f).toFixed(1)} kHz · ${new Date(m.ts).toISOString().slice(11,16)} UTC${ext?`<small class="spno">${T("Otros clústeres: ","Other clusters: ")}${ext}</small>`:""}</span><button type="button" class="btn spret" data-ret="${esc(m.id)}">${T("Retirar","Remove")}</button></div>`}).join("")}
 async function retirar(id){const a=mineAll(),m=a.find(x=>x.id===id);if(!m)return;
@@ -98,6 +100,7 @@ async function socCheck(){const m=$("spsocm"),de=$("spde").value.trim().toUpperC
 function dlg(){let d=$("spdlg");if(d)return d;d=document.createElement("dialog");d.id="spdlg";d.className="spdlg";d.setAttribute("aria-labelledby","spdlgt");
   d.innerHTML=`<form method="dialog" class="spdh"><h3 id="spdlgt">${ICON} ${T("Anunciar un spot","Post a spot")}</h3><button class="spx" value="x" aria-label="${T("Cerrar","Close")}">×</button></form>
     <p class="spsub">${T("Al clúster de la plataforma: lo ven todos los socios en unos segundos. Gratis y sin registro.","To the platform cluster: every member sees it within seconds. Free, no sign-up.")}</p>
+    <details id="spmine" class="spmine" hidden><summary id="spmines"></summary><div id="spminel"></div></details>
     <div class="spfrm">
       <label><span>${T("Tu indicativo","Your call")}</span><input id="spde" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="15" value="${esc(get(KCALL))}"></label>
       <label><span>DX</span><input id="spdx" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="15"></label>
@@ -112,7 +115,6 @@ function dlg(){let d=$("spdlg");if(d)return d;d=document.createElement("dialog")
     <div id="spconf" class="spconf" hidden></div>
     <div class="spbtn"><button type="button" class="btn primary" id="sprev">${T("Revisar","Review")}</button></div>
     <p id="spmsg" class="spmsg" hidden aria-live="polite"></p>
-    <div id="spmine" class="spmine" hidden></div>
     <p class="note">${T("El spot es público y lleva tu indicativo: anuncia solo estaciones que hayas oído tú.","The spot is public and carries your callsign: only spot stations you have heard yourself.")}</p>`;
   document.body.appendChild(d);
   d.querySelector(".spfrm").addEventListener("input",()=>{$("spconf").hidden=true;$("sprev").hidden=false});
@@ -122,12 +124,17 @@ function dlg(){let d=$("spdlg");if(d)return d;d=document.createElement("dialog")
     cf.innerHTML=`<p>${T("Se publicará así:","It will be posted as:")}</p><p class="spline">DX de ${esc(c.de)}: <b>${c.f.toFixed(1)}</b> <b>${esc(c.dx)}</b> ${esc(c.info)}</p><div class="spbtn"><button type="button" class="btn primary" id="spgo">${T("Publicar","Post")}</button><button type="button" class="btn" id="spno">${T("Corregir","Edit")}</button></div>`;
     cf.hidden=false;$("sprev").hidden=true;$("spgo").onclick=()=>send(c);$("spno").onclick=()=>{cf.hidden=true;$("sprev").hidden=false;$("spdx").focus()};$("spgo").focus()});
   return d}
-function open(call,f){const d=dlg();$("spconf").hidden=true;$("sprev").hidden=false;msg("");if(call!=null){$("spdx").value=String(call||"").toUpperCase();const k=khz(f);$("spf").value=k?k.toFixed(1):""}
-  showMine();try{d.showModal()}catch(_){d.setAttribute("open","")}($("spde").value?(call?$("spi"):$("spdx")):$("spde")).focus()}
+function open(call,f,lista){const d=dlg();$("spconf").hidden=true;$("sprev").hidden=false;msg("");if(call!=null){$("spdx").value=String(call||"").toUpperCase();const k=khz(f);$("spf").value=k?k.toFixed(1):""}
+  showMine();try{d.showModal()}catch(_){d.setAttribute("open","")}if(lista&&!$("spmine").hidden){$("spmine").open=true;$("spmines").focus();return}($("spde").value?(call?$("spi"):$("spdx")):$("spde")).focus()}
 window.ACRACB_spotFill=open;
 /* botón visible junto al buscador de la pestaña DX */
 function btn(){const r=document.querySelector("#srch .srrow");if(!r)return false;if($("spopen"))return true;
   const b=document.createElement("button");b.type="button";b.id="spopen";b.className="btn spopen";b.innerHTML=`${ICON}<span>${T("Anunciar spot","Post spot")}</span>`;b.setAttribute("aria-label",T("Anunciar un spot","Post a spot"));b.title=T("Anunciar un spot en el clúster de la plataforma","Post a spot to the platform cluster");b.onclick=()=>open();r.appendChild(b);return true}
+/* botón «Mis spots (N)» junto a «Anunciar spot»: solo si has anunciado alguno en la última hora */
+function mbtn(){const r=document.querySelector("#srch .srrow");if(!r)return;let b=$("spmy");const n=mineAll().length;
+  if(!n){if(b)b.hidden=true;return}
+  if(!b){b=document.createElement("button");b.type="button";b.id="spmy";b.className="btn spmy";b.onclick=()=>open(null,null,true);const o=$("spopen");o?o.after(b):r.appendChild(b)}
+  b.hidden=false;b.innerHTML=`${T("Mis spots","My spots")} <b>${n}</b>`;b.title=T("Ver y retirar tus spots de la última hora","See and remove your spots from the last hour")}
 /* el botón de cada estación (tarjeta o fila) abre la ventana ya rellena */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-spot]");if(!b)return;e.preventDefault();e.stopPropagation();const fh=b.dataset.spf||((b.closest("[data-f]")||{}).dataset||{}).f||"";open(b.dataset.spot,fh)},true);
 /* 2.11.26: también arriba, junto a «Actualizar», para tenerlo a mano desde cualquier pestaña */
@@ -135,6 +142,6 @@ function top(){const r=document.querySelector(".updrow");if(!r)return false;if($
   const b=document.createElement("button");b.type="button";b.id="sptop";b.className="sptop";b.innerHTML=`<span class="ic">${ICON}</span><span class="tx">${T("Anunciar spot","Post spot")}</span>`;b.title=T("Anunciar en el clúster de la plataforma una estación que oyes","Post to the platform cluster a station you hear");b.onclick=()=>open();const u=document.getElementById("updbtn");if(u)u.after(b);else r.appendChild(b);return true}
 /* 2.11.51: antes se dejaba de intentar a los 15 s; en un iPad con la carga lenta el buscador de DX aparece más tarde
    y se quedaba sin botón. Ahora se comprueba después de cada dibujado y cada segundo (es solo mirar si existe) */
-const ens=()=>{if(document.hidden)return;try{btn();top()}catch(e){}};ens();setInterval(ens,1000);
+const ens=()=>{if(document.hidden)return;try{btn();top();mbtn()}catch(e){}};ens();setInterval(ens,1000);
 window.ACRACB_afterDraw=window.ACRACB_afterDraw||[];window.ACRACB_afterDraw.push(ens);
 })();
