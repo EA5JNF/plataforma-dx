@@ -241,7 +241,7 @@ SP["Spothole"]=async()=>{let j=null,le=null;for(const ma of [600,300,120]){const
     return {call:pick(s,"dx_call","dx","callsign"),f:toMHz(pick(s,"freq","frequency")),mode:/band/i.test(String(s.mode_source||""))?"":s.mode,t:ptime(pick(s,"time","time_iso","spot_time")),by:pick(s,"de_call","spotter","de"),c:pick(s,"comment","info")||"",
       ref:refs?((s.sig?s.sig+" ":"")+refs):"",src:/RBN/i.test(src)?"RBN":/POTA/i.test(src)?"POTA":/SOTA/i.test(src)?"SOTA":"Spothole",
       dxpos:shPos(s),depos:[num(pick(s,"de_longitude","de_lon")),num(pick(s,"de_latitude","de_lat"))]}})};
-SP["HamQTH"]=async()=>{const t=await T("https://www.hamqth.com/dxc_csv.php?limit=200");return t.split("\n").map(l=>l.split("^")).filter(p=>p.length>=5).map(p=>({call:p[2],f:toMHz(p[1]),t:ptime(p[4]),by:p[0],c:p[3],src:"HamQTH"}))};
+SP["HamQTH"]=async()=>{const t=await T("https://www.hamqth.com/dxc_csv.php?limit=200");return t.split("\n").map(l=>l.split("^")).filter(p=>p.length>=5).map(p=>({call:p[2],f:toMHz(p[1]),t:ptime(p[4]),by:p[0],c:p[3],src:"HamQTH",q:(String(p[5]||"").trim()==="L"?"L":"")+(String(p[6]||"").trim()==="E"?"E":"")}))};
 /* ================= TEXTOS (expresiones fijas para cada situación) ================= */
 function txtKp(kp,mx){if(kp==null)return "";const b=`Kp ${esn(kp,0)}`;if(mx==null)return b+".";
   return b+". "+(mx>=5?`NOAA prevé tormenta (Kp hasta ${esn(mx,1)}): noches ruidosas en bandas bajas y caminos polares flojos.`:mx>=4?`NOAA prevé campo activo (Kp hasta ${esn(mx,1)}): algo de QSB en los caminos del norte.`:mx>=3?"NOAA prevé campo algo agitado, sin tormentas.":"NOAA prevé campo tranquilo en los próximos días.")}
@@ -276,6 +276,8 @@ function buildCluster(prev,res,dxcalls){const t0=Date.now(),raw=[],ok=[];for(con
   (dxcalls||[]).forEach(c=>String(c).toUpperCase().split(/[\s,;]+/).map(clean).filter(x=>x.length>=3).forEach(x=>DXT.push([x,c])));
   const dxOf=call=>{for(const [x,c] of DXT)if(call===x||(x.includes("/")?false:(call.startsWith(x+"/")||call.endsWith("/"+x))))return c;return null};for(const [n,v] of Object.entries(res))if(Array.isArray(v)&&v.length){ok.push(n);raw.push(...v)}
   const groups=new Map(),heardRaw=[],beac=[];
+  /* 2.11.163: LoTW y eQSL del DX, según HamQTH (marcas «L» y «E» de su canal); es del indicativo, no de cada spot */
+  const QF=new Map();for(const s of raw)if(s&&s.q){const c=clean(s.call);if(c)QF.set(c,[...new Set(((QF.get(c)||"")+s.q).split(""))].sort().join(""))}
   for(const s of raw){const call=clean(s.call),by=clean(s.by),f=s.f;let tt=s.t;if(!call||!f||!tt||call===by)continue;if(tt>t0+6e5)tt=new Date(t0);
     const b=bandOf(f);if(b==null)continue;const age=(t0-tt)/6e4;const ed=ent(call),es=ent(by);let depos=es&&es.pos;
     if(s.depos&&s.depos[0]!=null&&s.depos[1]!=null)depos=[s.depos[0],s.depos[1]];
@@ -320,7 +322,7 @@ function buildCluster(prev,res,dxcalls){const t0=Date.now(),raw=[],ok=[];for(con
     /* 2.11.114: si lo ha oído el Reverse Beacon, no es fonía: sus skimmers solo decodifican CW, RTTY y FT8/FT4 */
     let md=modeFrom(g.f,g.c.join(" "),g.mode);if(g.srcs.has("RBN")&&(!md||/^(SSB|USB|LSB|PHONE|AM|FM)$/i.test(md))){const cc=g.c.join(" ");md=/RTTY/i.test(cc)?"RTTY":/FT4/i.test(cc)?"FT4":/FT8/i.test(cc)?"FT8":"CW"}
     try{if(md&&window.ACRACB_modeFix){const m2=ACRACB_modeFix({mode:md,f:fmtF(g.f),c:g.c.join(" ")});if(m2)md=m2}}catch(_){}
-    spots.push({call:g.call,f:fmtF(g.f),band:g.band,mode:md,t:new Date(g.t).toISOString().slice(11,16),by:g.by,from:g.from,dx,dxcc,kind,cont,c:note.join(" · "),nw,ns,src:[...new Set([...g.srcs].concat(old&&old.src||[]))].slice(0,4),utc:iso(g.t),dxp:!!g.dxpos,eu:!!g.eu,_t:+g.t});
+    spots.push({call:g.call,f:fmtF(g.f),band:g.band,mode:md,t:new Date(g.t).toISOString().slice(11,16),by:g.by,from:g.from,dx,dxcc,kind,cont,c:note.join(" · "),nw,ns,src:[...new Set([...g.srcs].concat(old&&old.src||[]))].slice(0,4),utc:iso(g.t),dxp:!!g.dxpos,eu:!!g.eu,_t:+g.t,q:QF.get(g.call)||(old&&old.q)||""});
     if(nw)nn++;if(ns>1)cf++}
   /* 2.8.33: los spots aún vigentes de la actualización anterior se conservan aunque esta vez no los traiga ninguna fuente
      (una fuente que no responde ya no hace desaparecer estaciones del mapa), y el tope se aplica por antigüedad: antes se

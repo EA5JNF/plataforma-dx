@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.163
+
+- Los spots del clúster indican si el DX usa LoTW o eQSL, con el dato que da HamQTH. Solo aparece cuando HamQTH lo trae.
+
+- Cluster spots show whether the DX uses LoTW or eQSL, with the data provided by HamQTH. It only appears when HamQTH provides it.
+
 ## 2.11.162
 
 - Si un clúster externo no confirma el spot, «Tus spots» muestra lo que contestó el nodo, para saber por qué. Los indicativos largos ya no se recortan en la lista. Necesita el Worker 8.9, que además pregunta dos veces al nodo antes de darlo por no confirmado.
