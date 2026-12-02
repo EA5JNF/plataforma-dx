@@ -1755,10 +1755,6 @@ html:not(.vl) :is(#spots,#near,.alc,.reccards)>.sc>.ohbox{margin-top:auto!import
 /* 2.11.165: tarjeta compacta abierta: «¿Lo oyes?» a la izquierda y «Anunciar» a la derecha, en la misma línea, como en la vista completa */
 html.vc .sc.ohc.scx .ohq{margin-left:0!important;margin-top:0!important;margin-bottom:0!important;align-self:center}
 html.vc .sc.ohc .ohsp{order:10;margin-left:auto!important;padding:2px 10px 2px 8px!important;min-height:30px;margin-top:0;margin-bottom:0;align-self:center}
-html.vc .sc.ohc .ohsp span{display:none}
-html.vc .sc.ohc.scx .ohsp span{display:inline}
-html.vl .scl .l-oh .ohsp{display:none}
-html.vc .sc.ohc:not(.scx) .ohsp{display:none!important}
 /* 2.11.26: señal: quién oye encima, y debajo barra, S y veredicto en una sola línea que no se parte */
 .sc-d .sgl{grid-template-columns:52px max-content minmax(0,1fr)!important;gap:1px 8px!important;margin:1px 0 5px!important}
 .sc-d .sgl .sgk{grid-column:1/-1;min-width:0;font-size:.76rem;line-height:1.2}
@@ -2425,3 +2421,11 @@ html.redn[data-theme="light"] .ez .ezsw button[aria-pressed="true"],html.redn:no
 
 /* 2.11.164: ahorro de batería en móviles: el pulso del punto destacado del mapa late unas veces y se para */
 @media (hover:none),(pointer:coarse){.mfpulse{animation-iteration-count:4}}
+
+/* 2.11.166: «Anunciar» con su texto en todas las vistas (completa, compacta abierta o cerrada y lista) y en todos los aparatos */
+html.vl .scl .l-oh .ohsp{display:inline-flex;margin-left:6px;white-space:nowrap}
+/* compacta: «¿Lo oyes?» y «Anunciar» siempre en su propia línea al final, uno a cada lado, abierta o cerrada */
+html.vc .sc.ohc>.ohbox::before{content:"";flex-basis:100%;height:0;order:8}
+html.vc .sc.ohc .ohq{margin-left:0!important;margin-top:0!important;margin-bottom:0!important;align-self:center}
+/* lista en pantallas estrechas: la línea de «¿Lo oyes?» y «Anunciar» se ve también con la fila cerrada */
+@container (max-width:900px){html.vl .scl .l-ohx{display:block!important;grid-column:1/-1;margin-top:4px}html.vl .scl .l-ohx .ohr{justify-content:space-between;flex-wrap:nowrap}html.vl .scl .l-ohx .ohsp{display:inline-flex!important;margin-left:auto}}

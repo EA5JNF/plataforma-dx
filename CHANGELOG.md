@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.166
+
+- «Anunciar», con su texto, en todas las vistas y en todos los aparatos. Vista compacta: abierta o cerrada, «¿Lo oyes?» a la izquierda y «Anunciar» a la derecha en su propia línea. Vista de lista: en pantallas anchas, en su columna; en móviles y tabletas, en una línea bajo cada fila, también con la fila cerrada.
+
+- «Post», with its label, in every view and on every device. Compact view: open or closed, «Can you hear it?» on the left and «Post» on the right on their own line. List view: on wide screens, in its column; on phones and tablets, on a line under each row, also with the row closed.
+
 ## 2.11.165
 
 - Vista compacta, tarjeta abierta: «¿Lo oyes?» a la izquierda y «Anunciar» a la derecha, en la misma línea y centrados, como en la vista completa.
