@@ -1333,7 +1333,7 @@ html.vc .ctnowbn>span:not(.ctm){display:none}
    ancho del propio listado (no de la pantalla), así que valen también dentro de columnas estrechas. */
 .sclh{display:none}
 html.vl :is(div,section):has(> .sc.scl){display:block!important;columns:auto!important;container-type:inline-size}
-html.vl .sclh,html.vl .sc.scl{--lcols:6ch 8ch 5.6em 6ch minmax(8ch,10ch) minmax(7em,15em) minmax(6.5em,9em) 8ch 7ch 5ch minmax(8em,1fr) 9.5em var(--lx,1.1em);
+html.vl .sclh,html.vl .sc.scl{--lcols:6ch 8ch 5.6em 6ch minmax(8ch,10ch) minmax(7em,15em) minmax(6.5em,9em) 8ch 7ch 5ch minmax(8em,1fr) 14em var(--lx,1.1em);
   display:grid!important;grid-template-columns:var(--lcols);column-gap:10px;align-items:center;font-size:.92em}
 html.vl .sclh{padding:6px 10px;color:var(--muted);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:2}
 html.vl .sclh>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 .72em var(--f-m,monospace);letter-spacing:.06em;text-transform:uppercase}
@@ -1368,7 +1368,7 @@ html.vl .sclh>.l-tags,html.vl .sc.scl>.l-tags{order:1}
 html.vl .sclh>:is(.l-oh,.l-x),html.vl .sc.scl>:is(.l-oh,.l-x){order:2}
 /* listado mediano (tableta, columnas): sin «Le oyen» ni rumbo en la fila; se ven al desplegar */
 @container (max-width:1060px){
- html.vl .sclh,html.vl .sc.scl{--lcols:6ch 8ch 5.6em 6ch minmax(8ch,10ch) minmax(6em,15em) 7ch 5ch minmax(7em,1fr) 9.5em var(--lx,1.1em)}
+ html.vl .sclh,html.vl .sc.scl{--lcols:6ch 8ch 5.6em 6ch minmax(8ch,10ch) minmax(6em,15em) 7ch 5ch minmax(7em,1fr) 14em var(--lx,1.1em)}
  .scl>.l-by,.sclh>.l-by,.scl>.l-az,.sclh>.l-az{display:none}}
 @container (max-width:780px){
  html.vl .sclh,html.vl .sc.scl{--lcols:5.5ch 8ch 5.4em 6ch minmax(8ch,9ch) minmax(5em,1fr) 6.5ch 5ch minmax(5em,1fr) var(--lx,1.1em);column-gap:8px}
@@ -1783,10 +1783,10 @@ html.vc .sc.ohc .ohsp{order:10;margin-left:auto!important;padding:2px 10px 2px 8
  html.vl .sc.scl>.l-tags>.xtag,html.vl .sc.scl>.l-tags>.nwb,html.vl .sc.scl>.l-tags>.nsb{max-width:none!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important}
 }
 @container (min-width:1241px){
- html.vl .sclh,html.vl .sc.scl{--lcols:6ch 8ch 5.6em 6ch minmax(9ch,12.5ch) minmax(7em,15em) minmax(6.5em,9em) 8ch 7ch 5ch minmax(8em,1fr) 9.5em var(--lx,1.1em)}
+ html.vl .sclh,html.vl .sc.scl{--lcols:6ch 8ch 5.6em 6ch minmax(9ch,12.5ch) minmax(7em,15em) minmax(6.5em,9em) 8ch 7ch 5ch minmax(8em,1fr) 14em var(--lx,1.1em)}
 }
 @container (min-width:901px) and (max-width:1240px){
- html.vl .sclh,html.vl .sc.scl{--lcols:6ch 8ch 5.6em 6ch minmax(9ch,12.5ch) minmax(6em,15em) 7ch 5ch minmax(7em,1fr) 9.5em var(--lx,1.1em)}
+ html.vl .sclh,html.vl .sc.scl{--lcols:6ch 8ch 5.6em 6ch minmax(9ch,12.5ch) minmax(6em,15em) 7ch 5ch minmax(7em,1fr) 14em var(--lx,1.1em)}
  .scl>.l-by,.sclh>.l-by,.scl>.l-az,.sclh>.l-az{display:none!important}
 }
 @container (min-width:701px) and (max-width:900px){
@@ -2429,3 +2429,8 @@ html.vc .sc.ohc>.ohbox::before{content:"";flex-basis:100%;height:0;order:8}
 html.vc .sc.ohc .ohq{margin-left:0!important;margin-top:0!important;margin-bottom:0!important;align-self:center}
 /* lista en pantallas estrechas: la línea de «¿Lo oyes?» y «Anunciar» se ve también con la fila cerrada */
 @container (max-width:900px){html.vl .scl .l-ohx{display:block!important;grid-column:1/-1;margin-top:4px}html.vl .scl .l-ohx .ohr{justify-content:space-between;flex-wrap:nowrap}html.vl .scl .l-ohx .ohsp{display:inline-flex!important;margin-left:auto}}
+/* 2.11.167: lista: la columna de «¿Lo oyes?» y «Anunciar» es lo bastante ancha para los dos, que ya no se encogen ni se montan, y van centrados en altura */
+html.vl .scl .ohr{align-items:center;column-gap:8px}
+html.vl .scl .ohr .ohq,html.vl .scl .ohr .ohsp{flex-shrink:0;white-space:nowrap}
+html.vl .scl .ohr .ohq{display:inline-flex;align-items:center;min-height:28px;margin:0!important}
+html.vl .scl .l-oh .ohsp{margin-left:0}
