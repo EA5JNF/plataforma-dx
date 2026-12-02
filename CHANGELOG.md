@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.169
+
+- «¿Lo oyes?» y «Anunciar» con medidas fijas e iguales en todas las vistas, secciones y navegadores: misma altura, centrados, sin márgenes negativos, sin encogerse y con 12 px entre ellos (38 px de alto en pantallas táctiles).
+
+- «Can you hear it?» and «Post» with fixed, identical sizes in every view, section and browser: same height, centred, no negative margins, no shrinking and 12 px between them (38 px high on touch screens).
+
 ## 2.11.168
 
 - Vista de lista: más margen para «¿Lo oyes?» y «Anunciar» (16 em), para que no se monten aunque el sistema use otra letra más ancha.

@@ -2430,7 +2430,17 @@ html.vc .sc.ohc .ohq{margin-left:0!important;margin-top:0!important;margin-botto
 /* lista en pantallas estrechas: la línea de «¿Lo oyes?» y «Anunciar» se ve también con la fila cerrada */
 @container (max-width:900px){html.vl .scl .l-ohx{display:block!important;grid-column:1/-1;margin-top:4px}html.vl .scl .l-ohx .ohr{justify-content:space-between;flex-wrap:nowrap}html.vl .scl .l-ohx .ohsp{display:inline-flex!important;margin-left:auto}}
 /* 2.11.167: lista: la columna de «¿Lo oyes?» y «Anunciar» es lo bastante ancha para los dos, que ya no se encogen ni se montan, y van centrados en altura */
-html.vl .scl .ohr{align-items:center;column-gap:8px}
+html.vl .scl .ohr{align-items:center;column-gap:12px}
 html.vl .scl .ohr .ohq,html.vl .scl .ohr .ohsp{flex-shrink:0;white-space:nowrap}
 html.vl .scl .ohr .ohq{display:inline-flex;align-items:center;min-height:28px;margin:0!important}
 html.vl .scl .l-oh .ohsp{margin-left:0}
+/* 2.11.169: «¿Lo oyes?» y «Anunciar» con medidas fijas e idénticas en todas las vistas, secciones y navegadores
+   (Chrome, Firefox, Safari): misma altura, centrados en altura, sin márgenes negativos, sin encogerse y con 12 px entre ellos */
+html body .ohr{display:flex;align-items:center;column-gap:12px;row-gap:6px}
+html body .ohr .ohq,html body .ohr .ohsp{box-sizing:border-box;height:32px;min-height:32px!important;line-height:1;flex:0 0 auto;align-self:center;vertical-align:middle;white-space:nowrap;margin-top:0!important;margin-bottom:0!important}
+html body .ohr .ohq{display:inline-flex;align-items:center;padding:0 2px!important;margin-right:0!important;font-size:.8rem!important}
+html body .ohr .ohsp{display:inline-flex;align-items:center;padding:0 10px 0 8px!important;font-size:.8rem!important}
+@media (pointer:coarse){html body .ohr .ohq,html body .ohr .ohsp{height:38px;min-height:38px!important}}
+html.vc .sc.ohc .ohq,html.vc .sc.ohc .ohsp{box-sizing:border-box;height:32px;min-height:32px!important;line-height:1;flex:0 0 auto;align-self:center;margin-top:0!important;margin-bottom:0!important}
+@media (pointer:coarse){html.vc .sc.ohc .ohq,html.vc .sc.ohc .ohsp{height:38px;min-height:38px!important}}
+html.vl .scl .l-oh .ohr{justify-content:flex-end;flex-wrap:nowrap}html.vl .scl .l-oh .ohsp{margin-left:0!important}
