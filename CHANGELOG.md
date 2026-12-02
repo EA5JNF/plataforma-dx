@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.155
+
+- Código de socio. En «Anunciar un spot» hay un apartado opcional «Código de socio»: el club da a cada socio un código personal, que se comprueba con el intermediario y se guarda solo en ese dispositivo. Los spots enviados con el código correcto salen marcados como «Socio». Los anunciados desde la plataforma sin código salen como «Plataforma».
+- «El club en el aire» y los avisos de «spot de un socio» cuentan solo los spots verificados.
+- Intermediario (Worker) 8.6: comprueba el código con la lista del secreto SOCIOS de Cloudflare (nunca en el repositorio) y guarda en cada spot si es de socio. Admite como mucho una comprobación cada 3 s por conexión. Sin el secreto, ningún spot sale como socio. Hay que volver a desplegar el Worker.
+
+- Member code. «Post a spot» has an optional «Member code» section: the club gives each member a personal code, which is checked with the relay and stored only on that device. Spots sent with the right code are marked «Member». Those posted from the platform without a code are shown as «Platform».
+- «The club on the air» and the «member's spot» alerts only count verified spots.
+- Relay (Worker) 8.6: checks the code against the list in the SOCIOS Cloudflare secret (never in the repository) and stores on each spot whether it comes from a member. It allows at most one check every 3 s per connection. Without the secret, no spot is shown as a member's. The Worker must be redeployed.
+
 ## 2.11.154
 
 - DX, «Buscar en los clústeres»: en el teléfono, «Filtros» se montaba encima del botón «Anunciar spot». Ahora va en su propia línea, debajo.

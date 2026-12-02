@@ -1,4 +1,4 @@
-// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 8.5
+// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 8.6
 import { connect } from "cloudflare:sockets";
 // Dos funciones, separadas:
 //  1) Recepción: lee las webs públicas de la lista PERMITIDAS y se las pasa a la plataforma (solo GET, ver abajo).
@@ -75,20 +75,43 @@ const DESTINOS = [
 ];
 
 // ---- almacén: D1 si está enlazado; si no, KV ----
-const ESQUEMA = "CREATE TABLE IF NOT EXISTS spots (id TEXT PRIMARY KEY, ts INTEGER NOT NULL, de TEXT NOT NULL, dx TEXT NOT NULL, f REAL NOT NULL, banda TEXT, modo TEXT, info TEXT, estado TEXT, clave TEXT, retirado INTEGER DEFAULT 0)";
+const ESQUEMA = "CREATE TABLE IF NOT EXISTS spots (id TEXT PRIMARY KEY, ts INTEGER NOT NULL, de TEXT NOT NULL, dx TEXT NOT NULL, f REAL NOT NULL, banda TEXT, modo TEXT, info TEXT, estado TEXT, clave TEXT, retirado INTEGER DEFAULT 0, socio INTEGER DEFAULT 0)";
 let esquemaListo = false;
-async function d1(env) { if (!env || !env.DB) return null; if (!esquemaListo) { await env.DB.prepare(ESQUEMA).run(); await env.DB.prepare("CREATE INDEX IF NOT EXISTS spots_ts ON spots(ts)").run(); esquemaListo = true; } return env.DB; }
-const publico = r => ({ id: r.id, ts: r.ts, de: r.de, dx: r.dx, f: r.f, banda: r.banda, modo: r.modo, info: r.info, estado: typeof r.estado === "string" ? JSON.parse(r.estado || "{}") : (r.estado || {}) });
+async function d1(env) { if (!env || !env.DB) return null; if (!esquemaListo) { await env.DB.prepare(ESQUEMA).run(); await env.DB.prepare("CREATE INDEX IF NOT EXISTS spots_ts ON spots(ts)").run(); try { await env.DB.prepare("ALTER TABLE spots ADD COLUMN socio INTEGER DEFAULT 0").run(); } catch (e) {} esquemaListo = true; } return env.DB; }
+const publico = r => ({ id: r.id, ts: r.ts, de: r.de, dx: r.dx, f: r.f, banda: r.banda, modo: r.modo, info: r.info, socio: !!r.socio, estado: typeof r.estado === "string" ? JSON.parse(r.estado || "{}") : (r.estado || {}) });
 async function listaKV(env) { if (!env || !env.SPOTS) return []; try { const a = JSON.parse(await env.SPOTS.get("recientes") || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
 async function recientesDe(env, horas = 1) {
   const desde = Date.now() - horas * 3600000, db = await d1(env);
-  if (db) { const { results } = await db.prepare("SELECT id, ts, de, dx, f, banda, modo, info, estado FROM spots WHERE ts > ? AND retirado = 0 ORDER BY ts DESC LIMIT 100").bind(desde).all(); return (results || []).map(publico); }
+  if (db) { const { results } = await db.prepare("SELECT id, ts, de, dx, f, banda, modo, info, estado, socio FROM spots WHERE ts > ? AND retirado = 0 ORDER BY ts DESC LIMIT 100").bind(desde).all(); return (results || []).map(publico); }
   return (await listaKV(env)).filter(x => x && x.ts > desde && !x.retirado).map(publico).reverse();
 }
 async function duplicado(env, dx, f) { return (await recientesDe(env, 1 / 6)).find(x => x.dx === dx && Math.abs(x.f - f) <= 1) || null; }
+// ---- 8.6: socios del club ----
+// Cada socio tiene un código personal que le da el club. La lista va SOLO en un secreto de Cloudflare llamado SOCIOS
+// (Worker › Settings › Variables and Secrets › Add › Secret), nunca en este archivo ni en el repositorio:
+//   {"EA5RKB":"K7P3-QX9M-2W","EA5XXX":"…"}
+// Si un spot llega con el indicativo de un socio y su código correcto, sale marcado como «socio». Sin el secreto, nadie lo es.
+function listaSocios(env) { try { const o = JSON.parse(env && env.SOCIOS || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } }
+async function esSocio(env, de, codigo) {
+  const c = listaSocios(env)[de], dado = String(codigo || "").trim().toUpperCase();
+  if (!c || !dado || dado.length > 64) return false;
+  return (await huella("socio:" + String(c).trim().toUpperCase())) === (await huella("socio:" + dado));
+}
+async function compruebaSocio(request, origen, env) {
+  if (!origen || origen === "null" || !ORIGENES.includes(origen)) return json({ status: "origen no permitido" }, 403, origen);
+  let d; try { d = JSON.parse((await request.text()).slice(0, 512)); } catch (e) { return json({ status: "datos no válidos" }, 400, origen); }
+  const de = String(d.de || "").trim().toUpperCase();
+  if (!INDICATIVO.test(de)) return json({ status: "indicativo no válido" }, 400, origen);
+  // como mucho una comprobación cada 3 s por conexión, para que no se puedan probar códigos a lo loco
+  const cache = caches.default, llave = new Request("https://acracb-dx.invalid/so/" + await huella(request.headers.get("CF-Connecting-IP") || "x"));
+  if (await cache.match(llave)) return json({ status: "espera unos segundos" }, 429, origen);
+  await cache.put(llave, new Response("1", { headers: { "Cache-Control": "max-age=3" } }));
+  const ok = await esSocio(env, de, d.codigo);
+  return json({ status: "ok", socio: ok }, 200, origen);
+}
 async function guardaSpot(env, sp) {
   const db = await d1(env);
-  if (db) { await db.prepare("INSERT INTO spots (id, ts, de, dx, f, banda, modo, info, estado, clave) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(sp.id, sp.ts, sp.de, sp.dx, sp.f, sp.banda, sp.modo, sp.info, JSON.stringify(sp.estado), sp.clave).run(); return "D1"; }
+  if (db) { await db.prepare("INSERT INTO spots (id, ts, de, dx, f, banda, modo, info, estado, clave, socio) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)").bind(sp.id, sp.ts, sp.de, sp.dx, sp.f, sp.banda, sp.modo, sp.info, JSON.stringify(sp.estado), sp.clave, sp.socio ? 1 : 0).run(); return "D1"; }
   if (env && env.SPOTS) { const a = (await listaKV(env)).filter(x => Date.now() - x.ts < 3600000).concat([sp]).slice(-80); await env.SPOTS.put("recientes", JSON.stringify(a), { expirationTtl: 7200 }); return "KV"; }
   return null;
 }
@@ -127,7 +150,7 @@ async function spot(request, origen, env, ctx) {
     if (dup) return json({ status: "duplicado", spot: dup }, 409, origen);
     const clave = hex(crypto.getRandomValues(new Uint8Array(16)));
     const estado = Object.fromEntries(DESTINOS.filter(x => x.activo).map(x => [x.nombre, "pendiente"]));
-    const sp = { id: crypto.randomUUID(), ts: Date.now(), de, dx, f, banda, modo: modoDe(info), info, estado, clave: await huella(clave) };
+    const sp = { id: crypto.randomUUID(), ts: Date.now(), de, dx, f, banda, modo: modoDe(info), info, estado, clave: await huella(clave), socio: await esSocio(env, de, d.socio) };
     const donde = await guardaSpot(env, sp);
     const activos = DESTINOS.filter(x => x.activo);
     if (activos.length) ctx.waitUntil(difunde(env, sp, activos));
@@ -201,6 +224,7 @@ export default {
     const ruta = new URL(request.url).pathname;
     if (request.method === "POST" && ruta === "/spot") return spot(request, origen, env, ctx);
     if (request.method === "POST" && ruta === "/retirar") return retirar(request, origen, env);
+    if (request.method === "POST" && ruta === "/socio") return compruebaSocio(request, origen, env);
     if (request.method === "GET" && ruta === "/recientes") return recientes(origen, env);
     if (request.method !== "GET" && request.method !== "HEAD") return texto("Método no permitido", 405, origen);
     if (request.url.length > MAX_URL) return texto("Dirección demasiado larga", 414, origen);
