@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.157
+
+- Tus spots se pueden retirar desde el propio clúster: en cada tarjeta o fila de un spot que hayas anunciado desde este dispositivo aparece «Retirar», junto a «Socio». Pide confirmación y lo quita del clúster de la plataforma al momento. Sigue también en «Mis spots» y en la ventana «Anunciar un spot».
+- Fuera el código de socio (2.11.155): se aplaza hasta que la plataforma se publique en la web de los socios. Los spots anunciados desde la plataforma vuelven a salir todos como «Socio». Si alguien había guardado un código, se borra del dispositivo.
+
+- Your spots can be removed from the cluster itself: every card or row of a spot you posted from this device shows «Remove», next to «Member». It asks for confirmation and takes the spot off the platform cluster at once. It is still available in «My spots» and in the «Post a spot» window.
+- The member code (2.11.155) is removed: it is postponed until the platform is published on the members' website. Spots posted from the platform are all shown as «Member» again. If anyone had saved a code, it is deleted from the device.
+
 ## 2.11.156
 
 - Anunciar spot: «Tus spots de la última hora» sale arriba, junto a los indicativos, en un desplegable con el número de spots y su botón «Retirar». En la pestaña DX, junto a «Anunciar spot», aparece «Mis spots N» cuando has anunciado alguno en la última hora: abre directamente esa lista.

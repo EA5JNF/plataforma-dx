@@ -490,14 +490,12 @@ function renderNear(){const box=$("near");if(!box||typeof SPOTS!=="function")ret
   box.innerHTML=(nr.length?nr.map(({s,a})=>nearRow(s,a)).join(""):`<div class="empty">${T(`Sin spots de España en ${CMSTXT()} ahora.`,`No spots from Spain in ${CMSTXT()} right now.`)}</div>`);keep.forEach(k=>box.appendChild(k))}
 
 /* 2.11.111: «El club en el aire»: los spots que han anunciado socios desde la plataforma (botón «Anunciar»), con las
-   mismas tarjetas que el resto. 2.11.155: solo llevan «Socio» los verificados con su código personal (secreto SOCIOS del Worker). */
+   mismas tarjetas que el resto. Sin registros: sale de la marca de origen del spot, no de una lista de socios. */
 function renderClub(){const box=$("club");if(!box||typeof SPOTS!=="function")return;
   const cl=SPOTS().filter(s=>String(s.src||"").includes("ACRACB")).map(s=>({s,a:spotAge(s)})).sort((x,y)=>(x.a??1e9)-(y.a??1e9));
   const who=new Set();cl.forEach(({s})=>(Array.isArray(s.by)?s.by:[s.by]).filter(Boolean).forEach(c=>who.add(String(c).toUpperCase())));
   let ct="";try{const n=(window.ACRACB_ctNow?ACRACB_ctNow():[]).length;if(n&&cl.length)ct=T(` · ${n} concurso${n>1?"s":""} en marcha`,` · ${n} contest${n>1?"s":""} running`)}catch(_){}
-  /* 2.11.155: socio = verificado con su código; el resto, «desde la plataforma» */
-  const ns=cl.filter(({s})=>s.soc).length;
-  try{setSum("club",cl.length?(ns===cl.length?T(`${cl.length} spot${cl.length>1?"s":""} de ${who.size} socio${who.size>1?"s":""}`,`${cl.length} spot${cl.length>1?"s":""} from ${who.size} member${who.size>1?"s":""}`):T(`${cl.length} spot${cl.length>1?"s":""} desde la plataforma · ${ns} de socios`,`${cl.length} spot${cl.length>1?"s":""} from the platform · ${ns} from members`))+ct:T("Ningún spot de socios ahora","No member spots right now"))}catch(_){}
+  try{setSum("club",cl.length?T(`${cl.length} spot${cl.length>1?"s":""} de ${who.size} socio${who.size>1?"s":""}`,`${cl.length} spot${cl.length>1?"s":""} from ${who.size} member${who.size>1?"s":""}`)+ct:T("Ningún spot de socios ahora","No member spots right now"))}catch(_){}
   box.innerHTML=cl.length?cl.map(({s,a})=>nearRow(s,a)).join(""):`<div class="empty">${T("Ahora no hay spots de socios en el clúster. Cuando un socio anuncia una estación con «Anunciar», sale aquí para todos.","No member spots on the cluster right now. When a member posts a station with «Spot it», it shows here for everyone.")}</div>`}
 
 /* ---------- clúster ---------- */
@@ -703,7 +701,7 @@ function buildAlerts(){let lh=null;try{lh=localNow()}catch(_){}if(lh==null)lh=st
     if(s.band==null||s.band>10||(BSEL.size&&!BSEL.has(s.band)))continue;let K="";try{K=spotKind(s)}catch(_){}
     /* 2.11.65: un indicativo extranjero con una referencia DME española en el comentario está mal copiado: no avisa */
     try{if(window.ACRACB_dmeDx&&ACRACB_dmeDx(s)!=null){const ce=callEnt(s.call);if(ce&&ce.dxcc!=null&&![281,21,29,32].includes(+ce.dxcc))continue}}catch(_){}
-    const X0=alX(),isSoc=!!(s.src&&String(s.src).includes("ACRACB")&&s.soc),hasRef=!!String(s.ref||"").trim();
+    const X0=alX(),isSoc=!!(s.src&&String(s.src).includes("ACRACB")),hasRef=!!String(s.ref||"").trim();
     if(K!=="dx"&&K!=="ind"&&!((X0.soc&&isSoc)||(X0.act&&hasRef)))continue;
     let e=null,a=null,pp=0;try{e=spotEval(s,lh);a=spotAge(s);pp=e?spotProb(s,e,a).p:0}catch(_){}
     if(!e||a==null||a>30||pp<.1)continue;

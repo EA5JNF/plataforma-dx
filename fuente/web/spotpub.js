@@ -7,7 +7,7 @@
 "use strict";
 const T=(a,b)=>window.ACRACB_LANG==="en"?b:a,$=id=>document.getElementById(id);
 const RELAY="https://acracb-dx.ea5jnf.workers.dev",WEB="https://www.dxsummit.fi/";
-const KCALL="acracb_mycall",KLAST="acracb_spotlast",KMINE="acracb_myspots2",KSOC="acracb_sociocod";
+const KCALL="acracb_mycall",KLAST="acracb_spotlast",KMINE="acracb_myspots2";
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const CALL=/^(?=.{3,15}$)([A-Z0-9]{1,4}\/)?[A-Z0-9]{1,3}[0-9][A-Z0-9]{0,4}[A-Z](\/[A-Z0-9]{1,4})?$/;
 const get=k=>{try{return localStorage.getItem(k)||""}catch(_){return ""}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
@@ -28,6 +28,8 @@ const manual=s=>T(`Si quieres, puedes anunciarlo tú mismo en <a href="${WEB}" t
 /* ---- spots de los socios: llegan del intermediario cada 15 s (con la página a la vista) y entran en el clúster de la
    plataforma marcados como «comunicados por un socio»; los tuyos salen al momento en tu dispositivo ---- */
 const BRK=[[0,1800,2000],[1,3500,4000],[8,5250,5450],[2,7000,7300],[9,10100,10150],[3,14000,14350],[4,18068,18168],[5,21000,21450],[6,24890,24990],[7,28000,29700],[10,50000,54000],[11,144000,146000],[12,430000,440000]];
+try{localStorage.removeItem("acracb_sociocod")}catch(_){}
+let MYI={t:0,s:new Set()};function myIds(){if(Date.now()-MYI.t>1000)MYI={t:Date.now(),s:new Set(mineAll().map(x=>x.id).filter(Boolean))};return MYI.s}
 function mineAll(){try{return (JSON.parse(get(KMINE)||"[]")||[]).filter(x=>Date.now()-x.ts<36e5)}catch(_){return []}}
 const saveMine=a=>put(KMINE,JSON.stringify(a.slice(-20)));
 const ESTX={pendiente:["enviándose","sending"],enviado:["enviado, sin confirmar","sent, unconfirmed"],aceptado:["aceptado","accepted"]};
@@ -36,11 +38,11 @@ function mkSpot(m){try{const b=(BRK.find(r=>m.f>=r[1]&&m.f<=r[2])||[])[0];if(b==
   const e=(typeof callEnt==="function")?callEnt(m.dx):null,d=new Date(m.ts);let from=[0,0];try{if(typeof TXP!=="undefined"&&TXP)from=TXP}catch(_){}
   const md=m.modo||(/\bCW\b/i.test(m.info)?"CW":/FT8/i.test(m.info)?"FT8":/FT4/i.test(m.info)?"FT4":/RTTY/i.test(m.info)?"RTTY":"");
   return {call:m.dx,f:String(+(m.f/1000).toFixed(4)),band:b,mode:md,t:d.toISOString().slice(11,16),utc:d.toISOString(),
-    by:[m.de],from:[from],dx,dxcc:e&&e.dxcc||null,kind:e&&+e.dxcc===281?"near":"dx",c:m.info||"",nw:true,ns:1,src:["ACRACB"],sid:m.id||null,soc:!!m.socio,dxp:false,mine:!!m.clave}}catch(_){return null}}
+    by:[m.de],from:[from],dx,dxcc:e&&e.dxcc||null,kind:e&&+e.dxcc===281?"near":"dx",c:m.info||"",nw:true,ns:1,src:["ACRACB"],sid:m.id||null,dxp:false,mine:!!m.clave}}catch(_){return null}}
 let REC=[],recOK=false,recOff=false;
 async function pullRec(){if(recOff||document.hidden)return;try{const r=await fetch(RELAY+"/recientes",{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});
   if(r.status===404||r.status===405){recOff=true;return}if(!r.ok)return;const j=await r.json();if(!Array.isArray(j))return;
-  REC=j.filter(x=>x&&typeof x.dx==="string"&&isFinite(+x.f)&&isFinite(+x.ts)&&Date.now()-x.ts<36e5).map(x=>({id:/^[0-9a-f-]{36}$/.test(x.id||"")?x.id:null,de:String(x.de||"").slice(0,15),dx:x.dx.slice(0,15),f:+x.f,info:String(x.info||"").slice(0,30),modo:typeof x.modo==="string"?x.modo.slice(0,8):"",ts:+x.ts,socio:x.socio===true,estado:x.estado&&typeof x.estado==="object"?x.estado:{}}));
+  REC=j.filter(x=>x&&typeof x.dx==="string"&&isFinite(+x.f)&&isFinite(+x.ts)&&Date.now()-x.ts<36e5).map(x=>({id:/^[0-9a-f-]{36}$/.test(x.id||"")?x.id:null,de:String(x.de||"").slice(0,15),dx:x.dx.slice(0,15),f:+x.f,info:String(x.info||"").slice(0,30),modo:typeof x.modo==="string"?x.modo.slice(0,8):"",ts:+x.ts,estado:x.estado&&typeof x.estado==="object"?x.estado:{}}));
   recOK=true;putMine();showMine()}catch(_){}}
 function putMine(){if(document.hidden)return;try{if(typeof L==="undefined"||!L||!Array.isArray(L.spots))return;const k=x=>String(x.call).toUpperCase()+"|"+Math.round(parseFloat(x.f)*500);
   const mine=mineAll(),ids=new Set(REC.map(x=>x.id).concat(mine.map(x=>x.id)).filter(Boolean));let ch=0;
@@ -57,8 +59,10 @@ setInterval(putMine,15000);setTimeout(putMine,4000);setInterval(tickRec,15000);s
 /* etiqueta «Socio» en las tarjetas y filas del clúster: un spot comunicado por un socio no es una predicción ni una
    observación automática de la red */
 (function tag(){const f=window.ACRACB_tags;if(typeof f!=="function"||f.__socio){setTimeout(tag,300);return}
-  /* 2.11.155: «Socio» solo si el intermediario comprobó el código de socio; si no, «Plataforma» (anunciado desde aquí, sin verificar) */
-  const w=function(s,inline){const t=f.apply(this,arguments)||"";if(!(s&&s.src&&s.src.includes("ACRACB")))return t;return s.soc?`<span class="xtag xsoc" title="${T("Comunicado por un socio del club, verificado con su código","Reported by a club member, verified with their code")}">${T("Socio","Member")}</span>`+t:`<span class="xtag xplat" title="${T("Anunciado desde la plataforma, sin código de socio","Posted from the platform, without a member code")}">${T("Plataforma","Platform")}</span>`+t};w.__socio=1;window.ACRACB_tags=w})();
+  /* 2.11.157: en tus propios spots, botón «Retirar» en la misma tarjeta o fila del clúster */
+  const w=function(s,inline){const t=f.apply(this,arguments)||"";if(!(s&&s.src&&s.src.includes("ACRACB")))return t;
+    const mio=s.sid&&myIds().has(s.sid)?`<span class="xtag xret" role="button" tabindex="0" data-ret="${esc(s.sid)}" title="${T("Quitar este spot tuyo del clúster de la plataforma","Remove this spot of yours from the platform cluster")}">${T("Retirar","Remove")}</span>`:"";
+    return `<span class="xtag xsoc" title="${T("Comunicado por un socio desde la plataforma","Reported by a member from the platform")}">${T("Socio","Member")}</span>`+mio+t};w.__socio=1;window.ACRACB_tags=w})();
 
 /* tus spots de la última hora, con su estado y el botón para retirarlos */
 /* 2.11.156: «Tus spots» en un desplegable arriba, junto a los indicativos, y con un botón «Mis spots» en la pestaña DX */
@@ -70,33 +74,26 @@ function showMine(){const box=$("spmine"),ls=$("spminel");try{mbtn()}catch(_){}i
 async function retirar(id){const a=mineAll(),m=a.find(x=>x.id===id);if(!m)return;
   try{const r=await fetch(RELAY+"/retirar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,clave:m.clave}),cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});
     if(!r.ok){msg(T("No se ha podido retirar. Vuelve a intentarlo en un momento.","It could not be removed. Try again in a moment."),"warn");return}}catch(_){msg(T("Sin conexión: no se ha podido retirar.","No connection: it could not be removed."),"warn");return}
-  saveMine(a.filter(x=>x.id!==id));REC=REC.filter(x=>x.id!==id);recOK=true;putMine();showMine();msg(T(`Retirado: <b>${esc(m.dx)}</b> ya no sale en el clúster de la plataforma.`,`Removed: <b>${esc(m.dx)}</b> no longer shows on the platform cluster.`),"ok")}
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ret]");if(b){e.preventDefault();retirar(b.dataset.ret)}});
+  saveMine(a.filter(x=>x.id!==id));MYI.t=0;REC=REC.filter(x=>x.id!==id);recOK=true;putMine();showMine();msg(T(`Retirado: <b>${esc(m.dx)}</b> ya no sale en el clúster de la plataforma.`,`Removed: <b>${esc(m.dx)}</b> no longer shows on the platform cluster.`),"ok")}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ret]");if(b){e.preventDefault();e.stopPropagation();
+  /* desde el clúster se pide confirmación (en la ventana ya está a la vista lo que se retira) */
+  if(!b.closest(".spdlg")){const m=mineAll().find(x=>x.id===b.dataset.ret);if(!m||!confirm(T(`¿Retirar tu spot de ${m.dx} en ${(+m.f).toFixed(1)} kHz del clúster de la plataforma?`,`Remove your spot of ${m.dx} on ${(+m.f).toFixed(1)} kHz from the platform cluster?`)))return}
+  retirar(b.dataset.ret)}},true);
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("span[data-ret]")){e.preventDefault();e.target.click()}},true);
 
 async function send(s){const b=$("spgo");b.disabled=true;msg(T("Publicando…","Posting…"));put(KCALL,s.de);
   let r=null,j=null;
-  try{r=await fetch(RELAY+"/spot",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({de_call:s.de,dx_call:s.dx,frequency:s.f.toFixed(1),info:s.info},get(KSOC)?{socio:get(KSOC)}:{})),cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});try{j=await r.json()}catch(_){}}catch(_){}
+  try{r=await fetch(RELAY+"/spot",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({de_call:s.de,dx_call:s.dx,frequency:s.f.toFixed(1),info:s.info}),cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});try{j=await r.json()}catch(_){}}catch(_){}
   b.disabled=false;
   if(r&&r.ok&&j&&j.status==="ok"&&j.spot){put(KLAST,JSON.stringify({dx:s.dx,f:s.f,at:Date.now()}));$("spconf").hidden=true;
-    const m=Object.assign({},j.spot,{clave:j.clave});const a=mineAll();a.push(m);saveMine(a);putMine();showMine();
+    const m=Object.assign({},j.spot,{clave:j.clave});const a=mineAll();a.push(m);saveMine(a);MYI.t=0;putMine();showMine();
     const hay=Object.values(j.spot.estado||{}).some(v=>v!=="deshabilitado");
-    msg(T(`Publicado: <b>${esc(s.dx)}</b> en ${s.f.toFixed(1)} kHz ya está en el clúster de la plataforma${j.spot.socio?", marcado como socio":""}. Los demás socios lo verán en unos segundos.`,`Posted: <b>${esc(s.dx)}</b> on ${s.f.toFixed(1)} kHz is now on the platform cluster${j.spot.socio?", marked as member":""}. Other members will see it within seconds.`)
+    msg(T(`Publicado: <b>${esc(s.dx)}</b> en ${s.f.toFixed(1)} kHz ya está en el clúster de la plataforma. Los demás socios lo verán en unos segundos.`,`Posted: <b>${esc(s.dx)}</b> on ${s.f.toFixed(1)} kHz is now on the platform cluster. Other members will see it within seconds.`)
       +(hay?`<small class="spno">${T("También se envía a otros clústeres de la red; su estado sale abajo.","It is also sent to other clusters on the network; their status is shown below.")}</small>`:""),"ok");return}
   if(r&&r.status===409&&j&&j.spot){msg(T(`Ese spot ya está publicado: <b>${esc(j.spot.dx)}</b> en ${(+j.spot.f).toFixed(1)} kHz, por ${esc(j.spot.de)} a las ${new Date(j.spot.ts).toISOString().slice(11,16)} UTC.`,`That spot is already posted: <b>${esc(j.spot.dx)}</b> on ${(+j.spot.f).toFixed(1)} kHz, by ${esc(j.spot.de)} at ${new Date(j.spot.ts).toISOString().slice(11,16)} UTC.`),"warn");return}
   if(r&&r.status===429){msg(T("Espera medio minuto entre un spot y el siguiente.","Wait half a minute between spots."),"warn");return}
   if(r&&r.status===400&&j&&j.status){msg(T(`No se ha publicado: ${esc(j.status)}.`,`Not posted: ${esc(j.status)}.`),"warn");return}
   msg(T("No se ha podido publicar en el clúster de la plataforma ahora mismo. ","It could not be posted to the platform cluster right now. ")+manual(s),"warn")}
-/* 2.11.155: código de socio: se comprueba en el intermediario y se guarda en el dispositivo (o se borra si se deja vacío) */
-async function socCheck(){const m=$("spsocm"),de=$("spde").value.trim().toUpperCase(),c=$("spsoc").value.trim();const say=(t,k)=>{m.hidden=false;m.className="spmsg"+(k?" "+k:"");m.innerHTML=t};
-  if(!c){put(KSOC,"");$("spsoct").textContent=T("opcional","optional");say(T("Código borrado de este dispositivo.","Code removed from this device."),"ok");return}
-  if(!CALL.test(de)){say(T("Escribe antes tu indicativo, arriba.","Type your callsign above first."),"warn");$("spde").focus();return}
-  say(T("Comprobando…","Checking…"));let r=null,j=null;
-  try{r=await fetch(RELAY+"/socio",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({de,codigo:c}),cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});try{j=await r.json()}catch(_){}}catch(_){}
-  if(r&&(r.status===404||r.status===405)){say(T("El intermediario del club todavía no admite códigos de socio.","The club relay does not accept member codes yet."),"warn");return}
-  if(r&&r.status===429){say(T("Espera unos segundos y vuelve a probar.","Wait a few seconds and try again."),"warn");return}
-  if(!(r&&r.ok&&j)){say(T("Sin conexión con el intermediario: no se ha podido comprobar.","No connection with the relay: it could not be checked."),"warn");return}
-  if(j.socio){put(KSOC,c);put(KCALL,de);$("spsoct").textContent=T("guardado en este dispositivo","saved on this device");say(T(`Código correcto: tus spots como <b>${esc(de)}</b> saldrán marcados como socio.`,`Code correct: your spots as <b>${esc(de)}</b> will be marked as member.`),"ok")}
-  else say(T(`Ese código no corresponde a <b>${esc(de)}</b>. Revisa el indicativo y el código.`,`That code does not match <b>${esc(de)}</b>. Check the callsign and the code.`),"warn")}
 function dlg(){let d=$("spdlg");if(d)return d;d=document.createElement("dialog");d.id="spdlg";d.className="spdlg";d.setAttribute("aria-labelledby","spdlgt");
   d.innerHTML=`<form method="dialog" class="spdh"><h3 id="spdlgt">${ICON} ${T("Anunciar un spot","Post a spot")}</h3><button class="spx" value="x" aria-label="${T("Cerrar","Close")}">×</button></form>
     <p class="spsub">${T("Al clúster de la plataforma: lo ven todos los socios en unos segundos. Gratis y sin registro.","To the platform cluster: every member sees it within seconds. Free, no sign-up.")}</p>
@@ -107,18 +104,12 @@ function dlg(){let d=$("spdlg");if(d)return d;d=document.createElement("dialog")
       <label><span>${T("Frecuencia (kHz)","Frequency (kHz)")}</span><input id="spf" inputmode="decimal" autocomplete="off" maxlength="10" placeholder="14025.0"></label>
       <label><span>${T("Comentario","Comment")}</span><input id="spi" autocomplete="off" maxlength="30" placeholder="CQ, 59, up 2…"></label>
     </div>
-    <details class="spsoc"${get(KSOC)?"":""}><summary>${T("Código de socio","Member code")} <span class="spsoct" id="spsoct">${get(KSOC)?T("guardado en este dispositivo","saved on this device"):T("opcional","optional")}</span></summary>
-      <p class="note">${T("Te lo da el club. Con él, tus spots salen marcados como «Socio». Se guarda solo en este dispositivo y solo viaja con tus spots.","The club gives it to you. With it, your spots are marked «Member». It is stored only on this device and only travels with your spots.")}</p>
-      <div class="spsocr"><input id="spsoc" type="password" autocomplete="off" spellcheck="false" maxlength="64" value="${esc(get(KSOC))}" aria-label="${T("Código de socio","Member code")}"><button type="button" class="btn" id="spsocb">${T("Comprobar y guardar","Check and save")}</button></div>
-      <p id="spsocm" class="spmsg" hidden aria-live="polite"></p>
-    </details>
     <div id="spconf" class="spconf" hidden></div>
     <div class="spbtn"><button type="button" class="btn primary" id="sprev">${T("Revisar","Review")}</button></div>
     <p id="spmsg" class="spmsg" hidden aria-live="polite"></p>
     <p class="note">${T("El spot es público y lleva tu indicativo: anuncia solo estaciones que hayas oído tú.","The spot is public and carries your callsign: only spot stations you have heard yourself.")}</p>`;
   document.body.appendChild(d);
   d.querySelector(".spfrm").addEventListener("input",()=>{$("spconf").hidden=true;$("sprev").hidden=false});
-  $("spsocb").addEventListener("click",()=>socCheck());
   d.addEventListener("click",e=>{if(e.target===d)d.close()});
   $("sprev").addEventListener("click",()=>{const c=check();const cf=$("spconf");if(c.err){cf.hidden=true;msg(c.err,"warn");$(c.el).focus();return}msg("");
     cf.innerHTML=`<p>${T("Se publicará así:","It will be posted as:")}</p><p class="spline">DX de ${esc(c.de)}: <b>${c.f.toFixed(1)}</b> <b>${esc(c.dx)}</b> ${esc(c.info)}</p><div class="spbtn"><button type="button" class="btn primary" id="spgo">${T("Publicar","Post")}</button><button type="button" class="btn" id="spno">${T("Corregir","Edit")}</button></div>`;

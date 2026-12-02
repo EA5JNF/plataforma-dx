@@ -2407,16 +2407,12 @@ html.redn[data-theme="light"] .ez .ezsw button[aria-pressed="true"],html.redn:no
 .ez .ezvu{margin-top:12px}
 .ezvhf .ezvc .ezvn{color:var(--accent)!important;font-weight:600}
 .ezvhf .ezvc .ezvn b{font-size:.9rem}
-/* 2.11.155: código de socio en «Anunciar un spot» y etiqueta «Plataforma» (spot sin código) */
-.spsoc{margin:10px 0 0}
-.spsoc>summary{font-weight:600;color:var(--accent);cursor:pointer}
-.spsoc .spsoct{font-weight:400;color:var(--muted);font-size:.85em;margin-left:6px}
-.spsocr{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.spsocr input{flex:1 1 10em;min-width:0}
-.xtag.xplat{background:transparent;color:var(--muted);border:1px solid var(--line)}
 /* 2.11.156: «Tus spots» desplegable arriba en «Anunciar un spot» y botón «Mis spots» en DX */
 .spdlg .spmine{margin:4px 0 12px;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
 .spdlg .spmine>summary{cursor:pointer;font-weight:600;color:var(--accent);padding:4px 0}
 .spdlg .spmine>summary b{display:inline-block;min-width:1.4em;text-align:center;margin-left:4px;padding:0 6px;border-radius:999px;background:color-mix(in srgb,var(--accent) 18%,transparent)}
 .spdlg .spmn{margin:4px 0 8px}
 .btn.spmy b{margin-left:4px}
+/* 2.11.157: «Retirar» en tus propios spots del clúster */
+.xtag.xret{cursor:pointer;background:transparent;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);font:inherit;font-size:inherit;line-height:inherit}
+.xtag.xret:hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}
