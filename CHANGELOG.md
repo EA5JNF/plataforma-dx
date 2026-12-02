@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.168
+
+- Vista de lista: más margen para «¿Lo oyes?» y «Anunciar» (16 em), para que no se monten aunque el sistema use otra letra más ancha.
+
+- List view: more room for «Can you hear it?» and «Post» (16 em), so they do not overlap even if the system uses a wider font.
+
 ## 2.11.167
 
 - Vista de lista: «¿Lo oyes?» y «Anunciar» ya no se montan uno encima de otro. Su columna es más ancha, los dos botones no se encogen y van centrados en altura. En móviles y tabletas, uno a cada lado de su línea.
