@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.159
+
+- Créditos completados según lo que pide cada fuente: enlace «Weather data by Open-Meteo.com» e indicación de que sus datos se transforman; GFZ con su nombre oficial y las citas de los índices Kp y Hp30 (Matzka et al. 2021 y 2024, con DOI); enlaces a WSPRnet, wspr.live, Reverse Beacon Network, Spothole, SpottedHam, CelesTrak, SatNOGS DB y GeoNames, y a la licencia CC BY 4.0 de GeoNames. Corregidos dos restos en español en la versión inglesa de los créditos.
+
+- Credits completed as each source requires: «Weather data by Open-Meteo.com» link and a note that its data is transformed; GFZ under its official name with the citations for the Kp and Hp30 indices (Matzka et al. 2021 and 2024, with DOI); links to WSPRnet, wspr.live, Reverse Beacon Network, Spothole, SpottedHam, CelesTrak, SatNOGS DB and GeoNames, and to GeoNames' CC BY 4.0 license. Fixed two Spanish leftovers in the English credits.
+
 ## 2.11.158
 
 - «Mis spots» siempre a la vista en la pestaña DX, junto a «Anunciar spot» (antes solo aparecía si habías anunciado alguno en la última hora). Sin spots, la lista explica que saldrán ahí con «Retirar».

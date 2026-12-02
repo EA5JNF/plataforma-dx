@@ -783,5 +783,11 @@
  "Otras bandas · zonas": "Other bands · zones",
  "Ninguna estación de esas zonas en el clúster ahora.": "No station from those zones on the cluster right now.",
  "Si no, recorre": "If not, tune",
- "Por qué": "Why"
+ "Por qué": "Why",
+ ", con datos de los servicios meteorológicos nacionales: perfiles de temperatura y humedad para la previsión de tropo en V-UHF. Datos modificados: con ellos se calcula el gradiente de refractividad.": ", with data from national weather services: temperature and humidity profiles for the V-UHF tropo forecast. Data modified: they are used to calculate the refractivity gradient.",
+ ". Cita: Matzka, J., Bronkalla, O., Tornow, K., Elger, K. y Stolle, C.": ". Citation: Matzka, J., Bronkalla, O., Tornow, K., Elger, K. and Stolle, C.",
+ "Matzka, J., Stolle, C., Yamazaki, Y., Bronkalla, O. y Morschhauser, A.": "Matzka, J., Stolle, C., Yamazaki, Y., Bronkalla, O. and Morschhauser, A.",
+ "Matzka, J. y otros": "Matzka, J. et al.",
+ "POTA, SOTA, WWFF y otros": "POTA, SOTA, WWFF and others",
+ ", a través de cities.json": ", via cities.json"
 }
