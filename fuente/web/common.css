@@ -2416,3 +2416,7 @@ html.redn[data-theme="light"] .ez .ezsw button[aria-pressed="true"],html.redn:no
 /* 2.11.157: «Retirar» en tus propios spots del clúster */
 .xtag.xret{cursor:pointer;background:transparent;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);font:inherit;font-size:inherit;line-height:inherit}
 .xtag.xret:hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+/* 2.11.158: «Mis spots» con la misma forma que «Anunciar spot», a su lado */
+#srch .spmy{display:inline-flex!important;align-items:center;gap:4px;background:transparent!important;color:var(--fg)!important;border:1.5px solid var(--line)!important;border-radius:999px!important;font-weight:600;padding:0 14px!important;min-height:38px;white-space:nowrap}
+#srch .spmy b{color:var(--accent)}
+@media (max-width:560px){#srch .srrow>.spmy{grid-column:2!important;justify-self:end;margin:0}}

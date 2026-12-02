@@ -66,8 +66,10 @@ setInterval(putMine,15000);setTimeout(putMine,4000);setInterval(tickRec,15000);s
 
 /* tus spots de la última hora, con su estado y el botón para retirarlos */
 /* 2.11.156: «Tus spots» en un desplegable arriba, junto a los indicativos, y con un botón «Mis spots» en la pestaña DX */
-function showMine(){const box=$("spmine"),ls=$("spminel");try{mbtn()}catch(_){}if(!box||!ls)return;const a=mineAll();if(!a.length){box.hidden=true;ls.innerHTML="";return}
+function showMine(){const box=$("spmine"),ls=$("spminel");try{mbtn()}catch(_){}if(!box||!ls)return;const a=mineAll();
+  /* 2.11.158: siempre a la vista, también sin spots, para que se sepa dónde se retiran */
   box.hidden=false;$("spmines").innerHTML=`${T("Tus spots de la última hora","Your spots from the last hour")} <b>${a.length}</b>`;
+  if(!a.length){ls.innerHTML=`<p class="note spmn">${T("No has anunciado ningún spot en la última hora desde este dispositivo. Los que anuncies saldrán aquí, con «Retirar» para quitarlos del clúster de la plataforma.","You have not posted any spot in the last hour from this device. The ones you post will show here, with «Remove» to take them off the platform cluster.")}</p>`;return}
   ls.innerHTML=`<p class="note spmn">${T("«Retirar» lo quita del clúster de la plataforma al momento. En los clústeres externos (SpottedHam, WA9PIE, EA7JXH) no se puede borrar un spot ya difundido: si estaba mal, anuncia el correcto.","«Remove» takes it off the platform cluster at once. On external clusters (SpottedHam, WA9PIE, EA7JXH) a spot already sent cannot be deleted: if it was wrong, post the correct one.")}</p>`+a.slice().reverse().map(m=>{const r=REC.find(x=>x.id===m.id),est=(r&&r.estado)||m.estado||{};
     const ext=Object.entries(est).filter(([k,v])=>v!=="deshabilitado").map(([k,v])=>`${esc(k)}: ${estTxt(v)}`).join(" · ");
     return `<div class="spmi"><span><b>${esc(m.dx)}</b> ${(m.f).toFixed(1)} kHz · ${new Date(m.ts).toISOString().slice(11,16)} UTC${ext?`<small class="spno">${T("Otros clústeres: ","Other clusters: ")}${ext}</small>`:""}</span><button type="button" class="btn spret" data-ret="${esc(m.id)}">${T("Retirar","Remove")}</button></div>`}).join("")}
@@ -116,16 +118,15 @@ function dlg(){let d=$("spdlg");if(d)return d;d=document.createElement("dialog")
     cf.hidden=false;$("sprev").hidden=true;$("spgo").onclick=()=>send(c);$("spno").onclick=()=>{cf.hidden=true;$("sprev").hidden=false;$("spdx").focus()};$("spgo").focus()});
   return d}
 function open(call,f,lista){const d=dlg();$("spconf").hidden=true;$("sprev").hidden=false;msg("");if(call!=null){$("spdx").value=String(call||"").toUpperCase();const k=khz(f);$("spf").value=k?k.toFixed(1):""}
-  showMine();try{d.showModal()}catch(_){d.setAttribute("open","")}if(lista&&!$("spmine").hidden){$("spmine").open=true;$("spmines").focus();return}($("spde").value?(call?$("spi"):$("spdx")):$("spde")).focus()}
+  showMine();try{d.showModal()}catch(_){d.setAttribute("open","")}if(lista){$("spmine").open=true;$("spmines").focus();return}($("spde").value?(call?$("spi"):$("spdx")):$("spde")).focus()}
 window.ACRACB_spotFill=open;
 /* botón visible junto al buscador de la pestaña DX */
 function btn(){const r=document.querySelector("#srch .srrow");if(!r)return false;if($("spopen"))return true;
   const b=document.createElement("button");b.type="button";b.id="spopen";b.className="btn spopen";b.innerHTML=`${ICON}<span>${T("Anunciar spot","Post spot")}</span>`;b.setAttribute("aria-label",T("Anunciar un spot","Post a spot"));b.title=T("Anunciar un spot en el clúster de la plataforma","Post a spot to the platform cluster");b.onclick=()=>open();r.appendChild(b);return true}
 /* botón «Mis spots (N)» junto a «Anunciar spot»: solo si has anunciado alguno en la última hora */
 function mbtn(){const r=document.querySelector("#srch .srrow");if(!r)return;let b=$("spmy");const n=mineAll().length;
-  if(!n){if(b)b.hidden=true;return}
   if(!b){b=document.createElement("button");b.type="button";b.id="spmy";b.className="btn spmy";b.onclick=()=>open(null,null,true);const o=$("spopen");o?o.after(b):r.appendChild(b)}
-  b.hidden=false;b.innerHTML=`${T("Mis spots","My spots")} <b>${n}</b>`;b.title=T("Ver y retirar tus spots de la última hora","See and remove your spots from the last hour")}
+  b.hidden=false;b.innerHTML=`${T("Mis spots","My spots")}${n?` <b>${n}</b>`:""}`;b.title=T("Ver y retirar tus spots de la última hora","See and remove your spots from the last hour")}
 /* el botón de cada estación (tarjeta o fila) abre la ventana ya rellena */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-spot]");if(!b)return;e.preventDefault();e.stopPropagation();const fh=b.dataset.spf||((b.closest("[data-f]")||{}).dataset||{}).f||"";open(b.dataset.spot,fh)},true);
 /* 2.11.26: también arriba, junto a «Actualizar», para tenerlo a mano desde cualquier pestaña */

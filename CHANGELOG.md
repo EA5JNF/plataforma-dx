@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.158
+
+- «Mis spots» siempre a la vista en la pestaña DX, junto a «Anunciar spot» (antes solo aparecía si habías anunciado alguno en la última hora). Sin spots, la lista explica que saldrán ahí con «Retirar».
+
+- «My spots» is always visible on the DX tab, next to «Post spot» (before, it only appeared if you had posted one in the last hour). With no spots, the list explains they will show there with «Remove».
+
 ## 2.11.157
 
 - Tus spots se pueden retirar desde el propio clúster: en cada tarjeta o fila de un spot que hayas anunciado desde este dispositivo aparece «Retirar», junto a «Socio». Pide confirmación y lo quita del clúster de la plataforma al momento. Sigue también en «Mis spots» y en la ventana «Anunciar un spot».
