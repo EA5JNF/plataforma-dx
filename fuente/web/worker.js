@@ -1,4 +1,4 @@
-// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 8.7
+// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 8.8
 import { connect } from "cloudflare:sockets";
 // Dos funciones, separadas:
 //  1) Recepción: lee las webs públicas de la lista PERMITIDAS y se las pasa a la plataforma (solo GET, ver abajo).
@@ -55,7 +55,8 @@ function valida(u) {
 //      UPDATE spots SET retirado = 1 WHERE id = 'identificador';
 //  · Sin registro: el spot solo se acepta desde la propia web, uno cada 30 s por conexión, y el mismo spot (mismo DX,
 //    ±1 kHz) no se repite en 10 minutos. Los errores quedan en los registros del Worker (Observability).
-const INDICATIVO = /^(?=.{3,15}$)([A-Z0-9]{1,4}\/)?[A-Z0-9]{1,3}[0-9][A-Z0-9]{0,4}[A-Z](\/[A-Z0-9]{1,4})?$/;
+// 8.8: indicativos especiales largos (PA26SSANTA, OL2026SANTA, GB1000BAD): hasta 20 caracteres y sufijo de hasta 8.
+const INDICATIVO = /^(?=.{3,20}$)([A-Z0-9]{1,4}\/)?[A-Z0-9]{1,3}[0-9][A-Z0-9]{0,7}[A-Z](\/[A-Z0-9]{1,4})?$/;
 const json = (o, status, origen) => { const h = cabeceras(origen); h.set("Content-Type", "application/json; charset=utf-8"); h.set("Cache-Control", "no-store"); return new Response(JSON.stringify(o), { status, headers: h }); };
 const BANDAS = [[1800, 2000, "160m"], [3500, 4000, "80m"], [5250, 5450, "60m"], [7000, 7300, "40m"], [10100, 10150, "30m"], [14000, 14350, "20m"], [18068, 18168, "17m"], [21000, 21450, "15m"], [24890, 24990, "12m"], [28000, 29700, "10m"], [50000, 54000, "6m"], [70000, 70500, "4m"], [144000, 148000, "2m"], [430000, 440000, "70cm"]];
 const bandaDe = f => { const b = BANDAS.find(x => f >= x[0] && f <= x[1]); return b ? b[2] : null; };

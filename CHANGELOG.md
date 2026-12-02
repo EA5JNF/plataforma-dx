@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.161
+
+- Anunciar spot acepta indicativos especiales largos (PA26SSANTA, OL2026SANTA, GB1000BAD): hasta 20 caracteres y sufijo de hasta 8. Antes los daba por incorrectos. Necesita el Worker 8.8.
+
+- Post spot accepts long special-event callsigns (PA26SSANTA, OL2026SANTA, GB1000BAD): up to 20 characters and a suffix of up to 8. Before, they were rejected. Requires Worker 8.8.
+
 ## 2.11.160
 
 - Reconocimiento completo a quienes hacen posible la plataforma: autores de WSPR (Joe Taylor, K1JT), WSPRnet (Bruce Walker, W1BW) y wspr.live; creadores del Reverse Beacon Network (Felipe Ceglia, PY1NB, y Pete Smith, N4ZR) y los operadores de skimmers; responsables de los nodos SpottedHam (Robert Campbell, KM6HBH), WA9PIE-2 y EA7JXH, y autores de DXSpider (Dirk Koopman, G1TLH) y CC Cluster (Lee Sawkins, VE7CC). «Made with Natural Earth» con NACIS, enlaces a EA7JXH, DXSpider, country-files.com, NCDXF, IMO y la licencia ODbL. La página de licencias añade Open-Meteo y las citas de GFZ, y ya no nombra fuentes retiradas.
