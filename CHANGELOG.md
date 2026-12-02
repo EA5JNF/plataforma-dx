@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.165
+
+- Vista compacta, tarjeta abierta: «¿Lo oyes?» a la izquierda y «Anunciar» a la derecha, en la misma línea y centrados, como en la vista completa.
+
+- Compact view, open card: «Can you hear it?» on the left and «Post» on the right, on the same line and centred, as in the full view.
+
 ## 2.11.164
 
 - Menos consumo de batería, con la misma velocidad y los mismos datos:
