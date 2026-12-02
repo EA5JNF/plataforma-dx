@@ -277,7 +277,7 @@ window.ACRACB_afterDraw=window.ACRACB_afterDraw||[];
     probe.innerHTML=texts.map(t=>`<button type="button" tabindex="-1">${t}</button>`).join("");document.body.appendChild(probe);
     let w=0,tx=0;probe.querySelectorAll("button").forEach(b=>{const r=b.getBoundingClientRect().width,cs=getComputedStyle(b);w=Math.max(w,r);tx=Math.max(tx,r-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))});probe.remove();return {w,tx}}
   function apply(rows,m,avail,n){let w=m.w;if(w*n>avail)w=Math.max(Math.floor(avail/n),m.tx+16);const px=Math.ceil(w)+"px";
-    rows.forEach(r=>{if(r.style.getPropertyValue("--eqw")!==px)r.style.setProperty("--eqw",px);r.classList.add("eqw")})}
+    rows.forEach(r=>{if(r.style.getPropertyValue("--eqw")!==px)r.style.setProperty("--eqw",px);if(!r.classList.contains("eqw"))r.classList.add("eqw")})}
   function all(){const nav=document.querySelector(".nav");if(!nav)return;const av=nav.clientWidth;if(!av)return;
     const nb=[...nav.querySelectorAll(":scope > button")].filter(vis);
     if(nb.length)apply([nav],natural(nb.map(b=>b.innerHTML),"nav"),av,nb.length);

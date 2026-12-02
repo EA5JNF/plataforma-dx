@@ -5,6 +5,22 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.164
+
+- Menos consumo de batería, con la misma velocidad y los mismos datos:
+  - Varios elementos se reescribían aunque no hubieran cambiado: el botón «Mis spots» cada segundo, las pestañas de «Ahora» cada medio segundo y el aviso de concursos extranjeros. Cada reescritura hacía recalcular las barras de botones. Ahora solo se escriben si cambian. En reposo, la página DX gasta unas tres veces menos procesador, y Mapa y Sol, la mitad.
+  - El resumen de «Ahora» dejaba de reintentar sin fin cada medio segundo: ahora reintenta como mucho 20 segundos.
+  - El reloj calcula la hora local y la altura del sol una vez por minuto, no cada segundo. La hora UTC sigue con segundos.
+  - Las fuentes que cambian despacio (ciclo solar, manchas, previsión de 27 y 3 días, flujo, WWV, regiones, DONKI) no se piden en cada actualización automática: se reutiliza su último dato bueno durante 10 a 60 minutos. «Actualizar» las pide siempre.
+  - El aviso de concursos extranjeros se comprueba cada 15 s (antes cada 2 s) y el pulso del punto destacado del mapa se para tras unos latidos en móviles y tabletas.
+
+- Lower battery use, with the same speed and the same data:
+  - Several elements were rewritten even when unchanged: the «My spots» button every second, the «Now» tabs every half second and the foreign contests notice. Each rewrite made the button bars recalculate. Now they are only written when they change. At rest, the DX page uses about three times less processor, and Map and Sun half as much.
+  - The «Now» summary no longer retries endlessly every half second: it now retries for at most 20 seconds.
+  - The clock calculates local time and sun elevation once per minute, not every second. UTC time still shows seconds.
+  - Slowly changing sources (solar cycle, sunspots, 27-day and 3-day forecasts, flux, WWV, regions, DONKI) are not requested on every automatic update: their last good data is reused for 10 to 60 minutes. «Update» always requests them.
+  - The foreign contests notice is checked every 15 s (before every 2 s), and the pulse of the highlighted map point stops after a few beats on phones and tablets.
+
 ## 2.11.163
 
 - Los spots del clúster indican si el DX usa LoTW o eQSL, con el dato que da HamQTH. Solo aparece cuando HamQTH lo trae.

@@ -10,7 +10,7 @@ const key=e=>e.id||(e.classList.contains("albands")?"albands":e.classList.contai
 function edges(e){const max=e.scrollWidth-e.clientWidth;const l=e.scrollLeft>2,r=max-e.scrollLeft>2;
   if(e.dataset.fl!==(l?"1":""))e.dataset.fl=l?"1":"";if(e.dataset.fr!==(r?"1":""))e.dataset.fr=r?"1":""}
 function scan(){if(busy)return;busy=true;try{
-  document.querySelectorAll(SEL).forEach(e=>{const k=key(e);if(!k)return;e.classList.add("hscr");
+  document.querySelectorAll(SEL).forEach(e=>{const k=key(e);if(!k)return;if(!e.classList.contains("hscr"))e.classList.add("hscr");
     if(!SEEN.has(e)){SEEN.add(e);e.addEventListener("scroll",()=>{if(KEEP.has(k)||k.startsWith("seg:"))POS[k]=e.scrollLeft;edges(e)},{passive:true})}
     if((KEEP.has(k)||k.startsWith("seg:"))&&POS[k]!=null&&Math.abs(e.scrollLeft-POS[k])>1&&e.scrollWidth>e.clientWidth)e.scrollLeft=Math.min(POS[k],e.scrollWidth-e.clientWidth);
     edges(e)})}finally{busy=false}}

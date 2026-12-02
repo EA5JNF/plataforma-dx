@@ -374,8 +374,11 @@ async function updateAll(auto,merge){if(BUSY)return;BUSY=true;const t0=merge?LAS
   const dl=new Promise(ok=>setTimeout(ok,DL,RES));
   const run=async(tab,n)=>{if(merge){const r=RES[n];return [n,r?r.v:null]}
     if(PEND[n]){LAST[n]={ok:false,late:true,ms:0,err:"sigue buscando"};return [n,null]}
+    /* 2.11.164: ahorro de batería: las fuentes que cambian despacio no se piden en cada actualización automática, se reutiliza su último dato
+       bueno mientras sea reciente (TTLM); «Actualizar» las pide siempre */
+    if(auto&&TTLM(n)&&RES[n]&&RES[n].v!=null&&RES[n].t&&Date.now()-RES[n].t<TTLM(n)*6e4){LAST[n]={ok:true,cached:true,ms:0};return [n,RES[n].v]}
     const s=Date.now();LAST[n]={ok:false,late:true,wait:true,ms:0,err:"consultando…"};liveSrc();
-    const p=(async()=>{try{const v=await (tab===SRC?gated(()=>tab[n]()):tab[n]());LAST[n]={ok:v!=null&&!(Array.isArray(v)&&!v.length&&tab===SRC&&n!=="NASA DONKI"&&n!=="NOAA avisos"),ms:Date.now()-s,note:v&&v.__note||""};if(LAST[n].ok)goodSet(n);RES[n]={v};liveSrc();return v}
+    const p=(async()=>{try{const v=await (tab===SRC?gated(()=>tab[n]()):tab[n]());LAST[n]={ok:v!=null&&!(Array.isArray(v)&&!v.length&&tab===SRC&&n!=="NASA DONKI"&&n!=="NOAA avisos"),ms:Date.now()-s,note:v&&v.__note||""};if(LAST[n].ok)goodSet(n);RES[n]={v,t:LAST[n].ok?Date.now():0};liveSrc();return v}
       catch(e){if(e&&e.nd)LAST[n]={ok:false,nd:true,ms:Date.now()-s,err:e.nd};else LAST[n]={ok:false,ms:Date.now()-s,err:e&&e.name==="AbortError"?"sin respuesta":/^HTTP \d+/.test(e&&e.message||"")?"respondió "+e.message.replace("HTTP ","error "):(e instanceof TypeError?"conexión rechazada":"datos no válidos")};RES[n]={v:null};liveSrc();return null}
       finally{delete PEND[n]}})();
     PEND[n]=p;const r=await Promise.race([p,dl]);
@@ -444,6 +447,7 @@ function setBtn(on,auto){const b=$("updbtn");if(!b)return;b.hidden=false;b.disab
 const GKEY="acracb_srcgood";let GOOD={};try{GOOD=JSON.parse(S.get(GKEY)||"{}")||{}}catch(e){GOOD={}}
 function goodSet(n){GOOD[n]=Date.now();try{S.set(GKEY,JSON.stringify(GOOD))}catch(e){}}
 const EXPM=n=>/ciclo|manchas|SILSO|27 días/.test(n)?2880:/flujo|WWV|3 días|Potsdam/.test(n)?720:/Kp|escalas|avisos|regiones|DONKI|Hp30/.test(n)?180:/Spothole avisos/.test(n)?60:30;
+const TTLM=n=>/ciclo|manchas|SILSO|27 días/.test(n)?60:/flujo|WWV|3 días|Potsdam/.test(n)?20:/regiones|DONKI/.test(n)?10:0;
 const TL=(a,b)=>window.ACRACB_LANG==="en"?b:a;
 /* sin dato propio en este aparato, el que se ve es el que trae la plataforma al publicarse: su edad es la de ese dato */
 const BOOTT=(()=>{try{return Date.parse(L.updatedUTC)||null}catch(e){return null}})();

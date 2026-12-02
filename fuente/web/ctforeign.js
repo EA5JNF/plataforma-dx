@@ -30,19 +30,21 @@ function card(){const sec=document.querySelector('section[data-pg="concursos"]')
   /* 2.11.64: solo los que están en marcha o empiezan en los próximos 14 días; si no hay ninguno, la tarjeta no sale
      (antes salían ya terminados, con las fechas del año siguiente y sin año) */
   const rows=LIST.map(x=>({x,s:next(x)})).filter(r=>r.s&&(live(r.s)||r.s.a.getTime()-Date.now()<=14*864e5)).sort((p,q)=>p.s.a-q.s.a);
-  c.hidden=!rows.length;if(!rows.length){c.innerHTML="";return true}
-  c.innerHTML=`<h2>${T("En el aire, aunque no puntúen desde España","On the air, though they do not score from Spain")}</h2>
+  /* 2.11.164: solo escribe si cambia (ahorro de batería) */
+  if(c.hidden!==!rows.length)c.hidden=!rows.length;if(!rows.length){if(c.innerHTML)c.innerHTML="";return true}
+  const H=`<h2>${T("En el aire, aunque no puntúen desde España","On the air, though they do not score from Spain")}</h2>
     <p class="note">${T("Concursos nacionales de otros países: llenan las bandas, pero desde España no se puede participar. Horas en hora española.","National contests of other countries: they fill the bands, but you cannot take part from Spain. Times in Spanish local time.")}</p>`+
     rows.map(({x,s})=>`<div class="ctfr${live(s)?" on":""}"><p><b>${x.n}</b>${live(s)?` <span class="xtag xr">${T("AHORA","NOW")}</span>`:""}<br>
       <span class="note">${fmt(s.a)} – ${fmt(s.b)} · ${x.bands} · ${T(x.who[0],x.who[1])} · <a href="${x.url}" target="_blank" rel="noopener noreferrer" data-ext>${T("bases","rules")}</a></span></p>
       ${live(s)?`<p class="note">${MEANS()}</p>`:""}</div>`).join("");
+  if(c.__h!==H){c.__h=H;c.innerHTML=H}
   return true}
 function banner(){const s=document.getElementById("srch");const on=LIST.map(x=>({x,s:next(x)})).find(r=>live(r.s));let b=$("ctforb");
   if(!on){if(b)b.remove();return}
   if(!s)return;if(!b){b=document.createElement("p");b.id="ctforb";b.className="note ctforb";s.after(b)}
-  b.innerHTML=`<b>${T("En el aire ahora:","On the air now:")}</b> ${on.x.n} (${T(on.x.who[0],on.x.who[1]).replace(/^Solo/,"solo").replace(/^Only/,"only")}), ${T("hasta el","until")} ${fmt(on.s.b)}. ${MEANS()}`}
+  const H=`<b>${T("En el aire ahora:","On the air now:")}</b> ${on.x.n} (${T(on.x.who[0],on.x.who[1]).replace(/^Solo/,"solo").replace(/^Only/,"only")}), ${T("hasta el","until")} ${fmt(on.s.b)}. ${MEANS()}`;if(b.__h!==H){b.__h=H;b.innerHTML=H}}
 window.ACRACB_ctForNow=()=>LIST.map(x=>({x,s:next(x)})).filter(r=>live(r.s)).map(r=>({n:r.x.n,en:r.s.b,who:T(r.x.who[0],r.x.who[1])}));
 function go(){try{card()}catch(_){}try{banner()}catch(_){}}
 let n=0;(function w(){go();if(!(document.getElementById("ctfor")&&(document.getElementById("srch")||n>40))&&++n<80)setTimeout(w,300)})();
-setInterval(()=>{if(!document.hidden)go()},6e4);setInterval(()=>{if(!document.hidden&&!document.getElementById("ctforb")){try{banner()}catch(_){}}},2000);document.addEventListener("ACRACB:lang",go);
+setInterval(()=>{if(!document.hidden)go()},6e4);/* 2.11.164: cada 15 s y tras cada dibujado (antes cada 2 s) */setInterval(()=>{if(!document.hidden&&!document.getElementById("ctforb")){try{banner()}catch(_){}}},15000);window.ACRACB_afterDraw=window.ACRACB_afterDraw||[];window.ACRACB_afterDraw.push(()=>{if(!document.getElementById("ctforb")){try{banner()}catch(_){}}});document.addEventListener("ACRACB:lang",go);
 })();

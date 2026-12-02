@@ -126,7 +126,9 @@ function btn(){const r=document.querySelector("#srch .srrow");if(!r)return false
 /* botón «Mis spots (N)» junto a «Anunciar spot»: solo si has anunciado alguno en la última hora */
 function mbtn(){const r=document.querySelector("#srch .srrow");if(!r)return;let b=$("spmy");const n=mineAll().length;
   if(!b){b=document.createElement("button");b.type="button";b.id="spmy";b.className="btn spmy";b.onclick=()=>open(null,null,true);const o=$("spopen");o?o.after(b):r.appendChild(b)}
-  b.hidden=false;b.innerHTML=`${T("Mis spots","My spots")}${n?` <b>${n}</b>`:""}`;b.title=T("Ver y retirar tus spots de la última hora","See and remove your spots from the last hour")}
+  /* 2.11.164: solo escribe si algo cambia (antes reescribía el botón cada segundo y eso redibujaba las barras: gasto de batería) */
+  const h=`${T("Mis spots","My spots")}${n?` <b>${n}</b>`:""}`,ti=T("Ver y retirar tus spots de la última hora","See and remove your spots from the last hour");
+  if(b.hidden)b.hidden=false;if(b.__h!==h){b.__h=h;b.innerHTML=h}if(b.title!==ti)b.title=ti}
 /* el botón de cada estación (tarjeta o fila) abre la ventana ya rellena */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-spot]");if(!b)return;e.preventDefault();e.stopPropagation();const fh=b.dataset.spf||((b.closest("[data-f]")||{}).dataset||{}).f||"";open(b.dataset.spot,fh)},true);
 /* 2.11.26: también arriba, junto a «Actualizar», para tenerlo a mano desde cualquier pestaña */

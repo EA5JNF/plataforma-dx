@@ -2225,10 +2225,10 @@ function limitList(el,n,what){if(!el)return;const it=[...el.children].filter(c=>
 /* ---------- desplegables con su conclusión en el título ---------- */
 const firstSent=(el,max=110)=>{if(!el)return "";const c=el.cloneNode(true);c.querySelectorAll("h2,details,button,.note.src").forEach(x=>x.remove());let t=(c.textContent||"").replace(/\s+/g," ").trim();const m=t.match(/^.*?[a-záéíóúñ0-9)%»][.!](?=\s|$)/);t=m?m[0]:t;return t.length>max?t.slice(0,max-1).replace(/\s\S*$/,"")+"…":t};
 function setSum(id,txt){const e=$("s_"+id);if(e&&e.textContent!==txt)e.textContent=txt}
-function foldSums(){try{const pg=st.page,now=localNow();
+function foldSums(fromT){if(!fromT)foldSums.k=0;try{const pg=st.page,now=localNow();
   if(pg==="ahora"){tidyRec();const hs=[];for(let x=now+1;x<now+13;x++)hs.push(x%24);
     if(hs.every(ezDone)){let best=null;for(const h of hs){const e=easyAt(h);if(e&&(!best||e.sc>best.e.sc))best={h,e}}
-      setSum("tl","")}else{clearTimeout(foldSums.t);foldSums.t=setTimeout(foldSums,500)}
+      setSum("tl","")}else{clearTimeout(foldSums.t);/* 2.11.164: como mucho 20 s de reintentos (antes, sin fin cada medio segundo) */if((foldSums.k=(foldSums.k||0)+1)<=40)foldSums.t=setTimeout(()=>foldSums(1),500)}
     setSum("rec","");
     setSum("vhf",[10,11,12].map(b=>{const [lv,t]=vhfStatus(b);return BANDS[b]+": "+String(t).replace(/\.$/,"")}).join(" · "));
     const s=sunEvents(TXP);setSum("qth",`Sol ${hm(s.rise)}–${hm(s.set)}`+(L.iono&&L.iono.mufd?` · MUF ${L.iono.mufd} MHz`:"")+(L.essn!=null?` · SSN efectivo ${Math.round(L.essn)}`:""))}
@@ -2259,8 +2259,8 @@ function selTab(pg,id,user){if(pg==="ahora"&&id==="f_rec"){id="f_easy";setTimeou
   if(user){try{localStorage.setItem("tab:"+pg,id)}catch(e){}if(id==="f_cycle")renderCycle();if(pg==="fichas"&&st.page==="fichas")renderPage();try{foldSums()}catch(e){}}}
 function curTab(pg){const b=document.querySelector(`section.page[data-pg="${pg}"] .ptabs button[aria-selected="true"]`);return b?b.dataset.t:null}
 function syncTabs(){document.querySelectorAll(".ptabs").forEach(bar=>{const sec=bar.closest("section.page");let lost=false;
-  bar.querySelectorAll("button").forEach(b=>{const d=$(b.dataset.t);b.hidden=!!(d&&d.hidden);if(b.hidden&&b.getAttribute("aria-selected")==="true")lost=true});
-  if(lost){const f=[...bar.querySelectorAll("button")].find(b=>!b.hidden);if(f)selTab(sec.dataset.pg,f.dataset.t)}bar.hidden=[...bar.querySelectorAll("button")].filter(b=>!b.hidden).length<2})}
+  bar.querySelectorAll("button").forEach(b=>{const d=$(b.dataset.t),hv=!!(d&&d.hidden);if(b.hidden!==hv)b.hidden=hv;if(b.hidden&&b.getAttribute("aria-selected")==="true")lost=true});
+  if(lost){const f=[...bar.querySelectorAll("button")].find(b=>!b.hidden);if(f)selTab(sec.dataset.pg,f.dataset.t)}{const bh=[...bar.querySelectorAll("button")].filter(b=>!b.hidden).length<2;if(bar.hidden!==bh)bar.hidden=bh}})}
 function initTabs(){document.querySelectorAll("section.page").forEach(sec=>{const ps=[...sec.querySelectorAll(":scope > details[data-tab]")];if(ps.length<2)return;
   const bar=document.createElement("div");bar.className="ptabs";bar.setAttribute("role","tablist");ps[0].before(bar);
   ps.forEach(d=>{d.open=true;d.classList.add("intab");const s=d.querySelector(":scope > summary");if(s){s.addEventListener("click",e=>e.preventDefault());s.tabIndex=-1}
@@ -2723,8 +2723,12 @@ function renderCfg(){renderStSum();if($("cfg").open)renderCal();const P=+$("eq")
    <li><b>Tu calibración</b>: ${c?(c>0?"+":"")+c+" dB":"ninguna todavía en este cuadro con esta antena"}.</li>
    <li><b>Modo</b>: ${st.mode==="contest"?CT().n+", bandas "+BI().map(b=>BANDS[b]).join(", "):"DX, todas las bandas"}.</li></ul></div>`}
 /* ---------- reloj ---------- */
-function tick(){const n=new Date();const W=(id,v)=>{const e=$(id);if(e&&e.textContent!==v)e.textContent=v};W("cku",n.toISOString().slice(11,19));W("ckl",n.toLocaleTimeString("es-ES",{timeZone:"Europe/Madrid",hour:"2-digit",minute:"2-digit"}));
-  const lhf=parseInt(n.toLocaleString("en-GB",{timeZone:"Europe/Madrid",hour:"2-digit",hour12:false}),10)%24+n.getMinutes()/60;const e=sunElF(TXP,lhf);W("cks",(e>-6&&e<6?"línea gris":e>0?"de día":"de noche")+" · "+(Math.round(e)<0?"−":"")+Math.abs(Math.round(e))+"°");{const tt=`Altura del sol en tu locator: ${Math.abs(Math.round(e))}° ${e>=0?"sobre":"bajo"} el horizonte. Línea gris = entre 6° bajo y 6° sobre el horizonte.`;if($("cks").title!==tt)$("cks").title=tt}}
+/* 2.11.164: ahorro de batería: cada segundo solo cambia la hora UTC; la hora local y la altura del sol se calculan una vez por minuto
+   (antes, cada segundo, con formateadores de fecha nuevos, que son caros) */
+let TKM=-1;const TKF=new Intl.DateTimeFormat("es-ES",{timeZone:"Europe/Madrid",hour:"2-digit",minute:"2-digit"}),TKH=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",hour:"2-digit",hour12:false});
+function tick(){const n=new Date();const W=(id,v)=>{const e=$(id);if(e&&e.textContent!==v)e.textContent=v};W("cku",n.toISOString().slice(11,19));
+  const mk=Math.floor(n.getTime()/6e4)+"|"+(($("loc")||{}).value||"");if(mk===TKM&&$("cks")&&$("cks").textContent)return;TKM=mk;W("ckl",TKF.format(n));
+  const lhf=parseInt(TKH.format(n),10)%24+n.getMinutes()/60;const e=sunElF(TXP,lhf);W("cks",(e>-6&&e<6?"línea gris":e>0?"de día":"de noche")+" · "+(Math.round(e)<0?"−":"")+Math.abs(Math.round(e))+"°");{const tt=`Altura del sol en tu locator: ${Math.abs(Math.round(e))}° ${e>=0?"sobre":"bajo"} el horizonte. Línea gris = entre 6° bajo y 6° sobre el horizonte.`;if($("cks").title!==tt)$("cks").title=tt}}
 setInterval(()=>{if(!document.hidden)tick()},1000);
 /* ---------- arranque ---------- */
 $("sfi").value=L.sfi;$("kp").value=L.kp;

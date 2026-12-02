@@ -2420,3 +2420,6 @@ html.redn[data-theme="light"] .ez .ezsw button[aria-pressed="true"],html.redn:no
 #srch .spmy{display:inline-flex!important;align-items:center;gap:4px;background:transparent!important;color:var(--fg)!important;border:1.5px solid var(--line)!important;border-radius:999px!important;font-weight:600;padding:0 14px!important;min-height:38px;white-space:nowrap}
 #srch .spmy b{color:var(--accent)}
 @media (max-width:560px){#srch .srrow>.spmy{grid-column:2!important;justify-self:end;margin:0}}
+
+/* 2.11.164: ahorro de batería en móviles: el pulso del punto destacado del mapa late unas veces y se para */
+@media (hover:none),(pointer:coarse){.mfpulse{animation-iteration-count:4}}
