@@ -1,4 +1,4 @@
-// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 8.4
+// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 8.5
 import { connect } from "cloudflare:sockets";
 // Dos funciones, separadas:
 //  1) Recepción: lee las webs públicas de la lista PERMITIDAS y se las pasa a la plataforma (solo GET, ver abajo).
@@ -176,14 +176,19 @@ async function porTelnet(n, de, dx, f, info) {
     await manda(de);
     if (!await espera(/>\s*$|dxspider|cc ?cluster|welcome|hello|password/i, 7000, tras)) return { ok: false, msg: "no dejó entrar" };
     if (/password/i.test(buf.slice(tras))) { try { await manda("bye"); } catch (e) {} return { ok: false, msg: "pide contraseña" }; }
-    await new Promise(z => setTimeout(z, 600));
+    // 8.5: antes de anunciar, se espera a que el nodo termine de saludar (su indicador «>» o 1,5 s sin escribir nada, hasta 8 s);
+    // algunos nodos (SpottedHam) tardan en aceptar órdenes y el «dx» enviado a mitad del saludo se perdía o no se devolvía
+    { const lim = Date.now() + 8000; let n = -1, quieto = 0;
+      while (Date.now() < lim && !fin) { if (/>\s*$/.test(buf)) break; if (buf.length === n) { quieto += 100; if (quieto >= 1500) break; } else { quieto = 0; n = buf.length; } await new Promise(z => setTimeout(z, 100)); } }
     const desde = buf.length;
     await manda(`dx ${f.toFixed(1)} ${dx} ${info}`.trim());
-    await espera(/DX de|sorry|not (allowed|registered)|registered|invalid|error/i, 4000, desde);
+    // 8.5: hasta 10 s para ver el spot devuelto (antes 4 s); cuenta como visto cualquier línea «DX de» con el indicativo anunciado
+    const eco = new RegExp("DX de[^\\n]*\\b" + dx.replace(/[^A-Z0-9]/g, "") + "\\b", "i");
+    await espera(new RegExp(eco.source + "|sorry|not (allowed|registered)|need to (be )?regist|invalid|error", "i"), 10000, desde);
     const resp = buf.slice(desde);
     try { await manda("bye"); } catch (e) {}
     if (/sorry|not allowed|not registered|need to (be )?regist|invalid|error/i.test(resp)) return { ok: false, msg: resp.replace(/\s+/g, " ").trim().slice(0, 60) || "lo rechazó" };
-    return { ok: true, visto: /DX de/i.test(resp), msg: "ok" };
+    return { ok: true, visto: eco.test(resp) || /DX de/i.test(resp), msg: "ok" };
   } catch (e) { return { ok: false, msg: "no respondió" };
   } finally { try { sock && sock.close(); } catch (e) {} }
 }

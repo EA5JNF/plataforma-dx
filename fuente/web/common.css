@@ -1886,6 +1886,9 @@ html.vc .sc.ohc:not(.scx) .ohsp{display:none!important}
  #srch>#srf>summary{white-space:nowrap;padding:8px 2px;line-height:22px}
  #srch>#srf[open]{grid-column:1/-1!important;grid-row:auto!important;justify-self:stretch}
  #srch>#srf .srfh{font-size:.8em}
+ /* 2.11.154: «Filtros» y su ayuda, en su propia línea bajo «Anunciar spot» (antes se montaban encima del botón) */
+ #srch>#srf{grid-column:1/-1!important;justify-self:stretch!important;margin-top:2px!important}
+ #srch>#srf>summary{white-space:normal}
 }
 /* 2.11.46: concursos en el aire que no puntúan desde EA */
 .ctfor h2{margin:0 0 4px}

@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.154
+
+- DX, «Buscar en los clústeres»: en el teléfono, «Filtros» se montaba encima del botón «Anunciar spot». Ahora va en su propia línea, debajo.
+- Anunciar spot: el estado de cada clúster externo distingue «aceptado» (el nodo devolvió el spot) de «enviado, sin confirmar» (el nodo lo recibió pero no lo devolvió).
+- Intermediario (Worker) 8.5: antes de anunciar, espera a que el nodo termine de saludar (su indicador «>» o 1,5 s en silencio, hasta 8 s) y luego da hasta 10 s para ver el spot devuelto (antes 4 s). SpottedHam recibía el «dx» a mitad de su saludo y no llegaba a devolverlo a tiempo. Hay que volver a desplegar el Worker para que surta efecto.
+
+- DX, «Search the clusters»: on the phone, «Filters» overlapped the «Post spot» button. It now sits on its own line below.
+- Post spot: the status of each external cluster distinguishes «accepted» (the node echoed the spot back) from «sent, unconfirmed» (the node received it but did not echo it).
+- Relay (Worker) 8.5: before posting, it waits for the node to finish its greeting (its «>» prompt or 1.5 s of silence, up to 8 s) and then allows up to 10 s to see the spot echoed (4 s before). SpottedHam got the «dx» in the middle of its greeting and did not echo it in time. The Worker must be redeployed for this to take effect.
+
 ## 2.11.153
 
 - Mismos datos en el teléfono y en el ordenador, en toda la plataforma (comprobado pestaña a pestaña con los mismos datos). En el teléfono se ocultaban:
