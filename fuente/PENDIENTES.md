@@ -12,3 +12,13 @@
   - B: proteger solo las funciones del club (anunciar spots, clúster interno, intermediario). La página seguiría
     siendo pública.
   - C: Cloudflare Access (correo y código por email; gratis hasta 50 usuarios). Es un registro con correo.
+
+## Traslado al servidor de la asociación
+- La web (unos 31 MB de archivos estáticos) puede servirse desde cualquier servidor con https. Hay que revisar las
+  direcciones fijas a `https://ea5jnf.github.io/plataforma-dx/` (por ejemplo, `datos/tle-amateur.txt`).
+- Worker de Cloudflare (intermediario, clúster interno, envío a SpottedHam/WA9PIE/EA7JXH): puede seguir igual, añadiendo
+  la dirección del servidor a `ORIGENES`, o pasarse al servidor si admite un proceso propio, base de datos y conexiones
+  salientes a los puertos 7300/8000.
+- Zonas VOACAP en Cloudflare Pages (unos 700 MB, 11.220 archivos): pueden quedarse o copiarse al servidor.
+- Tareas de GitHub Actions (órbitas dos veces al día, vigilancia semanal de fuentes): pasar a tareas programadas del
+  servidor o mantenerlas en GitHub.
