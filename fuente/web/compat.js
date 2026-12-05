@@ -94,6 +94,10 @@ function processHtml(html) {
     return `<script${attrs}>${c}</script>`;
   });
   html = html.replace(/<style(\s[^>]*)?>([\s\S]*?)<\/style>/g, (m, attrs, css) => `<style${attrs || ""}>${cssCompat(css)}</style>`);
+  // los scripts en línea han cambiado: se recalculan sus huellas en la política de seguridad (CSP), o el navegador no los ejecutaría
+  const hashes = [];
+  html.replace(/<script(\s[^>]*)?>([\s\S]*?)<\/script>/g, (m, attrs, code) => { attrs = attrs || ""; if (!/\bsrc=|type="(?!text\/javascript)/.test(attrs) && code.trim()) hashes.push("'sha256-" + require("crypto").createHash("sha256").update(code, "utf8").digest("base64") + "'"); return m; });
+  html = html.replace(/(script-src 'self')((?:\s+'sha256-[^']+')*)/, (m, a) => a + " " + hashes.join(" "));
   return html;
 }
 module.exports = { lowerJS, cssCompat, processHtml, RT };

@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.171
+
+- Corrección de la 2.11.170: los tres scripts que van dentro de la página no se ejecutaban porque la política de seguridad (CSP) los identifica por su huella y no se habían recalculado. Ahora se recalculan siempre al final de la construcción. Afectaba al tema guardado, a la vista elegida y al idioma al abrir la página.
+
+- Fix for 2.11.170: the three scripts inside the page did not run because the security policy (CSP) identifies them by their hash and those hashes had not been recalculated. They are now always recalculated at the end of the build. It affected the saved theme, the chosen view and the language when opening the page.
+
 ## 2.11.170
 
 - «Anunciar un spot» funciona en navegadores sin ventanas modales nativas (Safari anterior a iOS 15.4, Firefox antiguo, navegadores integrados en apps): la ventana se ve y «Cerrar» ya no recarga la página. La ventana nunca es más ancha ni más alta que la pantalla.
