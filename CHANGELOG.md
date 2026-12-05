@@ -5,6 +5,13 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.200
+- «Varias antenas»: ordenadas por tipo en columnas (directivas, dipolos e hilos, verticales, pequeñas y portátiles, 2 m y 70 cm, y las de concurso al final); casilla, nombre y bandas alineados en cada fila. Nuevo grupo «2 m y 70 cm» con vertical (colineal o J-pole), directiva horizontal y directiva vertical, que se pueden combinar.
+- Anunciar spot: si un navegador o la red retienen el envío (pasaba en Firefox y Zen en Linux), se prueba por otros dos caminos distintos y se confirma en el clúster de la plataforma; ya no se queda en «Publicando…».
+
+- "Several antennas": grouped by type in columns (beams, dipoles and wires, verticals, small and portable, 2 m and 70 cm, and contest antennas last); checkbox, name and bands aligned on every row. New "2 m and 70 cm" group with vertical (collinear or J-pole), horizontal beam and vertical beam, which can be combined.
+- Post a spot: if a browser or the network holds back the request (it happened in Firefox and Zen on Linux), two other different routes are tried and the result is confirmed on the platform cluster; it no longer sticks on "Posting…".
+
 ## 2.11.199
 - Anunciar spot: el estado de cada clúster externo se actualiza solo en los segundos siguientes (antes se quedaba en «enviándose» hasta la siguiente consulta).
 

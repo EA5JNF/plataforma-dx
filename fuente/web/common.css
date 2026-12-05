@@ -2602,16 +2602,16 @@ html.vc .sc.ohc:not(.scx)>.ohbox .ohsp svg{width:16px;height:16px}
  html.vl .sc.scl.scl:not(.scx)>.l-ohx{display:none!important}
 }
 
-/* 2.11.197: «Varias antenas»: casillas en rejilla que se adapta al ancho */
-.antmix{margin:8px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--fg) 3%,transparent)}
-.antmix .amh{margin:0 0 8px;font-size:.88rem;color:var(--muted)}
-.antmix .amf{border:0;margin:0 0 8px;padding:0;min-width:0}
-.antmix legend,.antmix summary{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0;margin-bottom:4px;cursor:default}
-.antmix summary{cursor:pointer}
-.antmix .amg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5em),1fr));gap:4px 12px}
-.antmix .amc{display:flex;align-items:baseline;gap:7px;min-width:0;padding:4px 2px;cursor:pointer;font-size:.9rem;line-height:1.25}
-.antmix .amc input{flex:0 0 auto;width:18px;height:18px;margin:0;align-self:center;accent-color:var(--accent)}
-.antmix .amc span{flex:1 1 auto;min-width:0}
-.antmix .amc small{flex:0 0 auto;color:var(--muted);font-size:.78rem;white-space:nowrap}
-.antmix .amw{margin:4px 0 0;color:var(--bad,#c0392b);font-size:.86rem}
-@media (pointer:coarse){.antmix .amc{padding:7px 2px}.antmix .amc input{width:22px;height:22px}}
+/* 2.11.197/200: «Varias antenas»: grupos por tipo en columnas; casilla, nombre y bandas alineados en cada fila */
+.antmix{margin:8px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--fg) 3%,transparent)}
+.antmix .amh{margin:0 0 10px;font-size:.88rem;color:var(--muted)}
+.antmix .amgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17em),1fr));gap:12px 22px;align-items:start}
+.antmix .amf{border:0;margin:0;padding:0;min-width:0}
+.antmix legend{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 0 4px;margin:0;border-bottom:1px solid var(--line);width:100%}
+.antmix .amv legend{color:var(--accent)}
+.antmix .amc{display:grid;grid-template-columns:20px minmax(0,1fr) auto;column-gap:9px;align-items:center;min-height:30px;padding:3px 0;cursor:pointer;font-size:.9rem;line-height:1.25;border-bottom:1px solid color-mix(in srgb,var(--line) 50%,transparent)}
+.antmix .amc input{width:18px;height:18px;margin:0;justify-self:center;accent-color:var(--accent);cursor:pointer}
+.antmix .amc span{min-width:0}
+.antmix .amc small{color:var(--muted);font-size:.78rem;white-space:nowrap;text-align:right}
+.antmix .amw{margin:8px 0 0;color:var(--bad,#c0392b);font-size:.86rem}
+@media (pointer:coarse){.antmix .amc{min-height:40px}.antmix .amc input{width:22px;height:22px}.antmix .amc{grid-template-columns:24px minmax(0,1fr) auto}}

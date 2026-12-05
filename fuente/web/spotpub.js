@@ -90,18 +90,26 @@ document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.tar
 
 async function send(s){const b=$("spgo");b.disabled=true;msg(T("Publicando…","Posting…"));put(KCALL,s.de);
   let r=null,j=null;
-  /* 2.11.196: en Firefox (Zen) la petición podía quedarse colgada y la ventana seguía en «Publicando…». Ahora: petición
-     «simple» (texto, sin la consulta previa CORS que algunos navegadores y bloqueadores retienen), tiempo máximo de 15 s
-     para la respuesta entera y un segundo intento si la red falla. El Worker no admite el mismo spot dos veces (409),
-     así que repetir no duplica nada */
+  /* 2.11.200: tres caminos distintos, por si un navegador (Firefox/Zen en Linux) o la red retienen uno: 1) fetch, 2) XMLHttpRequest,
+     3) sendBeacon y comprobación en el clúster de la plataforma. Cada intento tiene su tiempo máximo y se dice en pantalla
+     cuál va; el Worker no admite el mismo spot dos veces, así que repetir no duplica nada */
   let why="";const body=JSON.stringify({de_call:s.de,dx_call:s.dx,frequency:s.f.toFixed(1),info:s.info});
-  for(let k=0;k<2&&!r;k++){const ac=window.AbortController?new AbortController():null;const tm=setTimeout(()=>{try{ac&&ac.abort()}catch(_){}},15000);
-    try{const q=await fetch(RELAY+"/spot",{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body,cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:ac?ac.signal:undefined});
-      let t="";try{t=await q.text()}catch(_){}try{j=t?JSON.parse(t):null}catch(_){j=null}r=q}
-    catch(e){why=String(e&&e.name||e||"");if(k===0)msg(T("Publicando… (segundo intento)","Posting… (second attempt)"))}
-    finally{clearTimeout(tm)}}
+  const viaFetch=()=>new Promise((ok,ko)=>{const ac=window.AbortController?new AbortController():null;const tm=setTimeout(()=>{try{ac&&ac.abort()}catch(_){}ko(new Error("timeout"))},9000);
+    fetch(RELAY+"/spot",{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body,cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:ac?ac.signal:undefined})
+      .then(q=>q.text().then(t=>{clearTimeout(tm);ok({status:q.status,ok:q.ok,t})})).catch(e=>{clearTimeout(tm);ko(e)})});
+  const viaXHR=()=>new Promise((ok,ko)=>{try{const x=new XMLHttpRequest();x.open("POST",RELAY+"/spot",true);x.timeout=9000;x.setRequestHeader("Content-Type","text/plain;charset=UTF-8");
+    x.onload=()=>ok({status:x.status,ok:x.status>=200&&x.status<300,t:x.responseText});x.onerror=()=>ko(new Error("red"));x.ontimeout=()=>ko(new Error("timeout"));x.send(body)}catch(e){ko(e)}});
+  const viaBeacon=async()=>{if(!navigator.sendBeacon||!navigator.sendBeacon(RELAY+"/spot",new Blob([body],{type:"text/plain;charset=UTF-8"})))throw new Error("beacon");
+    for(let i=0;i<6;i++){await new Promise(z=>setTimeout(z,2500));try{await pullRec()}catch(_){}const m=(REC||[]).find(x=>x.dx===s.dx&&Math.abs(x.f-s.f)<=1&&x.de===s.de&&Date.now()-x.ts<120000);
+      if(m)return {status:200,ok:true,t:JSON.stringify({status:"ok",spot:Object.assign({},m,{estado:m.estado||{}}),clave:null})}}throw new Error("sin confirmar")};
+  const vias=[[viaFetch,""],[viaXHR,T(" (2.º intento)"," (2nd try)")],[viaBeacon,T(" (3.er intento)"," (3rd try)")]];
+  for(const [fn,et] of vias){if(r)break;if(et)msg(T("Publicando…","Posting…")+et);
+    try{const q=await Promise.race([fn(),new Promise((_,ko)=>setTimeout(()=>ko(new Error("timeout")),fn===viaBeacon?20000:10000))]);try{j=q.t?JSON.parse(q.t):null}catch(_){j=null}r=q}catch(e){why=String(e&&e.message||e&&e.name||e||"")}}
   if(!r)try{window.ACRACB_reportErr&&ACRACB_reportErr("spot: "+why)}catch(_){}
   b.disabled=false;
+  /* si un intento anterior sí llegó (el servidor contesta «duplicado» o «espera»), el spot está publicado: se confirma en el clúster */
+  if(!(r&&r.ok&&j&&j.status==="ok"&&j.spot)&&(!r||r.status===409||r.status===429)){try{await pullRec()}catch(_){}
+    const m=(REC||[]).find(x=>x.dx===s.dx&&Math.abs(x.f-s.f)<=1&&x.de===s.de&&Date.now()-x.ts<180000);if(m){r={status:200,ok:true};j={status:"ok",spot:Object.assign({},m,{estado:m.estado||{}}),clave:null}}}
   if(r&&r.ok&&j&&j.status==="ok"&&j.spot){put(KLAST,JSON.stringify({dx:s.dx,f:s.f,at:Date.now()}));$("spconf").hidden=true;
     const m=Object.assign({},j.spot,{clave:j.clave});const a=mineAll();a.push(m);saveMine(a);MYI.t=0;putMine();showMine();/* 2.11.199: el estado de los clústeres externos se actualiza solo en los segundos siguientes */[4,10,20,35,60,120,240].forEach(t=>setTimeout(()=>{try{pullRec().then(()=>{try{showMine()}catch(_){}})}catch(_){}},t*1000));
     const hay=Object.values(j.spot.estado||{}).some(v=>v!=="deshabilitado");
