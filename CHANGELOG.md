@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.183
+- La página vuelve a abrir tan rápido como antes y sin enseñar otras vistas por medio.
+
+- The page opens as fast as before again, without showing other views in between.
+
+## 2.11.182
+- Logotipo de la cabecera integrado con la plataforma: brillo suave, borde fino y un halo con sus propios colores de atardecer. El dibujo no cambia.
+
+- Header logo blended with the platform: soft sheen, thin edge and a glow in its own sunset colours. The drawing is unchanged.
+
 ## 2.11.181
 - Al abrir la página ya no sale el icono en el centro: la página aparece directamente, completa y sin parpadeos.
 - El logotipo de la cabecera vuelve a ser solo el dibujo (sin texto), el mismo del icono, integrado con el aspecto de la plataforma.
