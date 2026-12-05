@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.203
+- «Qué hacer ahora»: en tabletas (iPad en vertical, también el mini) y en móviles en horizontal, las tarjetas salen en 2 columnas en vez de una debajo de otra.
+
+- "What to do now": on tablets (iPad in portrait, including the mini) and phones in landscape, cards show in 2 columns instead of one under another.
+
 ## 2.11.202
 - Anunciar spot: si tu red bloquea Cloudflare (bloqueos de LaLiga en algunas operadoras, que impedían publicar desde Firefox, Zen o Android), la plataforma usa sola un servidor de reserva en Google y el spot se publica igual. También funciona así «Retirar» y la lista de spots recientes.
 - Se pueden anunciar indicativos sin cifras (por ejemplo NEPM).

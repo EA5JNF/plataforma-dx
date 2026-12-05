@@ -2615,3 +2615,5 @@ html.vc .sc.ohc:not(.scx)>.ohbox .ohsp svg{width:16px;height:16px}
 .antmix .amc small{color:var(--muted);font-size:.78rem;white-space:nowrap;text-align:right}
 .antmix .amw{margin:8px 0 0;color:var(--bad,#c0392b);font-size:.86rem}
 @media (pointer:coarse){.antmix .amc{min-height:40px}.antmix .amc input{width:22px;height:22px}.antmix .amc{grid-template-columns:24px minmax(0,1fr) auto}}
+/* 2.11.203: tabletas (iPad en vertical) y móviles en horizontal: «Qué hacer ahora» en 2 columnas si caben */
+@media (max-width:1099px){html body .ezg.ez2c>#recw .reccards{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))!important}}
