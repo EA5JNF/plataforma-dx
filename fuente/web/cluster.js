@@ -99,7 +99,7 @@ function geoKm(p1,p2){const r=vinc(p1,p2);let m,az;if(r){m=r.m;az=r.az}else{m=di
   const lm=Math.max(0,loopM(p1,p2)-m);return {km:m/1000,lkm:lm/1000,az}}
 window.ACRACB_geoKm=geoKm;
 function geoOf(p){try{if(!p||p.length!==2||p[0]==null||p[1]==null)return null;const g=geoKm(TXP,p);const az=Math.round(g.az)%360;return {az,laz:lp(az),km:Math.round(g.km),lkm:Math.round(g.lkm)}}catch(e){return null}}
-function sec(lbl,val,k){return val?`<dt${k?' class="k"':""}>${lbl}</dt><dd${k?' class="k"':""}>${val}</dd>`:""}
+function sec(lbl,val,k,x){const c=[k?"k":"",x?"scxd":""].filter(Boolean).join(" ");return val?`<dt${c?` class="${c}"`:""}>${lbl}</dt><dd${c?` class="${c}"`:""}>${val}</dd>`:""}
 /* 2.7.0: todas las tarjetas dicen hace cuánto se oyó la estación (último spot de ese indicativo) */
 function lastAge(call){const C=SK(call);let best=null;try{const d=(L.dx||[]).find(d=>dxTok(d.call).includes(C));if(d){const a=dxSpots(d);for(const o of a)if(o.a!=null&&(best==null||o.a<best))best=o.a}}catch(_){}
   try{for(const s of (L.spots||[])){if(SK(s.call)!==C)continue;const a=spotAge(s);if(a!=null&&isFinite(a)&&(best==null||a<best))best=a}}catch(_){}return best}
@@ -130,11 +130,18 @@ function detOf(o){const g=o.geo;let rumbo="",dist="",pr="";
     /* 2.11.176: la explicación del ajuste va al pasar el dedo o el ratón por la cifra, no en una línea más */
     const why=o.p0!=null&&o.p-o.p0>=10?T(`Previsión: ${o.p0} %. Sube por lo que se oye ahora en caminos parecidos al tuyo.`,`Forecast: ${o.p0} %. Raised by what is heard now on paths like yours.`):o.p0!=null&&o.p0-o.p>=10?T(`Previsión: ${o.p0} %. Baja por lo que se oye ahora o lo que has anotado.`,`Forecast: ${o.p0} %. Lowered by what is heard now or what you noted.`):"";
     if(why)pr=pr.replace("<b>",`<b title="${why}" class="pwhy">`)}
-  return [[o.byLbl||T("Le oyen","Heard by"),o.by],["Split / QSL",o.xs],[T("Antena hacia","Beam heading"),rumbo],[T("Distancia","Distance"),dist],[T("Probabilidad","Chance"),pr],[T("Señal","Signal"),o.sig||""],[T("Nota","Note"),o.note||""],[T("Estación","Station"),o.sufx||""],[T("Línea gris","Grey line"),o.grey||""],[T("Pile-up","Pile-up"),o.pu||""]].concat(o.secs||[]).filter(([,v])=>v)}
+  /* 2.11.188: «Ver más datos» en la misma tarjeta: el otro camino y la previsión del modelo, sin tener que abrir la estación */
+  const X=[];
+  if(g){const lkm=g.lkm!=null?g.lkm:Math.max(0,40030-g.km),L=!!o.lpb;
+    X.push([L?T("Camino corto","Short path"):T("Camino largo","Long path"),`<span class="nw">${L?`${g.az}° ${cab(g.az)}`:`${g.laz}° ${cab(g.laz)}`}</span> · <span class="nw">${fk(L?g.km:lkm)} km</span>`])}
+  if(o.p!=null&&o.p0!=null&&Math.abs(o.p-o.p0)>=1)X.push([T("Previsión sin ajustar","Unadjusted forecast"),`${o.p0} % <span class="sgnote">${o.p>o.p0?T("(sube por lo que se oye ahora en caminos parecidos al tuyo)","(raised by what is heard now on paths like yours)"):T("(baja por lo que se oye ahora o lo que has anotado)","(lowered by what is heard now or what you noted)")}</span>`]);
+  return [[o.byLbl||T("Le oyen","Heard by"),o.by],["Split / QSL",o.xs],[T("Antena hacia","Beam heading"),rumbo],[T("Distancia","Distance"),dist],[T("Probabilidad","Chance"),pr],[T("Señal","Signal"),o.sig||""],[T("Nota","Note"),o.note||""],[T("Estación","Station"),o.sufx||""],[T("Línea gris","Grey line"),o.grey||""],[T("Pile-up","Pile-up"),o.pu||""]].concat(o.secs||[]).filter(([,v])=>v).concat(X.map(r=>[r[0],r[1],1]))}
 /* 2.11.100: las etiquetas de referencia (POTA US-1234, SOTA W7O/WV-099…) se convierten en enlaces a su ficha */
 function linkRef(t){return String(t).replace(/<span class="(xtag[^"]*)"([^>]*)>\s*(POTA|SOTA|WWFF|IOTA|LLOTA|GMA)[ :-]+([A-Z0-9][A-Z0-9/.-]*)\s*<\/span>/gi,(m,cl,at,p,r)=>{const u=refUrl(p,r.toUpperCase());if(!u)return m;const home=!!PROGHOME[String(p).toUpperCase()];
   return `<a class="${cl}" href="${u}" target="_blank" rel="noopener noreferrer" data-ext title="${home?T("Web del programa","Programme website"):T("Ficha de la referencia","Reference page")}">${e2(String(p).toUpperCase())} ${e2(r.toUpperCase())}</a>`})}
 window.ACRACB_linkRef=linkRef;
+/* 2.11.188: las tarjetas abiertas con «Ver más datos» siguen abiertas cuando llegan datos nuevos */
+const SCMORE=new Set();
 function card(o){
   if(o.call&&o.a==null&&!o.t)o=Object.assign({},o,{a:lastAge(o.call)});
   if(o.tags&&o.tags.length){const rs=String((o.ref||"")+" "+(o.cmt||"")).toUpperCase();
@@ -162,10 +169,11 @@ function card(o){
   const D=detOf(o);
   const ohd=o.oh&&o.oh.b!=null&&o.oh.b<10?` data-ohc="1" data-t="${e2(o.oh.t)}" data-b="${o.oh.b}" data-call="${e2(o.oh.call)}" data-mode="${e2(o.oh.mode||"")}" data-f="${e2(o.f||"")}"`:"";
   const acc=o.call?`${ohd?"":` data-mode="${e2(o.mode||"")}" data-f="${e2(o.f||"")}"`}`:"";
-  return `<div class="sc${o.old||(o.call&&(o.a!=null?!isAct(o.a):!o.t))?" old":""}${o.call?" ohc":""}"${ohd}${acc}>${h}${f}<dl class="sc-d">${D.map(([l,v])=>sec(l,v,l===T("Probabilidad","Chance")||l===T("Señal","Signal"))).join("")}</dl>${D.length>2?`<button type="button" class="scmore" data-scmore><span class="o">${T("Ver detalles","Show details")}</span><span class="c">${T("Menos detalles","Fewer details")}</span></button>`:""}${window.ACRACB_ohBox&&o.call&&(o.a!=null?isAct(o.a):!!o.t)?ACRACB_ohBox(o.oh||{call:SK(o.call),b:o.band!=null&&o.band<10?o.band:null,mode:o.mode||""}):""}</div>`}
+  const sck=o.call?SK(o.call)+"|"+(o.band!=null?o.band:""):"";
+  return `<div class="sc${o.old||(o.call&&(o.a!=null?!isAct(o.a):!o.t))?" old":""}${o.call?" ohc":""}${sck&&SCMORE.has(sck)?" scopen":""}"${sck?` data-sck="${e2(sck)}"`:""}${ohd}${acc}>${h}${f}<dl class="sc-d">${D.map(([l,v,x])=>sec(l,v,l===T("Probabilidad","Chance")||l===T("Señal","Signal"),x)).join("")}</dl>${D.length>2||D.some(r=>r[2])?`<button type="button" class="scmore${D.some(r=>r[2])?" scmx":""}" data-scmore aria-expanded="${sck&&SCMORE.has(sck)?"true":"false"}"><span class="o">${T("Ver más datos","Show more data")}</span><span class="c">${T("Ver menos","Show less")}</span></button>`:""}${window.ACRACB_ohBox&&o.call&&(o.a!=null?isAct(o.a):!!o.t)?ACRACB_ohBox(o.oh||{call:SK(o.call),b:o.band!=null&&o.band<10?o.band:null,mode:o.mode||""}):""}</div>`}
 window.ACRACB_card=o=>card(o);
 /* 2.11.108: en el teléfono, las tarjetas de «Qué hacer ahora» muestran solo lo esencial (fiabilidad y señal); el resto, al tocar «Ver detalles» */
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-scmore]");if(!b)return;e.preventDefault();e.stopPropagation();const c=b.closest(".sc");if(c)c.classList.toggle("scopen")},true);
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-scmore]");if(!b)return;e.preventDefault();e.stopPropagation();const c=b.closest(".sc");if(c){const on=c.classList.toggle("scopen");b.setAttribute("aria-expanded",String(on));const k=c.dataset.sck;if(k){if(on)SCMORE.add(k);else SCMORE.delete(k)}}},true);
 /* 2.10.31: vista de lista: una fila por estación con las columnas alineadas (como un clúster web, pero con más datos),
    en todos los listados que usan la tarjeta de estación. Al tocar la fila se despliegan los detalles. Vale con la vista
    completa y con la compacta. */

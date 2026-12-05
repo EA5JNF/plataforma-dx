@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.188
+- Tarjetas de estación: nuevo «Ver más datos» en la propia tarjeta, con el otro camino (rumbo y distancia) y la previsión sin ajustar con su motivo, sin tener que abrir la estación. Se queda abierta aunque lleguen datos nuevos. En la vista compacta, al abrir la tarjeta ya se ve todo; en la de lista, al desplegar la fila.
+
+- Station cards: new "Show more data" in the card itself, with the other path (heading and distance) and the unadjusted forecast with its reason, without opening the station. It stays open when new data arrives. In compact view, opening the card shows everything; in list view, expanding the row.
+
 ## 2.11.187
 - El logotipo de la cabecera vuelve a tener versión clara, oscura y roja, y cambia solo según el modo del dispositivo (y en modo rojo). Mismo dibujo y mismos colores de fondo; en claro, en tonos suaves.
 
