@@ -2253,8 +2253,8 @@ html body .caltab tr.calon>td{background:color-mix(in srgb,var(--ok) 10%,transpa
 /* 2.11.152: «Qué hacer ahora» igual en el teléfono y en el ordenador: lo esencial (fiabilidad y señal) y el resto con «Ver detalles» */
 .scmore{display:none}
 
- #recw .sc:not(.scopen) .sc-d>dt:not(.k),#recw .sc:not(.scopen) .sc-d>dd:not(.k){display:none}
- #recw .sc:not(.scopen) .sc-d .note.sgn,#recw .sc:not(.scopen) .sc-d .sgnote{display:none}
+ /* 2.11.193: «Qué hacer ahora» muestra lo mismo que el resto de tarjetas (lo imprescindible y «Ver más datos») */
+ .sc:not(.scopen) .sc-d .note.sgn,.sc:not(.scopen) .sc-d>dd:not(.scxd) .sgnote{display:none}
  #recw .scmore{display:inline-flex;align-self:flex-start;margin:4px 0 2px;padding:0;border:0;background:none;font:inherit;font-size:.82rem;color:var(--accent);cursor:pointer}
  #recw .scmore .c,#recw .sc.scopen .scmore .o{display:none}#recw .sc.scopen .scmore .c{display:inline}
 /* 2.11.109: modo noche rojo (conserva la visión nocturna en el cuarto de radio) */

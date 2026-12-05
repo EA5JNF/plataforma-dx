@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.193
+- Tarjetas de estación, igual en todas las secciones (Ahora, DX, Avisos, Cerca, Club…): a la vista solo lo imprescindible para el contacto (split, hacia dónde apuntar, probabilidad y señal). «Ver más datos» despliega el resto: quién lo oye, distancia, nota, línea gris, consejo de pile-up, el otro camino y la previsión. En la vista compacta, al abrir la tarjeta, y en la de lista, al desplegar la fila, sale todo.
+
+- Station cards, the same in every section (Now, DX, Alerts, Nearby, Club…): only what you need for the contact is shown (split, where to point, chance and signal). "Show more data" opens the rest: who hears it, distance, note, grey line, pile-up tip, the other path and the forecast. In compact view (opening the card) and list view (expanding the row) everything is shown.
+
 ## 2.11.192
 - Logotipo de la cabecera: el dibujo sube y la franja oscura del suelo de abajo queda mucho más fina, en modo claro y oscuro.
 
