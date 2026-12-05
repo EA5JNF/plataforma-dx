@@ -97,6 +97,13 @@ async function send(s){const b=$("spgo");b.disabled=true;msg(T("Publicando…","
   if(r&&r.status===400&&j&&j.status){msg(T(`No se ha publicado: ${esc(j.status)}.`,`Not posted: ${esc(j.status)}.`),"warn");return}
   msg(T("No se ha podido publicar en el clúster de la plataforma ahora mismo. ","It could not be posted to the platform cluster right now. ")+manual(s),"warn")}
 function dlg(){let d=$("spdlg");if(d)return d;d=document.createElement("dialog");d.id="spdlg";d.className="spdlg";d.setAttribute("aria-labelledby","spdlgt");
+  /* 2.11.170: navegadores sin ventanas modales nativas (Safari anterior a iOS 15.4, Firefox antiguo, algunos navegadores
+     integrados): se imitan aquí para que «Anunciar» funcione igual; antes la ventana no se veía y «Cerrar» recargaba la página */
+  if(typeof d.showModal!=="function"){d.classList.add("dlgfb");d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
+    d.showModal=d.show=function(){this.setAttribute("open","");document.documentElement.classList.add("dlgon")};
+    d.close=function(){if(!this.hasAttribute("open"))return;this.removeAttribute("open");document.documentElement.classList.remove("dlgon");try{this.dispatchEvent(new Event("close"))}catch(_){}};
+    d.addEventListener("submit",e=>{e.preventDefault();d.close()},true);
+    document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.hasAttribute("open"))d.close()})}
   d.innerHTML=`<form method="dialog" class="spdh"><h3 id="spdlgt">${ICON} ${T("Anunciar un spot","Post a spot")}</h3><button class="spx" value="x" aria-label="${T("Cerrar","Close")}">×</button></form>
     <p class="spsub">${T("Al clúster de la plataforma: lo ven todos los socios en unos segundos. Gratis y sin registro.","To the platform cluster: every member sees it within seconds. Free, no sign-up.")}</p>
     <details id="spmine" class="spmine" hidden><summary id="spmines"></summary><div id="spminel"></div></details>
@@ -118,7 +125,7 @@ function dlg(){let d=$("spdlg");if(d)return d;d=document.createElement("dialog")
     cf.hidden=false;$("sprev").hidden=true;$("spgo").onclick=()=>send(c);$("spno").onclick=()=>{cf.hidden=true;$("sprev").hidden=false;$("spdx").focus()};$("spgo").focus()});
   return d}
 function open(call,f,lista){const d=dlg();$("spconf").hidden=true;$("sprev").hidden=false;msg("");if(call!=null){$("spdx").value=String(call||"").toUpperCase();const k=khz(f);$("spf").value=k?k.toFixed(1):""}
-  showMine();try{d.showModal()}catch(_){d.setAttribute("open","")}if(lista){$("spmine").open=true;$("spmines").focus();return}($("spde").value?(call?$("spi"):$("spdx")):$("spde")).focus()}
+  showMine();try{if(!d.hasAttribute("open"))d.showModal()}catch(_){d.setAttribute("open","")}if(lista){$("spmine").open=true;$("spmines").focus();return}($("spde").value?(call?$("spi"):$("spdx")):$("spde")).focus()}
 window.ACRACB_spotFill=open;
 /* botón visible junto al buscador de la pestaña DX */
 function btn(){const r=document.querySelector("#srch .srrow");if(!r)return false;if($("spopen"))return true;

@@ -22,16 +22,12 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   if(e.key==="Escape"){const d=document.getElementById("kbhelp");if(d)d.remove();return}
   const k=KEYS.find(x=>x[0].toLowerCase()===String(e.key).toLowerCase());if(!k)return;e.preventDefault();k[1]()});
 /* --- novedades para socios: lo último, en lenguaje llano, solo una vez por versión --- */
-const NEWS=[["2.11.111",T("Novedades de esta semana","What's new this week"),[
-  T("En el móvil todo se pliega: los índices del Sol y la previsión caben en tres líneas; toca para ver más.","On phones everything folds: Sun indices and forecast fit in three lines; tap to see more."),
-  T("Los spots sin modo ya no salen como SSB: se deduce de la frecuencia (con «?» si es deducido).","Spots with no mode no longer show as SSB: it is worked out from the frequency (with «?» when deduced)."),
-  T("Las referencias POTA, SOTA, WWFF y GMA llevan a su ficha.","POTA, SOTA, WWFF and GMA references open their page."),
-  T("Potencias con las definiciones oficiales: QRP 5 W en CW y 10 W PEP en SSB; en concursos, 5 W.","Power with the official definitions: QRP 5 W on CW and 10 W PEP on SSB; in contests, 5 W."),
-  T("Modo noche rojo (botón junto al de tema) y atajos de teclado en el ordenador (pulsa ?).","Red night mode (button next to the theme one) and keyboard shortcuts on computers (press ?)."),
-  T("Nuevo en DX: «El club en el aire», con los spots que anuncian los socios desde la plataforma.","New in DX: «The club on the air», with the spots members post from the platform."),
-  T("En las tarjetas: la línea gris de cada estación y, en las DXpediciones, cómo entrar en el pile-up.","On the cards: each station's grey line and, for DXpeditions, how to get through the pile-up."),
-  T("¿Algo falla? «Avisar de un fallo», al pie, abre Telegram con EA5JNF y copia los datos de tu pantalla.","Something wrong? «Report a problem», at the bottom, opens Telegram with EA5JNF and copies your screen details."),
-  T("Al pie: «Mis escuchas en ADIF» descarga lo que marcaste «Lo oigo» para tu programa de log.","At the bottom: «My listening reports as ADIF» downloads what you marked «I hear it» for your logging program.")]]];
+/* 2.11.170: novedades cortas y sin tecnicismos: como mucho cuatro, en una línea cada una */
+const NEWS=[["2.11.170",T("Novedades","What's new"),[
+  T("«Anunciar» funciona ahora en más móviles y navegadores, también en iPhone y iPad antiguos.","«Post» now works on more phones and browsers, including older iPhones and iPads."),
+  T("Ya puedes escribir tu locator sin que el cuadro se cierre al salir el teclado.","You can now type your locator without the box closing when the keyboard appears."),
+  T("La pantalla ya no parpadea cuando llegan datos nuevos.","The screen no longer flickers when new data arrives."),
+  T("Gasta menos batería en el móvil.","It uses less battery on phones.")]]];
 function news(){const v=NEWS[0][0];if(S.get("acracb_news")===v)return true;if(document.getElementById("newsbox"))return true;
   const anchor=document.querySelector(".updrow");if(!anchor)return false;const d=document.createElement("div");d.id="newsbox";d.className="card newsbox";
   d.innerHTML=`<div class="nbh"><b>${NEWS[0][1]}</b><button type="button" class="lnk" id="nbx">${T("Entendido","Got it")}</button></div><ul>${NEWS[0][2].map(x=>`<li>${x}</li>`).join("")}</ul>`;

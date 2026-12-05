@@ -347,7 +347,7 @@ if '<b>1</b>Mapa</div>' not in s:
     R('<div class="mrt"><b>6</b>Mapa</div>', '<div class="mrt"><b>1</b>Mapa</div>')
     R('elige qué ver (1), el modo (2), las bandas (3) y la hora (4).', 'elige qué ver (2), el modo (3), las bandas (4) y la hora (5).')
 # 2.1.1: la parte DX de renderSide (DXpediciones, clúster y actividad cercana) solo se calcula cuando se ve la página DX
-R('  // DX\n  $("dxl").innerHTML=', '  // DX\n  if(st.page!=="dx")return;\n  /* 2.11.139: la lista DX va en su propio turno */setTimeout(()=>{if(st.page!=="dx")return;\n  $("dxl").innerHTML=')
+R('  // DX\n  $("dxl").innerHTML=', '  // DX\n  if(st.page!=="dx")return;\n  /* 2.11.139: la lista DX va en su propio turno */setTimeout(()=>{if(st.page!=="dx")return;\n  /* 2.11.170: si están las tarjetas de DXpediciones, la lista la dibujan ellas (antes se veía un instante la lista antigua: parpadeo) */if(!window.ACRACB_dxCards)$("dxl").innerHTML=')
 R('</p>`:"");\n}\n/* ---------- línea de 24 h', '</p>`:"");},0)\n}\n/* ---------- línea de 24 h')
 # 2.1.2: robustez. Guardado que avisa si el dispositivo está lleno; ADIF con tamaño máximo
 R('const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};',
@@ -461,7 +461,7 @@ def assemble(w, upd, LANG, TITLE):
                   % (base64.b64encode(json.dumps(man).encode()).decode(), png(192)), 1)
     doc = ('<!doctype html>\n<html lang="' + LANG + '">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
            '<style>html,body{margin:0;padding:0;background:#0a0e13}body{padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html.pwa body{padding-top:calc(env(safe-area-inset-top,0px) + 22px)}html.pwa body::before{height:calc(env(safe-area-inset-top,0px) + 8px)!important}html[data-theme=light],html[data-theme=light] body{background:#f3f5f8}</style>\n'
-           '<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("acracb_theme")||"dark")}catch(e){}try{if(navigator.standalone||matchMedia("(display-mode: standalone)").matches)document.documentElement.classList.add("pwa")}catch(e){}try{var w=innerWidth,u=+localStorage.getItem("acracb_zoom")||1,z=Math.round((w>2100?Math.max(1,Math.min(w/1920,innerHeight/900)):1)*u*100)/100;if(z>1){document.documentElement.classList.add("bigz");document.documentElement.style.zoom=z}}catch(e){}</script>\n</head>\n<body>\n')
+           '<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("acracb_theme")||"dark")}catch(e){}try{if(navigator.standalone||matchMedia("(display-mode: standalone)").matches)document.documentElement.classList.add("pwa")}catch(e){}try{var hc=document.documentElement.classList;if(localStorage.getItem("acracb_view")==="compact")hc.add("vc");if(localStorage.getItem("acracb_list")==="1")hc.add("vl");if(localStorage.getItem("acracb_red")==="1")hc.add("redn")}catch(e){}try{var w=innerWidth,u=+localStorage.getItem("acracb_zoom")||1,z=Math.round((w>2100?Math.max(1,Math.min(w/1920,innerHeight/900)):1)*u*100)/100;if(z>1){document.documentElement.classList.add("bigz");document.documentElement.style.zoom=z}}catch(e){}</script>\n</head>\n<body>\n')
     heads = []
     heads.append('<title>%s</title>' % TITLE); w = w.replace('<title>%s</title>' % TITLE, '', 1)
     for pat in (r'<link rel="apple-touch-icon"[^>]*>', r'<link rel="icon"[^>]*>', r'<link rel="manifest"[^>]*>', r'<meta name="(?:apple-mobile-web-app-capable|mobile-web-app-capable|apple-mobile-web-app-status-bar-style|apple-mobile-web-app-title|application-name|theme-color)"[^>]*>'):
@@ -691,4 +691,6 @@ open(os.path.join(W, "out", "index.html"), "w", encoding="utf-8").write(w_es)
 open(os.path.join(W, "out", "en.html"), "w", encoding="utf-8").write(w_en)
 import subprocess as _sp
 if not os.environ.get("NOMIN"): _sp.run(["node", os.path.join(W, "minify.js"), os.path.join(W, "out", "lib")], check=True)
+# 2.11.170: compatibilidad con navegadores antiguos o distintos (ver compat.js)
+if not os.environ.get("NOCOMPAT"): _sp.run(["node", os.path.join(W, "compat.js"), os.path.join(W, "out")], check=True)
 print("web", len(w_es), "en", len(w_en))

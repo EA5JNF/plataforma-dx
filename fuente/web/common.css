@@ -2444,3 +2444,12 @@ html body .ohr .ohsp{display:inline-flex;align-items:center;padding:0 10px 0 8px
 html.vc .sc.ohc .ohq,html.vc .sc.ohc .ohsp{box-sizing:border-box;height:32px;min-height:32px!important;line-height:1;flex:0 0 auto;align-self:center;margin-top:0!important;margin-bottom:0!important}
 @media (pointer:coarse){html.vc .sc.ohc .ohq,html.vc .sc.ohc .ohsp{height:38px;min-height:38px!important}}
 html.vl .scl .l-oh .ohr{justify-content:flex-end;flex-wrap:nowrap}html.vl .scl .l-oh .ohsp{margin-left:0!important}
+/* 2.11.170: ventana «Anunciar» en navegadores sin ventanas modales nativas, y nunca más alta que la pantalla (con el teclado abierto se desplaza) */
+.spdlg{max-height:calc(100vh - 24px);overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+@supports (height:100dvh){.spdlg{max-height:calc(100dvh - 24px)}}
+.spdlg.dlgfb{display:none;position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:10000;margin:0;box-shadow:0 0 0 100vmax rgba(0,0,0,.45),0 20px 60px rgba(0,0,0,.35)}
+.spdlg.dlgfb[open]{display:block}
+html.dlgon,html.dlgon body{overflow:hidden}
+/* 2.11.170: en pantallas táctiles, los campos de texto a 16 px: Safari del iPhone deja de ampliar la página al tocarlos (lo que descolocaba los cuadros) */
+@media (hover:none) and (pointer:coarse){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea{font-size:16px!important}}
+.spdlg{box-sizing:border-box;max-width:calc(100vw - 16px)}

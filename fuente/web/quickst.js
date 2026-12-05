@@ -75,7 +75,9 @@ document.addEventListener("keydown",e=>{const b=e.target.closest&&e.target.close
   if(!M)return;if(e.key==="Escape"){e.preventDefault();close(true);return}if(e.target.closest&&e.target.closest(".qsf"))return;
   if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const it=[...M.querySelectorAll(".qsi:not([disabled])")];let i=it.indexOf(document.activeElement);i=e.key==="ArrowDown"?Math.min(it.length-1,i+1):Math.max(0,i-1);if(it[i])it[i].focus()}
   if(e.key==="Tab")close()},true);
-let RW=innerWidth;addEventListener("resize",()=>{close();if((RW<=480)!==(innerWidth<=480)){RW=innerWidth;try{sum()}catch(_){}}},{passive:true});
+/* 2.11.170: al abrirse el teclado del móvil, la ventana cambia de alto y antes se cerraba el cuadro: no se podía escribir el locator
+   ni la altitud. Ahora solo se cierra si cambia el ancho (giro de pantalla) y nunca mientras se escribe dentro del cuadro. */
+let RW=innerWidth;addEventListener("resize",()=>{const wch=Math.abs(innerWidth-RW)>40,typing=M&&M.contains(document.activeElement);if(M&&!typing&&wch)close();else if(M)place();if((RW<=480)!==(innerWidth<=480)||wch){RW=innerWidth;try{sum()}catch(_){}}},{passive:true});
 addEventListener("scroll",e=>{if(M&&!(e.target&&e.target.closest&&e.target.closest(".qsm")))place()},{passive:true,capture:true});
 /* 2.11.6: «Editar estación» es solo un icono: su texto pasa a ser el título y la etiqueta accesible */
 function btnT(){const b=$i("stbtn");if(!b)return;if(!b.querySelector(".stl")){const l=document.createElement("b");l.className="stl";l.setAttribute("aria-hidden","true");b.appendChild(l);try{$i("ssum").dataset.qh="";sum()}catch(_){}}const p=$i("stpanel"),sl=b.closest(".sline");if(p&&sl&&p.parentElement!==sl)sl.appendChild(p);

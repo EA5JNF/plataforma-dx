@@ -5,6 +5,20 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.170
+
+- «Anunciar un spot» funciona en navegadores sin ventanas modales nativas (Safari anterior a iOS 15.4, Firefox antiguo, navegadores integrados en apps): la ventana se ve y «Cerrar» ya no recarga la página. La ventana nunca es más ancha ni más alta que la pantalla.
+- El cuadro del locator y de la altitud ya no se cierra al abrirse el teclado del móvil (solo al girar la pantalla). En pantallas táctiles, los campos de texto van a 16 px para que Safari no amplíe la página al tocarlos.
+- Sin parpadeo al refrescar: la lista de DXpediciones se dibujaba primero en el formato antiguo y luego en tarjetas; ahora se dibuja una sola vez. La vista elegida (compacta o lista) y el modo noche rojo se aplican antes de pintar la página, sin verse un instante la vista completa ni el tema claro.
+- Compatibilidad con navegadores antiguos: el código se traduce a una versión de JavaScript que entienden (ES2017); los colores mezclados, las consultas de contenedor y los selectores :has() tienen su equivalente cuando el navegador no los conoce; y se añaden las funciones básicas que les faltan.
+- Novedades más cortas y en lenguaje llano.
+
+- «Post a spot» works in browsers without native modal windows (Safari before iOS 15.4, old Firefox, in-app browsers): the window shows and «Close» no longer reloads the page. The window is never wider or taller than the screen.
+- The locator and altitude box no longer closes when the phone keyboard opens (only when the screen rotates). On touch screens, text fields are 16 px so Safari does not zoom the page when tapping them.
+- No flicker on refresh: the DXpeditions list was drawn first in the old format and then as cards; now it is drawn once. The chosen view (compact or list) and red night mode are applied before the page is painted, with no brief flash of the full view or the light theme.
+- Compatibility with older browsers: the code is translated to a JavaScript version they understand (ES2017); mixed colours, container queries and :has() selectors have an equivalent when the browser lacks them; and the missing basic functions are added.
+- Shorter, plain-language «What's new».
+
 ## 2.11.169
 
 - «¿Lo oyes?» y «Anunciar» con medidas fijas e iguales en todas las vistas, secciones y navegadores: misma altura, centrados, sin márgenes negativos, sin encogerse y con 12 px entre ellos (38 px de alto en pantallas táctiles).
