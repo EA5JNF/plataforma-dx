@@ -5,6 +5,13 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.204
+- Icono de la web app: los saltos de la señal en la ionosfera recorren más distancia en horizontal.
+- Logotipo de la cabecera (modos oscuro, claro y rojo): el mismo dibujo nuevo, en formato apaisado en vez de cuadrado.
+
+- Web app icon: the signal hops in the ionosphere travel further horizontally.
+- Header logo (dark, light and red modes): the same new drawing, in a wide format instead of square.
+
 ## 2.11.203
 - «Qué hacer ahora»: en tabletas (iPad en vertical, también el mini) y en móviles en horizontal, las tarjetas salen en 2 columnas en vez de una debajo de otra.
 

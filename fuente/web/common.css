@@ -2461,9 +2461,9 @@ html.dlgon,html.dlgon body{overflow:hidden}
 
 
 /* 2.11.181: logotipo de la cabecera: el mismo dibujo del icono, sin texto, integrado en la cabecera */
-.brlogo{display:inline-block;width:2.2em;height:2.2em;vertical-align:-.78em;margin-right:.6em;border-radius:23%;filter:saturate(.88) brightness(.94);box-shadow:0 0 0 1px rgba(255,255,255,.07)}
+.brlogo{display:inline-block;width:4em;height:2em;vertical-align:-.7em;margin-right:.6em;border-radius:.5em;filter:saturate(.88) brightness(.94);box-shadow:0 0 0 1px rgba(255,255,255,.07)}
 html[data-theme=light] .brlogo{filter:saturate(.9);box-shadow:0 0 0 1px rgba(43,15,92,.08),0 6px 16px -9px rgba(135,30,118,.4)}
-@media (max-width:560px){.brlogo{width:2em;height:2em;vertical-align:-.7em}}
+@media (max-width:560px){.brlogo{width:3.6em;height:1.8em;vertical-align:-.62em}}
 /* 2.11.189: en claro, cielo de amanecer (azul, rosa y oro), salto blanco con sombra suave y antena oscura para que se lea.
    2.11.187: logotipo con versión clara, oscura y roja, que sigue el modo del dispositivo (mismo dibujo; en claro, el cielo
    del atardecer en tonos suaves y el salto en oscuro para que se lea; en modo rojo, solo rojo sobre negro) */
