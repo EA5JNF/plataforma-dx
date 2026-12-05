@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.174
+
+- Icono con el nombre: «ACRACB DX» en letras grandes sobre la antena y el salto en la ionosfera, dentro de la zona que ningún sistema recorta.
+- El logotipo aparece en la cabecera, junto al nombre de la plataforma.
+
+- Icon with the name: «ACRACB DX» in large letters over the antenna and the ionospheric hop, inside the area no system crops.
+- The logo appears in the header, next to the platform name.
+
 ## 2.11.173
 
 - Icono nuevo de la app: una antena y la señal rebotando en la ionosfera hasta el otro lado. Sin texto, para que se reconozca a cualquier tamaño, y hecho a sangre completa: en Android ya no sale encogido con bandas de otro color.
