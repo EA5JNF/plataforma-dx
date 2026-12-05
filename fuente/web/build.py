@@ -6,7 +6,7 @@ from PIL import Image
 W = os.path.dirname(os.path.abspath(__file__))
 SP = os.path.dirname(W)
 BASE = os.path.join(SP, "pub", "base_clean.html")
-ICON = os.path.join(SP, "ext", "icono-1024.png")  # logo del club, 1024 px: desde 2.8.16 vuelve el original del atardecer (los globos quedan en icono-1024-globo-*.png)
+ICON = os.path.join(SP, "ext", "icono-1024-salto.png")  # 2.11.173: icono nuevo (salto en la ionosfera), sin texto y a sangre completa; el anterior sigue en icono-1024.png
 s = open(BASE, encoding="utf-8").read()
 
 def R(a, b, n=1):
@@ -311,10 +311,8 @@ R('const pct=p=>p<.01?"·"', 'const pct=p=>!(p>=0)?"—":p<.01?"·"')
 # meta para app de iPhone/iPad y color del tema
 img = Image.open(ICON).convert("RGBA")
 def pngm(sz):
-    # 2.8.8: versión «maskable» (Android recorta en círculo): el logo al 80 % sobre su propio color de fondo
-    # 2.8.16: con el icono del atardecer, el borde de arriba sigue el color del cielo y el de abajo el de la Tierra
-    b = io.BytesIO(); rgb = img.convert("RGB"); W0 = rgb.width; top = rgb.getpixel((W0 // 2, 3)); bot = rgb.getpixel((W0 // 2, W0 - 4)); inner = int(sz * .8); im = img.resize((inner, inner), Image.LANCZOS)
-    bg = Image.new("RGB", (sz, sz), top); bg.paste(Image.new("RGB", (sz, sz // 2), bot), (0, sz // 2)); bg.paste(im, ((sz - inner) // 2, (sz - inner) // 2), mask=im.split()[3]); bg.save(b, "PNG", optimize=True)
+    # 2.11.173: el icono nuevo ya está hecho a sangre completa y con lo importante dentro de la zona segura (círculo del 80 %): se usa tal cual
+    b = io.BytesIO(); img.convert("RGB").resize((sz, sz), Image.LANCZOS).save(b, "PNG", optimize=True)
     return base64.b64encode(b.getvalue()).decode()
 def png(sz):
     b = io.BytesIO(); im = img.resize((sz, sz), Image.LANCZOS)

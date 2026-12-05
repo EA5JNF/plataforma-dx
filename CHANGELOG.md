@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.173
+
+- Icono nuevo de la app: una antena y la señal rebotando en la ionosfera hasta el otro lado. Sin texto, para que se reconozca a cualquier tamaño, y hecho a sangre completa: en Android ya no sale encogido con bandas de otro color.
+
+- New app icon: an antenna and the signal bouncing off the ionosphere to the other side. No text, so it is recognisable at any size, and full-bleed: on Android it no longer appears shrunk with bands of another colour.
+
 ## 2.11.172
 
 - Seguridad: la página solo puede conectarse con los sitios que usa (antes, con cualquiera por https). La lista se calcula sola al construir.

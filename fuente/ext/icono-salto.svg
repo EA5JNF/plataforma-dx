@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1836"/><stop offset=".72" stop-color="#16386b"/><stop offset="1" stop-color="#1d4a86"/></linearGradient>
+<linearGradient id="earth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1a36"/><stop offset="1" stop-color="#060d1d"/></linearGradient>
+<linearGradient id="dx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36b"/><stop offset="1" stop-color="#ff9f2e"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf66" stop-opacity=".9"/><stop offset="1" stop-color="#ffcf66" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="512" height="512" fill="url(#sky)"/>
+<path d="M0 438 Q256 352 512 438 V512 H0Z" fill="url(#earth)"/>
+<path d="M0 438 Q256 352 512 438" fill="none" stroke="#5aa6ff" stroke-width="4" opacity=".7"/>
+<text x="256" y="166" text-anchor="middle" font-family="Saira Condensed" font-weight="700" font-size="96" letter-spacing="3" fill="#ffffff">ACRACB</text>
+<text x="256" y="300" text-anchor="middle" font-family="Saira Condensed" font-weight="700" font-size="150" letter-spacing="6" fill="url(#dx)">DX</text>
+<path d="M150 392 L204 330 L256 384 L308 330 L356 380" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="204" cy="330" r="16" fill="url(#glow)"/><circle cx="308" cy="330" r="16" fill="url(#glow)"/>
+<g stroke="#ffc24d" stroke-width="7" stroke-linecap="round"><path d="M150 392 V340"/><path d="M134 350 H166"/><path d="M139 364 H161"/></g>
+<circle cx="356" cy="380" r="26" fill="url(#glow)"/><circle cx="356" cy="380" r="9" fill="#ffc24d"/>
+</svg>
