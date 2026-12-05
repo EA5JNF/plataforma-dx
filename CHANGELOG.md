@@ -5,6 +5,13 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.205
+- Icono de la web app y logotipo de la cabecera con más definición y profundidad: sombra bajo los saltos y la antena, relieve en la Tierra, bordes más nítidos y textos más definidos.
+- Logotipo de la cabecera menos apaisado.
+
+- Web app icon and header logo with more definition and depth: shadow under the hops and the antenna, relief on the Earth, sharper edges and crisper text.
+- Header logo less wide.
+
 ## 2.11.204
 - Icono de la web app: los saltos de la señal en la ionosfera recorren más distancia en horizontal.
 - Logotipo de la cabecera (modos oscuro, claro y rojo): el mismo dibujo nuevo, en formato apaisado en vez de cuadrado.
