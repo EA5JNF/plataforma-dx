@@ -1,4 +1,4 @@
-// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 9.1
+// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 9.3
 import { connect } from "cloudflare:sockets";
 // Dos funciones, separadas:
 //  1) Recepción: lee las webs públicas de la lista PERMITIDAS y se las pasa a la plataforma (solo GET, ver abajo).
@@ -55,6 +55,8 @@ function valida(u) {
 //      UPDATE spots SET retirado = 1 WHERE id = 'identificador';
 //  · Sin registro: el spot solo se acepta desde la propia web, uno cada 30 s por conexión, y el mismo spot (mismo DX,
 //    ±1 kHz) no se repite en 10 minutos. Los errores quedan en los registros del Worker (Observability).
+// 9.2: SpottedHam no confirmaba indicativos con barras (OE/HB9HXG/P): ahora se busca el indicativo completo y se pregunta
+//      primero «sh/dx INDICATIVO», que entienden todos los nodos.
 // 9.1: POST /error: avisos anónimos de errores de la página (texto del error, versión, sección, navegador y sistema; nada
 //      personal). Se guardan 30 días en la tabla «errores» de D1 y salen también en los registros (Observability). Para verlos:
 //      D1 → acracb-cluster → Console:  SELECT datetime(ts/1000,'unixepoch') AS hora, v, pg, msg, src, line, env FROM errores ORDER BY ts DESC LIMIT 50;
@@ -63,7 +65,11 @@ function valida(u) {
 //      indicativo y conexión, como mucho 4 cada 30 s por conexión y 40 por hora por conexión; «retirar», como mucho 20 por hora.
 // 8.9: si un nodo no confirma, se le pregunta dos veces («sh/dx») y su respuesta se guarda junto al estado, para ver qué contesta.
 // 8.8: indicativos especiales largos (PA26SSANTA, OL2026SANTA, GB1000BAD): hasta 20 caracteres y sufijo de hasta 8.
-const INDICATIVO = /^(?=.{3,20}$)([A-Z0-9]{1,4}\/)?[A-Z0-9]{1,3}[0-9][A-Z0-9]{0,7}[A-Z](\/[A-Z0-9]{1,4})?$/;
+// 9.3: se acepta cualquier indicativo real: prefijo de otro país delante (OE/HB9HXG, VP2E/K1ABC, DL/EA5JNF/P), sufijos detrás
+//      (/P, /M, /MM, /AM, /QRP, /A, /B, /6, /KH6, y dos seguidos como /P/QRP), especiales largos (GB1000BAD, OL2026SANTA),
+//      los que empiezan por número (2E0ABC, 3DA0RU, 4U1ITU, 9A1A) y los cortos (K1A, T6AA). Regla: hasta 3 partes separadas
+//      por «/», solo letras y números, 3–24 caracteres en total, y al menos una parte de 3 o más con letras y números.
+const INDICATIVO = { test: s => { s = String(s || ""); if (s.length < 3 || s.length > 24 || !/^[A-Z0-9]{1,12}(\/[A-Z0-9]{1,12}){0,2}$/.test(s)) return false; return s.split("/").some(p => p.length >= 3 && /[0-9]/.test(p) && /[A-Z]/.test(p)); } };
 const json = (o, status, origen) => { const h = cabeceras(origen); h.set("Content-Type", "application/json; charset=utf-8"); h.set("Cache-Control", "no-store"); return new Response(JSON.stringify(o), { status, headers: h }); };
 const BANDAS = [[1800, 2000, "160m"], [3500, 4000, "80m"], [5250, 5450, "60m"], [7000, 7300, "40m"], [10100, 10150, "30m"], [14000, 14350, "20m"], [18068, 18168, "17m"], [21000, 21450, "15m"], [24890, 24990, "12m"], [28000, 29700, "10m"], [50000, 54000, "6m"], [70000, 70500, "4m"], [144000, 148000, "2m"], [430000, 440000, "70cm"]];
 const bandaDe = f => { const b = BANDAS.find(x => f >= x[0] && f <= x[1]); return b ? b[2] : null; };
@@ -241,7 +247,9 @@ async function porTelnet(n, de, dx, f, info) {
     const desde = buf.length;
     await manda(`dx ${f.toFixed(1)} ${dx} ${info}`.trim());
     // 8.5: cuenta como visto cualquier línea «DX de» con el indicativo anunciado. 8.9: se espera 7 s (antes 10) para dejar tiempo a «sh/dx»
-    const eco = new RegExp("DX de[^\\n]*\\b" + dx.replace(/[^A-Z0-9]/g, "") + "\\b", "i");
+    // 9.2: el indicativo se busca tal cual, con sus barras (antes se quitaban y OE/HB9HXG/P no se reconocía)
+    const dxe = dx.replace(/[^A-Z0-9/]/g, "").replace(/\//g, "\\/");
+    const eco = new RegExp("DX de[^\\n]*(^|[^A-Z0-9/])" + dxe + "(?![A-Z0-9/])", "i");
     await espera(new RegExp(eco.source + "|sorry|not (allowed|registered)|need to (be )?regist|invalid|error", "i"), 7000, desde);
     const resp = buf.slice(desde);
     if (/sorry|not allowed|not registered|need to (be )?regist|invalid|error/i.test(resp)) { try { await manda("bye"); } catch (e) {} return { ok: false, msg: resp.replace(/\s+/g, " ").trim().slice(0, 60) || "lo rechazó" }; }
@@ -253,7 +261,8 @@ async function porTelnet(n, de, dx, f, info) {
     const q = dx.replace(/[^A-Z0-9/]/g, "").replace(/\//g, "\\/");
     for (let i = 0; i < 2 && !visto && !fin; i++) {
       const d2 = buf.length;
-      await manda(`sh/dx 5 ${dx}`);
+      // 9.2: primero «sh/dx INDICATIVO» (algunos nodos leían «5 INDICATIVO» como un solo texto y contestaban «not found»)
+      await manda(i === 0 ? `sh/dx ${dx}` : `sh/dx 5 ${dx}`);
       await espera(new RegExp("\\d\\.\\d\\s+" + q + "\\b", "i"), 5000, d2);
       const re = new RegExp("(\\d+\\.\\d)\\s+" + q + "\\b", "gi"); const txt = buf.slice(d2); let m;
       while ((m = re.exec(txt))) if (Math.abs(parseFloat(m[1]) - f) <= 1) { visto = true; break; }

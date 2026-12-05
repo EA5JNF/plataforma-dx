@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.185
+- Anunciar spot acepta cualquier indicativo: con prefijo de otro país (OE/HB9HXG, DL/EA5JNF/P), con uno o dos sufijos (/P, /M, /MM, /QRP, /KH6, /P/QRP), especiales largos (GB1000BAD, OL2026SANTA), los que empiezan por número (2E0ABC, 4U1ITU) y los cortos (K1A). Necesita el Worker 9.3.
+
+- Post spot accepts any callsign: with a foreign prefix (OE/HB9HXG, DL/EA5JNF/P), one or two suffixes (/P, /M, /MM, /QRP, /KH6, /P/QRP), long special calls (GB1000BAD, OL2026SANTA), calls starting with a digit (2E0ABC, 4U1ITU) and short ones (K1A). Needs Worker 9.3.
+
 ## 2.11.184
 - Logotipo de la cabecera algo más pequeño y con brillo, color y halo más suaves, para que case con el resto de la plataforma.
 
