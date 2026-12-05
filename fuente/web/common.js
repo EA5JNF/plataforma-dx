@@ -40,8 +40,7 @@ function setTheme(t,save){document.documentElement.setAttribute("data-theme",t);
   /* 2.11.125: cambiar de tema solo cambia colores: se repinta sin rehacer el modelo de propagación (antes se recalculaba todo),
      y después del dibujado, para que el botón responda al instante */
   if(save){requestAnimationFrame(()=>setTimeout(()=>{try{if(typeof renderTop==="function"&&typeof renderPage==="function"){renderTop();renderPage()}else if(typeof refresh==="function")refresh()}catch(e){try{refresh()}catch(_){}}},0))}}
-/* 2.4.1: tema automático según el sol en tu locator: claro de día y oscuro de noche (el sol a más de 3° bajo el horizonte).
-   El botón cambia a mano y esa elección dura hasta el siguiente amanecer o anochecer; luego vuelve a lo automático. */
+/* 2.4.1: tema automático (desde 2.11.176, el del dispositivo; ver themeNow). sunElev sigue sirviendo para otras cosas. */
 const TR=Math.PI/180;
 function sunElev(p,t){const d=(t/864e5)+2440587.5-2451545.0;const g=(357.529+0.98560028*d)*TR,q=280.459+0.98564736*d;const Lr=(q+1.915*Math.sin(g)+0.020*Math.sin(2*g))*TR,e=(23.439-0.00000036*d)*TR;
   const ra=Math.atan2(Math.cos(e)*Math.sin(Lr),Math.cos(Lr)),dec=Math.asin(Math.sin(e)*Math.sin(Lr));const gm=((18.697374558+24.06570982441908*d)%24+24)%24;const ha=(gm*15+p[0])*TR-ra,la=p[1]*TR;
@@ -49,7 +48,11 @@ function sunElev(p,t){const d=(t/864e5)+2440587.5-2451545.0;const g=(357.529+0.9
 function qthPos(){const pl=g=>{g=String(g||"").trim().toUpperCase();if(!/^[A-R]{2}\d{2}/.test(g))return null;let lon=(g.charCodeAt(0)-65)*20-180+(+g[2])*2+1,lat=(g.charCodeAt(1)-65)*10-90+(+g[3])+.5;if(/^[A-R]{2}\d{2}[A-X]{2}/.test(g)){lon+=-1+(g.charCodeAt(4)-65)/12+1/24;lat+=-.5+(g.charCodeAt(5)-65)/24+1/48}return [lon,lat]};try{const el=document.getElementById("loc");const v=el&&pl(el.value);if(v)return v}catch(e){}try{if(typeof TXP!=="undefined"&&TXP&&isFinite(TXP[0]))return TXP}catch(e){}try{const v=pl(S.get("c_loc")||S.get("acracb_loc"));if(v)return v}catch(e){}return [-0.5,38.4]}
 const isDay=t=>sunElev(qthPos(),t)>-3;
 function nextChange(t){const d0=isDay(t);for(let x=t+6e4;x<t+864e5;x+=6e4)if(isDay(x)!==d0)return x;return t+864e5}
-function themeNow(){const now=Date.now();try{const m=JSON.parse(S.get("acracb_theme_manual")||"null");if(m&&(m.t==="light"||m.t==="dark")&&now<m.until)return m.t}catch(e){}return isDay(now)?"light":"dark"}
+/* 2.11.176: el tema sigue al del dispositivo (móvil, tableta u ordenador en modo claro u oscuro). El botón lo cambia a mano
+   hasta que el dispositivo cambie de modo. Antes iba con la hora del día en el locator. */
+const devTheme=()=>{try{return matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch(e){return "dark"}};
+function themeNow(){const dv=devTheme();try{const m=JSON.parse(S.get("acracb_theme_manual")||"null");if(m&&(m.t==="light"||m.t==="dark")&&m.dev===dv)return m.t}catch(e){}return dv}
+try{const mq=matchMedia("(prefers-color-scheme: dark)"),f=()=>{const t=themeNow();if(document.documentElement.getAttribute("data-theme")!==t)setTheme(t,true)};mq.addEventListener?mq.addEventListener("change",f):mq.addListener&&mq.addListener(f)}catch(e){}
 try{if(S.get("acracb_theme")){S.del?S.del("acracb_theme"):localStorage.removeItem("acracb_theme")}}catch(e){}
 setTheme(themeNow(),false);window.ACRACB_theme={isDay,qthPos,nextChange,themeNow};
 setInterval(()=>{if(document.visibilityState!=="visible")return;const t=themeNow();if(document.documentElement.getAttribute("data-theme")!==t)setTheme(t,true)},60000);
@@ -60,7 +63,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 function themeBtn(){if($("thbtn"))return;const ck=document.querySelector(".brow1 .clock")||document.querySelector(".brow1");if(!ck)return;
   const b=document.createElement("button");b.id="thbtn";b.className="thbtn";b.type="button";
   b.innerHTML='<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
-  b.onclick=()=>{const t=document.documentElement.getAttribute("data-theme")==="light"?"dark":"light";try{S.set("acracb_theme_manual",JSON.stringify({t,until:nextChange(Date.now())}))}catch(e){}setTheme(t,true)};ck.appendChild(b);setTheme(document.documentElement.getAttribute("data-theme"),false)}
+  b.onclick=()=>{const t=document.documentElement.getAttribute("data-theme")==="light"?"dark":"light";try{S.set("acracb_theme_manual",JSON.stringify({t,dev:devTheme()}))}catch(e){}setTheme(t,true)};ck.appendChild(b);setTheme(document.documentElement.getAttribute("data-theme"),false)}
 /* ---------- textos largos: se ve un resumen y se despliega al tocar ---------- */
 const LIM=260;let CT=null;const OPENED=new Set();const ckey=el=>(el.textContent||"").trim().slice(0,48);
 /* 2.10.32: solo se repasa lo que está a la vista (cabecera y la sección abierta), no las ocho secciones a la vez; al cambiar de sección se repasa la nueva */

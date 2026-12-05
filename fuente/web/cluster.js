@@ -120,12 +120,17 @@ const ageTag=(a,t)=>a!=null||t?`<span class="sc-age" title="${t?e2(t)+" UTC":""}
 /* 2.11.25: los mismos datos, en el mismo orden, en la tarjeta y en la fila desplegada de la vista de lista: quién lo
    publica, split, nota, rumbo y distancia por los dos caminos (como siempre), probabilidad y señal prevista */
 function detOf(o){const g=o.geo;let rumbo="",dist="",pr="";
-  if(g){rumbo=`<span class="nw">${T("corto","short")} ${g.az}° ${cab(g.az)}<span class="sc-sep">·</span></span> <span class="nw">${T("largo","long")} ${g.laz}° ${cab(g.laz)}</span>`;
-    dist=`<span class="nw">${T("corto","short")} ${fk(g.km)} km<span class="sc-sep">·</span></span> <span class="nw">${T("largo","long")} ${fk(g.lkm!=null?g.lkm:Math.max(0,40030-g.km))} km</span>`}
+  /* 2.11.176: lenguaje llano: se muestra solo el camino por el que se oye (el corto, salvo que la previsión vaya por el largo);
+     el otro camino queda al pasar el dedo o el ratón, para quien lo quiera */
+  if(g){const lkm=g.lkm!=null?g.lkm:Math.max(0,40030-g.km),L=!!o.lpb;
+    const tip=L?T(`Camino corto: ${g.az}° ${cab(g.az)}, ${fk(g.km)} km`,`Short path: ${g.az}° ${cab(g.az)}, ${fk(g.km)} km`):T(`Camino largo: ${g.laz}° ${cab(g.laz)}, ${fk(lkm)} km`,`Long path: ${g.laz}° ${cab(g.laz)}, ${fk(lkm)} km`);
+    rumbo=`<span class="nw" title="${tip}">${L?`${g.laz}° ${cab(g.laz)} ${T("(camino largo)","(long path)")}`:`${g.az}° ${cab(g.az)}`}</span>`;
+    dist=`<span class="nw" title="${tip}">${fk(L?lkm:g.km)} km</span>`}
   if(o.p!=null){pr=`<b>${o.p} %</b>${o.lpb?T(" por el camino largo"," via the long path"):""}`;
-    if(o.p0!=null&&o.p-o.p0>=10)pr+=`<span class="note sgn">${T(`Modelo: ${o.p0} %. Lo sube lo que oyen ahora caminos parecidos al tuyo.`,`Model: ${o.p0} %. Raised by what similar paths hear now.`)}</span>`;
-    else if(o.p0!=null&&o.p0-o.p>=10)pr+=`<span class="note sgn">${T(`Modelo: ${o.p0} %. Lo baja lo que se oye ahora o lo que has anotado.`,`Model: ${o.p0} %. Lowered by what is heard now or what you noted.`)}</span>`}
-  return [[o.byLbl||T("Le oyen","Heard by"),o.by],["Split / QSL",o.xs],[T("Rumbo","Bearing"),rumbo],[T("Distancia","Distance"),dist],[T("Fiabilidad","Reliability"),pr],[T("Señal","Signal"),o.sig||""],[T("Nota","Note"),o.note||""],[T("Estación","Station"),o.sufx||""],[T("Línea gris","Grey line"),o.grey||""],[T("Pile-up","Pile-up"),o.pu||""]].concat(o.secs||[]).filter(([,v])=>v)}
+    /* 2.11.176: la explicación del ajuste va al pasar el dedo o el ratón por la cifra, no en una línea más */
+    const why=o.p0!=null&&o.p-o.p0>=10?T(`Previsión: ${o.p0} %. Sube por lo que se oye ahora en caminos parecidos al tuyo.`,`Forecast: ${o.p0} %. Raised by what is heard now on paths like yours.`):o.p0!=null&&o.p0-o.p>=10?T(`Previsión: ${o.p0} %. Baja por lo que se oye ahora o lo que has anotado.`,`Forecast: ${o.p0} %. Lowered by what is heard now or what you noted.`):"";
+    if(why)pr=pr.replace("<b>",`<b title="${why}" class="pwhy">`)}
+  return [[o.byLbl||T("Le oyen","Heard by"),o.by],["Split / QSL",o.xs],[T("Antena hacia","Beam heading"),rumbo],[T("Distancia","Distance"),dist],[T("Probabilidad","Chance"),pr],[T("Señal","Signal"),o.sig||""],[T("Nota","Note"),o.note||""],[T("Estación","Station"),o.sufx||""],[T("Línea gris","Grey line"),o.grey||""],[T("Pile-up","Pile-up"),o.pu||""]].concat(o.secs||[]).filter(([,v])=>v)}
 /* 2.11.100: las etiquetas de referencia (POTA US-1234, SOTA W7O/WV-099…) se convierten en enlaces a su ficha */
 function linkRef(t){return String(t).replace(/<span class="(xtag[^"]*)"([^>]*)>\s*(POTA|SOTA|WWFF|IOTA|LLOTA|GMA)[ :-]+([A-Z0-9][A-Z0-9/.-]*)\s*<\/span>/gi,(m,cl,at,p,r)=>{const u=refUrl(p,r.toUpperCase());if(!u)return m;const home=!!PROGHOME[String(p).toUpperCase()];
   return `<a class="${cl}" href="${u}" target="_blank" rel="noopener noreferrer" data-ext title="${home?T("Web del programa","Programme website"):T("Ficha de la referencia","Reference page")}">${e2(String(p).toUpperCase())} ${e2(r.toUpperCase())}</a>`})}
@@ -157,7 +162,7 @@ function card(o){
   const D=detOf(o);
   const ohd=o.oh&&o.oh.b!=null&&o.oh.b<10?` data-ohc="1" data-t="${e2(o.oh.t)}" data-b="${o.oh.b}" data-call="${e2(o.oh.call)}" data-mode="${e2(o.oh.mode||"")}" data-f="${e2(o.f||"")}"`:"";
   const acc=o.call?`${ohd?"":` data-mode="${e2(o.mode||"")}" data-f="${e2(o.f||"")}"`}`:"";
-  return `<div class="sc${o.old||(o.call&&(o.a!=null?!isAct(o.a):!o.t))?" old":""}${o.call?" ohc":""}"${ohd}${acc}>${h}${f}<dl class="sc-d">${D.map(([l,v])=>sec(l,v,l===T("Fiabilidad","Reliability")||l===T("Señal","Signal"))).join("")}</dl>${D.length>2?`<button type="button" class="scmore" data-scmore><span class="o">${T("Ver detalles","Show details")}</span><span class="c">${T("Menos detalles","Fewer details")}</span></button>`:""}${window.ACRACB_ohBox&&o.call&&(o.a!=null?isAct(o.a):!!o.t)?ACRACB_ohBox(o.oh||{call:SK(o.call),b:o.band!=null&&o.band<10?o.band:null,mode:o.mode||""}):""}</div>`}
+  return `<div class="sc${o.old||(o.call&&(o.a!=null?!isAct(o.a):!o.t))?" old":""}${o.call?" ohc":""}"${ohd}${acc}>${h}${f}<dl class="sc-d">${D.map(([l,v])=>sec(l,v,l===T("Probabilidad","Chance")||l===T("Señal","Signal"))).join("")}</dl>${D.length>2?`<button type="button" class="scmore" data-scmore><span class="o">${T("Ver detalles","Show details")}</span><span class="c">${T("Menos detalles","Fewer details")}</span></button>`:""}${window.ACRACB_ohBox&&o.call&&(o.a!=null?isAct(o.a):!!o.t)?ACRACB_ohBox(o.oh||{call:SK(o.call),b:o.band!=null&&o.band<10?o.band:null,mode:o.mode||""}):""}</div>`}
 window.ACRACB_card=o=>card(o);
 /* 2.11.108: en el teléfono, las tarjetas de «Qué hacer ahora» muestran solo lo esencial (fiabilidad y señal); el resto, al tocar «Ver detalles» */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-scmore]");if(!b)return;e.preventDefault();e.stopPropagation();const c=b.closest(".sc");if(c)c.classList.toggle("scopen")},true);
@@ -202,7 +207,7 @@ function listRow(o){const strip0=h=>String(h||"").replace(/<[^>]+>/g," ").replac
 /* 2.11.2: quién publicó el spot (los indicativos que lo anunciaron) y en qué red: clúster DX (Spothole o HamQTH) o Reverse Beacon */
 function pubBy(s){const b=CSL(s.by,", ");const V={RBN:"Reverse Beacon",Spothole:"Spothole",HamQTH:"HamQTH",POTA:"POTA",SOTA:"SOTA"};
   const v=[...new Set((s.src||[]).map(x=>V[x]||x))];return b+(v.length?` <span class="sc-via">${T("vía","via")} ${e2(v.join(", "))}</span>`:"")}
-window.ACRACB_listHead=()=>`<div class="sclh" aria-hidden="true"><span class="l-age">${T("Hace","Ago")}</span><span class="l-f">${T("Frec.","Freq.")}</span><span class="l-m">${T("Modo","Mode")}</span><span class="l-b">${T("Banda","Band")}</span><span class="l-call">DX</span><span class="l-cty">${T("País","Country")}</span><span class="l-tags">${T("Comentario","Comment")}</span><span class="l-by">${T("Publica","Spotter")}</span><span class="l-az">${T("Rumbo","Bearing")}</span><span class="l-km">km</span><span class="l-p">QSO</span><span class="l-oh"></span><span class="l-x"></span></div>`;
+window.ACRACB_listHead=()=>`<div class="sclh" aria-hidden="true"><span class="l-age">${T("Hace","Ago")}</span><span class="l-f">${T("Frec.","Freq.")}</span><span class="l-m">${T("Modo","Mode")}</span><span class="l-b">${T("Banda","Band")}</span><span class="l-call">DX</span><span class="l-cty">${T("País","Country")}</span><span class="l-tags">${T("Comentario","Comment")}</span><span class="l-by">${T("Publica","Spotter")}</span><span class="l-az">${T("Antena","Beam")}</span><span class="l-km">km</span><span class="l-p">${T("Prob.","Chance")}</span><span class="l-oh"></span><span class="l-x"></span></div>`;
 /* 2.4.4: «Qué hacer»: cada estación recomendada en una tarjeta como las del resto de la plataforma:
    frecuencia, modo, banda, rumbo y distancia por el camino corto y el largo, y la probabilidad de QSO */
 const inBand=(f,b)=>{const m=MHZ[b];return m&&isFinite(f)&&Math.abs(f-m)/m<.12};
@@ -812,7 +817,7 @@ function dxCards(){const box=$("dxl");if(!box||!Array.isArray(L.dx)||typeof tFor
     let air="";try{air=(window.ACRACB_dxon?ACRACB_dxon(d):"").replace(/<br>$/,"")}catch(x){}
     let gl="";try{gl=window.ACRACB_grey?ACRACB_grey.short(p).replace(/^(Línea gris común|Shared greyline):?\s*/,""):""}catch(x){}
     const sec=(l,v)=>v?`<dt>${l}</dt><dd>${v}</dd>`:"";
-    const c0=dxTok(d.call)[0]||String(d.call||"");const la=lastAge(c0),act=isAct(la);html.push({act,la,h:`<div class="sc dxc ohc${act?"":" old"}" data-dxi="${i}"><div class="sc-h"><span class="sc-call">${stBtn(c0,n.p>0?n.b:null,nw?"★ ":"✔ ",d.call)}${cty}</span><span class="dxh-r">${ageTag(lastAge(c0),"")}<span class="pill ${cls(n.p)}" title="${T("Fiabilidad para ti ahora en","Reliability for you now on")} ${BANDS[n.b]||""}">${Math.round(n.p*100)} %${n.p>0&&BANDS[n.b]?" · "+BANDS[n.b]:""}</span></span></div>
+    const c0=dxTok(d.call)[0]||String(d.call||"");const la=lastAge(c0),act=isAct(la);html.push({act,la,h:`<div class="sc dxc ohc${act?"":" old"}" data-dxi="${i}"><div class="sc-h"><span class="sc-call">${stBtn(c0,n.p>0?n.b:null,nw?"★ ":"✔ ",d.call)}${cty}</span><span class="dxh-r">${ageTag(lastAge(c0),"")}<span class="pill ${cls(n.p)}" title="${T("Probabilidad de contacto para ti ahora en","Chance of a contact for you now on")} ${BANDS[n.b]||""}">${Math.round(n.p*100)} %${n.p>0&&BANDS[n.b]?" · "+BANDS[n.b]:""}</span></span></div>
       ${tags.length?`<div class="sc-f">${tags.join("")}</div>`:""}<dl class="sc-d">${sec(T("Actividad","Activity"),air)}
       ${sec(T("Mejor hora","Best time"),`<span class="nw">${hh(bh.h)}:00 ${T("en","on")} <b style="color:${BC[bh.b]}">${BANDS[bh.b]}</b></span> <span class="nw">(${Math.round(bh.p*100)} %${bh.lp?T(", paso largo",", long path"):""})</span>`)}
       ${sec(T("Rumbo","Bearing"),`<span class="nw">${T("corto","short")} ${az}° ${cab(az)}<span class="sc-sep">·</span></span> <span class="nw">${T("largo","long")} ${laz}° ${cab(laz)}</span>`)}

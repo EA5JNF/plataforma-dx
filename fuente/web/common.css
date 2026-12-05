@@ -2461,3 +2461,4 @@ html.dlgon,html.dlgon body{overflow:hidden}
 .brmark .bm-hop{stroke:#f3f7ff}.brmark .bm-io,.brmark .bm-ant{stroke:#ffc24d}.brmark .bm-dot{fill:#ffc24d}
 html[data-theme=light] .brmark .bm-hop{stroke:#13294b}html[data-theme=light] .brmark .bm-io,html[data-theme=light] .brmark .bm-ant{stroke:#c77700}html[data-theme=light] .brmark .bm-dot{fill:#c77700}
 html.redn .brmark .bm-hop{stroke:rgb(255,0,0)}html.redn .brmark .bm-io,html.redn .brmark .bm-ant{stroke:rgb(140,0,0)}html.redn .brmark .bm-dot{fill:rgb(140,0,0)}
+.pwhy{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}

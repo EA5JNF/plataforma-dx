@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.176
+
+- El tema claro u oscuro sigue al del dispositivo (móvil, tableta u ordenador) y cambia en el acto si el dispositivo cambia de modo. El botón de tema lo cambia a mano hasta que el dispositivo vuelva a cambiar. Antes iba según la hora del día en el locator.
+- Lenguaje más llano en las tarjetas y en la lista: «Antena hacia» en vez de «Rumbo», «Probabilidad» en vez de «Fiabilidad», y solo el camino por el que se oye (el otro, al pasar el dedo o el ratón). La explicación del ajuste de la probabilidad pasa a la propia cifra. En «Ahora», los botones se llaman «Previsión» y «En el aire».
+- Novedades actualizadas.
+
+- Light or dark theme follows the device (phone, tablet or computer) and changes at once if the device changes mode. The theme button changes it by hand until the device changes again. Before, it followed the time of day at the locator.
+- Plainer language on cards and in the list: «Beam heading» instead of «Bearing», «Chance» instead of «Reliability», and only the path the signal takes (the other one on hover or tap). The explanation of the chance adjustment moves into the figure itself. In «Now», the buttons are called «Forecast» and «On the air».
+- What's new updated.
+
 ## 2.11.175
 
 - En la cabecera, el símbolo sin texto (antena, salto en la ionosfera y llegada), porque el nombre ya está al lado; el icono con «ACRACB DX» queda para la pantalla de inicio. El símbolo tiene versión para tema oscuro, para tema claro y para el modo noche rojo, y cambia con el tema de la plataforma.

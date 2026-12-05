@@ -23,11 +23,11 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   const k=KEYS.find(x=>x[0].toLowerCase()===String(e.key).toLowerCase());if(!k)return;e.preventDefault();k[1]()});
 /* --- novedades para socios: lo último, en lenguaje llano, solo una vez por versión --- */
 /* 2.11.170: novedades cortas y sin tecnicismos: como mucho cuatro, en una línea cada una */
-const NEWS=[["2.11.170",T("Novedades","What's new"),[
-  T("«Anunciar» funciona ahora en más móviles y navegadores, también en iPhone y iPad antiguos.","«Post» now works on more phones and browsers, including older iPhones and iPads."),
-  T("Ya puedes escribir tu locator sin que el cuadro se cierre al salir el teclado.","You can now type your locator without the box closing when the keyboard appears."),
-  T("La pantalla ya no parpadea cuando llegan datos nuevos.","The screen no longer flickers when new data arrives."),
-  T("Gasta menos batería en el móvil.","It uses less battery on phones.")]]];
+const NEWS=[["2.11.176",T("Novedades","What's new"),[
+  T("Icono y logotipo nuevos.","New icon and logo."),
+  T("El tema claro u oscuro sigue ahora al de tu móvil u ordenador.","Light or dark theme now follows your phone or computer."),
+  T("Tarjetas más claras: hacia dónde apuntar la antena, la distancia y la probabilidad de contacto.","Clearer cards: where to point the antenna, the distance and the chance of a contact."),
+  T("«Anunciar» y el locator funcionan en más móviles y navegadores, y la pantalla ya no parpadea.","«Post» and the locator work on more phones and browsers, and the screen no longer flickers.")]]];
 function news(){const v=NEWS[0][0];if(S.get("acracb_news")===v)return true;if(document.getElementById("newsbox"))return true;
   const anchor=document.querySelector(".updrow");if(!anchor)return false;const d=document.createElement("div");d.id="newsbox";d.className="card newsbox";
   d.innerHTML=`<div class="nbh"><b>${NEWS[0][1]}</b><button type="button" class="lnk" id="nbx">${T("Entendido","Got it")}</button></div><ul>${NEWS[0][2].map(x=>`<li>${x}</li>`).join("")}</ul>`;
