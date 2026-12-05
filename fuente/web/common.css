@@ -2455,10 +2455,8 @@ html.dlgon,html.dlgon body{overflow:hidden}
 .spdlg{box-sizing:border-box;max-width:calc(100vw - 16px)}
 
 
-/* 2.11.175: en la cabecera va el símbolo sin texto (el nombre ya está al lado), en dos versiones: tema oscuro y tema claro.
-   El icono de la app, que sí lleva «ACRACB DX», se reserva para la pantalla de inicio, donde va solo. */
-.brmark{display:inline-block;width:2.05em;height:1.28em;vertical-align:-.2em;margin-right:.42em;overflow:visible}
-.brmark .bm-hop{stroke:#f3f7ff}.brmark .bm-io,.brmark .bm-ant{stroke:#ffc24d}.brmark .bm-dot{fill:#ffc24d}
-html[data-theme=light] .brmark .bm-hop{stroke:#13294b}html[data-theme=light] .brmark .bm-io,html[data-theme=light] .brmark .bm-ant{stroke:#c77700}html[data-theme=light] .brmark .bm-dot{fill:#c77700}
-html.redn .brmark .bm-hop{stroke:rgb(255,0,0)}html.redn .brmark .bm-io,html.redn .brmark .bm-ant{stroke:rgb(140,0,0)}html.redn .brmark .bm-dot{fill:rgb(140,0,0)}
 .pwhy{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
+
+
+/* 2.11.179: el logotipo de la cabecera lleva el fondo del icono original (cielo de atardecer); igual en todos los temas */
+.brmark{display:inline-block;width:1.55em;height:1.55em;vertical-align:-.36em;margin-right:.42em;border-radius:22%;box-shadow:0 1px 3px rgba(0,0,0,.3)}

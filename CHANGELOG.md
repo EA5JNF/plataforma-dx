@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.179
+
+- El icono de la app y el logotipo de la cabecera llevan el fondo del icono original: cielo de atardecer violeta, magenta y coral con la tierra azul noche. El diseño no cambia y los temas claro y oscuro tampoco.
+
+- The app icon and the header logo use the original icon's background: a violet, magenta and coral sunset sky with the night-blue earth. The design does not change, and neither do the light and dark themes.
+
 ## 2.11.178
 
 - En el móvil, cada índice de la línea plegada (SFI, SSN, Kp, A y tormentas) explica en palabras llanas qué significa su valor al tocarlo, igual que en la tira completa.
