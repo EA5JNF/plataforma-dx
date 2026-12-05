@@ -54,7 +54,7 @@ window.ACRACB_env=envInfo;
     const pg=((document.querySelector("section.page.on")||{}).dataset||{}).pg||"";
     const d={v:ver(),pg,msg,src:clean(src),line:+line||0,env:envInfo(),lang:EN()?"en":"es"};
     try{const a=JSON.parse(S.get("acracb_errs")||"[]");a.push(Object.assign({t:Date.now()},d));S.set("acracb_errs",JSON.stringify(a.slice(-5)))}catch(_){}
-    try{fetch(RELAY+"/error",{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(d),keepalive:true,credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store"}).catch(()=>{})}catch(_){}}
+    try{fetch(RELAY+"/error",{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(d),keepalive:true,credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store"}).catch(()=>{try{window.ACRACB_gas&&ACRACB_gas("/error",JSON.stringify(d)).catch(()=>{})}catch(_){}})}catch(_){}}
   addEventListener("error",e=>{if(e&&e.message)send(e.message,e.filename,e.lineno)});
   addEventListener("unhandledrejection",e=>{const r=e&&e.reason;if(r&&(r.name==="AbortError"||/Failed to fetch|NetworkError|Load failed|network/i.test(String(r.message||r))))return;send("rechazo: "+(r&&r.message||r),(r&&r.stack||"").split("\n")[1]||"",0)});
   window.ACRACB_errs=()=>{try{return JSON.parse(S.get("acracb_errs")||"[]")}catch(_){return []}};

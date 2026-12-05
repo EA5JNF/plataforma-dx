@@ -9,8 +9,15 @@ const T=(a,b)=>window.ACRACB_LANG==="en"?b:a,$=id=>document.getElementById(id);
 const RELAY="https://acracb-dx.ea5jnf.workers.dev",WEB="https://www.dxsummit.fi/";
 const KCALL="acracb_mycall",KLAST="acracb_spotlast",KMINE="acracb_myspots2";
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-/* 2.11.185: cualquier indicativo real (prefijo de otro país, sufijos /P /M /MM /QRP /KH6, dos sufijos, especiales largos, que empiecen por número). Igual que el Worker 9.3 */
-const CALL={test:s=>{s=String(s||"");if(s.length<3||s.length>24||!/^[A-Z0-9]{1,16}(\/[A-Z0-9]{1,16}){0,2}$/.test(s))return false;return s.split("/").some(p=>p.length>=3&&/[0-9]/.test(p)&&/[A-Z]/.test(p))}};
+/* 2.11.202: también sin cifras (NEPM, especiales), igual que el Worker 10.1. 2.11.185: cualquier indicativo real (prefijo de otro país, sufijos /P /M /MM /QRP /KH6, dos sufijos, especiales largos, que empiecen por número). Igual que el Worker 9.3 */
+const CALL={test:s=>{s=String(s||"");if(s.length<3||s.length>24||!/^[A-Z0-9]{1,16}(\/[A-Z0-9]{1,16}){0,2}$/.test(s))return false;return s.split("/").some(p=>p.length>=3&&/[A-Z]/.test(p))}};
+/* 2.11.202: reserva en Google (Apps Script) por si la red bloquea Cloudflare (bloqueos de LaLiga): reenvía al mismo Worker */
+const GAS="https://script.google.com/macros/s/AKfycbyox87BolYicTOtGqcCwosCzWEhGtMrbCIRHWpDUl-ZwXDo9GIzkXd_7IPwTEdtDXwE/exec";let GASP=0;
+function gas(p,b,ms){return new Promise((ok,ko)=>{const ac=window.AbortController?new AbortController():null;const tm=setTimeout(()=>{try{ac&&ac.abort()}catch(_){}ko(new Error("timeout"))},ms||20000);
+  const o=b==null?{method:"GET"}:{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify({p,b})};
+  fetch(b==null?GAS+"?p="+encodeURIComponent(p):GAS,Object.assign(o,{redirect:"follow",cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:ac?ac.signal:undefined}))
+    .then(q=>q.json()).then(j=>{clearTimeout(tm);const st=+(j&&j.s)||502;ok({status:st,ok:st>=200&&st<300,t:typeof(j&&j.b)==="string"?j.b:""})}).catch(e=>{clearTimeout(tm);ko(e)})})}
+window.ACRACB_gas=gas;/* Google contesta desde aquí tras redirigir; se nombra para que entre en la lista de sitios permitidos */window.ACRACB_GASU="https://script.googleusercontent.com";const gasFirst=()=>Date.now()<GASP;
 const get=k=>{try{return localStorage.getItem(k)||""}catch(_){return ""}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
 const base=c=>String(c||"").toUpperCase().split("/").sort((a,b)=>b.length-a.length)[0];
 const ICON=`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a3 3 0 0 1 0 6"/><path d="M19 6a7 7 0 0 1 0 12"/></svg>`;
@@ -45,8 +52,9 @@ function mkSpot(m){try{const b=(BRK.find(r=>m.f>=r[1]&&m.f<=r[2])||[])[0];if(b==
   return {call:m.dx,f:String(+(m.f/1000).toFixed(4)),band:b,mode:md,t:d.toISOString().slice(11,16),utc:d.toISOString(),
     by:[m.de],from:[from],dx,dxcc:e&&e.dxcc||null,kind:e&&+e.dxcc===281?"near":"dx",c:m.info||"",nw:true,ns:1,src:["ACRACB"],sid:m.id||null,dxp:false,mine:!!m.clave}}catch(_){return null}}
 let REC=[],recOK=false,recOff=false;
-async function pullRec(){if(recOff||document.hidden)return;try{const r=await fetch(RELAY+"/recientes",{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});
-  if(r.status===404||r.status===405){recOff=true;return}if(!r.ok)return;const j=await r.json();if(!Array.isArray(j))return;
+async function recW(){if(gasFirst())throw new Error("gas");const r=await fetch(RELAY+"/recientes",{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});return {status:r.status,ok:r.ok,t:await r.text()}}
+async function pullRec(){if(recOff||document.hidden)return;try{let r;try{r=await recW()}catch(_){r=await gas("/recientes",null,15000);if(r.ok&&!gasFirst())GASP=Date.now()+6e5}
+  if(r.status===404||r.status===405){recOff=true;return}if(!r.ok)return;const j=JSON.parse(r.t);if(!Array.isArray(j))return;
   REC=j.filter(x=>x&&typeof x.dx==="string"&&isFinite(+x.f)&&isFinite(+x.ts)&&Date.now()-x.ts<36e5).map(x=>({id:/^[0-9a-f-]{36}$/.test(x.id||"")?x.id:null,de:String(x.de||"").slice(0,20),dx:x.dx.slice(0,20),f:+x.f,info:String(x.info||"").slice(0,30),modo:typeof x.modo==="string"?x.modo.slice(0,8):"",ts:+x.ts,estado:x.estado&&typeof x.estado==="object"?x.estado:{}}));
   recOK=true;putMine();showMine()}catch(_){}}
 function putMine(){if(document.hidden)return;try{if(typeof L==="undefined"||!L||!Array.isArray(L.spots))return;const k=x=>String(x.call).toUpperCase()+"|"+Math.round(parseFloat(x.f)*500);
@@ -79,7 +87,7 @@ function showMine(){const box=$("spmine"),ls=$("spminel");try{mbtn()}catch(_){}i
     const ext=Object.entries(est).filter(([k,v])=>v!=="deshabilitado").map(([k,v])=>`${esc(k)}: ${estTxt(v)}`).join(" · ");
     return `<div class="spmi"><span><b>${esc(m.dx)}</b> ${(m.f).toFixed(1)} kHz · ${new Date(m.ts).toISOString().slice(11,16)} UTC${ext?`<small class="spno">${T("Otros clústeres: ","Other clusters: ")}${ext}</small>`:""}</span><button type="button" class="btn spret" data-ret="${esc(m.id)}">${T("Retirar","Remove")}</button></div>`}).join("")}
 async function retirar(id){const a=mineAll(),m=a.find(x=>x.id===id);if(!m)return;
-  try{const r=await fetch(RELAY+"/retirar",{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify({id,clave:m.clave}),cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});
+  try{const rb=JSON.stringify({id,clave:m.clave});let r;try{if(gasFirst())throw 0;r=await fetch(RELAY+"/retirar",{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:rb,cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"})}catch(_){r=await gas("/retirar",rb)}
     if(!r.ok){msg(T("No se ha podido retirar. Vuelve a intentarlo en un momento.","It could not be removed. Try again in a moment."),"warn");return}}catch(_){msg(T("Sin conexión: no se ha podido retirar.","No connection: it could not be removed."),"warn");return}
   saveMine(a.filter(x=>x.id!==id));MYI.t=0;REC=REC.filter(x=>x.id!==id);recOK=true;putMine();showMine();msg(T(`Retirado: <b>${esc(m.dx)}</b> ya no sale en el clúster de la plataforma.`,`Removed: <b>${esc(m.dx)}</b> no longer shows on the platform cluster.`),"ok")}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ret]");if(b){e.preventDefault();e.stopPropagation();
@@ -102,9 +110,10 @@ async function send(s){const b=$("spgo");b.disabled=true;msg(T("Publicando…","
   const viaBeacon=async()=>{if(!navigator.sendBeacon||!navigator.sendBeacon(RELAY+"/spot",new Blob([body],{type:"text/plain;charset=UTF-8"})))throw new Error("beacon");
     for(let i=0;i<6;i++){await new Promise(z=>setTimeout(z,2500));try{await pullRec()}catch(_){}const m=(REC||[]).find(x=>x.dx===s.dx&&Math.abs(x.f-s.f)<=1&&x.de===s.de&&Date.now()-x.ts<120000);
       if(m)return {status:200,ok:true,t:JSON.stringify({status:"ok",spot:Object.assign({},m,{estado:m.estado||{}}),clave:null})}}throw new Error("sin confirmar")};
-  const vias=[[viaFetch,""],[viaXHR,T(" (2.º intento)"," (2nd try)")],[viaBeacon,T(" (3.er intento)"," (3rd try)")]];
-  for(const [fn,et] of vias){if(r)break;if(et)msg(T("Publicando…","Posting…")+et);
-    try{const q=await Promise.race([fn(),new Promise((_,ko)=>setTimeout(()=>ko(new Error("timeout")),fn===viaBeacon?20000:10000))]);try{j=q.t?JSON.parse(q.t):null}catch(_){j=null}r=q}catch(e){why=String(e&&e.message||e&&e.name||e||"")}}
+  const viaGAS=async()=>{const q=await gas("/spot",body,24000);if(q.status===502)throw new Error("reserva");GASP=Date.now()+6e5;return q};
+  const vias=(gasFirst()?[viaGAS,viaFetch,viaXHR,viaBeacon]:[viaFetch,viaGAS,viaXHR,viaBeacon]).map((f,i)=>[f,i?[""," (2.º intento)"," (3.er intento)"," (4.º intento)"][i]:""]);
+  for(const [fn,et] of vias){if(r)break;if(et)msg(T("Publicando…","Posting…")+T(et,et.replace("2.º","2nd").replace("3.er","3rd").replace("4.º","4th").replace("intento","try")));
+    try{const q=await Promise.race([fn(),new Promise((_,ko)=>setTimeout(()=>ko(new Error("timeout")),fn===viaBeacon?20000:fn===viaGAS?25000:10000))]);try{j=q.t?JSON.parse(q.t):null}catch(_){j=null}r=q}catch(e){why=String(e&&e.message||e&&e.name||e||"")}}
   if(!r)try{window.ACRACB_reportErr&&ACRACB_reportErr("spot: "+why)}catch(_){}
   b.disabled=false;
   /* si un intento anterior sí llegó (el servidor contesta «duplicado» o «espera»), el spot está publicado: se confirma en el clúster */

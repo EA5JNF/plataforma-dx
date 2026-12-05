@@ -5,6 +5,13 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.202
+- Anunciar spot: si tu red bloquea Cloudflare (bloqueos de LaLiga en algunas operadoras, que impedían publicar desde Firefox, Zen o Android), la plataforma usa sola un servidor de reserva en Google y el spot se publica igual. También funciona así «Retirar» y la lista de spots recientes.
+- Se pueden anunciar indicativos sin cifras (por ejemplo NEPM).
+
+- Post a spot: if your network blocks Cloudflare (LaLiga blocking on some providers, which stopped posting from Firefox, Zen or Android), the platform switches on its own to a backup server on Google and the spot is posted anyway. "Remove" and the recent-spots list work the same way.
+- Callsigns without digits can be posted (for example NEPM).
+
 ## 2.11.201
 - Tarjetas: la probabilidad ya no sale subrayada con puntos; el porqué del ajuste está en «Ver más datos» → Previsión.
 

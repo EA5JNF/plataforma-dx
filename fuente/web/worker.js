@@ -1,4 +1,4 @@
-// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 10.0
+// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 10.1
 import { connect } from "cloudflare:sockets";
 // Dos funciones, separadas:
 //  1) Recepción: lee las webs públicas de la lista PERMITIDAS y se las pasa a la plataforma (solo GET, ver abajo).
@@ -77,7 +77,8 @@ function valida(u) {
 //      (/P, /M, /MM, /AM, /QRP, /A, /B, /6, /KH6, y dos seguidos como /P/QRP), especiales largos (GB1000BAD, OL2026SANTA),
 //      los que empiezan por número (2E0ABC, 3DA0RU, 4U1ITU, 9A1A) y los cortos (K1A, T6AA). Regla: hasta 3 partes separadas
 //      por «/» (de hasta 16), solo letras y números, 3–24 caracteres en total, y al menos una parte de 3 o más con letras y números.
-const INDICATIVO = { test: s => { s = String(s || ""); if (s.length < 3 || s.length > 24 || !/^[A-Z0-9]{1,16}(\/[A-Z0-9]{1,16}){0,2}$/.test(s)) return false; return s.split("/").some(p => p.length >= 3 && /[0-9]/.test(p) && /[A-Z]/.test(p)); } };
+// 10.1: también indicativos sin cifras (NEPM, balizas y especiales): basta una parte de 3 o más con alguna letra.
+const INDICATIVO = { test: s => { s = String(s || ""); if (s.length < 3 || s.length > 24 || !/^[A-Z0-9]{1,16}(\/[A-Z0-9]{1,16}){0,2}$/.test(s)) return false; return s.split("/").some(p => p.length >= 3 && /[A-Z]/.test(p)); } };
 const json = (o, status, origen) => { const h = cabeceras(origen); h.set("Content-Type", "application/json; charset=utf-8"); h.set("Cache-Control", "no-store"); return new Response(JSON.stringify(o), { status, headers: h }); };
 const BANDAS = [[1800, 2000, "160m"], [3500, 4000, "80m"], [5250, 5450, "60m"], [7000, 7300, "40m"], [10100, 10150, "30m"], [14000, 14350, "20m"], [18068, 18168, "17m"], [21000, 21450, "15m"], [24890, 24990, "12m"], [28000, 29700, "10m"], [50000, 54000, "6m"], [70000, 70500, "4m"], [144000, 148000, "2m"], [430000, 440000, "70cm"]];
 const bandaDe = f => { const b = BANDAS.find(x => f >= x[0] && f <= x[1]); return b ? b[2] : null; };
@@ -313,7 +314,8 @@ export default {
   // 10.0: disparador programado (Cron Trigger): reintentos de la difusión externa
   async scheduled(event, env, ctx) { ctx.waitUntil(reintenta(env).catch(e => console.error("reintentos", String(e)))); },
   async fetch(request, env, ctx) {
-    const origen = request.headers.get("Origin");
+    // 10.1: la reserva de Google (Apps Script) reenvía las peticiones cuando la red bloquea Cloudflare
+    const origen = request.headers.get("Origin") || (/Google-Apps-Script/.test(request.headers.get("User-Agent") || "") ? ORIGENES[0] : null);
     if (origen && !ORIGENES.includes(origen)) return texto("Origen no permitido", 403, null);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cabeceras(origen) });
     const ruta = new URL(request.url).pathname;
