@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.184
+- Logotipo de la cabecera algo más pequeño y con brillo, color y halo más suaves, para que case con el resto de la plataforma.
+
+- Header logo slightly smaller, with softer sheen, colour and glow, to match the rest of the platform.
+
 ## 2.11.183
 - La página vuelve a abrir tan rápido como antes y sin enseñar otras vistas por medio.
 

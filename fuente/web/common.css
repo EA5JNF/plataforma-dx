@@ -2459,6 +2459,6 @@ html.dlgon,html.dlgon body{overflow:hidden}
 
 
 /* 2.11.181: logotipo de la cabecera: el mismo dibujo del icono, sin texto, integrado en la cabecera */
-.brlogo{display:inline-block;width:2.6em;height:2.6em;vertical-align:-.95em;margin-right:.65em;border-radius:23%;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 10px 24px -10px rgba(203,86,120,.75),0 4px 10px -6px rgba(255,138,92,.55),0 1px 2px rgba(0,0,0,.35)}
-html[data-theme=light] .brlogo{box-shadow:0 0 0 1px rgba(43,15,92,.10),0 10px 22px -12px rgba(135,30,118,.55),0 3px 8px -5px rgba(255,138,92,.5)}
-@media (max-width:560px){.brlogo{width:2.3em;height:2.3em;vertical-align:-.85em}}
+.brlogo{display:inline-block;width:2.2em;height:2.2em;vertical-align:-.78em;margin-right:.6em;border-radius:23%;filter:saturate(.88) brightness(.94);box-shadow:0 0 0 1px rgba(255,255,255,.05),0 6px 18px -8px rgba(203,86,120,.45),0 1px 2px rgba(0,0,0,.3)}
+html[data-theme=light] .brlogo{filter:saturate(.9);box-shadow:0 0 0 1px rgba(43,15,92,.08),0 6px 16px -9px rgba(135,30,118,.4)}
+@media (max-width:560px){.brlogo{width:2em;height:2em;vertical-align:-.7em}}
