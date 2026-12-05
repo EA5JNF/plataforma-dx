@@ -5,6 +5,13 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.186
+- DX: al llegar datos nuevos, el clúster del planeta y «Cerca» ya no se ven un instante como filas sueltas antes de pasar a tarjetas (se notaba sobre todo al hacer scroll en el ordenador).
+- Indicativos especiales muy largos (hasta 16 caracteres por parte, como DR2026HAMRADIO).
+
+- DX: when new data arrives, the planet cluster and "Nearby" no longer flash as plain rows before turning into cards (most visible when scrolling on a computer).
+- Very long special callsigns (up to 16 characters per part, such as DR2026HAMRADIO).
+
 ## 2.11.185
 - Anunciar spot acepta cualquier indicativo: con prefijo de otro país (OE/HB9HXG, DL/EA5JNF/P), con uno o dos sufijos (/P, /M, /MM, /QRP, /KH6, /P/QRP), especiales largos (GB1000BAD, OL2026SANTA), los que empiezan por número (2E0ABC, 4U1ITU) y los cortos (K1A). Necesita el Worker 9.3.
 

@@ -347,6 +347,10 @@ if '<b>1</b>Mapa</div>' not in s:
 # 2.1.1: la parte DX de renderSide (DXpediciones, clúster y actividad cercana) solo se calcula cuando se ve la página DX
 R('  // DX\n  $("dxl").innerHTML=', '  // DX\n  if(st.page!=="dx")return;\n  /* 2.11.139: la lista DX va en su propio turno */setTimeout(()=>{if(st.page!=="dx")return;\n  /* 2.11.170: si están las tarjetas de DXpediciones, la lista la dibujan ellas (antes se veía un instante la lista antigua: parpadeo) */if(!window.ACRACB_dxCards)$("dxl").innerHTML=')
 R('</p>`:"");\n}\n/* ---------- línea de 24 h', '</p>`:"");},0)\n}\n/* ---------- línea de 24 h')
+# 2.11.186: el clúster del planeta y «Cerca» los dibuja cluster.js en tarjetas; antes aquí se pintaban un instante como filas
+# sueltas (parecía la vista compacta) hasta que llegaban las tarjetas. Si cluster.js está enganchado, no se pintan aquí.
+R('  $("spots").innerHTML=(dxs.length', '  if(!window.__hkSide)$("spots").innerHTML=(dxs.length')
+R('  $("near").innerHTML=(nrA.length', '  if(!window.__hkSide)$("near").innerHTML=(nrA.length')
 # 2.1.2: robustez. Guardado que avisa si el dispositivo está lleno; ADIF con tamaño máximo
 R('const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};',
   'const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}};')

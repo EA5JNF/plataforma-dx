@@ -10,7 +10,7 @@ const RELAY="https://acracb-dx.ea5jnf.workers.dev",WEB="https://www.dxsummit.fi/
 const KCALL="acracb_mycall",KLAST="acracb_spotlast",KMINE="acracb_myspots2";
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* 2.11.185: cualquier indicativo real (prefijo de otro país, sufijos /P /M /MM /QRP /KH6, dos sufijos, especiales largos, que empiecen por número). Igual que el Worker 9.3 */
-const CALL={test:s=>{s=String(s||"");if(s.length<3||s.length>24||!/^[A-Z0-9]{1,12}(\/[A-Z0-9]{1,12}){0,2}$/.test(s))return false;return s.split("/").some(p=>p.length>=3&&/[0-9]/.test(p)&&/[A-Z]/.test(p))}};
+const CALL={test:s=>{s=String(s||"");if(s.length<3||s.length>24||!/^[A-Z0-9]{1,16}(\/[A-Z0-9]{1,16}){0,2}$/.test(s))return false;return s.split("/").some(p=>p.length>=3&&/[0-9]/.test(p)&&/[A-Z]/.test(p))}};
 const get=k=>{try{return localStorage.getItem(k)||""}catch(_){return ""}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
 const base=c=>String(c||"").toUpperCase().split("/").sort((a,b)=>b.length-a.length)[0];
 const ICON=`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a3 3 0 0 1 0 6"/><path d="M19 6a7 7 0 0 1 0 12"/></svg>`;
