@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.192
+- Logotipo de la cabecera: el dibujo sube y la franja oscura del suelo de abajo queda mucho más fina, en modo claro y oscuro.
+
+- Header logo: the drawing moves up and the dark ground band at the bottom is much thinner, in light and dark mode.
+
 ## 2.11.191
 - Tarjetas: arreglado en el móvil. La etiqueta larga «Previsión sin ajustar» ensanchaba su columna y la señal (S1…) se salía de la tarjeta. Ahora se llama «Previsión» y ninguna etiqueta puede empujar los valores fuera. Solo sale si difiere 2 puntos o más de la probabilidad.
 
