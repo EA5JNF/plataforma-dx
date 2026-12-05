@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.199
+- Anunciar spot: el estado de cada clúster externo se actualiza solo en los segundos siguientes (antes se quedaba en «enviándose» hasta la siguiente consulta).
+
+- Post a spot: each external cluster's status updates by itself in the following seconds (before it stayed on "sending" until the next check).
+
 ## 2.11.198
 - Anunciar spot: los estados de los clústeres externos, en lenguaje llano y sin el texto técnico del nodo: «aceptado», «enviado» (lo recibió; casi siempre está publicado), «no disponible ahora, se reintenta solo» o «no lo admite».
 - Con el Worker 10.0: cada clúster externo tiene un tiempo máximo y su estado se guarda en cuanto termina (antes, si uno tardaba, se perdían a veces los de todos); si un nodo está saturado o no contesta, se reintenta solo hasta 3 veces en 15 minutos.

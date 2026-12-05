@@ -103,7 +103,7 @@ async function send(s){const b=$("spgo");b.disabled=true;msg(T("Publicando…","
   if(!r)try{window.ACRACB_reportErr&&ACRACB_reportErr("spot: "+why)}catch(_){}
   b.disabled=false;
   if(r&&r.ok&&j&&j.status==="ok"&&j.spot){put(KLAST,JSON.stringify({dx:s.dx,f:s.f,at:Date.now()}));$("spconf").hidden=true;
-    const m=Object.assign({},j.spot,{clave:j.clave});const a=mineAll();a.push(m);saveMine(a);MYI.t=0;putMine();showMine();
+    const m=Object.assign({},j.spot,{clave:j.clave});const a=mineAll();a.push(m);saveMine(a);MYI.t=0;putMine();showMine();/* 2.11.199: el estado de los clústeres externos se actualiza solo en los segundos siguientes */[4,10,20,35,60,120,240].forEach(t=>setTimeout(()=>{try{pullRec().then(()=>{try{showMine()}catch(_){}})}catch(_){}},t*1000));
     const hay=Object.values(j.spot.estado||{}).some(v=>v!=="deshabilitado");
     msg(T(`Publicado: <b>${esc(s.dx)}</b> en ${s.f.toFixed(1)} kHz ya está en el clúster de la plataforma. Los demás socios lo verán en unos segundos.`,`Posted: <b>${esc(s.dx)}</b> on ${s.f.toFixed(1)} kHz is now on the platform cluster. Other members will see it within seconds.`)
       +(hay?`<small class="spno">${T("También se envía a otros clústeres de la red; su estado sale abajo.","It is also sent to other clusters on the network; their status is shown below.")}</small>`:""),"ok");return}
