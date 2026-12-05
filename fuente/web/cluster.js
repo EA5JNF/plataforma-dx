@@ -129,7 +129,8 @@ function detOf(o){const g=o.geo;let rumbo="",dist="",pr="";
   if(o.p!=null){pr=`<b>${o.p} %</b>${o.lpb?T(" por el camino largo"," via the long path"):""}`;
     /* 2.11.176: la explicación del ajuste va al pasar el dedo o el ratón por la cifra, no en una línea más */
     const why=o.p0!=null&&o.p-o.p0>=10?T(`Previsión: ${o.p0} %. Sube por lo que se oye ahora en caminos parecidos al tuyo.`,`Forecast: ${o.p0} %. Raised by what is heard now on paths like yours.`):o.p0!=null&&o.p0-o.p>=10?T(`Previsión: ${o.p0} %. Baja por lo que se oye ahora o lo que has anotado.`,`Forecast: ${o.p0} %. Lowered by what is heard now or what you noted.`):"";
-    if(why)pr=pr.replace("<b>",`<b title="${why}" class="pwhy">`)}
+    /* 2.11.201: sin subrayado de puntos (en el móvil no se puede «pasar el ratón»); el porqué está en «Ver más datos» → Previsión */
+    if(why)pr=pr.replace("<b>",`<b title="${why}">`)}
   /* 2.11.188: «Ver más datos» en la misma tarjeta: el otro camino y la previsión del modelo, sin tener que abrir la estación */
   const X=[];
   if(g){const lkm=g.lkm!=null?g.lkm:Math.max(0,40030-g.km),L=!!o.lpb;

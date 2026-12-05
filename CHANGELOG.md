@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.201
+- Tarjetas: la probabilidad ya no sale subrayada con puntos; el porqué del ajuste está en «Ver más datos» → Previsión.
+
+- Cards: the chance is no longer dotted-underlined; the reason for the adjustment is in "Show more data" → Forecast.
+
 ## 2.11.200
 - «Varias antenas»: ordenadas por tipo en columnas (directivas, dipolos e hilos, verticales, pequeñas y portátiles, 2 m y 70 cm, y las de concurso al final); casilla, nombre y bandas alineados en cada fila. Nuevo grupo «2 m y 70 cm» con vertical (colineal o J-pole), directiva horizontal y directiva vertical, que se pueden combinar.
 - Anunciar spot: si un navegador o la red retienen el envío (pasaba en Firefox y Zen en Linux), se prueba por otros dos caminos distintos y se confirma en el clúster de la plataforma; ya no se queda en «Publicando…».
