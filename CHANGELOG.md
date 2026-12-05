@@ -5,6 +5,15 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.197
+- Antenas: nueva opción «Varias antenas: marca las tuyas…». Cada uno marca las que tiene (por ejemplo, una directiva y una vertical, o dipolos sueltos y un loop) y en cada banda se usa la mejor de las marcadas. A la vista, las más habituales; el resto, plegado. Lista de antenas reordenada y más sencilla (combinaciones habituales, directivas, dipolos e hilos, verticales y, al final, las de concurso).
+- Nueva antena para 2 m y 70 cm, con su polarización: vertical, directiva horizontal, las dos, directiva vertical o con las dos polarizaciones. SSB, CW y digitales débiles se calculan en horizontal y FM en vertical; con la polarización cruzada se restan unos 12 dB. «No lo sé» mantiene el cálculo de antes.
+- Lista ancha: la columna de «¿Lo oyes?» y «Anunciar» ya no se monta sobre el comentario.
+
+- Antennas: new option "Several antennas: tick yours…". Tick the ones you have (for example a beam and a vertical, or single dipoles and a loop) and on each band the best of them is used. The most common are shown; the rest are folded. The antenna list is reordered and simpler (common combinations, beams, dipoles and wires, verticals and, last, contest antennas).
+- New 2 m and 70 cm antenna, with its polarisation: vertical, horizontal beam, both, vertical beam or dual-polarisation beam. SSB, CW and weak-signal digital are worked out as horizontal and FM as vertical; cross-polarisation costs about 12 dB. "Not sure" keeps the previous calculation.
+- Wide list: the "Do you hear it?" and "Spot it" column no longer overlaps the comment.
+
 ## 2.11.196
 - Anunciar spot: la petición ya no puede quedarse colgada en «Publicando…» (pasaba en Firefox y Zen). Se envía como petición simple, sin consulta previa; si en 15 s no hay respuesta se reintenta una vez, y si falla se dice el motivo y queda registrado de forma anónima.
 - Lista en el móvil: todas las filas de la misma altura, también con varias etiquetas en el comentario.

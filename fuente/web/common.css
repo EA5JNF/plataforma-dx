@@ -2562,7 +2562,7 @@ html.vc .sc.ohc:not(.scx)>.ohbox .ohsp svg{width:16px;height:16px}
    ocupa el sitio libre; «¿Lo oyes?» y «Anunciar» justo después de la probabilidad. Las etiquetas del comentario, en una
    sola línea (lo que no cabe, entero al pasar el ratón o al desplegar la fila): todas las filas, de la misma altura */
 @container (min-width:1241px){
- html.vl .sclh,html.vl .sc.scl{--lcols:6ch 8ch 5.6em 6ch 13ch minmax(5.5em,1.2fr) minmax(5em,.8fr) 8ch 7ch 5ch 11.5em minmax(6em,2fr) var(--lx,1.1em)!important;column-gap:9px!important}
+ html.vl .sclh,html.vl .sc.scl{--lcols:6ch 8ch 5.6em 6ch 13ch minmax(5em,1.2fr) minmax(5em,.8fr) 7.5ch 6.5ch 5ch 13.2em minmax(5em,2fr) var(--lx,1.1em)!important;column-gap:8px!important}
 }
 @container (min-width:901px) and (max-width:1240px){
  html.vl .sclh,html.vl .sc.scl{--lcols:6ch 8ch 5.6em 6ch 13ch minmax(5em,1fr) 7ch 5ch 34px minmax(7em,2fr) var(--lx,1.1em)!important}
@@ -2601,3 +2601,17 @@ html.vc .sc.ohc:not(.scx)>.ohbox .ohsp svg{width:16px;height:16px}
  html.vl .sc.scl.scl>.l-oh .ohsp>span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
  html.vl .sc.scl.scl:not(.scx)>.l-ohx{display:none!important}
 }
+
+/* 2.11.197: «Varias antenas»: casillas en rejilla que se adapta al ancho */
+.antmix{margin:8px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--fg) 3%,transparent)}
+.antmix .amh{margin:0 0 8px;font-size:.88rem;color:var(--muted)}
+.antmix .amf{border:0;margin:0 0 8px;padding:0;min-width:0}
+.antmix legend,.antmix summary{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0;margin-bottom:4px;cursor:default}
+.antmix summary{cursor:pointer}
+.antmix .amg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5em),1fr));gap:4px 12px}
+.antmix .amc{display:flex;align-items:baseline;gap:7px;min-width:0;padding:4px 2px;cursor:pointer;font-size:.9rem;line-height:1.25}
+.antmix .amc input{flex:0 0 auto;width:18px;height:18px;margin:0;align-self:center;accent-color:var(--accent)}
+.antmix .amc span{flex:1 1 auto;min-width:0}
+.antmix .amc small{flex:0 0 auto;color:var(--muted);font-size:.78rem;white-space:nowrap}
+.antmix .amw{margin:4px 0 0;color:var(--bad,#c0392b);font-size:.86rem}
+@media (pointer:coarse){.antmix .amc{padding:7px 2px}.antmix .amc input{width:22px;height:22px}}
