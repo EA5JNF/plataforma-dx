@@ -2458,5 +2458,6 @@ html.dlgon,html.dlgon body{overflow:hidden}
 .pwhy{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
 
 
-/* 2.11.179: el logotipo de la cabecera lleva el fondo del icono original (cielo de atardecer); igual en todos los temas */
-.brmark{display:inline-block;width:1.55em;height:1.55em;vertical-align:-.36em;margin-right:.42em;border-radius:22%;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+/* 2.11.180: el logotipo de la cabecera es el mismo icono de la app, más grande */
+.brlogo{display:inline-block;width:2.6em;height:2.6em;vertical-align:-.95em;margin-right:.5em;border-radius:22%;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+@media (max-width:560px){.brlogo{width:2.3em;height:2.3em;vertical-align:-.85em}}

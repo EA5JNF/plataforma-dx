@@ -32,9 +32,35 @@ function news(){const v=NEWS[0][0];if(S.get("acracb_news")===v)return true;if(do
   const anchor=document.querySelector(".updrow");if(!anchor)return false;const d=document.createElement("div");d.id="newsbox";d.className="card newsbox";
   d.innerHTML=`<div class="nbh"><b>${NEWS[0][1]}</b><button type="button" class="lnk" id="nbx">${T("Entendido","Got it")}</button></div><ul>${NEWS[0][2].map(x=>`<li>${x}</li>`).join("")}</ul>`;
   anchor.before(d);document.getElementById("nbx").onclick=()=>{S.set("acracb_news",v);d.remove()};return true}
+/* --- 2.11.180: navegador y sistema en palabras (para «Avisar de un fallo» y los avisos de errores) --- */
+function envInfo(){const u=navigator.userAgent||"";let b="?",o="?",m;
+  if((m=u.match(/Edg(?:A|iOS)?\/(\d+)/)))b="Edge "+m[1];else if((m=u.match(/SamsungBrowser\/(\d+)/)))b="Samsung Internet "+m[1];
+  else if((m=u.match(/(?:Firefox|FxiOS)\/(\d+)/)))b="Firefox "+m[1];else if((m=u.match(/OPR\/(\d+)/)))b="Opera "+m[1];
+  else if((m=u.match(/(?:CriOS|Chrome)\/(\d+)/)))b="Chrome "+m[1];else if((m=u.match(/Version\/([\d.]+).*Safari/)))b="Safari "+m[1];
+  if((m=u.match(/(iPhone|iPad|iPod).*? OS ([\d_]+)/)))o=(m[1]==="iPad"?"iPadOS ":"iOS ")+m[2].replace(/_/g,".");else if((m=u.match(/Android ([\d.]+)/)))o="Android "+m[1];
+  else if(/Windows NT 10/.test(u))o="Windows 10/11";else if((m=u.match(/Windows NT ([\d.]+)/)))o="Windows NT "+m[1];else if((m=u.match(/Mac OS X ([\d_]+)/)))o=(navigator.maxTouchPoints>1?"iPadOS (escritorio) ":"macOS ")+m[1].replace(/_/g,".");
+  else if(/CrOS/.test(u))o="ChromeOS";else if(/Linux/.test(u))o="Linux";
+  if(/FBAN|FBAV|Instagram|Telegram|WhatsApp|Line\//.test(u))b+=T(" (dentro de una app)"," (inside an app)");
+  let pwa=false;try{pwa=navigator.standalone||matchMedia("(display-mode: standalone)").matches}catch(_){}
+  return b+" · "+o+(pwa?T(" · app instalada"," · installed app"):"")}
+window.ACRACB_env=envInfo;
+/* --- 2.11.180: aviso automático y anónimo de errores: solo el texto del error, la versión, la sección, el navegador y el sistema
+   (nada de indicativo, locator ni ajustes). Como mucho 5 por visita y sin repetir. Los últimos se guardan también en el
+   dispositivo para añadirlos a «Avisar de un fallo». --- */
+(function(){const RELAY="https://acracb-dx.ea5jnf.workers.dev",seen=new Set();let n=0;
+  const ver=()=>(((document.querySelector(".foot")||{}).textContent||"").match(/\d+\.\d+\.\d+/)||[""])[0];
+  const clean=x=>String(x||"").replace(/https?:\/\/[^\s)]+\/([^\s/)?#]+)(\?[^\s)]*)?/g,"$1").slice(0,300);
+  function send(msg,src,line){msg=clean(msg);if(!msg||/^Script error\.?$/i.test(msg)||/ResizeObserver loop/.test(msg))return;const k=msg+"|"+src+"|"+line;if(seen.has(k)||n>=5)return;seen.add(k);n++;
+    const pg=((document.querySelector("section.page.on")||{}).dataset||{}).pg||"";
+    const d={v:ver(),pg,msg,src:clean(src),line:+line||0,env:envInfo(),lang:EN()?"en":"es"};
+    try{const a=JSON.parse(S.get("acracb_errs")||"[]");a.push(Object.assign({t:Date.now()},d));S.set("acracb_errs",JSON.stringify(a.slice(-5)))}catch(_){}
+    try{fetch(RELAY+"/error",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d),keepalive:true,credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store"}).catch(()=>{})}catch(_){}}
+  addEventListener("error",e=>{if(e&&e.message)send(e.message,e.filename,e.lineno)});
+  addEventListener("unhandledrejection",e=>{const r=e&&e.reason;if(r&&(r.name==="AbortError"||/Failed to fetch|NetworkError|Load failed|network/i.test(String(r.message||r))))return;send("rechazo: "+(r&&r.message||r),(r&&r.stack||"").split("\n")[1]||"",0)});
+  window.ACRACB_errs=()=>{try{return JSON.parse(S.get("acracb_errs")||"[]")}catch(_){return []}}})();
 /* --- avisar de un fallo: abre el correo con la versión, la pantalla y la página ya puestas --- */
 function report(){const v=(document.querySelector(".foot")||{}).textContent||"";const ver=(v.match(/\d+\.\d+\.\d+/)||[""])[0];
-  const pg=(document.querySelector("section.page.on")||{}).dataset||{};const body=[T("Describe el fallo:","Describe the problem:"),"","",T("— Datos para el desarrollo —","— Details for the developer —"),"Versión: "+ver,"Página: "+(pg.pg||""),"Pantalla: "+innerWidth+"×"+innerHeight,"Idioma: "+(EN()?"en":"es"),"Tema: "+document.documentElement.getAttribute("data-theme"),"Navegador: "+navigator.userAgent,"",T("Si puedes, envía también una captura de pantalla.","If you can, send a screenshot too.")].join("\n");
+  const pg=(document.querySelector("section.page.on")||{}).dataset||{};const body=[T("Describe el fallo:","Describe the problem:"),"","",T("— Datos para el desarrollo —","— Details for the developer —"),"Versión: "+ver,"Página: "+(pg.pg||""),"Pantalla: "+innerWidth+"×"+innerHeight,"Idioma: "+(EN()?"en":"es"),"Tema: "+document.documentElement.getAttribute("data-theme"),"Navegador: "+envInfo(),"Vista: "+(document.documentElement.classList.contains("vl")?"lista":document.documentElement.classList.contains("vc")?"compacta":"completa")+(document.documentElement.classList.contains("redn")?" · modo rojo":""),...(window.ACRACB_errs?ACRACB_errs().slice(-3).map(x=>"Error: "+x.msg+(x.src?" ("+x.src+":"+x.line+")":"")):[]),"Agente: "+navigator.userAgent,"",T("Si puedes, envía también una captura de pantalla.","If you can, send a screenshot too.")].join("\n");
   /* 2.11.112: por Telegram a EA5JNF. Telegram no deja poner el texto en el enlace a un chat personal: se copia al portapapeles */
   const txt=T("Plataforma DX: fallo","DX platform: problem")+" ("+ver+")\n\n"+body;let ok=false;
   const fb=()=>{try{const t=document.createElement("textarea");t.value=txt;t.style.cssText="position:fixed;opacity:0;top:0";document.body.appendChild(t);t.select();ok=document.execCommand("copy");t.remove()}catch(_){}};

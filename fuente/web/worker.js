@@ -1,4 +1,4 @@
-// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 9.0
+// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 9.1
 import { connect } from "cloudflare:sockets";
 // Dos funciones, separadas:
 //  1) Recepción: lee las webs públicas de la lista PERMITIDAS y se las pasa a la plataforma (solo GET, ver abajo).
@@ -55,6 +55,9 @@ function valida(u) {
 //      UPDATE spots SET retirado = 1 WHERE id = 'identificador';
 //  · Sin registro: el spot solo se acepta desde la propia web, uno cada 30 s por conexión, y el mismo spot (mismo DX,
 //    ±1 kHz) no se repite en 10 minutos. Los errores quedan en los registros del Worker (Observability).
+// 9.1: POST /error: avisos anónimos de errores de la página (texto del error, versión, sección, navegador y sistema; nada
+//      personal). Se guardan 30 días en la tabla «errores» de D1 y salen también en los registros (Observability). Para verlos:
+//      D1 → acracb-cluster → Console:  SELECT datetime(ts/1000,'unixepoch') AS hora, v, pg, msg, src, line, env FROM errores ORDER BY ts DESC LIMIT 50;
 // 9.0: límites por persona y no por conexión: muchos socios comparten la misma dirección de internet (las operadoras móviles
 //      la comparten entre miles de clientes) y antes el spot de uno bloqueaba 30 s el de otro. Ahora: un spot cada 30 s por
 //      indicativo y conexión, como mucho 4 cada 30 s por conexión y 40 por hora por conexión; «retirar», como mucho 20 por hora.
@@ -197,6 +200,25 @@ async function retirar(request, origen, env) {
   await cambiaSpot(env, id, { retirado: 1 });
   return json({ status: "ok" }, 200, origen);
 }
+// 9.1: avisos anónimos de errores de la página
+async function errorPagina(request, origen, env) {
+  if (!origen || origen === "null" || !ORIGENES.includes(origen)) return json({ status: "origen no permitido" }, 403, origen);
+  if (+(request.headers.get("Content-Length") || 0) > 2048) return json({ status: "demasiado largo" }, 413, origen);
+  if (!await cupo("re/" + await huella(request.headers.get("CF-Connecting-IP") || "x"), 3600, 30)) return json({ status: "espera" }, 429, origen);
+  let d; try { d = JSON.parse((await request.text()).slice(0, 2048)); } catch (e) { return json({ status: "datos no válidos" }, 400, origen); }
+  const t = (x, n) => String(x == null ? "" : x).replace(/[\u0000-\u001f<>]/g, " ").trim().slice(0, n);
+  const e = { v: t(d.v, 16), pg: t(d.pg, 20), msg: t(d.msg, 300), src: t(d.src, 120), line: Math.max(0, Math.min(1e7, +d.line || 0)), env: t(d.env, 120), lang: t(d.lang, 4) };
+  if (!e.msg) return json({ status: "vacío" }, 400, origen);
+  console.warn("error de la página", JSON.stringify(e));
+  try {
+    if (env && env.DB) {
+      await env.DB.prepare("CREATE TABLE IF NOT EXISTS errores (ts INTEGER NOT NULL, v TEXT, pg TEXT, msg TEXT, src TEXT, line INTEGER, env TEXT, lang TEXT)").run();
+      await env.DB.prepare("INSERT INTO errores (ts, v, pg, msg, src, line, env, lang) VALUES (?, ?, ?, ?, ?, ?, ?, ?)").bind(Date.now(), e.v, e.pg, e.msg, e.src, e.line, e.env, e.lang).run();
+      if (Math.random() < 0.05) await env.DB.prepare("DELETE FROM errores WHERE ts < ?").bind(Date.now() - 30 * 864e5).run();
+    }
+  } catch (x) { console.error("errores: no se pudo guardar", String(x)); }
+  return json({ status: "ok" }, 200, origen);
+}
 // sesión telnet corta por spot (entrar con el indicativo del autor, «dx», salir): el Worker no mantiene sesiones abiertas
 async function porTelnet(n, de, dx, f, info) {
   let sock;
@@ -252,6 +274,7 @@ export default {
     if (request.method === "POST" && ruta === "/spot") return spot(request, origen, env, ctx);
     if (request.method === "POST" && ruta === "/retirar") return retirar(request, origen, env);
     if (request.method === "POST" && ruta === "/socio") return compruebaSocio(request, origen, env);
+    if (request.method === "POST" && ruta === "/error") return errorPagina(request, origen, env);
     if (request.method === "GET" && ruta === "/recientes") return recientes(origen, env);
     if (request.method !== "GET" && request.method !== "HEAD") return texto("Método no permitido", 405, origen);
     if (request.url.length > MAX_URL) return texto("Dirección demasiado larga", 414, origen);

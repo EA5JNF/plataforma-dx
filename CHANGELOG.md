@@ -5,6 +5,17 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.180
+- Al abrir o recargar la página ya no se ven durante un instante el esqueleto ni otras vistas: aparece el icono de la app y después la página completa de una vez.
+- El logotipo de la cabecera es ahora el mismo icono de la app, y más grande.
+- «Avisar de un fallo» incluye el navegador y el sistema operativo.
+- Informe anónimo de errores: si la página falla, se envía el mensaje técnico sin datos personales (se guarda 30 días). Explicado en Privacidad.
+
+- Opening or reloading the page no longer flashes the skeleton or other views: the app icon shows, then the full page at once.
+- The header logo is now the same as the app icon, and larger.
+- "Report a problem" includes the browser and operating system.
+- Anonymous error reports: if the page fails, the technical message is sent with no personal data (kept 30 days). Explained in Privacy.
+
 ## 2.11.179
 
 - El icono de la app y el logotipo de la cabecera llevan el fondo del icono original: cielo de atardecer violeta, magenta y coral con la tierra azul noche. El diseño no cambia y los temas claro y oscuro tampoco.
