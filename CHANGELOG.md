@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.175
+
+- En la cabecera, el símbolo sin texto (antena, salto en la ionosfera y llegada), porque el nombre ya está al lado; el icono con «ACRACB DX» queda para la pantalla de inicio. El símbolo tiene versión para tema oscuro, para tema claro y para el modo noche rojo, y cambia con el tema de la plataforma.
+- Al abrir, la plataforma se pinta ya con el último tema usado (o, la primera vez, con el del dispositivo), sin destello del otro tema.
+
+- In the header, the symbol without text (antenna, ionospheric hop and arrival), since the name is right next to it; the icon with «ACRACB DX» is kept for the home screen. The symbol has a dark-theme, a light-theme and a red-night version, and changes with the platform theme.
+- On opening, the platform is painted with the last theme used (or, the first time, the device's), without a flash of the other theme.
+
 ## 2.11.174
 
 - Icono con el nombre: «ACRACB DX» en letras grandes sobre la antena y el salto en la ionosfera, dentro de la zona que ningún sistema recorta.

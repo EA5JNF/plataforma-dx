@@ -26,7 +26,7 @@ toTop();
   ["click","keydown","change"].forEach(ev=>addEventListener(ev,()=>{need=0;clearTimeout(tm);tm=0;if(document.body)document.body.style.minHeight=""},{capture:true,passive:true}));
   new MutationObserver(()=>{const b=document.body;if(!b||!need||tm)return;b.style.minHeight=need+"px";tm=setTimeout(()=>{b.style.minHeight="";tm=0},1500)}).observe(document.documentElement,{childList:true,subtree:true});})();
 /* ---------- tema claro / oscuro ---------- */
-function setTheme(t,save){document.documentElement.setAttribute("data-theme",t);
+function setTheme(t,save){document.documentElement.setAttribute("data-theme",t);/* 2.11.175: se recuerda el último tema para ponerlo antes de pintar al abrir (sin destello del otro tema) */try{localStorage.setItem("acracb_theme_last",t)}catch(e){}
   const b=$("thbtn");if(b){b.setAttribute("aria-label",t==="light"?"Cambiar a modo oscuro":"Cambiar a modo claro");b.title=b.getAttribute("aria-label")}
   const m=document.querySelector('meta[name="theme-color"]');if(m){const c=t==="light"?"#ffffff":"#0a0e13";if(document.documentElement.classList.contains("redn"))m.dataset.rn=c;else m.setAttribute("content",c)}
   /* 2.11.125: los colores de banda se leen siempre SIN el modo rojo (antes, si cambiaba el tema con el modo rojo puesto,
