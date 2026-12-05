@@ -2494,3 +2494,65 @@ html.vc .sc.scx .sc-d>.scxd{display:revert!important}
 .scmore.scmx .c,.sc.scopen .scmore.scmx .o{display:none}
 .sc.scopen .scmore.scmx .c{display:inline}
 .scmore.scmx:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+/* 2.11.194: vista de lista en pantallas o columnas estrechas (≤700 px): dos líneas por estación, más estaciones por pantalla.
+   1.ª: bandera, indicativo, frecuencia, modo, (banda), probabilidad y flecha. 2.ª: split y comentario del spot, quién lo
+   publica, antigüedad y «Anunciar» (solo el icono). «¿Lo oyes?» y todos los datos, al desplegar la fila. El ancho lo decide
+   el propio listado, así que vale igual en el móvil, la tableta y una columna estrecha del ordenador. */
+.l-r2{display:none}.l-r2>.r2p{display:none}
+@container (max-width:700px){
+ html.vl .sc.scl.scl.scl{grid-template-columns:auto auto auto auto auto minmax(0,1fr) auto auto!important;
+  grid-template-areas:"cty call f m b . p x" "r2 r2 r2 r2 r2 r2 r2 r2"!important;column-gap:7px!important;row-gap:1px!important;padding:6px 10px!important;align-items:center}
+ html.vl .sc.scl.scl.scl>.l-cty{grid-area:cty;font-size:0!important;line-height:0;display:flex!important;align-items:center;min-width:18px;width:18px;overflow:hidden!important}
+ html.vl .sc.scl.scl.scl>.l-cty .fl{margin:0!important}
+ html.vl .sc.scl.scl.scl>.l-call{grid-area:call;min-width:max-content;white-space:nowrap}
+ html.vl .sc.scl.scl.scl>:is(.l-f,.l-m,.l-b,.l-p){white-space:nowrap;min-width:max-content}
+ html.vl .sc.scl.scl.scl>.l-p{grid-area:p;justify-self:end;padding-right:0!important}
+ html.vl .sc.scl.scl.scl>:is(.l-tags,.l-by,.l-age,.l-az,.l-km,.l-oh){display:none!important}
+ html.vl .sc.scl.scl.scl:not(.scx)>.l-ohx{display:none!important}
+ html.vl .sc.scl.scl.scl>.l-r2{grid-area:r2;display:flex;align-items:center;gap:8px;min-width:0;font-size:.8em;color:var(--muted);min-height:24px}
+ .l-r2>.r2c{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .l-r2>.r2c>*{display:inline!important;visibility:visible!important;margin-right:.5em;max-width:none!important}
+ .l-r2>.r2by{flex:0 1 auto;min-width:0;max-width:15ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .l-r2>.r2a{flex:0 0 auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+ .l-r2>.r2sp{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:30px;height:22px;min-height:0;font-size:inherit;line-height:1;padding:0;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--fg);cursor:pointer}
+ .l-r2>.r2sp svg{width:15px;height:15px;flex:0 0 auto}
+ .l-r2>.r2sp:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ html.vl .sc.scl.scl.scl.scx>.l-r2>.r2sp{visibility:hidden}
+}
+/* estrecho (≤400 px de listado): la banda ya la dice el color de la frecuencia; menos separación */
+@container (max-width:400px){
+ html.vl .sc.scl.scl.scl>.l-b{display:none!important}
+ html.vl .sc.scl.scl.scl{column-gap:5px!important;padding:6px 8px!important}
+}
+/* muy estrecho (≤330 px): el indicativo y la frecuencia algo más pequeños para que quepan los más largos */
+@container (max-width:330px){
+ html.vl .sc.scl.scl.scl>.l-call,html.vl .sc.scl.scl.scl>.l-f{font-size:.92em}
+}
+/* extremo (≤300 px, teléfonos de 320 px con márgenes): todo un poco más compacto para que quepan los indicativos más largos */
+@container (max-width:300px){
+ html.vl .sc.scl.scl.scl{column-gap:4px!important;padding:6px 6px!important}
+ html.vl .sc.scl.scl.scl>.l-call,html.vl .sc.scl.scl.scl>.l-f{font-size:.84em}
+ html.vl .sc.scl.scl.scl>.l-m{font-size:.86em}
+ html.vl .sc.scl.scl.scl>.l-p{font-size:.9em}
+ html.vl .sc.scl.scl.scl>:is(.l-x,.l-hx>.l-x){display:none!important}
+}
+/* mínimo (≤280 px; un teléfono de 320 px deja el listado en unos 258): la probabilidad baja a la segunda línea */
+@container (max-width:280px){
+ html.vl .sc.scl.scl.scl>.l-p{display:none!important}
+ html.vl .sc.scl.scl.scl>.l-r2>.r2p{display:inline;flex:0 0 auto;color:var(--fg);white-space:nowrap}
+}
+/* pantallas plegables cerradas (≈280 px de ancho, listado de unos 220): letra algo menor y la frecuencia a la segunda línea si no cabe */
+@container (max-width:250px){
+ html.vl .sc.scl.scl.scl{grid-template-columns:auto auto auto minmax(0,1fr)!important;grid-template-areas:"cty call m ." "f f r2 r2"!important;column-gap:4px!important}
+ html.vl .sc.scl.scl.scl>.l-call{font-size:.82em}
+ html.vl .sc.scl.scl.scl>.l-f{grid-area:f;font-size:.8em}
+ html.vl .sc.scl.scl.scl>.l-r2{grid-area:r2;justify-content:flex-end}
+ html.vl .sc.scl.scl.scl>.l-r2>:is(.r2c,.r2by){display:none}
+}
+/* 2.11.194: vista compacta: con la tarjeta cerrada ya no se gasta una línea entera en «¿Lo oyes?» y «Anunciar»: queda
+   el icono de «Anunciar» en la esquina; «¿Lo oyes?» y todo lo demás, al abrir la tarjeta */
+html.vc .sc.ohc:not(.scx){position:relative;padding-right:52px!important}
+html.vc .sc.ohc:not(.scx)>.ohbox :is(.ohq,.ohs){display:none!important}
+html.vc .sc.ohc:not(.scx)>.ohbox .ohsp{position:absolute!important;right:10px!important;bottom:8px!important;left:auto!important;top:auto!important;display:inline-flex!important;align-items:center;justify-content:center;width:32px;height:26px;min-height:0!important;padding:0!important;margin:0!important;border-radius:8px!important}
+html.vc .sc.ohc:not(.scx)>.ohbox .ohsp>span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html.vc .sc.ohc:not(.scx)>.ohbox .ohsp svg{width:16px;height:16px}

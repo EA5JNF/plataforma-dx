@@ -5,6 +5,13 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.194
+- Vista de lista en el móvil (y en cualquier columna estrecha): dos líneas por estación. Arriba, bandera, indicativo, frecuencia, modo, banda y probabilidad; abajo, el split y el comentario del spot, quién lo publica, la antigüedad y el botón de anunciar (solo el icono). «¿Lo oyes?» y el resto, al desplegar la fila. Caben bastantes más estaciones por pantalla. Se adapta hasta los teléfonos más estrechos y los plegables cerrados.
+- Vista compacta: con la tarjeta cerrada, «Anunciar» queda como icono en la esquina y no ocupa una línea entera.
+
+- List view on phones (and any narrow column): two lines per station. Top: flag, callsign, frequency, mode, band and chance; bottom: split and spot comment, spotter, age and the spot button (icon only). "Do you hear it?" and the rest when the row is expanded. Many more stations fit on screen. It adapts down to the narrowest phones and folded foldables.
+- Compact view: with the card closed, "Spot it" is an icon in the corner instead of a whole line.
+
 ## 2.11.193
 - Tarjetas de estación, igual en todas las secciones (Ahora, DX, Avisos, Cerca, Club…): a la vista solo lo imprescindible para el contacto (split, hacia dónde apuntar, probabilidad y señal). «Ver más datos» despliega el resto: quién lo oye, distancia, nota, línea gris, consejo de pile-up, el otro camino y la previsión. En la vista compacta, al abrir la tarjeta, y en la de lista, al desplegar la fila, sale todo.
 

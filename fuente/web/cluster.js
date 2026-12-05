@@ -212,6 +212,8 @@ function listRow(o){const strip0=h=>String(h||"").replace(/<[^>]+>/g," ").replac
     `<span class="l-p">${o.p!=null?`<b>${o.p}</b>%`:""}</span>`+
     `<span class="l-oh">${oh}</span>`+
     `<span class="l-x" aria-hidden="true"></span>`+
+    /* 2.11.194: segunda línea de la lista estrecha (comentario, quién lo publica, antigüedad y «Anunciar»); fuera de ese caso no se ve */
+    `<div class="l-r2"><span class="r2c">${com}</span>${byTx?`<span class="r2by">${T("por","by")} ${e2(byTx)}</span>`:""}${o.p!=null?`<span class="r2p"><b>${o.p}</b>%</span>`:""}<span class="r2a">${e2(sa)}</span>${oh?`<button type="button" class="r2sp" data-spot="${e2(SK(o.call))}" title="${T("Anunciar este spot en los clústeres","Post this spot to the clusters")}" aria-label="${T("Anunciar","Spot it")} ${e2(SK(o.call))}">${window.ACRACB_spotIcon||""}</button>`:""}</div>`+
     /* 2.10.39: lo desplegado, en fichas que llenan el ancho (antes una columna estrecha); el comentario solo si hay texto
        libre, porque las etiquetas ya se ven en la fila */
     `<div class="sc-d ld">${detOf(o).map(([l,v])=>`<div class="ldi"><span class="ldl">${l}</span><div class="ldv">${v}</div></div>`).join("")}</div>`+
