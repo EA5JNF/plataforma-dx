@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.172
+
+- Seguridad: la página solo puede conectarse con los sitios que usa (antes, con cualquiera por https). La lista se calcula sola al construir.
+- Condiciones de uso revisadas: las previsiones de llegada de CME se piden primero a CCMC (sin clave; el intermediario guarda la respuesta 10 minutos para todos) y la clave de demostración de api.nasa.gov, pensada solo para pruebas, queda de respaldo; se piden cada 30 minutos. El aviso legal dice que la plataforma no está respaldada por las fuentes y que es gratuita, sin publicidad y sin ánimo de lucro, condición de SILSO y Open-Meteo.
+
+- Security: the page can only connect to the sites it uses (before, to any https site). The list is calculated automatically at build time.
+- Terms of use reviewed: CME arrival forecasts are requested first from CCMC (no key; the relay caches the answer for 10 minutes for everyone) and api.nasa.gov's demo key, meant only for testing, stays as a fallback; they are requested every 30 minutes. The legal notice says the platform is not endorsed by the sources and is free, ad-free and non-profit, a condition of SILSO and Open-Meteo.
+
 ## 2.11.171
 
 - Corrección de la 2.11.170: los tres scripts que van dentro de la página no se ejecutaban porque la política de seguridad (CSP) los identifica por su huella y no se habían recalculado. Ahora se recalculan siempre al final de la construcción. Afectaba al tema guardado, a la vista elegida y al idioma al abrir la página.

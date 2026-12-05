@@ -1,4 +1,4 @@
-// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 8.9
+// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 9.0
 import { connect } from "cloudflare:sockets";
 // Dos funciones, separadas:
 //  1) Recepción: lee las webs públicas de la lista PERMITIDAS y se las pasa a la plataforma (solo GET, ver abajo).
@@ -55,6 +55,9 @@ function valida(u) {
 //      UPDATE spots SET retirado = 1 WHERE id = 'identificador';
 //  · Sin registro: el spot solo se acepta desde la propia web, uno cada 30 s por conexión, y el mismo spot (mismo DX,
 //    ±1 kHz) no se repite en 10 minutos. Los errores quedan en los registros del Worker (Observability).
+// 9.0: límites por persona y no por conexión: muchos socios comparten la misma dirección de internet (las operadoras móviles
+//      la comparten entre miles de clientes) y antes el spot de uno bloqueaba 30 s el de otro. Ahora: un spot cada 30 s por
+//      indicativo y conexión, como mucho 4 cada 30 s por conexión y 40 por hora por conexión; «retirar», como mucho 20 por hora.
 // 8.9: si un nodo no confirma, se le pregunta dos veces («sh/dx») y su respuesta se guarda junto al estado, para ver qué contesta.
 // 8.8: indicativos especiales largos (PA26SSANTA, OL2026SANTA, GB1000BAD): hasta 20 caracteres y sufijo de hasta 8.
 const INDICATIVO = /^(?=.{3,20}$)([A-Z0-9]{1,4}\/)?[A-Z0-9]{1,3}[0-9][A-Z0-9]{0,7}[A-Z](\/[A-Z0-9]{1,4})?$/;
@@ -143,10 +146,9 @@ async function spot(request, origen, env, ctx) {
   const banda = bandaDe(f);
   if (!banda) return json({ status: "frecuencia fuera de las bandas de aficionado" }, 400, origen);
   if (!(env && (env.DB || env.SPOTS))) return json({ status: "clúster interno sin almacén enlazado" }, 503, origen);
-  // un spot cada 30 segundos por conexión (caché del propio Worker; no se guarda la dirección)
-  const cache = caches.default, llave = new Request("https://acracb-dx.invalid/rl/" + await huella(request.headers.get("CF-Connecting-IP") || "x"));
-  if (await cache.match(llave)) return json({ status: "espera unos segundos" }, 429, origen);
-  await cache.put(llave, new Response("1", { headers: { "Cache-Control": "max-age=30" } }));
+  // 9.0: límites (caché del propio Worker; de la dirección solo se guarda una huella)
+  const ip = await huella(request.headers.get("CF-Connecting-IP") || "x");
+  if (!await cupo("rl/" + ip + "/" + de, 30, 1) || !await cupo("rb/" + ip, 30, 4) || !await cupo("rh/" + ip, 3600, 40)) return json({ status: "espera unos segundos" }, 429, origen);
   try {
     const dup = await duplicado(env, dx, f);
     if (dup) return json({ status: "duplicado", spot: dup }, 409, origen);
@@ -176,10 +178,19 @@ async function recientes(origen, env) {
   try { return json(await recientesDe(env, 1), 200, origen); }
   catch (e) { console.error("recientes", String(e)); return json([], 200, origen); }
 }
+// cupo: como mucho «max» usos por «seg» segundos para una clave; cuenta en la caché del Worker (aproximado, sin almacén)
+async function cupo(k, seg, max) {
+  const cache = caches.default, llave = new Request("https://acracb-dx.invalid/" + k), r = await cache.match(llave);
+  const n = r ? (+(await r.text()) || 0) : 0;
+  if (n >= max) return false;
+  await cache.put(llave, new Response(String(n + 1), { headers: { "Cache-Control": "max-age=" + seg } }));
+  return true;
+}
 async function retirar(request, origen, env) {
   if (!origen || origen === "null" || !ORIGENES.includes(origen)) return json({ status: "origen no permitido" }, 403, origen);
   let d; try { d = JSON.parse((await request.text()).slice(0, 512)); } catch (e) { return json({ status: "datos no válidos" }, 400, origen); }
   const id = String(d.id || ""), clave = String(d.clave || "");
+  if (!await cupo("rt/" + await huella(request.headers.get("CF-Connecting-IP") || "x"), 3600, 20)) return json({ status: "espera unos segundos" }, 429, origen);
   if (!/^[0-9a-f-]{36}$/.test(id) || !/^[0-9a-f]{32}$/.test(clave)) return json({ status: "datos no válidos" }, 400, origen);
   const h = await claveDe(env, id);
   if (!h || h !== await huella(clave)) return json({ status: "no autorizado" }, 403, origen);

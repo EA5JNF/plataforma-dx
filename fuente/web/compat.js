@@ -106,5 +106,12 @@ if (require.main === module) {
   for (const f of ["index.html", "en.html"]) { const p = path.join(out, f); if (fs.existsSync(p)) { fs.writeFileSync(p, processHtml(fs.readFileSync(p, "utf8"))); n++; } }
   const lib = path.join(out, "lib");
   for (const f of fs.readdirSync(lib).filter(f => /^(app\d|hubs|geolbl)-(es|en)-[0-9a-f]{10}\.js$/.test(f))) { const p = path.join(lib, f); fs.writeFileSync(p, lowerJS(fs.readFileSync(p, "utf8"))); }
-  console.log("compatibilidad aplicada a", n, "páginas");
+  // 2.11.172: seguridad: la página solo puede conectarse con los sitios que aparecen en su propio código (antes, con cualquiera por https).
+  // Se calcula aquí, al final, para que una fuente nueva quede incluida sola.
+  let all = ""; for (const f of fs.readdirSync(lib).filter(f => f.endsWith(".js"))) all += fs.readFileSync(path.join(lib, f), "utf8");
+  for (const f of ["index.html", "en.html"]) { const p = path.join(out, f); if (fs.existsSync(p)) all += fs.readFileSync(p, "utf8"); }
+  const hosts = [...new Set((all.match(/https:\/\/[a-zA-Z0-9.-]+\.[a-z]{2,}/g) || []).map(u => u.slice(8).toLowerCase()))].sort();
+  for (const f of ["index.html", "en.html"]) { const p = path.join(out, f); if (!fs.existsSync(p)) continue; let h = fs.readFileSync(p, "utf8");
+    h = h.replace(/connect-src 'self' https:;/, "connect-src 'self' " + hosts.map(x => "https://" + x).join(" ") + ";"); fs.writeFileSync(p, h); }
+  console.log("compatibilidad aplicada a", n, "páginas;", hosts.length, "sitios permitidos");
 }

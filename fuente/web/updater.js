@@ -169,7 +169,9 @@ SRC["NOAA aurora"]=async()=>{const j=await J("https://services.swpc.noaa.gov/jso
 SRC["NASA DONKI"]=async()=>{const d=new Date(),f=x=>x.toISOString().slice(0,10);/* 2.11.3: primero la pasarela oficial de la NASA (api.nasa.gov, con su clave pública DEMO_KEY, sin registro), que deja leer
      a cualquier página; si no responde, el servicio de CCMC, que el navegador no deja leer directamente y va por el intermediario */
   const q=`startDate=${f(new Date(Date.now()-7*864e5))}&endDate=${f(d)}`;let j;
-  try{j=await J(`https://api.nasa.gov/DONKI/WSAEnlilSimulations?${q}&api_key=DEMO_KEY`)}catch(e){j=await J(`https://kauai.ccmc.gsfc.nasa.gov/DONKI/WS/get/WSAEnlilSimulations?${q}`)}j=Array.isArray(j)?j:[];
+  /* 2.11.172: primero CCMC (sin clave; por el intermediario, que guarda la respuesta 10 minutos para todos); la clave de demostración
+     de api.nasa.gov es solo para pruebas (30 consultas por hora y 50 al día por dirección), así que queda como respaldo */
+  try{j=await J(`https://kauai.ccmc.gsfc.nasa.gov/DONKI/WS/get/WSAEnlilSimulations?${q}`)}catch(e){j=await J(`https://api.nasa.gov/DONKI/WSAEnlilSimulations?${q}&api_key=DEMO_KEY`)}j=Array.isArray(j)?j:[];
   const out=[],seen=new Set();for(const s of j){const earth=s.isEarthGB||(s.impactList||[]).some(i=>String(i.location).toLowerCase()==="earth");if(!earth)continue;
     let arr=s.estimatedShockArrivalTime;if(!arr)(s.impactList||[]).forEach(i=>{if(String(i.location).toLowerCase()==="earth")arr=i.arrivalTime});
     const ci=(s.cmeInputs||[{}])[0],st=ci.cmeStartTime;if(seen.has(st))continue;seen.add(st);const at=ptime(arr);if(at&&at<Date.now()-864e5)continue;
@@ -447,7 +449,7 @@ function setBtn(on,auto){const b=$("updbtn");if(!b)return;b.hidden=false;b.disab
 const GKEY="acracb_srcgood";let GOOD={};try{GOOD=JSON.parse(S.get(GKEY)||"{}")||{}}catch(e){GOOD={}}
 function goodSet(n){GOOD[n]=Date.now();try{S.set(GKEY,JSON.stringify(GOOD))}catch(e){}}
 const EXPM=n=>/ciclo|manchas|SILSO|27 días/.test(n)?2880:/flujo|WWV|3 días|Potsdam/.test(n)?720:/Kp|escalas|avisos|regiones|DONKI|Hp30/.test(n)?180:/Spothole avisos/.test(n)?60:30;
-const TTLM=n=>/ciclo|manchas|SILSO|27 días/.test(n)?60:/flujo|WWV|3 días|Potsdam/.test(n)?20:/regiones|DONKI/.test(n)?10:0;
+const TTLM=n=>/ciclo|manchas|SILSO|27 días/.test(n)?60:/flujo|WWV|3 días|Potsdam/.test(n)?20:/DONKI/.test(n)?30:/regiones/.test(n)?10:0;
 const TL=(a,b)=>window.ACRACB_LANG==="en"?b:a;
 /* sin dato propio en este aparato, el que se ve es el que trae la plataforma al publicarse: su edad es la de ese dato */
 const BOOTT=(()=>{try{return Date.parse(L.updatedUTC)||null}catch(e){return null}})();
