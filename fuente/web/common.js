@@ -420,10 +420,3 @@ window.ACRACB_afterDraw=window.ACRACB_afterDraw||[];
 
 document.addEventListener("click",ev=>{if(ev.target.closest&&ev.target.closest(".nav button,[data-pg]"))setTimeout(()=>{try{clampAll()}catch(e){}},150)},true);
 
-/* 2.11.180: al abrir o recargar, la página se enseña de una vez cuando ya está montada (antes se veían un instante el esqueleto
-   y otras vistas). Mientras, el icono de la app centrado. Si algo tarda, se enseña igualmente a los 3,5 s (y a los 4 s por CSS). */
-(function(){const h=document.documentElement;if(!h.classList.contains("boot"))return;let done=false,t=0,mo=null;
-  const fin=()=>{if(done)return;done=true;try{mo&&mo.disconnect()}catch(e){}requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.remove("boot")))};
-  const quiet=()=>{clearTimeout(t);t=setTimeout(fin,200)};
-  const start=()=>{try{mo=new MutationObserver(quiet);mo.observe(document.body,{childList:true,subtree:true})}catch(e){}quiet()};
-  if(document.readyState==="complete")start();else addEventListener("load",start);setTimeout(fin,3500)})();

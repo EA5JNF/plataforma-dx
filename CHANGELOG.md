@@ -5,6 +5,15 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.181
+- Al abrir la página ya no sale el icono en el centro: la página aparece directamente, completa y sin parpadeos.
+- El logotipo de la cabecera vuelve a ser solo el dibujo (sin texto), el mismo del icono, integrado con el aspecto de la plataforma.
+- Comprobaciones automáticas antes de cada publicación (seguridad de los scripts y compatibilidad con navegadores antiguos).
+
+- Opening the page no longer shows the icon in the middle: the page appears directly, complete and without flicker.
+- The header logo is again the drawing only (no text), the same as the icon, blended with the platform's look.
+- Automatic checks before every release (script security and compatibility with older browsers).
+
 ## 2.11.180
 - Al abrir o recargar la página ya no se ven durante un instante el esqueleto ni otras vistas: aparece el icono de la app y después la página completa de una vez.
 - El logotipo de la cabecera es ahora el mismo icono de la app, y más grande.
