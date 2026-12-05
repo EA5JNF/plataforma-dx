@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.191
+- Tarjetas: arreglado en el móvil. La etiqueta larga «Previsión sin ajustar» ensanchaba su columna y la señal (S1…) se salía de la tarjeta. Ahora se llama «Previsión» y ninguna etiqueta puede empujar los valores fuera. Solo sale si difiere 2 puntos o más de la probabilidad.
+
+- Cards: fixed on phones. The long "Unadjusted forecast" label widened its column and the signal (S1…) spilled out of the card. It is now "Forecast" and no label can push values out. It only shows when it differs from the chance by 2 points or more.
+
 ## 2.11.190
 - Logotipo de la cabecera: fuera la línea clara del borde inferior y la sombra oscura de debajo, que se veían en el móvil.
 

@@ -294,6 +294,8 @@ html.bigz .wrap{max-width:96%!important}
 .sc-b{color:var(--muted);font-size:.85rem;white-space:nowrap}
 .sc-f .nwb,.sc-f .nsb,.sc-f .xtag,.sc-f .mb{top:0;margin:0}
 .sc-d{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 12px;margin:2px 0 0;font-size:.86rem}
+/* 2.11.191: una etiqueta larga ya no ensancha su columna hasta empujar los valores (la señal se salía de la tarjeta en el móvil) */
+.sc-d{grid-template-columns:fit-content(42%) minmax(0,1fr)}
 .sc-d dt{color:var(--dim,var(--muted));font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;padding-top:.18em;white-space:nowrap}
 .sc-d dd{margin:0;color:var(--fg);min-width:0}
 .sc-d dd .cs{white-space:nowrap}
