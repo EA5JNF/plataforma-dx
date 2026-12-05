@@ -1,4 +1,4 @@
-// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 9.3
+// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 10.0
 import { connect } from "cloudflare:sockets";
 // Dos funciones, separadas:
 //  1) Recepción: lee las webs públicas de la lista PERMITIDAS y se las pasa a la plataforma (solo GET, ver abajo).
@@ -55,6 +55,14 @@ function valida(u) {
 //      UPDATE spots SET retirado = 1 WHERE id = 'identificador';
 //  · Sin registro: el spot solo se acepta desde la propia web, uno cada 30 s por conexión, y el mismo spot (mismo DX,
 //    ±1 kHz) no se repite en 10 minutos. Los errores quedan en los registros del Worker (Observability).
+// 10.0: difusión a los clústeres externos estable y regular:
+//      · cada destino tiene 22 s como máximo (antes podía pasar de 30 s y Cloudflare cortaba la tarea a medias: unas veces
+//        el estado se guardaba y otras no); el estado de cada destino se guarda en cuanto termina, sin esperar a los demás;
+//      · si un nodo está saturado («Cannot allocate memory», «Can't fork»), no contesta o no deja entrar, se reintenta solo
+//        hasta 3 veces en los 15 minutos siguientes (con el disparador programado; ver «Triggers» más abajo);
+//      · «enviado» = el nodo recibió el spot pero no lo devolvió (casi siempre sí está publicado); sin el texto del nodo.
+//      DISPARADOR PROGRAMADO (una vez): Worker › Settings › Triggers › Cron Triggers › Add › «*/2 * * * *» (cada 2 minutos).
+//      Sin él todo funciona igual, solo que sin reintentos.
 // 9.2: SpottedHam no confirmaba indicativos con barras (OE/HB9HXG/P): ahora se busca el indicativo completo y se pregunta
 //      primero «sh/dx INDICATIVO», que entienden todos los nodos.
 // 9.1: POST /error: avisos anónimos de errores de la página (texto del error, versión, sección, navegador y sistema; nada
@@ -91,7 +99,7 @@ const DESTINOS = [
 // ---- almacén: D1 si está enlazado; si no, KV ----
 const ESQUEMA = "CREATE TABLE IF NOT EXISTS spots (id TEXT PRIMARY KEY, ts INTEGER NOT NULL, de TEXT NOT NULL, dx TEXT NOT NULL, f REAL NOT NULL, banda TEXT, modo TEXT, info TEXT, estado TEXT, clave TEXT, retirado INTEGER DEFAULT 0, socio INTEGER DEFAULT 0)";
 let esquemaListo = false;
-async function d1(env) { if (!env || !env.DB) return null; if (!esquemaListo) { await env.DB.prepare(ESQUEMA).run(); await env.DB.prepare("CREATE INDEX IF NOT EXISTS spots_ts ON spots(ts)").run(); try { await env.DB.prepare("ALTER TABLE spots ADD COLUMN socio INTEGER DEFAULT 0").run(); } catch (e) {} esquemaListo = true; } return env.DB; }
+async function d1(env) { if (!env || !env.DB) return null; if (!esquemaListo) { await env.DB.prepare(ESQUEMA).run(); await env.DB.prepare("CREATE INDEX IF NOT EXISTS spots_ts ON spots(ts)").run(); try { await env.DB.prepare("ALTER TABLE spots ADD COLUMN socio INTEGER DEFAULT 0").run(); } catch (e) {} try { await env.DB.prepare("ALTER TABLE spots ADD COLUMN reint INTEGER DEFAULT 0").run(); } catch (e) {} esquemaListo = true; } return env.DB; }
 const publico = r => ({ id: r.id, ts: r.ts, de: r.de, dx: r.dx, f: r.f, banda: r.banda, modo: r.modo, info: r.info, socio: !!r.socio, estado: typeof r.estado === "string" ? JSON.parse(r.estado || "{}") : (r.estado || {}) });
 async function listaKV(env) { if (!env || !env.SPOTS) return []; try { const a = JSON.parse(await env.SPOTS.get("recientes") || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
 async function recientesDe(env, horas = 1) {
@@ -173,15 +181,38 @@ async function spot(request, origen, env, ctx) {
     return json({ status: "no se pudo guardar el spot" }, 500, origen);
   }
 }
-// sistema B: después de publicar, cada destino activo por separado; un intento por destino, sin reintentos repetidos
-async function difunde(env, sp, activos) {
-  const estado = Object.assign({}, sp.estado);
-  await Promise.all(activos.map(async x => {
-    const r = await porTelnet(x, sp.de, sp.dx, sp.f, sp.info);
-    estado[x.nombre] = r.ok ? (r.visto ? "aceptado" : "enviado|" + String(r.msg || "").slice(0, 140)) : "error: " + r.msg;
-    if (!r.ok) console.warn("difusión", x.nombre, sp.id, r.msg);
+// sistema B: después de publicar, cada destino por separado y con tiempo máximo; el estado de cada uno se guarda en
+// cuanto termina (10.0). Los fallos que se pueden arreglar solos se reintentan desde el disparador programado.
+const REINTENTABLE = /no respondi|no pidi|no dej|saturado|a tiempo/i;
+async function ponEstado(env, id, nombre, valor) {
+  const db = await d1(env);
+  if (db) { await db.prepare("UPDATE spots SET estado = json_set(COALESCE(estado, '{}'), '$.' || ?, ?) WHERE id = ?").bind(nombre, valor, id).run(); return; }
+  if (env && env.SPOTS) { const a = await listaKV(env); const x = a.find(z => z.id === id); if (!x) return; x.estado = Object.assign({}, x.estado, { [nombre]: valor }); await env.SPOTS.put("recientes", JSON.stringify(a), { expirationTtl: 7200 }); }
+}
+async function unDestino(env, sp, x) {
+  let r;
+  try {
+    r = await Promise.race([porTelnet(x, sp.de, sp.dx, sp.f, sp.info, Date.now() + 21000),
+      new Promise(z => setTimeout(() => z({ ok: false, msg: "no respondió a tiempo" }), 22000))]);
+  } catch (e) { r = { ok: false, msg: "no respondió" }; }
+  const v = r.ok ? (r.visto ? "aceptado" : "enviado") : "error: " + r.msg;
+  if (!r.ok) console.warn("difusión", x.nombre, sp.id, r.msg);
+  try { await ponEstado(env, sp.id, x.nombre, v); } catch (e) { console.error("estado no guardado", sp.id, x.nombre, String(e)); }
+  return v;
+}
+async function difunde(env, sp, activos) { await Promise.all(activos.map(x => unDestino(env, sp, x))); }
+// disparador programado: reintenta los destinos que fallaron por causas pasajeras (como mucho 3 veces y en 15 minutos)
+async function reintenta(env) {
+  const db = await d1(env); if (!db) return;
+  const { results } = await db.prepare("SELECT id, ts, de, dx, f, info, estado, reint FROM spots WHERE ts > ? AND retirado = 0 AND COALESCE(reint, 0) < 3 AND estado LIKE '%error%' ORDER BY ts DESC LIMIT 4").bind(Date.now() - 15 * 60000).all();
+  await Promise.all((results || []).map(async r => {
+    let est = {}; try { est = JSON.parse(r.estado || "{}"); } catch (e) {}
+    const malos = DESTINOS.filter(x => x.activo && typeof est[x.nombre] === "string" && /^error/.test(est[x.nombre]) && REINTENTABLE.test(est[x.nombre]));
+    await db.prepare("UPDATE spots SET reint = COALESCE(reint, 0) + 1 WHERE id = ?").bind(r.id).run();
+    if (!malos.length) return;
+    for (const x of malos) await ponEstado(env, r.id, x.nombre, "pendiente");
+    await Promise.all(malos.map(x => unDestino(env, r, x)));
   }));
-  try { await cambiaSpot(env, sp.id, { estado }); } catch (e) { console.error("estado no guardado", sp.id, String(e)); }
 }
 async function recientes(origen, env) {
   try { return json(await recientesDe(env, 1), 200, origen); }
@@ -226,23 +257,25 @@ async function errorPagina(request, origen, env) {
   return json({ status: "ok" }, 200, origen);
 }
 // sesión telnet corta por spot (entrar con el indicativo del autor, «dx», salir): el Worker no mantiene sesiones abiertas
-async function porTelnet(n, de, dx, f, info) {
+async function porTelnet(n, de, dx, f, info, limite) {
+  limite = limite || Date.now() + 21000;
+  const queda = ms => Math.max(0, Math.min(ms, limite - Date.now()));
   let sock;
   try {
     sock = connect({ hostname: n.host, port: n.puerto });
     const w = sock.writable.getWriter(), r = sock.readable.getReader(), dec = new TextDecoder();
     let buf = "", fin = false;
     (async () => { try { for (;;) { const { done, value } = await r.read(); if (done) break; buf += dec.decode(value, { stream: true }); if (buf.length > 65536) buf = buf.slice(-16384); } } catch (e) {} fin = true; })();
-    const espera = async (re, ms, desde = 0) => { const lim = Date.now() + ms; while (Date.now() < lim && !fin) { if (re.test(buf.slice(desde))) return true; await new Promise(z => setTimeout(z, 100)); } return re.test(buf.slice(desde)); };
+    const espera = async (re, ms, desde = 0) => { const lim = Date.now() + queda(ms); while (Date.now() < lim && !fin) { if (re.test(buf.slice(desde))) return true; await new Promise(z => setTimeout(z, 100)); } return re.test(buf.slice(desde)); };
     const manda = t => w.write(new TextEncoder().encode(t + "\r\n"));
-    if (!await espera(/login:|call(sign)?:|enter your call/i, 7000)) return { ok: false, msg: "no pidió el indicativo" };
+    if (!await espera(/login:|call(sign)?:|enter your call/i, 6000)) return { ok: false, msg: /can.t fork|allocate memory|out of memory/i.test(buf) ? "nodo saturado" : "no pidió el indicativo" };
     const tras = buf.length;
     await manda(de);
-    if (!await espera(/>\s*$|dxspider|cc ?cluster|welcome|hello|password/i, 7000, tras)) return { ok: false, msg: "no dejó entrar" };
+    if (!await espera(/>\s*$|dxspider|cc ?cluster|welcome|hello|password/i, 6000, tras)) return { ok: false, msg: /can.t fork|allocate memory|out of memory/i.test(buf) ? "nodo saturado" : "no dejó entrar" };
     if (/password/i.test(buf.slice(tras))) { try { await manda("bye"); } catch (e) {} return { ok: false, msg: "pide contraseña" }; }
     // 8.5: antes de anunciar, se espera a que el nodo termine de saludar (su indicador «>» o 1,5 s sin escribir nada, hasta 8 s);
     // algunos nodos (SpottedHam) tardan en aceptar órdenes y el «dx» enviado a mitad del saludo se perdía o no se devolvía
-    { const lim = Date.now() + 8000; let n = -1, quieto = 0;
+    { const lim = Date.now() + queda(5000); let n = -1, quieto = 0;
       while (Date.now() < lim && !fin) { if (/>\s*$/.test(buf)) break; if (buf.length === n) { quieto += 100; if (quieto >= 1500) break; } else { quieto = 0; n = buf.length; } await new Promise(z => setTimeout(z, 100)); } }
     const desde = buf.length;
     await manda(`dx ${f.toFixed(1)} ${dx} ${info}`.trim());
@@ -250,8 +283,10 @@ async function porTelnet(n, de, dx, f, info) {
     // 9.2: el indicativo se busca tal cual, con sus barras (antes se quitaban y OE/HB9HXG/P no se reconocía)
     const dxe = dx.replace(/[^A-Z0-9/]/g, "").replace(/\//g, "\\/");
     const eco = new RegExp("DX de[^\\n]*(^|[^A-Z0-9/])" + dxe + "(?![A-Z0-9/])", "i");
-    await espera(new RegExp(eco.source + "|sorry|not (allowed|registered)|need to (be )?regist|invalid|error", "i"), 7000, desde);
+    await espera(new RegExp(eco.source + "|sorry|not (allowed|registered)|need to (be )?regist|invalid|error", "i"), 6000, desde);
     const resp = buf.slice(desde);
+    // 10.0: un nodo sin memoria («Can't fork», «Cannot allocate memory») no ha publicado nada: se reintenta más tarde
+    if (/can.t fork|allocate memory|out of memory/i.test(resp)) { try { await manda("bye"); } catch (e) {} return { ok: false, msg: "nodo saturado" }; }
     if (/sorry|not allowed|not registered|need to (be )?regist|invalid|error/i.test(resp)) { try { await manda("bye"); } catch (e) {} return { ok: false, msg: resp.replace(/\s+/g, " ").trim().slice(0, 60) || "lo rechazó" }; }
     let visto = eco.test(resp) || /DX de/i.test(resp);
     // 8.7: si el nodo no lo devolvió, se le pregunta si lo tiene («sh/dx»). Pasa con SpottedHam: el mismo spot le llega
@@ -259,11 +294,11 @@ async function porTelnet(n, de, dx, f, info) {
     // aunque el spot sí está publicado en él
     // 8.9: dos preguntas, de 5 s cada una; si sigue sin aparecer, se guarda lo que contestó el nodo (sin indicadores ni espacios de más)
     const q = dx.replace(/[^A-Z0-9/]/g, "").replace(/\//g, "\\/");
-    for (let i = 0; i < 2 && !visto && !fin; i++) {
+    for (let i = 0; i < 2 && !visto && !fin && limite - Date.now() > 3000; i++) {
       const d2 = buf.length;
       // 9.2: primero «sh/dx INDICATIVO» (algunos nodos leían «5 INDICATIVO» como un solo texto y contestaban «not found»)
       await manda(i === 0 ? `sh/dx ${dx}` : `sh/dx 5 ${dx}`);
-      await espera(new RegExp("\\d\\.\\d\\s+" + q + "\\b", "i"), 5000, d2);
+      await espera(new RegExp("\\d\\.\\d\\s+" + q + "\\b", "i"), 4000, d2);
       const re = new RegExp("(\\d+\\.\\d)\\s+" + q + "\\b", "gi"); const txt = buf.slice(d2); let m;
       while ((m = re.exec(txt))) if (Math.abs(parseFloat(m[1]) - f) <= 1) { visto = true; break; }
     }
@@ -275,6 +310,8 @@ async function porTelnet(n, de, dx, f, info) {
 }
 
 export default {
+  // 10.0: disparador programado (Cron Trigger): reintentos de la difusión externa
+  async scheduled(event, env, ctx) { ctx.waitUntil(reintenta(env).catch(e => console.error("reintentos", String(e)))); },
   async fetch(request, env, ctx) {
     const origen = request.headers.get("Origin");
     if (origen && !ORIGENES.includes(origen)) return texto("Origen no permitido", 403, null);

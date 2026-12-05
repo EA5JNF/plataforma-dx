@@ -5,6 +5,13 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.198
+- Anunciar spot: los estados de los clústeres externos, en lenguaje llano y sin el texto técnico del nodo: «aceptado», «enviado» (lo recibió; casi siempre está publicado), «no disponible ahora, se reintenta solo» o «no lo admite».
+- Con el Worker 10.0: cada clúster externo tiene un tiempo máximo y su estado se guarda en cuanto termina (antes, si uno tardaba, se perdían a veces los de todos); si un nodo está saturado o no contesta, se reintenta solo hasta 3 veces en 15 minutos.
+
+- Post a spot: external cluster statuses in plain language, without the node's technical text: "accepted", "sent" (received; almost always published), "unavailable now, retried automatically" or "not accepted".
+- With Worker 10.0: each external cluster has a time limit and its status is saved as soon as it finishes (before, if one was slow, all statuses were sometimes lost); if a node is overloaded or does not answer, it is retried automatically up to 3 times within 15 minutes.
+
 ## 2.11.197
 - Antenas: nueva opción «Varias antenas: marca las tuyas…». Cada uno marca las que tiene (por ejemplo, una directiva y una vertical, o dipolos sueltos y un loop) y en cada banda se usa la mejor de las marcadas. A la vista, las más habituales; el resto, plegado. Lista de antenas reordenada y más sencilla (combinaciones habituales, directivas, dipolos e hilos, verticales y, al final, las de concurso).
 - Nueva antena para 2 m y 70 cm, con su polarización: vertical, directiva horizontal, las dos, directiva vertical o con las dos polarizaciones. SSB, CW y digitales débiles se calculan en horizontal y FM en vertical; con la polarización cruzada se restan unos 12 dB. «No lo sé» mantiene el cálculo de antes.

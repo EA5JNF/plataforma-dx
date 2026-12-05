@@ -33,8 +33,12 @@ try{localStorage.removeItem("acracb_sociocod")}catch(_){}
 let MYI={t:0,s:new Set()};function myIds(){if(Date.now()-MYI.t>1000)MYI={t:Date.now(),s:new Set(mineAll().map(x=>x.id).filter(Boolean))};return MYI.s}
 function mineAll(){try{return (JSON.parse(get(KMINE)||"[]")||[]).filter(x=>Date.now()-x.ts<36e5)}catch(_){return []}}
 const saveMine=a=>put(KMINE,JSON.stringify(a.slice(-20)));
-const ESTX={pendiente:["enviándose","sending"],enviado:["enviado, sin confirmar","sent, unconfirmed"],aceptado:["aceptado","accepted"]};
-const estTxt=v=>{v=String(v||"");if(/^error/.test(v))return T("error","error")+v.slice(5);if(/^enviado\|/.test(v))return T(ESTX.enviado[0],ESTX.enviado[1])+" ("+T("el nodo contestó","the node replied")+": «"+esc(v.slice(8))+"»)";const t=ESTX[v];return t?T(t[0],t[1]):esc(v)};
+/* 2.11.198: estados en lenguaje llano y sin el texto técnico del nodo. «enviado» = el nodo lo recibió pero no lo devolvió
+   (casi siempre está publicado); los fallos pasajeros (nodo saturado, sin respuesta) los reintenta el Worker 10 solo */
+const ESTX={pendiente:["enviándose","sending"],enviado:["enviado","sent"],aceptado:["aceptado","accepted"]};
+const estTxt=v=>{v=String(v||"");if(/^enviado/.test(v))return T(ESTX.enviado[0],ESTX.enviado[1]);
+  if(/^error/.test(v))return /no respondi|no pidi|no dej|saturado|a tiempo/i.test(v)?T("no disponible ahora, se reintenta solo","unavailable now, retried automatically"):T("no lo admite","not accepted")+" ("+esc(v.replace(/^error:?\s*/,"").slice(0,40))+")";
+  const t=ESTX[v];return t?T(t[0],t[1]):esc(v)};
 function mkSpot(m){try{const b=(BRK.find(r=>m.f>=r[1]&&m.f<=r[2])||[])[0];if(b==null)return null;const dx=window.ACRACB_areaPos?ACRACB_areaPos(m.dx):null;if(!dx)return null;
   const e=(typeof callEnt==="function")?callEnt(m.dx):null,d=new Date(m.ts);let from=[0,0];try{if(typeof TXP!=="undefined"&&TXP)from=TXP}catch(_){}
   const md=m.modo||(/\bCW\b/i.test(m.info)?"CW":/FT8/i.test(m.info)?"FT8":/FT4/i.test(m.info)?"FT4":/RTTY/i.test(m.info)?"RTTY":"");
