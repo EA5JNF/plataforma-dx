@@ -5,6 +5,13 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.196
+- Anunciar spot: la petición ya no puede quedarse colgada en «Publicando…» (pasaba en Firefox y Zen). Se envía como petición simple, sin consulta previa; si en 15 s no hay respuesta se reintenta una vez, y si falla se dice el motivo y queda registrado de forma anónima.
+- Lista en el móvil: todas las filas de la misma altura, también con varias etiquetas en el comentario.
+
+- Post a spot: the request can no longer hang on "Posting…" (it happened in Firefox and Zen). It is sent as a simple request with no preflight; if there is no answer in 15 s it retries once, and if it fails the reason is shown and logged anonymously.
+- List on phones: all rows the same height, also with several tags in the comment.
+
 ## 2.11.195
 - Clúster del planeta: las estaciones van de la más reciente a la más antigua.
 - Vista de lista en el ordenador y la tableta: columnas fijas y bien alineadas con su cabecera, todas las filas de la misma altura; el comentario va a la derecha del todo y sus etiquetas en una sola línea (enteras al desplegar la fila). Con menos ancho, «Anunciar» queda como icono y «¿Lo oyes?» pasa al desplegable; el país, solo con la bandera cuando no cabe.

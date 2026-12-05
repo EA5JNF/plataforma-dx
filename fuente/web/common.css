@@ -2512,6 +2512,8 @@ html.vc .sc.scx .sc-d>.scxd{display:revert!important}
  html.vl .sc.scl.scl.scl>.l-r2{grid-area:r2;display:flex;align-items:center;gap:8px;min-width:0;font-size:.8em;color:var(--muted);min-height:24px}
  .l-r2>.r2c{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .l-r2>.r2c>*{display:inline!important;visibility:visible!important;margin-right:.5em;max-width:none!important}
+ .l-r2>.r2c *{display:inline!important;white-space:nowrap!important}
+ html.vl .sc.scl.scl.scl>.l-r2{height:24px;overflow:hidden}
  .l-r2>.r2by{flex:0 1 auto;min-width:0;max-width:15ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .l-r2>.r2a{flex:0 0 auto;white-space:nowrap;font-variant-numeric:tabular-nums}
  .l-r2>.r2sp{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:30px;height:22px;min-height:0;font-size:inherit;line-height:1;padding:0;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--fg);cursor:pointer}

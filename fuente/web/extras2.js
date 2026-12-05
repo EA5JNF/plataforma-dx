@@ -54,10 +54,11 @@ window.ACRACB_env=envInfo;
     const pg=((document.querySelector("section.page.on")||{}).dataset||{}).pg||"";
     const d={v:ver(),pg,msg,src:clean(src),line:+line||0,env:envInfo(),lang:EN()?"en":"es"};
     try{const a=JSON.parse(S.get("acracb_errs")||"[]");a.push(Object.assign({t:Date.now()},d));S.set("acracb_errs",JSON.stringify(a.slice(-5)))}catch(_){}
-    try{fetch(RELAY+"/error",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d),keepalive:true,credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store"}).catch(()=>{})}catch(_){}}
+    try{fetch(RELAY+"/error",{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(d),keepalive:true,credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store"}).catch(()=>{})}catch(_){}}
   addEventListener("error",e=>{if(e&&e.message)send(e.message,e.filename,e.lineno)});
   addEventListener("unhandledrejection",e=>{const r=e&&e.reason;if(r&&(r.name==="AbortError"||/Failed to fetch|NetworkError|Load failed|network/i.test(String(r.message||r))))return;send("rechazo: "+(r&&r.message||r),(r&&r.stack||"").split("\n")[1]||"",0)});
-  window.ACRACB_errs=()=>{try{return JSON.parse(S.get("acracb_errs")||"[]")}catch(_){return []}}})();
+  window.ACRACB_errs=()=>{try{return JSON.parse(S.get("acracb_errs")||"[]")}catch(_){return []}};
+  window.ACRACB_reportErr=m=>send(m,"aviso",0)})();
 /* --- avisar de un fallo: abre el correo con la versión, la pantalla y la página ya puestas --- */
 function report(){const v=(document.querySelector(".foot")||{}).textContent||"";const ver=(v.match(/\d+\.\d+\.\d+/)||[""])[0];
   const pg=(document.querySelector("section.page.on")||{}).dataset||{};const body=[T("Describe el fallo:","Describe the problem:"),"","",T("— Datos para el desarrollo —","— Details for the developer —"),"Versión: "+ver,"Página: "+(pg.pg||""),"Pantalla: "+innerWidth+"×"+innerHeight,"Idioma: "+(EN()?"en":"es"),"Tema: "+document.documentElement.getAttribute("data-theme"),"Navegador: "+envInfo(),"Vista: "+(document.documentElement.classList.contains("vl")?"lista":document.documentElement.classList.contains("vc")?"compacta":"completa")+(document.documentElement.classList.contains("redn")?" · modo rojo":""),...(window.ACRACB_errs?ACRACB_errs().slice(-3).map(x=>"Error: "+x.msg+(x.src?" ("+x.src+":"+x.line+")":"")):[]),"Agente: "+navigator.userAgent,"",T("Si puedes, envía también una captura de pantalla.","If you can, send a screenshot too.")].join("\n");

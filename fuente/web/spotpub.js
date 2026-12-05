@@ -75,7 +75,7 @@ function showMine(){const box=$("spmine"),ls=$("spminel");try{mbtn()}catch(_){}i
     const ext=Object.entries(est).filter(([k,v])=>v!=="deshabilitado").map(([k,v])=>`${esc(k)}: ${estTxt(v)}`).join(" · ");
     return `<div class="spmi"><span><b>${esc(m.dx)}</b> ${(m.f).toFixed(1)} kHz · ${new Date(m.ts).toISOString().slice(11,16)} UTC${ext?`<small class="spno">${T("Otros clústeres: ","Other clusters: ")}${ext}</small>`:""}</span><button type="button" class="btn spret" data-ret="${esc(m.id)}">${T("Retirar","Remove")}</button></div>`}).join("")}
 async function retirar(id){const a=mineAll(),m=a.find(x=>x.id===id);if(!m)return;
-  try{const r=await fetch(RELAY+"/retirar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,clave:m.clave}),cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});
+  try{const r=await fetch(RELAY+"/retirar",{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify({id,clave:m.clave}),cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});
     if(!r.ok){msg(T("No se ha podido retirar. Vuelve a intentarlo en un momento.","It could not be removed. Try again in a moment."),"warn");return}}catch(_){msg(T("Sin conexión: no se ha podido retirar.","No connection: it could not be removed."),"warn");return}
   saveMine(a.filter(x=>x.id!==id));MYI.t=0;REC=REC.filter(x=>x.id!==id);recOK=true;putMine();showMine();msg(T(`Retirado: <b>${esc(m.dx)}</b> ya no sale en el clúster de la plataforma.`,`Removed: <b>${esc(m.dx)}</b> no longer shows on the platform cluster.`),"ok")}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ret]");if(b){e.preventDefault();e.stopPropagation();
@@ -86,7 +86,17 @@ document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.tar
 
 async function send(s){const b=$("spgo");b.disabled=true;msg(T("Publicando…","Posting…"));put(KCALL,s.de);
   let r=null,j=null;
-  try{r=await fetch(RELAY+"/spot",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({de_call:s.de,dx_call:s.dx,frequency:s.f.toFixed(1),info:s.info}),cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});try{j=await r.json()}catch(_){}}catch(_){}
+  /* 2.11.196: en Firefox (Zen) la petición podía quedarse colgada y la ventana seguía en «Publicando…». Ahora: petición
+     «simple» (texto, sin la consulta previa CORS que algunos navegadores y bloqueadores retienen), tiempo máximo de 15 s
+     para la respuesta entera y un segundo intento si la red falla. El Worker no admite el mismo spot dos veces (409),
+     así que repetir no duplica nada */
+  let why="";const body=JSON.stringify({de_call:s.de,dx_call:s.dx,frequency:s.f.toFixed(1),info:s.info});
+  for(let k=0;k<2&&!r;k++){const ac=window.AbortController?new AbortController():null;const tm=setTimeout(()=>{try{ac&&ac.abort()}catch(_){}},15000);
+    try{const q=await fetch(RELAY+"/spot",{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body,cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:ac?ac.signal:undefined});
+      let t="";try{t=await q.text()}catch(_){}try{j=t?JSON.parse(t):null}catch(_){j=null}r=q}
+    catch(e){why=String(e&&e.name||e||"");if(k===0)msg(T("Publicando… (segundo intento)","Posting… (second attempt)"))}
+    finally{clearTimeout(tm)}}
+  if(!r)try{window.ACRACB_reportErr&&ACRACB_reportErr("spot: "+why)}catch(_){}
   b.disabled=false;
   if(r&&r.ok&&j&&j.status==="ok"&&j.spot){put(KLAST,JSON.stringify({dx:s.dx,f:s.f,at:Date.now()}));$("spconf").hidden=true;
     const m=Object.assign({},j.spot,{clave:j.clave});const a=mineAll();a.push(m);saveMine(a);MYI.t=0;putMine();showMine();
@@ -96,7 +106,7 @@ async function send(s){const b=$("spgo");b.disabled=true;msg(T("Publicando…","
   if(r&&r.status===409&&j&&j.spot){msg(T(`Ese spot ya está publicado: <b>${esc(j.spot.dx)}</b> en ${(+j.spot.f).toFixed(1)} kHz, por ${esc(j.spot.de)} a las ${new Date(j.spot.ts).toISOString().slice(11,16)} UTC.`,`That spot is already posted: <b>${esc(j.spot.dx)}</b> on ${(+j.spot.f).toFixed(1)} kHz, by ${esc(j.spot.de)} at ${new Date(j.spot.ts).toISOString().slice(11,16)} UTC.`),"warn");return}
   if(r&&r.status===429){msg(T("Espera medio minuto entre un spot y el siguiente.","Wait half a minute between spots."),"warn");return}
   if(r&&r.status===400&&j&&j.status){msg(T(`No se ha publicado: ${esc(j.status)}.`,`Not posted: ${esc(j.status)}.`),"warn");return}
-  msg(T("No se ha podido publicar en el clúster de la plataforma ahora mismo. ","It could not be posted to the platform cluster right now. ")+manual(s),"warn")}
+  msg(T("No se ha podido publicar en el clúster de la plataforma ahora mismo","It could not be posted to the platform cluster right now")+(r?` (${r.status})`:why?` (${esc(why==="AbortError"?T("sin respuesta en 15 s","no answer in 15 s"):why)})`:"")+". "+manual(s),"warn")}
 function dlg(){let d=$("spdlg");if(d)return d;d=document.createElement("dialog");d.id="spdlg";d.className="spdlg";d.setAttribute("aria-labelledby","spdlgt");
   /* 2.11.170: navegadores sin ventanas modales nativas (Safari anterior a iOS 15.4, Firefox antiguo, algunos navegadores
      integrados): se imitan aquí para que «Anunciar» funcione igual; antes la ventana no se veía y «Cerrar» recargaba la página */
