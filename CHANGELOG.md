@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.178
+
+- En el móvil, cada índice de la línea plegada (SFI, SSN, Kp, A y tormentas) explica en palabras llanas qué significa su valor al tocarlo, igual que en la tira completa.
+- Batería: el reloj de la cabecera deja de trabajar mientras no se ve (al bajar por la página) y vuelve al instante al subir; una comprobación del mapa pasa de cada 2 s a cada 10 s.
+
+- On phones, each index in the folded line (SFI, SSN, Kp, A and storms) explains in plain words what its value means when tapped, as in the full strip.
+- Battery: the header clock stops working while it is not visible (when scrolling down) and comes back at once when scrolling up; a map check goes from every 2 s to every 10 s.
+
 ## 2.11.177
 
 - El icono recupera la luz del anterior: cielo de atardecer (violeta, magenta y naranja), resplandor en el horizonte y letras con brillo, manteniendo «ACRACB DX» grande y el salto en la ionosfera.
