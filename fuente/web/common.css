@@ -2462,21 +2462,18 @@ html.dlgon,html.dlgon body{overflow:hidden}
 .brlogo{display:inline-block;width:2.2em;height:2.2em;vertical-align:-.78em;margin-right:.6em;border-radius:23%;filter:saturate(.88) brightness(.94);box-shadow:0 0 0 1px rgba(255,255,255,.05),0 6px 18px -8px rgba(203,86,120,.45),0 1px 2px rgba(0,0,0,.3)}
 html[data-theme=light] .brlogo{filter:saturate(.9);box-shadow:0 0 0 1px rgba(43,15,92,.08),0 6px 16px -9px rgba(135,30,118,.4)}
 @media (max-width:560px){.brlogo{width:2em;height:2em;vertical-align:-.7em}}
-/* 2.11.187: logotipo con versión clara, oscura y roja, que sigue el modo del dispositivo (mismo dibujo; en claro, el cielo
+/* 2.11.189: en claro, cielo de amanecer (azul, rosa y oro), salto blanco con sombra suave y antena oscura para que se lea.
+   2.11.187: logotipo con versión clara, oscura y roja, que sigue el modo del dispositivo (mismo dibujo; en claro, el cielo
    del atardecer en tonos suaves y el salto en oscuro para que se lea; en modo rojo, solo rojo sobre negro) */
-html[data-theme=light] .brlogo .ls0{stop-color:#e4dcf4}html[data-theme=light] .brlogo .ls1{stop-color:#e9d6f0}
-html[data-theme=light] .brlogo .ls2{stop-color:#f1cfe6}html[data-theme=light] .brlogo .ls3{stop-color:#f5cbdf}
-html[data-theme=light] .brlogo .ls4{stop-color:#f9cfd7}html[data-theme=light] .brlogo .ls5{stop-color:#fbc9c9}
-html[data-theme=light] .brlogo .ls6{stop-color:#fdd3c3}html[data-theme=light] .brlogo .ls7{stop-color:#ffdcc6}
-html[data-theme=light] .brlogo .le0{stop-color:#43327f}html[data-theme=light] .brlogo .le1{stop-color:#2a1d5c}
+html[data-theme=light] .brlogo .ls0{stop-color:#bcd3f5}html[data-theme=light] .brlogo .ls1{stop-color:#c9cdf3}
+html[data-theme=light] .brlogo .ls2{stop-color:#dcc8ef}html[data-theme=light] .brlogo .ls3{stop-color:#ecc4e2}
+html[data-theme=light] .brlogo .ls4{stop-color:#f8c3cf}html[data-theme=light] .brlogo .ls5{stop-color:#ffc8b8}
+html[data-theme=light] .brlogo .ls6{stop-color:#ffd2a8}html[data-theme=light] .brlogo .ls7{stop-color:#ffdca0}
+html[data-theme=light] .brlogo .le0{stop-color:#3d3a8f}html[data-theme=light] .brlogo .le1{stop-color:#262466}
 html[data-theme=light] .brlogo .lstars{display:none}
-html[data-theme=light] .brlogo .lsun{opacity:.55}
-html[data-theme=light] .brlogo .lhop{stroke:#2b0f5c}
-html[data-theme=light] .brlogo .lant{stroke:#c2570c}
-html[data-theme=light] .brlogo .lhz{stroke:#ff8a5c}
-html[data-theme=light] .brlogo .lglw{opacity:.85}
-html[data-theme=light] .brlogo .ldot{fill:#e0701a}
-html[data-theme=light] .brlogo{filter:none;box-shadow:0 0 0 1px rgba(43,15,92,.12),0 6px 16px -10px rgba(135,30,118,.35)}
+html[data-theme=light] .brlogo .lhs{stroke-opacity:.28}
+html[data-theme=light] .brlogo .lant{stroke:#2e2470}
+html[data-theme=light] .brlogo{filter:none;box-shadow:0 0 0 1px rgba(43,15,92,.10),0 6px 16px -9px rgba(135,30,118,.4)}
 html.redn .brlogo{filter:none!important;box-shadow:0 0 0 1px #3a0000!important}
 html.redn .brlogo [class^="ls"]{stop-color:#000!important}html.redn .brlogo .le0,html.redn .brlogo .le1{stop-color:#160000!important}
 html.redn .brlogo .lstars,html.redn .brlogo .lsun,html.redn .brlogo .lglw{display:none!important}

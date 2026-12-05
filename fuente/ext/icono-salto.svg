@@ -15,8 +15,8 @@
 <path d="M0 438 Q256 352 512 438" fill="none" stroke="#ffb36b" stroke-width="5" opacity=".9" filter="url(#soft2)"/>
 <text x="256" y="166" text-anchor="middle" font-family="Saira Condensed" font-weight="700" font-size="96" letter-spacing="3" fill="#fff4ec" filter="url(#soft2)">ACRACB</text>
 <text x="256" y="300" text-anchor="middle" font-family="Saira Condensed" font-weight="700" font-size="150" letter-spacing="6" fill="url(#dx)" filter="url(#soft)">DX</text>
-<path d="M150 392 L204 330 L256 384 L308 330 L356 380" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft2)"/>
-<circle cx="204" cy="330" r="18" fill="url(#glow)"/><circle cx="308" cy="330" r="18" fill="url(#glow)"/>
-<g stroke="#ffd9a8" stroke-width="7" stroke-linecap="round" filter="url(#soft2)"><path d="M150 392 V340"/><path d="M134 350 H166"/><path d="M139 364 H161"/></g>
-<circle cx="356" cy="380" r="30" fill="url(#glow)"/><circle cx="356" cy="380" r="9" fill="#fff4d6"/>
+<path d="M150 348 L203 312 L256 386 L309 312 L360 384" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft2)"/>
+<circle cx="203" cy="312" r="18" fill="url(#glow)"/><circle cx="309" cy="312" r="18" fill="url(#glow)"/>
+<g stroke="#ffd9a8" stroke-width="7" stroke-linecap="round" filter="url(#soft2)"><path d="M150 400 V348"/><path d="M134 358 H166"/><path d="M139 372 H161"/></g>
+<circle cx="360" cy="384" r="30" fill="url(#glow)"/><circle cx="360" cy="384" r="9" fill="#fff4d6"/>
 </svg>

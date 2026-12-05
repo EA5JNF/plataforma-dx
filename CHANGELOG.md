@@ -5,6 +5,13 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.189
+- Icono de la app y logotipo: el salto de la señal sale ahora de lo alto de la antena.
+- Logotipo en modo claro más bonito: cielo de amanecer (azul, rosa y oro), salto blanco con una sombra suave y antena oscura, que se lee bien sobre fondo claro.
+
+- App icon and logo: the signal hop now starts at the top of the antenna.
+- Nicer light-mode logo: dawn sky (blue, pink and gold), white hop with a soft shadow and a dark antenna that reads well on a light background.
+
 ## 2.11.188
 - Tarjetas de estación: nuevo «Ver más datos» en la propia tarjeta, con el otro camino (rumbo y distancia) y la previsión sin ajustar con su motivo, sin tener que abrir la estación. Se queda abierta aunque lleguen datos nuevos. En la vista compacta, al abrir la tarjeta ya se ve todo; en la de lista, al desplegar la fila.
 
