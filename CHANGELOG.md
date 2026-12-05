@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.187
+- El logotipo de la cabecera vuelve a tener versión clara, oscura y roja, y cambia solo según el modo del dispositivo (y en modo rojo). Mismo dibujo y mismos colores de fondo; en claro, en tonos suaves.
+
+- The header logo again has light, dark and red versions, switching automatically with the device mode (and red mode). Same drawing and background colours; softer tones in light mode.
+
 ## 2.11.186
 - DX: al llegar datos nuevos, el clúster del planeta y «Cerca» ya no se ven un instante como filas sueltas antes de pasar a tarjetas (se notaba sobre todo al hacer scroll en el ordenador).
 - Indicativos especiales muy largos (hasta 16 caracteres por parte, como DR2026HAMRADIO).

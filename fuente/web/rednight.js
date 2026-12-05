@@ -43,7 +43,7 @@ function sheet(){const iv=inv(),k=iv?"l":"d";if(!CACHE[k]){const out=[];for(cons
   if(el.textContent!==CACHE[k])el.textContent=CACHE[k]}
 /* --- colores puestos por el código: atributo style y fill/stroke del SVG --- */
 const ORIG=new WeakMap(),MINE=new WeakMap(),ATTR=["fill","stroke","stop-color","color"];
-function fixEl(el,iv){if(el.tagName==="IMG"){redImg(el);return}const o=ORIG.get(el)||{};let did=false;
+function fixEl(el,iv){if(el.tagName==="IMG"){redImg(el);return}/* 2.11.187: el logotipo trae su propia versión roja (common.css) */if(el.closest&&el.closest(".brlogo"))return;const o=ORIG.get(el)||{};let did=false;
   const sa=el.getAttribute&&el.getAttribute("style");
   if(sa&&hasCol(sa)&&sa!==(MINE.get(el)||{}).style){o.style=sa;const n=conv(sa,iv);el.setAttribute("style",n);(MINE.get(el)||MINE.set(el,{}).get(el)).style=n;did=true}
   for(const a of ATTR){const v=el.getAttribute&&el.getAttribute(a);if(v&&hasCol(v)&&v!==(MINE.get(el)||{})[a]){o[a]=v;const n=conv(v,iv);el.setAttribute(a,n);(MINE.get(el)||MINE.set(el,{}).get(el))[a]=n;did=true}}
