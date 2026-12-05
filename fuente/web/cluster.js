@@ -585,7 +585,7 @@ function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS
     const G=new Map();rows.forEach(x=>{let pp=0;try{pp=spotProb(x.s,x.e,x.a).p}catch(_){pp=x.e.p||0}x.pp=pp;const k=SK(x.s.call);if(!G.has(k))G.set(k,[]);G.get(k).push(x)});
     const grp=[...G.values()].map(a=>{a.sort((u,v)=>v.pp-u.pp);const best=a[0];return {a,best,nw:a.some(x=>x.s.nw),pp:best.pp,age:Math.min(...a.map(x=>x.a??1e9))}});
     const useful=g=>g.age<=30&&g.pp>=.1;const yours=grp.filter(useful);
-    const sel=CLALL?grp:yours;sel.sort((u,v)=>(v.nw-u.nw)||(v.pp-u.pp));
+    const sel=CLALL?grp:yours;/* 2.11.195: de más reciente a menos (antes, nuevos y probabilidad primero) */sel.sort((u,v)=>(u.age-v.age)||(v.pp-u.pp));
     const N=document.documentElement.classList.contains("vc")?6:8;
     h+=`<div class="seg clfor" role="group" aria-label="${T("Qué estaciones ver","Which stations to show")}"><button type="button" data-clfor="you" aria-pressed="${!CLALL}">${T("Para ti","For you")} <small>${yours.length}</small></button><button type="button" data-clfor="all" aria-pressed="${CLALL}">${T("Todos","All")} <small>${grp.length}</small></button></div>`;
     h+=`<p class="note clfn">${CLALL?T("<b>Todos:</b> todas las estaciones del clúster con tus filtros de modo y banda, aunque ahora no te lleguen.","<b>All:</b> every station on the cluster with your mode and band filters, even if it does not reach you now."):T("<b>Para ti:</b> solo las que puedes trabajar ahora: oídas en la última media hora y con al menos un 10 % de fiabilidad desde tu estación.","<b>For you:</b> only those you can work now: heard in the last half hour and with at least 10 % reliability from your station.")}</p>`;

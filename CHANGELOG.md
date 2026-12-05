@@ -5,6 +5,13 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.195
+- Clúster del planeta: las estaciones van de la más reciente a la más antigua.
+- Vista de lista en el ordenador y la tableta: columnas fijas y bien alineadas con su cabecera, todas las filas de la misma altura; el comentario va a la derecha del todo y sus etiquetas en una sola línea (enteras al desplegar la fila). Con menos ancho, «Anunciar» queda como icono y «¿Lo oyes?» pasa al desplegable; el país, solo con la bandera cuando no cabe.
+
+- Planet cluster: stations go from the most recent to the oldest.
+- List view on computers and tablets: fixed columns aligned with their header and rows of equal height; the comment sits at the far right with its tags on one line (in full when the row is expanded). With less width, "Spot it" becomes an icon and "Do you hear it?" moves to the expanded row; the country shows only its flag when it does not fit.
+
 ## 2.11.194
 - Vista de lista en el móvil (y en cualquier columna estrecha): dos líneas por estación. Arriba, bandera, indicativo, frecuencia, modo, banda y probabilidad; abajo, el split y el comentario del spot, quién lo publica, la antigüedad y el botón de anunciar (solo el icono). «¿Lo oyes?» y el resto, al desplegar la fila. Caben bastantes más estaciones por pantalla. Se adapta hasta los teléfonos más estrechos y los plegables cerrados.
 - Vista compacta: con la tarjeta cerrada, «Anunciar» queda como icono en la esquina y no ocupa una línea entera.

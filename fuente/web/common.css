@@ -2556,3 +2556,46 @@ html.vc .sc.ohc:not(.scx)>.ohbox :is(.ohq,.ohs){display:none!important}
 html.vc .sc.ohc:not(.scx)>.ohbox .ohsp{position:absolute!important;right:10px!important;bottom:8px!important;left:auto!important;top:auto!important;display:inline-flex!important;align-items:center;justify-content:center;width:32px;height:26px;min-height:0!important;padding:0!important;margin:0!important;border-radius:8px!important}
 html.vc .sc.ohc:not(.scx)>.ohbox .ohsp>span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 html.vc .sc.ohc:not(.scx)>.ohbox .ohsp svg{width:16px;height:16px}
+/* 2.11.195: vista de lista ancha (ordenador, tableta horizontal): el comentario va el último, a la derecha del todo, y
+   ocupa el sitio libre; «¿Lo oyes?» y «Anunciar» justo después de la probabilidad. Las etiquetas del comentario, en una
+   sola línea (lo que no cabe, entero al pasar el ratón o al desplegar la fila): todas las filas, de la misma altura */
+@container (min-width:1241px){
+ html.vl .sclh,html.vl .sc.scl{--lcols:6ch 8ch 5.6em 6ch 13ch minmax(5.5em,1.2fr) minmax(5em,.8fr) 8ch 7ch 5ch 11.5em minmax(6em,2fr) var(--lx,1.1em)!important;column-gap:9px!important}
+}
+@container (min-width:901px) and (max-width:1240px){
+ html.vl .sclh,html.vl .sc.scl{--lcols:6ch 8ch 5.6em 6ch 13ch minmax(5em,1fr) 7ch 5ch 34px minmax(7em,2fr) var(--lx,1.1em)!important}
+}
+@container (min-width:701px){
+ html.vl .sclh>.l-oh,html.vl .sc.scl>.l-oh{order:2!important}
+ html.vl .sclh>.l-tags,html.vl .sc.scl>.l-tags{order:3!important}
+ html.vl .sclh>:is(.l-x,.l-hx),html.vl .sc.scl>:is(.l-x,.l-hx){order:4!important}
+ html.vl .sc.scl.scl>.l-tags{display:flex!important;flex-wrap:nowrap!important;overflow:hidden!important;min-width:0;gap:4px;align-items:center;white-space:nowrap}
+ html.vl .sc.scl.scl>.l-tags>*{flex:0 0 auto;white-space:nowrap!important;max-width:none!important}
+ html.vl .sc.scl.scl>.l-tags>.l-ct{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+ html.vl .sc.scl.scl>.l-oh .ohr{flex-wrap:nowrap;justify-content:flex-start}
+ html.vl .sc.scl.scl.scx>.l-tags{flex-wrap:wrap!important;white-space:normal}
+ html.vl .sc.scl>.l-ohx{order:5!important}
+ html.vl .sc.scl>.sc-d{order:6!important}
+ html.vl .sc.scl.scl>.l-oh{justify-self:start}
+ html.vl .sc.scl.scl>.l-call{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+/* 701–1240 px: «Anunciar» como icono en su columna (sin «¿Lo oyes?» en la fila; eso, al desplegar la fila) */
+@container (min-width:701px) and (max-width:1240px){
+ html.vl .sc.scl.scl>.l-oh :is(.ohq,.ohs){display:none!important}
+ html.vl .sc.scl.scl>.l-oh .ohbox{margin:0!important;padding:0!important;border:0!important;background:none!important}
+ html.vl .sc.scl.scl>.l-oh .ohsp{display:inline-flex!important;width:32px;height:26px;padding:0!important;margin:0!important;justify-content:center;align-items:center;min-height:0!important}
+ html.vl .sc.scl.scl>.l-oh .ohsp>span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ html.vl .sc.scl.scl:not(.scx)>.l-ohx{display:none!important}
+}
+@container (min-width:701px) and (max-width:900px){
+ html.vl .sclh,html.vl .sc.scl{--lcols:5.5ch 7.5ch 4.2em 5.5ch 12.5ch 22px 5.5ch 4.5ch 34px minmax(4em,1fr) var(--lx,1.1em)!important;column-gap:6px!important}
+ html.vl .sc.scl.scl>.l-cty{font-size:0!important;overflow:hidden!important}
+ html.vl .sc.scl.scl>.l-cty .fl{margin:0!important}
+ html.vl .sclh>.l-cty{font-size:0!important}
+ html.vl .sclh>.l-oh,html.vl .sc.scl.scl>.l-oh{display:flex!important}
+ html.vl .sc.scl.scl>.l-oh :is(.ohq,.ohs){display:none!important}
+ html.vl .sc.scl.scl>.l-oh .ohbox{margin:0!important;padding:0!important;border:0!important;background:none!important}
+ html.vl .sc.scl.scl>.l-oh .ohsp{display:inline-flex!important;width:32px;height:26px;padding:0!important;margin:0!important;justify-content:center;align-items:center;min-height:0!important}
+ html.vl .sc.scl.scl>.l-oh .ohsp>span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ html.vl .sc.scl.scl:not(.scx)>.l-ohx{display:none!important}
+}
