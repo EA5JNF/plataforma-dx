@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.177
+
+- El icono recupera la luz del anterior: cielo de atardecer (violeta, magenta y naranja), resplandor en el horizonte y letras con brillo, manteniendo «ACRACB DX» grande y el salto en la ionosfera.
+
+- The icon gets back the glow of the previous one: sunset sky (violet, magenta and orange), a glow on the horizon and shining letters, keeping «ACRACB DX» large and the ionospheric hop.
+
 ## 2.11.176
 
 - El tema claro u oscuro sigue al del dispositivo (móvil, tableta u ordenador) y cambia en el acto si el dispositivo cambia de modo. El botón de tema lo cambia a mano hasta que el dispositivo vuelva a cambiar. Antes iba según la hora del día en el locator.

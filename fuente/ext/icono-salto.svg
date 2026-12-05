@@ -1,17 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <defs>
-<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1836"/><stop offset=".72" stop-color="#16386b"/><stop offset="1" stop-color="#1d4a86"/></linearGradient>
-<linearGradient id="earth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1a36"/><stop offset="1" stop-color="#060d1d"/></linearGradient>
-<linearGradient id="dx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36b"/><stop offset="1" stop-color="#ff9f2e"/></linearGradient>
-<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf66" stop-opacity=".9"/><stop offset="1" stop-color="#ffcf66" stop-opacity="0"/></radialGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22104e"/><stop offset=".45" stop-color="#6a1f78"/><stop offset=".72" stop-color="#c63f74"/><stop offset=".86" stop-color="#ff7a59"/></linearGradient>
+<linearGradient id="earth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1038"/><stop offset="1" stop-color="#0b0820"/></linearGradient>
+<linearGradient id="dx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe38a"/><stop offset="1" stop-color="#ff9a2e"/></linearGradient>
+<radialGradient id="sun" cx=".5" cy="1" r=".6"><stop offset="0" stop-color="#ffd27a" stop-opacity=".95"/><stop offset=".5" stop-color="#ff9a5a" stop-opacity=".45"/><stop offset="1" stop-color="#ff9a5a" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2c4" stop-opacity="1"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
 <rect width="512" height="512" fill="url(#sky)"/>
+<g fill="#fff" opacity=".7"><circle cx="70" cy="70" r="2"/><circle cx="430" cy="60" r="2.4"/><circle cx="400" cy="120" r="1.6"/><circle cx="110" cy="128" r="1.4"/><circle cx="470" cy="210" r="1.6"/><circle cx="40" cy="200" r="1.4"/></g>
+<ellipse cx="256" cy="430" rx="300" ry="120" fill="url(#sun)"/>
 <path d="M0 438 Q256 352 512 438 V512 H0Z" fill="url(#earth)"/>
-<path d="M0 438 Q256 352 512 438" fill="none" stroke="#5aa6ff" stroke-width="4" opacity=".7"/>
-<text x="256" y="166" text-anchor="middle" font-family="Saira Condensed" font-weight="700" font-size="96" letter-spacing="3" fill="#ffffff">ACRACB</text>
-<text x="256" y="300" text-anchor="middle" font-family="Saira Condensed" font-weight="700" font-size="150" letter-spacing="6" fill="url(#dx)">DX</text>
-<path d="M150 392 L204 330 L256 384 L308 330 L356 380" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="204" cy="330" r="16" fill="url(#glow)"/><circle cx="308" cy="330" r="16" fill="url(#glow)"/>
-<g stroke="#ffc24d" stroke-width="7" stroke-linecap="round"><path d="M150 392 V340"/><path d="M134 350 H166"/><path d="M139 364 H161"/></g>
-<circle cx="356" cy="380" r="26" fill="url(#glow)"/><circle cx="356" cy="380" r="9" fill="#ffc24d"/>
+<path d="M0 438 Q256 352 512 438" fill="none" stroke="#ffb36b" stroke-width="5" opacity=".9" filter="url(#soft2)"/>
+<text x="256" y="166" text-anchor="middle" font-family="Saira Condensed" font-weight="700" font-size="96" letter-spacing="3" fill="#fff4ec" filter="url(#soft2)">ACRACB</text>
+<text x="256" y="300" text-anchor="middle" font-family="Saira Condensed" font-weight="700" font-size="150" letter-spacing="6" fill="url(#dx)" filter="url(#soft)">DX</text>
+<path d="M150 392 L204 330 L256 384 L308 330 L356 380" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft2)"/>
+<circle cx="204" cy="330" r="18" fill="url(#glow)"/><circle cx="308" cy="330" r="18" fill="url(#glow)"/>
+<g stroke="#ffd9a8" stroke-width="7" stroke-linecap="round" filter="url(#soft2)"><path d="M150 392 V340"/><path d="M134 350 H166"/><path d="M139 364 H161"/></g>
+<circle cx="356" cy="380" r="30" fill="url(#glow)"/><circle cx="356" cy="380" r="9" fill="#fff4d6"/>
 </svg>
