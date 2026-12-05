@@ -2459,7 +2459,7 @@ html.dlgon,html.dlgon body{overflow:hidden}
 
 
 /* 2.11.181: logotipo de la cabecera: el mismo dibujo del icono, sin texto, integrado en la cabecera */
-.brlogo{display:inline-block;width:2.2em;height:2.2em;vertical-align:-.78em;margin-right:.6em;border-radius:23%;filter:saturate(.88) brightness(.94);box-shadow:0 0 0 1px rgba(255,255,255,.05),0 6px 18px -8px rgba(203,86,120,.45),0 1px 2px rgba(0,0,0,.3)}
+.brlogo{display:inline-block;width:2.2em;height:2.2em;vertical-align:-.78em;margin-right:.6em;border-radius:23%;filter:saturate(.88) brightness(.94);box-shadow:0 0 0 1px rgba(255,255,255,.07)}
 html[data-theme=light] .brlogo{filter:saturate(.9);box-shadow:0 0 0 1px rgba(43,15,92,.08),0 6px 16px -9px rgba(135,30,118,.4)}
 @media (max-width:560px){.brlogo{width:2em;height:2em;vertical-align:-.7em}}
 /* 2.11.189: en claro, cielo de amanecer (azul, rosa y oro), salto blanco con sombra suave y antena oscura para que se lea.
@@ -2473,12 +2473,12 @@ html[data-theme=light] .brlogo .le0{stop-color:#3d3a8f}html[data-theme=light] .b
 html[data-theme=light] .brlogo .lstars{display:none}
 html[data-theme=light] .brlogo .lhs{stroke-opacity:.28}
 html[data-theme=light] .brlogo .lant{stroke:#2e2470}
-html[data-theme=light] .brlogo{filter:none;box-shadow:0 0 0 1px rgba(43,15,92,.10),0 6px 16px -9px rgba(135,30,118,.4)}
+html[data-theme=light] .brlogo{filter:none;box-shadow:0 0 0 1px rgba(43,15,92,.10),0 1px 3px rgba(43,15,92,.12)}
 html.redn .brlogo{filter:none!important;box-shadow:0 0 0 1px #3a0000!important}
 html.redn .brlogo [class^="ls"]{stop-color:#000!important}html.redn .brlogo .le0,html.redn .brlogo .le1{stop-color:#160000!important}
 html.redn .brlogo .lstars,html.redn .brlogo .lsun,html.redn .brlogo .lglw{display:none!important}
 html.redn .brlogo .lhop{stroke:red!important}html.redn .brlogo .lant,html.redn .brlogo .lhz{stroke:#8c0000!important}html.redn .brlogo .ldot{fill:#8c0000!important}
-html.redn .brlogo rect[stroke]{stroke:#3a0000!important}
+
 
 /* 2.11.188: «Ver más datos» en todas las tarjetas que tienen datos extra (el otro camino, la previsión sin ajustar), en todas
    las vistas y pantallas; los datos extra solo se ven al pulsarlo */

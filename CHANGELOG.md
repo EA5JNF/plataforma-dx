@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.190
+- Logotipo de la cabecera: fuera la línea clara del borde inferior y la sombra oscura de debajo, que se veían en el móvil.
+
+- Header logo: removed the light line along the bottom edge and the dark shadow under it, visible on phones.
+
 ## 2.11.189
 - Icono de la app y logotipo: el salto de la señal sale ahora de lo alto de la antena.
 - Logotipo en modo claro más bonito: cielo de amanecer (azul, rosa y oro), salto blanco con una sombra suave y antena oscura, que se lee bien sobre fondo claro.
