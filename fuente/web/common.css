@@ -2639,3 +2639,10 @@ html.redn .brlogo .lantc{stroke:#8c0000!important}html.redn .brlogo :is(.lhg,.le
  html body #vhfo .sxr>p.note{margin:2px 0 14px}
 }
 @media (max-width:759px){html body #vhfo .sxr>p.note{margin:2px 0 10px}}
+/* 2.11.207: lista ancha: las etiquetas del comentario (Split, QSL…) nunca se parten en varias líneas dentro de una caja
+   estrecha; lo que no cabe se desvanece a la derecha (entero al desplegar la fila) */
+@container (min-width:701px){
+ html.vl .sc.scl.scl:not(.scx)>.l-tags .l-ct{display:flex!important;flex-wrap:nowrap!important;gap:4px;align-items:center;overflow:hidden}
+ html.vl .sc.scl.scl:not(.scx)>.l-tags :is(.xtag,.tag,.nwb,.nsb,.agr){white-space:nowrap!important;flex:0 0 auto!important;max-width:none!important}
+ html.vl .sc.scl.scl:not(.scx)>.l-tags{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent)}
+}

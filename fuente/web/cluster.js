@@ -593,7 +593,8 @@ function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS
     /* 2.10.0: las otras frecuencias de la misma estación, en una fila propia «También en», con el mismo aspecto que la
        frecuencia principal (cifra en grande y color de su banda, modo y banda al lado) */
     const alt=g=>g.a.slice(1).map(x=>`<span class="xalt2"><b style="color:${BC[x.s.band]}">${e2(x.s.f)}</b>${x.s.mode?` <span class="xam">${e2(x.s.mode)}</span>`:""} <span class="xab">${BANDS[x.s.band]}</span></span>`);
-    const one=g=>{const x=g.best;const sv=x.s;const tg=alt(g);if(!tg.length)return dxRow(sv,x.e,x.a);const o=Object.assign({},sv);const r=dxRow(o,x.e,x.a);
+    /* 2.11.207: «hace» = el spot más reciente de la estación (es por lo que se ordena); antes salía el del spot más probable y el orden parecía mal */
+    const one=g=>{const x=g.best;const sv=x.s;const ag=Math.min(x.a??1e9,g.age);const tg=alt(g);if(!tg.length)return dxRow(sv,x.e,ag);const o=Object.assign({},sv);const r=dxRow(o,x.e,ag);
       const row=`<dt>${T("También en","Also on")}</dt><dd class="xalts">${tg.join("")}</dd>`;return r.includes('class="sc-d">')?r.replace('class="sc-d">','class="sc-d">'+row):r.replace(/(<div class="sc-f">[\s\S]*?)(<\/div>)/,(m,a1,a2)=>a1+tg.join("")+a2)};
     const cards=sel.map(one);const open=CLOPEN||cards.length<=N+2;
     h+=cards.length?(document.documentElement.classList.contains("vl")?ACRACB_listHead():"")+(open?cards:cards.slice(0,N)).join("")+(open?"":`<button type="button" class="btn llmore" data-clmore>${T(`Ver ${cards.length-N} estaciones más`,`Show ${cards.length-N} more stations`)}</button>`)
