@@ -2727,3 +2727,4 @@ html body .ez .ezsp.ezspc>.ezrest:not([hidden]){display:block!important}
 html body .ez .ezsp.ezspc>.ezmore,html body .ez .ezsp.ezspc>.ezmapb{margin-left:12px!important}
 html body .ez .ezsp.ezspc .sc{max-width:none!important;width:auto!important;border:0!important;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)!important;box-shadow:none!important;background:transparent}html body .ez .ezsp.ezspc .sc:nth-child(even){background:color-mix(in srgb,var(--fg) 3%,transparent)}
 html body .ez .ezlist .ezdst>.ezsp.ezspc .sc.sc{max-width:none!important;width:100%!important;min-width:0!important;box-sizing:border-box!important}
+html body .ez .ezsp.ezspc .sc.scl{column-gap:8px!important}html body .ez .ezsp.ezspc .sc.scl>.l-m{margin-left:2px}html body .ez .ezab>.ezbd[open]>.ezlist{padding:0!important}html body .ez .ezsp.ezspc .sc.scl{padding-left:10px!important;padding-right:10px!important}

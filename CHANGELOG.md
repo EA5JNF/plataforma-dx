@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.215
+- Ahora (vista de lista y compacta): la frecuencia ya no se pega a la etiqueta del modo, y las filas tienen algo más de ancho para que las etiquetas se lean mejor.
+
+- Now (list and compact view): the frequency no longer touches the mode tag, and rows get a little more width so tags read better.
+
 ## 2.11.214
 - Ahora: con la vista compacta o de lista, los listados de cada banda y país usan exactamente las mismas filas que el clúster (bandera, indicativo, frecuencia, modo, probabilidad, etiquetas, quién lo oyó, hace y altavoz), también en «Previsión». En la vista de tarjetas siguen las filas de dos líneas.
 
