@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.220
+- Tarjetas: «Antena hacia» pasa a llamarse «Paso corto» (o «Paso largo» cuando la señal llega mejor por ahí), a juego con el otro rumbo que sale al ver más datos. En toda la plataforma se dice «paso corto» y «paso largo» en lugar de «camino».
+
+- Cards: "Beam heading" is now "Short path" (or "Long path" when the signal arrives better that way), matching the other heading shown under more data. The whole platform now says "short path" and "long path" consistently.
+
 ## 2.11.219
 - Sol: el color de «Llamarada» sale de la probabilidad en 24 h, con la escala de la NOAA: verde si M es menor del 20 % y X menor del 5 %, amarillo entre medias y rojo desde M 50 % o X 10 %. Antes salía siempre amarillo (con M 15 % · X 1 % ahora sale verde). Kp en amarillo desde 3 y el índice A con la misma escala que el resto de la plataforma.
 - Países: indicativos con una letra suelta detrás (LU6HL/H) salían con el indicativo en lugar del país; ahora salen con su país (Argentina), y si una parte no da país se prueban las demás.

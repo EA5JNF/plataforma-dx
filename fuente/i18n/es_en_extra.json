@@ -823,5 +823,12 @@
 "dipolos 80 y 160 m": "80 and 160 m dipoles",
 "directiva horizontal": "horizontal beam",
 "No lo sé": "Not sure",
-"160, 80 o 40 m": "160, 80 or 40 m"
+"160, 80 o 40 m": "160, 80 or 40 m",
+"Paso largo": "Long path",
+"Paso corto": "Short path",
+"por el paso largo": "via the long path",
+"(paso largo)": "(long path)",
+", por el paso largo: la señal da la vuelta al mundo por el lado contrario": ", via the long path: the signal goes around the world the other way",
+"se cierran aunque el Kp esté bajo. Busca esos destinos por el paso largo o espera a que pase.": "close even if Kp is low. Look for those destinations via the long path or wait for it to pass.",
+"se cierran aunque el Kp esté bajo. Busca esas zonas por el paso largo o espera a que pase.": "close even if Kp is low. Look for those zones via the long path or wait for it to pass."
 }

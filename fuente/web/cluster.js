@@ -123,10 +123,10 @@ function detOf(o){const g=o.geo;let rumbo="",dist="",pr="";
   /* 2.11.176: lenguaje llano: se muestra solo el camino por el que se oye (el corto, salvo que la previsión vaya por el largo);
      el otro camino queda al pasar el dedo o el ratón, para quien lo quiera */
   if(g){const lkm=g.lkm!=null?g.lkm:Math.max(0,40030-g.km),L=!!o.lpb;
-    const tip=L?T(`Camino corto: ${g.az}° ${cab(g.az)}, ${fk(g.km)} km`,`Short path: ${g.az}° ${cab(g.az)}, ${fk(g.km)} km`):T(`Camino largo: ${g.laz}° ${cab(g.laz)}, ${fk(lkm)} km`,`Long path: ${g.laz}° ${cab(g.laz)}, ${fk(lkm)} km`);
-    rumbo=`<span class="nw" title="${tip}">${L?`${g.laz}° ${cab(g.laz)} ${T("(camino largo)","(long path)")}`:`${g.az}° ${cab(g.az)}`}</span>`;
+    const tip=L?T(`Paso corto: ${g.az}° ${cab(g.az)}, ${fk(g.km)} km`,`Short path: ${g.az}° ${cab(g.az)}, ${fk(g.km)} km`):T(`Paso largo: ${g.laz}° ${cab(g.laz)}, ${fk(lkm)} km`,`Long path: ${g.laz}° ${cab(g.laz)}, ${fk(lkm)} km`);
+    rumbo=`<span class="nw" title="${tip}">${L?`${g.laz}° ${cab(g.laz)}`:`${g.az}° ${cab(g.az)}`}</span>`;
     dist=`<span class="nw" title="${tip}">${fk(L?lkm:g.km)} km</span>`}
-  if(o.p!=null){pr=`<b>${o.p} %</b>${o.lpb?T(" por el camino largo"," via the long path"):""}`;
+  if(o.p!=null){pr=`<b>${o.p} %</b>${o.lpb?T(" por el paso largo"," via the long path"):""}`;
     /* 2.11.176: la explicación del ajuste va al pasar el dedo o el ratón por la cifra, no en una línea más */
     const why=o.p0!=null&&o.p-o.p0>=10?T(`Previsión: ${o.p0} %. Sube por lo que se oye ahora en caminos parecidos al tuyo.`,`Forecast: ${o.p0} %. Raised by what is heard now on paths like yours.`):o.p0!=null&&o.p0-o.p>=10?T(`Previsión: ${o.p0} %. Baja por lo que se oye ahora o lo que has anotado.`,`Forecast: ${o.p0} %. Lowered by what is heard now or what you noted.`):"";
     /* 2.11.201: sin subrayado de puntos (en el móvil no se puede «pasar el ratón»); el porqué está en «Ver más datos» → Previsión */
@@ -134,11 +134,11 @@ function detOf(o){const g=o.geo;let rumbo="",dist="",pr="";
   /* 2.11.188: «Ver más datos» en la misma tarjeta: el otro camino y la previsión del modelo, sin tener que abrir la estación */
   const X=[];
   if(g){const lkm=g.lkm!=null?g.lkm:Math.max(0,40030-g.km),L=!!o.lpb;
-    X.push([L?T("Camino corto","Short path"):T("Camino largo","Long path"),`<span class="nw">${L?`${g.az}° ${cab(g.az)}`:`${g.laz}° ${cab(g.laz)}`}</span> · <span class="nw">${fk(L?g.km:lkm)} km</span>`])}
+    X.push([L?T("Paso corto","Short path"):T("Paso largo","Long path"),`<span class="nw">${L?`${g.az}° ${cab(g.az)}`:`${g.laz}° ${cab(g.laz)}`}</span> · <span class="nw">${fk(L?g.km:lkm)} km</span>`])}
   if(o.p!=null&&o.p0!=null&&Math.abs(o.p-o.p0)>=2)X.push([T("Previsión","Forecast"),`${o.p0} % <span class="sgnote">${o.p>o.p0?T("(sube por lo que se oye ahora en caminos parecidos al tuyo)","(raised by what is heard now on paths like yours)"):T("(baja por lo que se oye ahora o lo que has anotado)","(lowered by what is heard now or what you noted)")}</span>`]);
   /* 2.11.193: a la vista, solo lo imprescindible para hacer el contacto (split, hacia dónde apuntar, probabilidad y señal);
      todo lo demás, en «Ver más datos», igual en todas las secciones. En la vista de lista y al abrir la compacta sale todo */
-  const E=[["Split / QSL",o.xs],[T("Antena hacia","Beam heading"),rumbo],[T("Probabilidad","Chance"),pr],[T("Señal","Signal"),o.sig||""]].filter(([,v])=>v);
+  const E=[["Split / QSL",o.xs],[/* 2.11.220: «Paso corto» o «Paso largo», según por dónde llega mejor (abajo sale el otro) */o.lpb?T("Paso largo","Long path"):T("Paso corto","Short path"),rumbo],[T("Probabilidad","Chance"),pr],[T("Señal","Signal"),o.sig||""]].filter(([,v])=>v);
   const M=[[o.byLbl||T("Le oyen","Heard by"),o.by],[T("Distancia","Distance"),dist],[T("Nota","Note"),o.note||""],[T("Estación","Station"),o.sufx||""],[T("Línea gris","Grey line"),o.grey||""],[T("Pile-up","Pile-up"),o.pu||""]].concat(o.secs||[]).filter(([,v])=>v).concat(X);
   return E.concat(M.map(r=>[r[0],r[1],1]))}
 /* 2.11.100: las etiquetas de referencia (POTA US-1234, SOTA W7O/WV-099…) se convierten en enlaces a su ficha */
