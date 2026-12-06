@@ -2678,3 +2678,21 @@ html body .ez.eznow .ezsm{padding:4px 11px;margin:0 0 6px;font-size:.78rem}
 html.redn body .ez .ezab .ezbr>.ezbt i{background:rgb(170,0,0)!important}
 html body .ez .ezab .ezbr>.ezbs>b{color:var(--muted);font-weight:600}html body .ez .ezab .ezbr>.ezbs>b::before{content:"· "}
 html body .ez .ezab .ezbr>.ezbs::after{margin-left:4px}
+/* 2.11.211: listados de «Ahora» con el aspecto de las listas del clúster: sin franjas de color anidadas, filas compactas
+   (hace · frecuencia · modo · indicativo) y enlaces como botones pequeños */
+html body .ez .ezab details[open],html body .ez details.ezd0[open],html body .ez .ezlist details.ezdst[open]{border-left:0!important;padding-left:0!important;background:transparent!important}
+html body .ez .ezlist{padding:2px 0 6px!important}
+html body .ez .ezlist .ezdst{border:1px solid var(--line)!important;border-radius:10px;margin:0 0 6px!important;background:color-mix(in srgb,var(--fg) 2%,transparent)!important;overflow:hidden}
+html body .ez .ezlist .ezdst>summary{padding:8px 12px!important;align-items:center}
+html body .ez .ezlist .ezdst[open]>summary{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--fg) 4%,transparent)}
+html body .ez .ezlist .ezdst .ezdc{font-size:.74rem}
+html body .ez .ezlist .ezdst>.ezsp{display:block!important;padding:2px 0 8px!important}
+html body .ez .ezsp .ezs.ezsl{display:grid!important;grid-template-columns:2.9em 4.4em auto minmax(0,1fr);gap:0 9px;align-items:center;padding:0 12px!important;min-height:32px;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+html body .ez .ezsp .ezrest:not([hidden]){display:block!important}
+html body .ez .ezsp .ezs.ezsl>*{padding:0!important;border:0!important;margin:0!important;min-width:0}
+html body .ez .ezsp .ezs.ezsl>.ezag{color:var(--muted);font:500 .78rem var(--f-m,monospace);text-align:left!important;white-space:nowrap}
+html body .ez .ezsp .ezs.ezsl>.ezf{font:700 .9rem var(--f-m,monospace)!important;text-align:right;white-space:nowrap}
+html body .ez .ezsp .ezs.ezsl>.ezmd{justify-self:start;border:0!important;padding:0!important;font-size:.8rem}
+html body .ez .ezsp .ezs.ezsl>.ezc{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+
+html body .ez .ezsp>.ezmore,html body .ez .ezsp>.ezmapb,html body .ez .ezlist>.ezmapb{display:inline-flex!important;align-items:center;margin:8px 0 0 12px!important;padding:4px 11px;border:1px solid var(--line);border-radius:999px;font:600 .76rem var(--f-b,inherit);color:var(--accent);text-decoration:none!important;background:transparent}

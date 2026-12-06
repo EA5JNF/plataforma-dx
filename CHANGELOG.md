@@ -5,6 +5,13 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.211
+- Ahora: los listados de cada banda y país se ven como las listas del clúster: hace, frecuencia con el color de la banda, modo con su color e indicativo, en filas compactas. Sin franjas de color anidadas; «Ver en el mapa» y «Ver más» son botones pequeños.
+- Ahora: cada estación sale una sola vez (la más reciente); antes una estación con dos spots salía dos veces y contaba doble.
+
+- Now: each band and country list looks like the cluster lists: age, frequency in the band colour, mode in its colour and callsign, in compact rows. No nested colour stripes; "Show on map" and "Show more" are small buttons.
+- Now: each station shows once (the most recent); a station with two spots used to show twice and count double.
+
 ## 2.11.210
 - Ahora: la hora de la tarjeta es la hora local de verdad (antes salía la hora en punto, por ejemplo 11:00 a las 12:23).
 - Ahora: las otras bandas y V-UHF usan la misma escala (antes 10 estaciones en 2 m llenaban la barra y 36 en 40 m no).
