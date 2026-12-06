@@ -10,7 +10,7 @@ function items(){const s=L.space||{};const xr=String(s.xray||"").trim().toUpperC
   return [[T("Flujo solar","Solar flux"),L.sfi!=null?"SFI "+L.sfi:null,lv3(L.sfi,120,90)],[T("Manchas","Sunspots"),s.ssn!=null?"SSN "+s.ssn:null,lv3(s.ssn,70,35)],
    ["Kp",L.kp,lv3(L.kp,3,5,1)],[T("Índice A","A index"),s.a!=null&&s.a!==""&&!isNaN(+s.a)?Math.round(+s.a):null,lv3(s.a,16,30,1)],[T("Viento solar","Solar wind"),L.wind!=null?L.wind+" km/s":null,lv3(L.wind,450,550,1)],
    ["Bz",L.bz!=null?L.bz+" nT":null,L.bz==null?"n":L.bz>=0?"g":L.bz>-5?"y":"r"],[T("Rayos X","X-rays"),s.xray||null,!xr?"n":"AB".includes(xr)?"g":xr==="C"?"y":"r"],
-   [T("Apagón R1–R2 (24 h)","R1–R2 blackout (24 h)"),L.radio&&L.radio.r12!=null?L.radio.r12+" %":null,!L.radio||L.radio.r12==null?"n":L.radio.r12<20?"g":L.radio.r12<40?"y":"r"]].filter(x=>x[1]!=null&&x[1]!=="")}
+   [T("Apagón R1–R2 (24 h)","R1–R2 blackout (24 h)"),L.radio&&L.radio.r12!=null?L.radio.r12+" %":null,!L.radio||L.radio.r12==null?"n":L.radio.r12<20?"g":L.radio.r12<50?"y":"r"]].filter(x=>x[1]!=null&&x[1]!=="")}
 const nf=(v,d)=>v==null||isNaN(+v)?null:(+v).toFixed(d==null?1:d).replace(/\.0$/,"").replace(".",EN()?".":",");
 const dm=iso=>{const p=String(iso).split("-");return p.length===3?(+p[2])+"/"+(+p[1]):iso};
 const today=()=>new Date().toISOString().slice(0,10);

@@ -5,6 +5,13 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.219
+- Sol: el color de «Llamarada» sale de la probabilidad en 24 h, con la escala de la NOAA: verde si M es menor del 20 % y X menor del 5 %, amarillo entre medias y rojo desde M 50 % o X 10 %. Antes salía siempre amarillo (con M 15 % · X 1 % ahora sale verde). Kp en amarillo desde 3 y el índice A con la misma escala que el resto de la plataforma.
+- Países: indicativos con una letra suelta detrás (LU6HL/H) salían con el indicativo en lugar del país; ahora salen con su país (Argentina), y si una parte no da país se prueban las demás.
+
+- Sun: the "Flare" colour comes from the 24 h probability, using the NOAA scale: green if M is below 20 % and X below 5 %, yellow in between and red from M 50 % or X 10 %. It used to be always yellow (M 15 % · X 1 % is now green). Kp yellow from 3 and the A index on the same scale as the rest of the platform.
+- Countries: callsigns with a single trailing letter (LU6HL/H) showed the callsign instead of the country; they now show their country (Argentina), and if one part gives no country the others are tried.
+
 ## 2.11.218
 - Sol: umbrales de color según la escala habitual de propagación en HF (NOAA/SWPC y ARRL), los mismos en todas las secciones:
   - Flujo solar (SFI): verde desde 120 (bueno hasta 10 m; excelente desde 150), amarillo 90–119 (regular), rojo por debajo de 90 (bajo; muy bajo por debajo de 70).
