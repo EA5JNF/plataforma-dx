@@ -18,7 +18,9 @@ function sum(){const e=$i("ssum");if(!e)return false;let loc="",md="",h=null,pw=
   /* 2.11.6: más corto en el móvil: «Todas» y las combinaciones de antenas resumidas («Directiva 3 el. + 2 dipolos») */
   const nar=innerWidth<=480,ps=String(an).split(" + ");if(ps.length>2||(nar&&ps.length>1)){const r=ps.slice(1),dp=r.every(x=>/dipol/i.test(x));an=ps[0]+" + "+(dp?T(`${r.length} ${r.length>1?"dipolos":"dipolo"}`,`${r.length} ${r.length>1?"dipoles":"dipole"}`):T(`${r.length} más`,`${r.length} more`))}
   /* 2.11.7: todo en la misma caja: también el locator, la altitud y el entorno son botones; lo demás, en «Más» */
-  const al=$i("altin"),gv=($i("gnd")||{}).value,gl={rock:T("Suelo seco","Dry ground"),avg:T("Tierra normal","Average ground"),coast:T("Junto al mar","By the sea"),sea:T("Agua salada","Salt water")}[gv]||"";
+  /* 2.11.208: si el entorno guardado no es ninguno de la lista (ajustes de versiones antiguas), se pone «tierra normal» y se ve el botón; antes desaparecía */
+  {const gs=$i("gnd");if(gs&&(gs.selectedIndex<0||!gs.value)){gs.value="avg";try{gs.dispatchEvent(new Event("change",{bubbles:true}))}catch(_){}}}
+  const al=$i("altin"),gv=($i("gnd")||{}).value,gl={rock:T("Suelo seco","Dry ground"),avg:T("Tierra normal","Average ground"),coast:T("Junto al mar","By the sea"),sea:T("Agua salada","Salt water")}[gv]||(($i("gnd")||{}).selectedOptions&&$i("gnd").selectedOptions[0]?$i("gnd").selectedOptions[0].textContent:T("Entorno","Surroundings"));
   /* 2.11.9: a la vista solo lo que se cambia a menudo (modo, banda y potencia) y el botón con tu locator, que despliega
      en la misma caja lo que casi nunca se toca: locator, antena, altitud, entorno, tu log y lo demás */
   e.classList.add("qsbar");

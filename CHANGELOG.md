@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.208
+- Estación en el móvil: el botón del entorno de la antena (suelo seco, tierra normal, junto al mar, agua salada) desaparecía si el valor guardado venía de una versión antigua. Ahora se pone «tierra normal» y el botón se ve siempre.
+
+- Station on mobile: the antenna surroundings button (dry ground, average ground, by the sea, salt water) disappeared if the saved value came from an old version. It now falls back to "average ground" and the button always shows.
+
 ## 2.11.207
 - Clúster: el orden de más reciente a menos ahora se ve bien. «Hace» muestra el spot más reciente de cada estación; antes mostraba el de mayor probabilidad y algunas filas parecían fuera de orden (12 min antes que 8 min). Igual en tarjetas, compacta y lista.
 - Lista ancha (tableta y ordenador): las etiquetas del comentario (Split, QSL…) ya no se parten en una caja estrecha de varias líneas; lo que no cabe se desvanece a la derecha y todas las filas tienen la misma altura.
