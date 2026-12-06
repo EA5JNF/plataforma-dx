@@ -847,6 +847,8 @@ function dxCards(){const box=$("dxl");if(!box||!Array.isArray(L.dx)||typeof tFor
   const mb2=$("dxmore");if(mb2)mb2.onclick=()=>{DXOPEN=true;dxCards()};
 }
 window.ACRACB_dxCards=dxCards;
+/* 2.11.214: «Ahora» pinta sus listados con las mismas filas del clúster (vista compacta y lista) */
+window.ACRACB_dxRow=(s,e,a)=>dxRow(s,e,a);
 
 /* ---------- 2.7.0: el mismo comportamiento en todas las tarjetas de estación ----------
    El texto «¿Lo oyes?» abre «¿Oyes a…?» (Lo oigo / Me oyen) y tocar el indicativo abre la ficha completa del indicativo,

@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.214
+- Ahora: con la vista compacta o de lista, los listados de cada banda y país usan exactamente las mismas filas que el clúster (bandera, indicativo, frecuencia, modo, probabilidad, etiquetas, quién lo oyó, hace y altavoz), también en «Previsión». En la vista de tarjetas siguen las filas de dos líneas.
+
+- Now: with the compact or list view, each band and country list uses exactly the same rows as the cluster (flag, callsign, frequency, mode, probability, tags, who heard it, age and speaker), also under "Forecast". The card view keeps the two-line rows.
+
 ## 2.11.213
 - Ahora: cada fila de los listados tiene una segunda línea con el rumbo de la antena, la distancia (y si es por camino largo), quién lo ha oído y el comentario del spot (hasta dos líneas). Igual en móvil, tableta y ordenador.
 
