@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.225
+- Indicativos: ahora sí, el indicativo y su bandera nunca se separan (en 2.11.222 otra regla lo anulaba en las tarjetas y las banderas seguían bajando solas).
+
+- Callsigns: the callsign and its flag now really never split (in 2.11.222 another rule overrode it in cards and flags still dropped alone).
+
 ## 2.11.224
 - Nueva pestaña Ahora → «Aciertos» (¿Acierta el cálculo?): cada estación DX que alguien a menos de 1.000 km de ti anuncia en el clúster se compara con lo que la plataforma predecía a esa hora. Muestra qué parte estaba en bandas que el cálculo daba abiertas (por banda) y qué probabilidad te daba a ti de oírlas. Se va llenando mientras tienes la plataforma abierta; los datos se quedan solo en tu dispositivo (7 días como mucho).
 
