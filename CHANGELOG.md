@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.217
+- Sol: los colores de los índices son los mismos en todas partes. Antes las manchas solares (63) salían en amarillo en el resumen y en verde con «Sol activo» en el detalle; ahora: verde desde 90, amarillo de 50 a 89 («Sol moderado») y rojo por debajo. Igual con Kp (tormenta desde 5) y el índice A (tormenta desde 30).
+
+- Sun: index colours are now the same everywhere. Sunspots (63) used to show yellow in the summary and green "active Sun" in the detail; now green from 90, yellow from 50 to 89 ("moderate Sun") and red below. Same for Kp (storm from 5) and the A index (storm from 30).
+
 ## 2.11.216
 - Ahora en tableta y ordenador: al abrir una banda, las demás fichas suben a rellenar los huecos (antes quedaban filas medio vacías); los países salen en varias columnas, y en las columnas anchas cada estación ocupa una sola línea con todos sus datos. En el móvil no cambia nada.
 

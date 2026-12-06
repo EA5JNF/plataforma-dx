@@ -8,7 +8,7 @@ const e2=x=>String(x==null?"":x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",
 const lv3=(v,g,y,inv)=>v==null||v===""||isNaN(+v)?"n":inv?(+v<g?"g":+v<y?"y":"r"):(+v>=g?"g":+v>=y?"y":"r");
 function items(){const s=L.space||{};const xr=String(s.xray||"").trim().toUpperCase()[0];
   return [[T("Flujo solar","Solar flux"),L.sfi!=null?"SFI "+L.sfi:null,lv3(L.sfi,110,90)],[T("Manchas","Sunspots"),s.ssn!=null?"SSN "+s.ssn:null,lv3(s.ssn,90,50)],
-   ["Kp",L.kp,lv3(L.kp,3,4.5,1)],[T("Índice A","A index"),s.a!=null&&s.a!==""&&!isNaN(+s.a)?Math.round(+s.a):null,lv3(s.a,10,20,1)],[T("Viento solar","Solar wind"),L.wind!=null?L.wind+" km/s":null,lv3(L.wind,450,550,1)],
+   ["Kp",L.kp,lv3(L.kp,3,5,1)],[T("Índice A","A index"),s.a!=null&&s.a!==""&&!isNaN(+s.a)?Math.round(+s.a):null,lv3(s.a,16,30,1)],[T("Viento solar","Solar wind"),L.wind!=null?L.wind+" km/s":null,lv3(L.wind,450,550,1)],
    ["Bz",L.bz!=null?L.bz+" nT":null,L.bz==null?"n":L.bz>=0?"g":L.bz>-5?"y":"r"],[T("Rayos X","X-rays"),s.xray||null,!xr?"n":"AB".includes(xr)?"g":xr==="C"?"y":"r"],
    [T("Apagón R1–R2 (24 h)","R1–R2 blackout (24 h)"),L.radio&&L.radio.r12!=null?L.radio.r12+" %":null,!L.radio||L.radio.r12==null?"n":L.radio.r12<20?"g":L.radio.r12<40?"y":"r"]].filter(x=>x[1]!=null&&x[1]!=="")}
 const nf=(v,d)=>v==null||isNaN(+v)?null:(+v).toFixed(d==null?1:d).replace(/\.0$/,"").replace(".",EN()?".":",");
@@ -26,7 +26,7 @@ function more(){const s=L.space||{};const r=L.radio||{};const pr=String(s.proton
 /* Kp previsto en lo que queda de la previsión NOAA de 3 días */
 function kpNext(){const f=L.kpfc;if(!f||!f.base||!Array.isArray(f.blocks))return null;const b0=Date.parse(f.base+"T00:00:00Z"),now=Date.now();let mx=null;
   f.blocks.forEach((d,i)=>d.forEach((v,j)=>{const t=b0+(i*24+j*3)*36e5;if(t+3*36e5>now&&t<now+24*36e5&&v!=null)mx=mx==null?v:Math.max(mx,v)}));return mx}
-function ahead(){const out=[];const k=kpNext();if(k!=null)out.push([T("Kp máximo próximas 24 h","Max Kp next 24 h"),nf(k,1),lv3(k,3,4.5,1)]);
+function ahead(){const out=[];const k=kpNext();if(k!=null)out.push([T("Kp máximo próximas 24 h","Max Kp next 24 h"),nf(k,1),lv3(k,3,5,1)]);
   const o=L.outlook27&&L.outlook27.days;if(Array.isArray(o)){const t=today();const fut=o.filter(d=>d[0]>t);
     /* 2.8.23: la previsión de NOAA es semanal; si hoy se mide un flujo muy distinto del previsto para hoy, mañana se corrige
        con esa diferencia y se deja la cifra de NOAA al lado (antes salía «hoy 132, mañana 95» sin explicación) */
