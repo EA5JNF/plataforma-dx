@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.212
+- Ahora: cada fila de los listados lleva también la distancia, la probabilidad desde tu estación (en color) y, si hay sitio, el comentario del spot. Se adapta al ancho: en pantallas muy estrechas pasa a dos líneas; en móviles normales, una línea sin la distancia; en tableta y ordenador, todo.
+
+- Now: each list row also shows the distance, the probability from your station (coloured) and, when there is room, the spot comment. It adapts to the width: two lines on very narrow screens; one line without distance on regular phones; everything on tablets and computers.
+
 ## 2.11.211
 - Ahora: los listados de cada banda y país se ven como las listas del clúster: hace, frecuencia con el color de la banda, modo con su color e indicativo, en filas compactas. Sin franjas de color anidadas; «Ver en el mapa» y «Ver más» son botones pequeños.
 - Ahora: cada estación sale una sola vez (la más reciente); antes una estación con dos spots salía dos veces y contaba doble.

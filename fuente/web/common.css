@@ -2696,3 +2696,19 @@ html body .ez .ezsp .ezs.ezsl>.ezmd{justify-self:start;border:0!important;paddin
 html body .ez .ezsp .ezs.ezsl>.ezc{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 
 html body .ez .ezsp>.ezmore,html body .ez .ezsp>.ezmapb,html body .ez .ezlist>.ezmapb{display:inline-flex!important;align-items:center;margin:8px 0 0 12px!important;padding:4px 11px;border:1px solid var(--line);border-radius:999px;font:600 .76rem var(--f-b,inherit);color:var(--accent);text-decoration:none!important;background:transparent}
+/* 2.11.212: más datos en cada fila (km, probabilidad y comentario) según el ancho disponible, en cualquier pantalla */
+html body .ez .ezlist .ezdst>.ezsp{container-type:inline-size}
+html body .ez .ezsp .ezs.ezsl{grid-template-columns:auto auto auto minmax(5em,1fr) auto auto!important;gap:0 8px!important}
+html body .ez .ezsp .ezs.ezsl>.ezcm{display:none}
+html body .ez .ezsp .ezs.ezsl>.ezkm{color:var(--muted);font:500 .76rem var(--f-m,monospace);text-align:right;white-space:nowrap}
+html body .ez .ezsp .ezs.ezsl>.ezpp{font:700 .8rem var(--f-m,monospace);text-align:right;white-space:nowrap}
+html body .ez .ezpp.ezp3{color:var(--ok)}html body .ez .ezpp.ezp2{color:var(--warn)}html body .ez .ezpp.ezp1{color:var(--muted)}
+@container (max-width:330px){html body .ez .ezsp .ezs.ezsl{grid-template-columns:auto auto auto minmax(4.5em,1fr) auto!important;gap:0 7px!important}html body .ez .ezsp .ezs.ezsl>.ezkm{display:none}}
+@container (min-width:560px){html body .ez .ezsp .ezs.ezsl{grid-template-columns:3.2em 4.6em auto minmax(7em,10em) 5.5em 3em minmax(0,1fr)!important}
+ html body .ez .ezsp .ezs.ezsl>.ezcm{display:block;color:var(--muted);font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+html body .ez .ezsp .ezs.ezsl>:not(.ezc):not(.ezcm){min-width:max-content!important;overflow:visible}
+@container (max-width:270px){
+ html body .ez .ezsp .ezs.ezsl{grid-template-columns:auto auto minmax(0,1fr) auto!important;grid-template-areas:"c c c p" "a f m m";gap:1px 8px!important;padding:5px 12px!important}
+ html body .ez .ezsp .ezs.ezsl>.ezc{grid-area:c}html body .ez .ezsp .ezs.ezsl>.ezpp{grid-area:p}
+ html body .ez .ezsp .ezs.ezsl>.ezag{grid-area:a}html body .ez .ezsp .ezs.ezsl>.ezf{grid-area:f;text-align:left}html body .ez .ezsp .ezs.ezsl>.ezmd{grid-area:m}
+ html body .ez .ezsp .ezs.ezsl>.ezkm{display:none!important}}
