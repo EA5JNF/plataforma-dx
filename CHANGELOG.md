@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.209
+- Vista de lista en el móvil: las etiquetas de la segunda línea (Clúster, DXpedición, modo sin anunciar…) salían cortadas por arriba y por abajo, y el brillo de «DXpedición» se recortaba de forma rara. Ahora se ven enteras y lo que no cabe se desvanece a la derecha.
+
+- List view on mobile: the tags on the second line (Cluster, DXpedition, mode not announced…) were cut at the top and bottom, and the "DXpedition" glow was oddly clipped. They now show in full and what does not fit fades out on the right.
+
 ## 2.11.208
 - Estación en el móvil: el botón del entorno de la antena (suelo seco, tierra normal, junto al mar, agua salada) desaparecía si el valor guardado venía de una versión antigua. Ahora se pone «tierra normal» y el botón se ve siempre.
 

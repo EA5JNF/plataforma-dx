@@ -2646,3 +2646,10 @@ html.redn .brlogo .lantc{stroke:#8c0000!important}html.redn .brlogo :is(.lhg,.le
  html.vl .sc.scl.scl:not(.scx)>.l-tags :is(.xtag,.tag,.nwb,.nsb,.agr){white-space:nowrap!important;flex:0 0 auto!important;max-width:none!important}
  html.vl .sc.scl.scl:not(.scx)>.l-tags{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent)}
 }
+/* 2.11.209: lista en el móvil (segunda línea de cada fila): las etiquetas (Clúster, DXpedición, modo sin anunciar…)
+   ya no salen cortadas por arriba y por abajo ni con el brillo recortado; lo que no cabe se desvanece a la derecha */
+html.vl .sc.scl>.l-r2>.r2c{display:flex!important;align-items:center;gap:6px;overflow:hidden;text-overflow:clip;height:22px;
+ -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 16px),transparent)}
+html.vl .sc.scl>.l-r2>.r2c>*{display:inline-flex!important;align-items:center;flex:0 0 auto;margin:0!important;line-height:1.25!important;padding-top:1px!important;padding-bottom:1px!important;box-shadow:none!important;font-size:.92em}
+html.vl .sc.scl>.l-r2>.r2c>* *{display:inline!important}
+html.vl .sc.scl>.l-r2>.r2c>.xtag.dxpt::before{display:inline-block!important;margin-right:5px}
