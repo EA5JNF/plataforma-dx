@@ -455,12 +455,19 @@ function spotProb(s,e,a){let lh=null;try{lh=localNow()}catch(_){}
     let spAdj=0;try{spAdj=(MODES[k]&&MODES[k].adj)||0}catch(_){}
     for(const x of cand)for(const fr of x.from){const w=pathSim(fr,x.dx,myMid,myLen)*x.wA*(x.same?1:.7*modeW(x.mode,spAdj));if(w<.02)continue;miss*=1-Math.min(.95,w);wSum+=w;fsW+=w*x.fs;if(x.same&&w>.25)self=true}
     E=1-miss}
-  const fs=wSum?fsW/wSum:.6,cap=.35+.5*fs;if(E>0&&cap>p)p=p+(cap-p)*E;
+  const fs=wSum?fsW/wSum:.6,cap=.35+.5*fs;
+  /* 2.11.223: los spots de otros demuestran que la ionosfera abre la ruta, no que tu estación llegue. Si el modelo ya daba la
+     banda abierta (MUF por encima de la frecuencia) y la probabilidad era baja por tu balance de enlace (antena, potencia, ruido),
+     los spots solo la suben hasta lo que darías con 8 dB de margen extra (lo que la señal suele subir en una buena apertura). Si el modelo la daba
+     cerrada por MUF, los spots mandan, como antes */
+  let capM=cap,why="";try{if(e.t&&lh!=null&&!lp&&s.band<10){window.ACRACB_NOLIVE=true;const M=marg(e.t,lh,s.band,false,false);window.ACRACB_NOLIVE=false;
+    if(M&&M.muf>=MHZ[s.band]*.9){/* si lo oyen desde tu zona (o tú), la apertura es mejor de lo previsto: 12 dB en vez de 8 */const pOpt=rel(M.m+PRM().cal+ex+(self?12:8),M.DL,M.DU,M.thr);capM=Math.min(cap,Math.max(p0,pOpt));why="lb"}else why="muf"}}catch(_){window.ACRACB_NOLIVE=false}
+  if(E>0&&capM>p)p=p+(capM-p)*E;
   let heard=false,hw=0;try{const H=window.ACRACB_heardList&&ACRACB_heardList();if(H&&s.dx){const ha=(Date.now()-H.at)/6e4;if(ha<45)for(const x of H.list){if(x.band===s.band&&x.pos&&distJS(x.pos,s.dx)<1500){heard=true;hw=Math.exp(-ha/45);break}}}}catch(_){}
   if(heard&&p<.9)p=p+(.9-p)*hw;
   try{const tw=window.ACRACB_own&&ACRACB_own(e.t&&e.t.id,s.dx,s.band,"tx");if(tw){if(tw.h)p=p+(.9-p)*tw.w;else p=p*(1-.25*tw.w)}}catch(_){}
   try{const ow=window.ACRACB_own&&ACRACB_own(e.t&&e.t.id,s.dx,s.band);if(ow){if(ow.h){const cap=.45+.5*ow.fs;if(cap>p)p=p+(cap-p)*ow.w}else p=p*(1-.7*ow.w)}}catch(_){}
-  return {p,lp,p0,near:E>.3,self,E,heard}}
+  return {p,lp,p0,near:E>.3,self,E,heard,why}}
 window.ACRACB_spotProb=spotProb;
 /* 2.6.3: la misma probabilidad de QSO en todas las tarjetas (avisos, aviso de portada, «Cerca», POTA/SOTA/WWFF) */
 function PC(s,a){try{if(s.band==null)return {};const dx=s.dx&&s.dx[0]!=null?s.dx:(window.ACRACB_areaPos&&ACRACB_areaPos(s.call));if(!dx)return {};

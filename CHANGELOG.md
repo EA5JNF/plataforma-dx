@@ -5,6 +5,17 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.223
+- Probabilidad de QSO más realista. Los spots de otras estaciones demuestran que la ionosfera abre la ruta, pero no que tu estación llegue. Ahora:
+  - si el cálculo daba la banda cerrada (MUF por debajo de la frecuencia), los spots suben la probabilidad como antes;
+  - si la banda estaba abierta y la probabilidad era baja por tu antena, potencia o ruido, los spots solo la suben hasta lo que darías con 8 dB más de señal (12 dB si lo oyen desde tu zona), que es lo que suele dar de más una buena apertura.
+  Así ya no sale un 58 % con señales previstas de S1 en los dos sentidos. Lo que oyes tú y lo que anotas siguen contando igual.
+
+- More realistic QSO chance. Spots from other stations prove the ionosphere opens the path, not that your station gets through. Now:
+  - if the calculation had the band closed (MUF below the frequency), spots raise the chance as before;
+  - if the band was open and the chance was low because of your antenna, power or noise, spots only raise it to what you would get with 8 dB more signal (12 dB if heard from your area), which is what a good opening usually adds.
+  So a 58 % no longer shows with predicted S1 signals both ways. What you hear and what you log still count the same.
+
 ## 2.11.222
 - Indicativos: el indicativo y su bandera ya no se separan nunca (antes la bandera de Polonia podía bajar sola a la línea siguiente). En toda la plataforma.
 - Tarjetas: la etiqueta «Split · escucha +5 kHz» va en una sola línea, y la nota «Escucha arriba: trabaja en split» ya no se repite cuando ya está esa etiqueta. La nota de la señal dice «la ruta está abierta» en lugar de «el camino».
