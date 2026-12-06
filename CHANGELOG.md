@@ -5,6 +5,13 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.221
+- Tarjetas: «Previsión» explica mejor por qué no coincide con «Probabilidad»: es solo el cálculo, y la probabilidad de arriba sube (o baja) por lo que se oye ahora en rutas parecidas a la tuya. Ya no dice «caminos», para no confundirlo con paso corto y paso largo.
+- Línea gris: «en 2 h» en vez de «en 2 h 00 min».
+
+- Cards: "Forecast" now explains why it differs from "Chance": it is the calculation alone, and the chance above goes up (or down) because of what is heard now on paths like yours.
+- Grey line: "in 2 h" instead of "in 2 h 00 min".
+
 ## 2.11.220
 - Tarjetas: «Antena hacia» pasa a llamarse «Paso corto» (o «Paso largo» cuando la señal llega mejor por ahí), a juego con el otro rumbo que sale al ver más datos. En toda la plataforma se dice «paso corto» y «paso largo» en lugar de «camino».
 
