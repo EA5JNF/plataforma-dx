@@ -2621,3 +2621,21 @@ html.vc .sc.ohc:not(.scx)>.ohbox .ohsp svg{width:16px;height:16px}
 /* 2.11.205: logotipo con más definición y profundidad (sombra del salto y de la antena, relieve de la Tierra) */
 html[data-theme=light] .brlogo .lantc{stroke:#2e2470}html[data-theme=light] .brlogo .lhs{stroke-opacity:.5}html[data-theme=light] .brlogo .lhg{stroke:#ff8f5a;stroke-opacity:.55}html[data-theme=light] .brlogo .lvig{opacity:.35}
 html.redn .brlogo .lantc{stroke:#8c0000!important}html.redn .brlogo :is(.lhg,.lesh,.lhzg,.lvig,.lgls,.lhs){display:none!important}html.redn .brlogo .lant>g:first-child{display:none!important}
+/* 2.11.206: tabletas en vertical y móviles en horizontal: las tarjetas del clúster y de «Cerca» en 2 columnas si caben (como en ordenador) */
+@media (min-width:640px) and (max-width:1099px){
+ html:not(.vl) #spots,html:not(.vl) #near{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;align-items:start}
+ html:not(.vl) #spots .sp,html:not(.vl) #near .sp{margin-bottom:0}html:not(.vl) :is(#spots,#near)>.sc+.sc{margin-top:0}
+ html:not(.vl) #spots>:not(.sc):not(.sp),html:not(.vl) #near>:not(.sc):not(.sp){grid-column:1 / -1}
+}
+/* 2.11.206: V-UHF en tarjetas: misma estructura en las tres (consejo arriba, explicación debajo), misma altura,
+   sin huecos, y la franja de color recta (antes el borde izquierdo se curvaba en las esquinas) */
+@media (min-width:760px){
+ html body #vhfo .sxl{align-items:stretch}
+ html body #vhfo .sxr{position:relative;border-left-width:1px!important;border-left-color:var(--line)!important;padding:0 14px 0 18px}
+ html body #vhfo .sxr::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:4px;border-radius:0 4px 4px 0;background:var(--line)}
+ html body #vhfo .sxr.lv-g::before{background:var(--ok)}html body #vhfo .sxr.lv-y::before{background:var(--warn)}
+ html body #vhfo .sxr>summary{align-items:start;padding:12px 0 8px;min-height:0!important}
+ html body #vhfo .sxr .lvp{align-self:start;margin-top:1px}
+ html body #vhfo .sxr>p.note{margin:2px 0 14px}
+}
+@media (max-width:759px){html body #vhfo .sxr>p.note{margin:2px 0 10px}}

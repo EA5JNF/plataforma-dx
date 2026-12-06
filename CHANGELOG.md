@@ -5,6 +5,13 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.206
+- DX → Clúster y Cerca: en tabletas en vertical y móviles en horizontal, las tarjetas salen en 2 columnas (como en ordenador). En la vista de lista no cambia nada.
+- Ahora → V-UHF: las tres tarjetas (6 m, 2 m y 70 cm) tienen la misma estructura y la misma altura, sin huecos en medio, y la franja de color ya no se deforma en las esquinas.
+
+- DX → Cluster and Nearby: on tablets in portrait and phones in landscape, cards show in 2 columns (as on computers). The list view does not change.
+- Now → V-UHF: the three cards (6 m, 2 m and 70 cm) share the same layout and height, with no gaps in the middle, and the colour stripe no longer bends at the corners.
+
 ## 2.11.205
 - Icono de la web app y logotipo de la cabecera con más definición y profundidad: sombra bajo los saltos y la antena, relieve en la Tierra, bordes más nítidos y textos más definidos.
 - Logotipo de la cabecera menos apaisado.
