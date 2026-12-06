@@ -5,6 +5,13 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.222
+- Indicativos: el indicativo y su bandera ya no se separan nunca (antes la bandera de Polonia podía bajar sola a la línea siguiente). En toda la plataforma.
+- Tarjetas: la etiqueta «Split · escucha +5 kHz» va en una sola línea, y la nota «Escucha arriba: trabaja en split» ya no se repite cuando ya está esa etiqueta. La nota de la señal dice «la ruta está abierta» en lugar de «el camino».
+
+- Callsigns: a callsign and its flag are never split apart (the Polish flag could drop alone to the next line). Everywhere in the platform.
+- Cards: the "Split · listen +5 kHz" tag stays on one line, and the "Listen up: working split" note no longer repeats when that tag is there.
+
 ## 2.11.221
 - Tarjetas: «Previsión» explica mejor por qué no coincide con «Probabilidad»: es solo el cálculo, y la probabilidad de arriba sube (o baja) por lo que se oye ahora en rutas parecidas a la tuya. Ya no dice «caminos», para no confundirlo con paso corto y paso largo.
 - Línea gris: «en 2 h» en vez de «en 2 h 00 min».

@@ -2742,3 +2742,7 @@ html body .ez details[open]:has(>.ezlist){container-type:inline-size}
  html body .ez .ezsp .ezs.ezsl>.ezx{display:block!important;-webkit-line-clamp:unset;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
 }
 html body .ez .ezlist .ezdst .ezsp>.ezmapb,html body .ez .ezlist .ezdst .ezsp>.ezmore{margin:6px 6px 0 12px!important;padding:3px 10px!important}
+/* 2.11.222: el indicativo y su bandera nunca se separan (antes la bandera de Polonia bajaba sola a otra línea) */
+.cs{white-space:nowrap}.cs .cty{white-space:normal}
+/* la etiqueta Split dentro de los datos de la tarjeta, en una sola línea */
+.sc-d dd .xtag{white-space:nowrap;font-size:.82em;letter-spacing:.02em;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:middle}
