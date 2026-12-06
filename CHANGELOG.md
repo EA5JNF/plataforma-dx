@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.213
+- Ahora: cada fila de los listados tiene una segunda línea con el rumbo de la antena, la distancia (y si es por camino largo), quién lo ha oído y el comentario del spot (hasta dos líneas). Igual en móvil, tableta y ordenador.
+
+- Now: each list row has a second line with the antenna heading, the distance (and whether it is long path), who heard it and the spot comment (up to two lines). Same on phone, tablet and computer.
+
 ## 2.11.212
 - Ahora: cada fila de los listados lleva también la distancia, la probabilidad desde tu estación (en color) y, si hay sitio, el comentario del spot. Se adapta al ancho: en pantallas muy estrechas pasa a dos líneas; en móviles normales, una línea sin la distancia; en tableta y ordenador, todo.
 

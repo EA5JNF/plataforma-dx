@@ -2706,9 +2706,17 @@ html body .ez .ezpp.ezp3{color:var(--ok)}html body .ez .ezpp.ezp2{color:var(--wa
 @container (max-width:330px){html body .ez .ezsp .ezs.ezsl{grid-template-columns:auto auto auto minmax(4.5em,1fr) auto!important;gap:0 7px!important}html body .ez .ezsp .ezs.ezsl>.ezkm{display:none}}
 @container (min-width:560px){html body .ez .ezsp .ezs.ezsl{grid-template-columns:3.2em 4.6em auto minmax(7em,10em) 5.5em 3em minmax(0,1fr)!important}
  html body .ez .ezsp .ezs.ezsl>.ezcm{display:block;color:var(--muted);font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
-html body .ez .ezsp .ezs.ezsl>:not(.ezc):not(.ezcm){min-width:max-content!important;overflow:visible}
+html body .ez .ezsp .ezs.ezsl>:not(.ezc):not(.ezcm):not(.ezx){min-width:max-content!important;overflow:visible}
 @container (max-width:270px){
  html body .ez .ezsp .ezs.ezsl{grid-template-columns:auto auto minmax(0,1fr) auto!important;grid-template-areas:"c c c p" "a f m m";gap:1px 8px!important;padding:5px 12px!important}
  html body .ez .ezsp .ezs.ezsl>.ezc{grid-area:c}html body .ez .ezsp .ezs.ezsl>.ezpp{grid-area:p}
  html body .ez .ezsp .ezs.ezsl>.ezag{grid-area:a}html body .ez .ezsp .ezs.ezsl>.ezf{grid-area:f;text-align:left}html body .ez .ezsp .ezs.ezsl>.ezmd{grid-area:m}
  html body .ez .ezsp .ezs.ezsl>.ezkm{display:none!important}}
+/* 2.11.213: cada fila con una segunda línea de datos (rumbo de la antena, km, camino largo, quién lo oyó, comentario), igual en todas las pantallas */
+html body .ez .ezsp .ezs.ezsl,html body .ez .ezsp .ezs.ezsl{grid-template-columns:auto auto auto minmax(0,1fr) auto!important;grid-template-areas:"a f m c p" "x x x x x"!important;gap:1px 8px!important;padding:6px 12px!important}
+html body .ez .ezsp .ezs.ezsl>.ezag{grid-area:a}html body .ez .ezsp .ezs.ezsl>.ezf{grid-area:f}html body .ez .ezsp .ezs.ezsl>.ezmd{grid-area:m}html body .ez .ezsp .ezs.ezsl>.ezc{grid-area:c}html body .ez .ezsp .ezs.ezsl>.ezpp{grid-area:p}
+html body .ez .ezsp .ezs.ezsl>.ezx{grid-area:x;display:block;color:var(--muted);font-size:.76rem;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0!important}
+html body .ez .ezsp .ezs.ezsl>.ezx i{font-style:normal;opacity:.6}
+html body .ez .ezsp .ezs.ezsl>.ezx .ezxa{color:var(--fg);font-weight:600}
+@container (max-width:270px){html body .ez .ezsp .ezs.ezsl{grid-template-columns:auto auto minmax(0,1fr) auto!important;grid-template-areas:"c c c p" "a f m m" "x x x x"!important}}
+html body .ez .ezsp .ezs.ezsl>.ezx{white-space:normal!important;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}
