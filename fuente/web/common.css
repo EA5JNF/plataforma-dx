@@ -2728,3 +2728,17 @@ html body .ez .ezsp.ezspc>.ezmore,html body .ez .ezsp.ezspc>.ezmapb{margin-left:
 html body .ez .ezsp.ezspc .sc{max-width:none!important;width:auto!important;border:0!important;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)!important;box-shadow:none!important;background:transparent}html body .ez .ezsp.ezspc .sc:nth-child(even){background:color-mix(in srgb,var(--fg) 3%,transparent)}
 html body .ez .ezlist .ezdst>.ezsp.ezspc .sc.sc{max-width:none!important;width:100%!important;min-width:0!important;box-sizing:border-box!important}
 html body .ez .ezsp.ezspc .sc.scl{column-gap:8px!important}html body .ez .ezsp.ezspc .sc.scl>.l-m{margin-left:2px}html body .ez .ezab>.ezbd[open]>.ezlist{padding:0!important}html body .ez .ezsp.ezspc .sc.scl{padding-left:10px!important;padding-right:10px!important}
+/* 2.11.216: pantallas grandes (tableta, ordenador): las fichas de banda rellenan los huecos al abrir una, los países van
+   en varias columnas y cada estación ocupa una sola línea con todos sus datos; en el móvil no cambia nada */
+html body .ez .ezab{grid-auto-flow:row dense}
+html body .ez details[open]:has(>.ezlist){container-type:inline-size}
+@container (min-width:640px){
+ html body .ez .ezlist{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:8px;align-items:start}
+ html body .ez .ezlist>.ezdst{margin:0!important}
+ html body .ez .ezlist>:not(.ezdst){grid-column:1/-1}
+}
+@container (min-width:500px){
+ html body .ez .ezsp .ezs.ezsl{grid-template-columns:auto auto auto minmax(5.5em,8em) minmax(0,1fr) auto!important;grid-template-areas:"a f m c x p"!important;padding:5px 12px!important;min-height:34px}
+ html body .ez .ezsp .ezs.ezsl>.ezx{display:block!important;-webkit-line-clamp:unset;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+}
+html body .ez .ezlist .ezdst .ezsp>.ezmapb,html body .ez .ezlist .ezdst .ezsp>.ezmore{margin:6px 6px 0 12px!important;padding:3px 10px!important}

@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.216
+- Ahora en tableta y ordenador: al abrir una banda, las demás fichas suben a rellenar los huecos (antes quedaban filas medio vacías); los países salen en varias columnas, y en las columnas anchas cada estación ocupa una sola línea con todos sus datos. En el móvil no cambia nada.
+
+- Now on tablets and computers: when a band is opened, the other tiles move up to fill the gaps (rows used to be half empty); countries show in several columns, and in wide columns each station fits on a single line with all its data. Nothing changes on phones.
+
 ## 2.11.215
 - Ahora (vista de lista y compacta): la frecuencia ya no se pega a la etiqueta del modo, y las filas tienen algo más de ancho para que las etiquetas se lean mejor.
 
