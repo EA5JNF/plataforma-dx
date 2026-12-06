@@ -7,7 +7,7 @@ const EN=()=>window.ACRACB_LANG==="en";const T=(es,en)=>EN()?en:es;
 const e2=x=>String(x==null?"":x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const lv3=(v,g,y,inv)=>v==null||v===""||isNaN(+v)?"n":inv?(+v<g?"g":+v<y?"y":"r"):(+v>=g?"g":+v>=y?"y":"r");
 function items(){const s=L.space||{};const xr=String(s.xray||"").trim().toUpperCase()[0];
-  return [[T("Flujo solar","Solar flux"),L.sfi!=null?"SFI "+L.sfi:null,lv3(L.sfi,110,90)],[T("Manchas","Sunspots"),s.ssn!=null?"SSN "+s.ssn:null,lv3(s.ssn,90,50)],
+  return [[T("Flujo solar","Solar flux"),L.sfi!=null?"SFI "+L.sfi:null,lv3(L.sfi,120,90)],[T("Manchas","Sunspots"),s.ssn!=null?"SSN "+s.ssn:null,lv3(s.ssn,70,35)],
    ["Kp",L.kp,lv3(L.kp,3,5,1)],[T("Índice A","A index"),s.a!=null&&s.a!==""&&!isNaN(+s.a)?Math.round(+s.a):null,lv3(s.a,16,30,1)],[T("Viento solar","Solar wind"),L.wind!=null?L.wind+" km/s":null,lv3(L.wind,450,550,1)],
    ["Bz",L.bz!=null?L.bz+" nT":null,L.bz==null?"n":L.bz>=0?"g":L.bz>-5?"y":"r"],[T("Rayos X","X-rays"),s.xray||null,!xr?"n":"AB".includes(xr)?"g":xr==="C"?"y":"r"],
    [T("Apagón R1–R2 (24 h)","R1–R2 blackout (24 h)"),L.radio&&L.radio.r12!=null?L.radio.r12+" %":null,!L.radio||L.radio.r12==null?"n":L.radio.r12<20?"g":L.radio.r12<40?"y":"r"]].filter(x=>x[1]!=null&&x[1]!=="")}
@@ -33,7 +33,7 @@ function ahead(){const out=[];const k=kpNext();if(k!=null)out.push([T("Kp máxim
     if(fut[0]){const td=o.find(d=>d[0]===t),obs=+(document.getElementById("sfi")||{}).value||0;let v=fut[0][1],txt="SFI "+v;
       if(td&&obs>0&&Math.abs(obs-td[1])>=10){v=Math.max(60,Math.round(fut[0][1]+obs-td[1]));txt="SFI ≈"+v+" (NOAA: "+fut[0][1]+")"}
       const tm=new Date(Date.parse(t+"T12:00:00Z")+864e5).toISOString().slice(0,10);
-      out.push([fut[0][0]===tm?T("Flujo solar mañana","Solar flux tomorrow"):T("Flujo solar el ","Solar flux on ")+dm(fut[0][0]),txt,lv3(v,110,90)])}
+      out.push([fut[0][0]===tm?T("Flujo solar mañana","Solar flux tomorrow"):T("Flujo solar el ","Solar flux on ")+dm(fut[0][0]),txt,lv3(v,120,90)])}
     const st=fut.find(d=>d[3]>=5||d[2]>=20);out.push([T("Próxima tormenta (NOAA)","Next storm (NOAA)"),st?dm(st[0])+" · Ap "+st[2]:T("ninguna en 27 días","none in 27 days"),st?((Date.parse(st[0])-Date.now())/864e5<3?"r":"y"):"g"]);
     const best=fut.filter(d=>d[2]<=5).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,3).sort((a,b)=>a[0].localeCompare(b[0]));
     if(best.length)out.push([T("Mejores días para el DX","Best DX days"),best.map(d=>dm(d[0])).join(", "),"g"])}
@@ -44,7 +44,7 @@ function cycle(){const out=[];const c=L.cycle||{};const last=o=>{const k=o&&Obje
   const ym=k=>MES[+k.slice(5,7)-1]+" "+k.slice(0,4);
   if(sm)out.push([T("Manchas suavizadas (oficial)","Smoothed sunspots (official)"),nf(sm[1])+" · "+ym(sm[0]),"n"]);
   if(mo)out.push([T("Media del último mes","Last month average"),nf(mo[1])+" · "+ym(mo[0]),"n"]);
-  if(L.essn!=null)out.push([T("SSN efectivo (ionosfera)","Effective SSN (ionosphere)"),nf(L.essn),lv3(L.essn,90,50)]);
+  if(L.essn!=null)out.push([T("SSN efectivo (ionosfera)","Effective SSN (ionosphere)"),nf(L.essn),lv3(L.essn,70,35)]);
   const p=L.ssnPred;if(p){const ks=Object.keys(p).sort();if(ks.length)out.push([T("Previsión dentro de 12 meses","Forecast in 12 months"),nf(p[ks[ks.length-1]])+" · "+ym(ks[ks.length-1]),"n"])}
   out.push([T("Fase del ciclo 25","Cycle 25 phase"),T("bajando · mínimo hacia 2030","declining · minimum around 2030"),"n"]);return out}
 function notes(){const a=Array.isArray(L.solar)?L.solar:[];return a.filter(x=>Array.isArray(x)&&/^(Sol|Geomagnetismo|Previsión|Sun|Geomagnetism|Outlook|Forecast)/i.test(x[0])&&x[1])}

@@ -252,7 +252,7 @@ function txtSolar(L,now,kpmx){const out=[],h=+madParts(now).hour,fr=h>=7&&h<13?"
   out.push([fr+" en HF",(top.length?"Se oye "+joinEs(top.map(x=>`${x[0]} en ${x[1]} ${x[2]}`.trim()))+".":"Poco DX en el clúster ahora mismo.")]);
   const xr=String((L.space||{}).xray||""),sfi=L.sfi,ns=(((L.cotejo||{}).vals||{}).sfi||[]).length;
   const xt={X:"Rayos X en clase X: posible apagón de radio en la cara de día.",M:"Rayos X en clase M: puede haber cortes breves de HF de día.",C:"Rayos X en clase C: actividad moderada, sin efectos importantes.",B:"Rayos X bajos: Sol tranquilo.",A:"Rayos X muy bajos: Sol en calma."}[xr.charAt(0).toUpperCase()]||"";
-  const stx=sfi?`SFI ${r0(sfi)}${ns>1?` (${ns} fuentes)`:""}: `+(sfi>=150?"muy alto, bandas altas abiertas buena parte del día.":sfi>=110?"bueno para 15, 12 y 10 m de día.":sfi>=90?"medio; 20 y 17 m son las bandas fiables de día.":"bajo; de día lo mejor es 20 m."):"";
+  const stx=sfi?`SFI ${r0(sfi)}${ns>1?` (${ns} fuentes)`:""}: `+(sfi>=150?"muy alto, bandas altas abiertas buena parte del día.":sfi>=120?"bueno para 15, 12 y 10 m de día.":sfi>=90?"medio; 20 y 17 m son las bandas fiables de día.":"bajo; de día lo mejor es 20 m."):"";
   out.push(["Sol",[xt,stx].filter(Boolean).join(" ")||"Sin datos solares nuevos."]);
   const kp=L.kp,w=L.wind,bz=L.bz,g=[];if(kp!=null)g.push((kp<3?"Campo tranquilo":kp<4?"Campo algo agitado":kp<5?"Campo activo":"Tormenta geomagnética")+`, Kp ${esn(kp,0)}`);
   if(w)g.push(`viento solar de ${r0(w)} km/s${w>=500?" (rápido)":""}`);if(bz!=null&&bz<=-5)g.push(`Bz al sur (${esn(bz,1)} nT): el Kp puede subir en unas horas`);

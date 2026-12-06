@@ -5,6 +5,17 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.218
+- Sol: umbrales de color según la escala habitual de propagación en HF (NOAA/SWPC y ARRL), los mismos en todas las secciones:
+  - Flujo solar (SFI): verde desde 120 (bueno hasta 10 m; excelente desde 150), amarillo 90–119 (regular), rojo por debajo de 90 (bajo; muy bajo por debajo de 70).
+  - Manchas solares (SSN), equivalentes al flujo: verde desde 70, amarillo 35–69 («Sol moderado»), rojo por debajo de 35.
+  - Kp: verde 0–2, amarillo 3–4, rojo desde 5 (tormenta G1). Índice A: verde por debajo de 16, amarillo 16–29, rojo desde 30 (tormenta).
+
+- Sun: colour thresholds follow the usual HF propagation scale (NOAA/SWPC and ARRL), the same in every section:
+  - Solar flux (SFI): green from 120 (good up to 10 m; excellent from 150), yellow 90–119 (fair), red below 90 (low; very low below 70).
+  - Sunspots (SSN), matched to the flux: green from 70, yellow 35–69 ("moderate Sun"), red below 35.
+  - Kp: green 0–2, yellow 3–4, red from 5 (G1 storm). A index: green below 16, yellow 16–29, red from 30 (storm).
+
 ## 2.11.217
 - Sol: los colores de los índices son los mismos en todas partes. Antes las manchas solares (63) salían en amarillo en el resumen y en verde con «Sol activo» en el detalle; ahora: verde desde 90, amarillo de 50 a 89 («Sol moderado») y rojo por debajo. Igual con Kp (tormenta desde 5) y el índice A (tormenta desde 30).
 
