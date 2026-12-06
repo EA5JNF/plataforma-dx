@@ -5,6 +5,15 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.210
+- Ahora: la hora de la tarjeta es la hora local de verdad (antes salía la hora en punto, por ejemplo 11:00 a las 12:23).
+- Ahora: las otras bandas y V-UHF usan la misma escala (antes 10 estaciones en 2 m llenaban la barra y 36 en 40 m no).
+- Ahora: aspecto más moderno y compacto: cada banda es una ficha con su número de estaciones y una barra fina, en dos o más columnas según el ancho; al abrirla, su listado ocupa todo el ancho. Igual en modo claro, oscuro y rojo.
+
+- Now: the card shows the real local time (it used to show the hour on the hour, e.g. 11:00 at 12:23).
+- Now: other bands and V-UHF share the same scale (10 stations on 2 m used to fill the bar while 36 on 40 m did not).
+- Now: a more modern, compact look: each band is a tile with its station count and a thin bar, in two or more columns depending on the width; opening it shows its list full width. Same in light, dark and red modes.
+
 ## 2.11.209
 - Vista de lista en el móvil: las etiquetas de la segunda línea (Clúster, DXpedición, modo sin anunciar…) salían cortadas por arriba y por abajo, y el brillo de «DXpedición» se recortaba de forma rara. Ahora se ven enteras y lo que no cabe se desvanece a la derecha.
 

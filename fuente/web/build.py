@@ -114,6 +114,8 @@ function ezGo(h,b,id,nv){try{st.mhour=+h;const mh=$("mh");if(mh)mh.value=st.mhou
 document.addEventListener("click",ev=>{const t=ev.target.closest&&ev.target.closest(".ezdest,.ezmapb");if(!t)return;ev.preventDefault();ezGo(t.dataset.ezh,t.dataset.ezb,t.dataset.ezt||null,!!t.dataset.eznv)});
 /* 2.11.143: en Ahora se elige qué ver, como en el mapa: predicción VOACAP, clúster o las dos (2.11.146: al abrir, solo el clúster) */
 const EZV={voa:false,cl:true};
+/* 2.11.210: «Ahora» con la hora local de verdad (antes la hora en punto: a las 12:23 ponía 11:00 o 12:00) */
+function ezClock(){try{return new Date().toLocaleTimeString(window.ACRACB_LANG==="en"?"en-GB":"es-ES",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Europe/Madrid"})}catch(_){return hh(localNow())+":00"}}
 function ezSw(){const EN=window.ACRACB_LANG==="en";return `<div class="recm seg ezsw" role="group" aria-label="${EN?"What to show in Now":"Qué ver en Ahora"}"><button type="button" data-ezsw="voa" aria-pressed="${EZV.voa}" title="${EN?"Calculated forecast (VOACAP model)":"Previsión calculada (modelo VOACAP)"}">${EN?"Forecast":"Previsión"}</button><button type="button" data-ezsw="cl" aria-pressed="${EZV.cl}" title="${EN?"Stations being heard now (DX clusters)":"Estaciones que se oyen ahora (clústeres DX)"}">${EN?"On the air":"En el aire"}</button></div>`}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-ezsw]");if(!b)return;const k=b.dataset.ezsw,o=k==="voa"?"cl":"voa";if(EZV[k]&&!EZV[o])return;EZV[k]=!EZV[k];try{renderEasy()}catch(e){console.error(e)}});
 /* lo que oye ahora el clúster, por bandas (en tu modo, o en todos con «Todos los modos») */
@@ -124,13 +126,13 @@ function clList(o,h){const EN=window.ACRACB_LANG==="en";const row=s=>`<div class
   const on=[...o.by.entries()].sort((x,y)=>y[1].length-x[1].length);
   return `<div class="ezlist">`+on.map(([name,a])=>`<details class="ezdst"><summary><span class="ezdn">${esc(name)}</span><span class="ezdc">${a.length} ${a.length===1?"estación":"estaciones"}</span></summary><div class="ezsp">${a.slice(0,12).map(row).join("")}${a.length>12?`<div class="ezrest" hidden>${a.slice(12).map(row).join("")}</div><button type="button" class="lnk ezmore" data-ezmore>Ver ${a.length-12} estaciones más</button>`:""}<button type="button" class="lnk ezmapb" data-eznv="1" data-ezh="${h}" data-ezb="${o.b}">Ver en el mapa</button></div></details>`).join("")+`</div>`}
 /* 2.11.149: 6 m, 2 m y 70 cm del clúster en su propio apartado, aparte de HF */
-function clVU(now){const EN=window.ACRACB_LANG==="en";const V=clBands(true);/* 2.11.151: solo las bandas en las que el clúster oye estaciones */if(!V.length)return "";const mx=Math.max(1,...V.map(x=>x.n));
+function clVU(now,mx0){const EN=window.ACRACB_LANG==="en";const V=clBands(true);/* 2.11.151: solo las bandas en las que el clúster oye estaciones */if(!V.length)return "";/* 2.11.210: la misma escala que HF (antes 10 estaciones en 2 m llenaban la barra y 36 en 40 m no) */const mx=Math.max(1,mx0||0,...V.map(x=>x.n),...clBands().map(x=>x.n));
   return `<div class="ezalt ezab ezvu"><span class="ezl">V-UHF · ${EN?"stations":"estaciones"}</span>${V.map(x=>`<details class="ezd ezbd"><summary class="ezbr"><b style="color:${BC[x.b]}">${BANDS[x.b]}</b><span class="ezbt"><i style="width:${Math.max(4,Math.round(x.n/mx*100))}%;background:${BC[x.b]}"></i></span><span class="ezbn">${x.n}</span><span class="ezbs" title="${EN?`${x.ne} countries`:`${x.ne} países`}"></span></summary>${clList(x,now)}</details>`).join("")}</div>`}
 function clCard(now){const EN=window.ACRACB_LANG==="en";const L0=clBands();
-  if(!L0.length)return `<div class="ez eznow"><div class="ezhd"><div class="ezt">${EN?"Now":"Ahora"} · ${hh(now)}:00</div>${ezSw()}</div><p class="ezbig">${EN?"Quiet cluster":"Clúster en silencio"}</p><p class="note">${EN?`The cluster hears no HF station on ${ezMd()} in your bands right now.`:`Ahora mismo el clúster no oye ninguna estación de HF en ${ezMd()} en tus bandas.`}</p>${clVU(now)}</div>`;
+  if(!L0.length)return `<div class="ez eznow"><div class="ezhd"><div class="ezt">${EN?"Now":"Ahora"} · ${ezClock()}</div>${ezSw()}</div><p class="ezbig">${EN?"Quiet cluster":"Clúster en silencio"}</p><p class="note">${EN?`The cluster hears no HF station on ${ezMd()} in your bands right now.`:`Ahora mismo el clúster no oye ninguna estación de HF en ${ezMd()} en tus bandas.`}</p>${clVU(now)}</div>`;
   const o=L0[0],ents=[...o.by.entries()].sort((x,y)=>y[1].length-x[1].length),ag=Math.min(...[...o.by.values()].map(a=>spotAge(a[0])??1e9)),mx=Math.max(1,...L0.map(x=>x.n));
   const rest=L0.slice(1,6);
-  return `<div class="ez eznow"><div class="ezhd"><div class="ezt">${EN?"Now":"Ahora"} · ${hh(now)}:00</div>${ezSw()}</div>
+  return `<div class="ez eznow"><div class="ezhd"><div class="ezt">${EN?"Now":"Ahora"} · ${ezClock()}</div>${ezSw()}</div>
    <div class="eznh"><b class="eznb" style="color:${BC[o.b]}">${BANDS[o.b]}</b><span class="eznq"><span class="eznw"><b>${o.n}</b> ${o.n===1?(EN?"station":"estación"):(EN?"stations":"estaciones")}</span><span class="eznn"><b>${o.ne}</b> <span>${o.ne===1?(EN?"country":"país"):(EN?"countries":"países")}</span> · <span>${EN?"last":"último"}</span> <b>${ezAgoT(ag<1e9?ag:null)||"—"}</b></span></span></div>
    <p class="ezwho">${ents.slice(0,3).map(x=>esc(x[0])).join(" · ")}</p>
    <details class="ezd ezd0"><summary class="ezsm">${EN?`See the ${o.n} station${o.n===1?"":"s"}`:`Ver ${o.n===1?"la estación":`las ${o.n} estaciones`}`}</summary>${clList(o,now)}</details>
@@ -139,10 +141,10 @@ function ezVHF(){return [10,11,12].map(b=>{const [lv,t]=vhfStatus(b);return `<sp
 function renderEasyS(now,full){if(!EZV.voa)return renderEasyCl(now);const CL=EZV.cl;const e0=easyAt(now);
   /* 2.11.85: tarjeta «Ahora» rediseñada: la banda en grande con su calidad y sus destinos, los datos en una rejilla
      (con quién, fiabilidad, rumbo) y las otras bandas abiertas como barras comparables, en vez de líneas de texto sueltas */
-  let card=easyCard("Ahora · "+hh(now)+":00",now,e0);const alt=e0?ezAlt(now,e0.b):[];
+  let card=easyCard("Ahora · "+ezClock(),now,e0);const alt=e0?ezAlt(now,e0.b):[];
   if(e0){const top=e0.ts.slice(0,8),lp=top[0].lp,az=lp?top[0].t.laz:top[0].t.az,p=top[0].p,omni=!ANTS().some(id=>ANT[id]&&ANT[id].bands.includes(e0.b)&&DIRA.has(id));
     const q=p>=.7?"q3":p>=.5?"q2":"q1",why=(card.match(/<details class="why">[\s\S]*<\/details>/)||[""])[0];
-    card=`<div class="ez eznow"><div class="ezhd"><div class="ezt">Ahora · ${hh(now)}:00</div>${ezSw()}</div>
+    card=`<div class="ez eznow"><div class="ezhd"><div class="ezt">Ahora · ${ezClock()}</div>${ezSw()}</div>
      <div class="eznh"><b class="eznb" style="color:${BC[e0.b]}">${BANDS[e0.b]}</b><span class="eznq"><span class="eznw ${q}"><i class="ezq ${q}" aria-hidden="true"></i>${ezWord(p)} <span class="ezpc">${Math.round(p*100)} %</span></span><span class="eznn"><b>${e0.ts.length}</b> <span>${e0.ts.length===1?"zona":"zonas"}</span> · <b>${dirTxt(az)}</b>${lp?' <span>(camino largo)</span>':""}</span></span></div>
      <p class="ezwho">${top.slice(0,3).map(x=>esc(x.t.name.split(" (")[0])).join(" · ")}</p>${why}</div>`}
   const mxn=Math.max(1,e0?e0.ts.length:0,...alt.map(x=>x[1]));
