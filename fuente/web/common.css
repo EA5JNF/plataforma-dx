@@ -2746,3 +2746,11 @@ html body .ez .ezlist .ezdst .ezsp>.ezmapb,html body .ez .ezlist .ezdst .ezsp>.e
 .cs{white-space:nowrap}.cs .cty{white-space:normal}
 /* la etiqueta Split dentro de los datos de la tarjeta, en una sola línea */
 .sc-d dd .xtag{white-space:nowrap;font-size:.82em;letter-spacing:.02em;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:middle}
+/* 2.11.224: ¿Acierta el cálculo? */
+#verbox .vrv{font-size:1.02rem}#verbox .vrv>b{font-size:1.25rem;margin-right:2px}
+#verbox .vrt{overflow-x:auto}#verbox table{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}
+#verbox th{text-align:left;font-weight:600;color:var(--muted);font-size:.74rem;letter-spacing:.04em;padding:6px 8px;border-bottom:1px solid var(--line)}
+#verbox td{padding:6px 8px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+#verbox td:not(:first-child),#verbox th:not(:first-child){text-align:right}
+#verbox .lv-g{color:var(--ok)}#verbox .lv-y{color:var(--warn)}#verbox .lv-r{color:var(--bad,#d9534f)}
+#s_ver .lv-g{color:var(--ok)}#s_ver .lv-y{color:var(--warn)}#s_ver .lv-r{color:var(--bad,#d9534f)}

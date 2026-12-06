@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.224
+- Nueva pestaña Ahora → «Aciertos» (¿Acierta el cálculo?): cada estación DX que alguien a menos de 1.000 km de ti anuncia en el clúster se compara con lo que la plataforma predecía a esa hora. Muestra qué parte estaba en bandas que el cálculo daba abiertas (por banda) y qué probabilidad te daba a ti de oírlas. Se va llenando mientras tienes la plataforma abierta; los datos se quedan solo en tu dispositivo (7 días como mucho).
+
+- New tab Now → "Accuracy" (Is the calculation right?): each DX station spotted on the cluster by someone within 1,000 km of you is compared with what the platform predicted at that time. It shows how many were on bands the calculation had open (per band) and what chance it gave you of hearing them. It fills up while the platform is open; data stay on your device only (up to 7 days).
+
 ## 2.11.223
 - Probabilidad de QSO más realista. Los spots de otras estaciones demuestran que la ionosfera abre la ruta, pero no que tu estación llegue. Ahora:
   - si el cálculo daba la banda cerrada (MUF por debajo de la frecuencia), los spots suben la probabilidad como antes;

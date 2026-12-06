@@ -830,5 +830,7 @@
 "(paso largo)": "(long path)",
 ", por el paso largo: la señal da la vuelta al mundo por el lado contrario": ", via the long path: the signal goes around the world the other way",
 "se cierran aunque el Kp esté bajo. Busca esos destinos por el paso largo o espera a que pase.": "close even if Kp is low. Look for those destinations via the long path or wait for it to pass.",
-"se cierran aunque el Kp esté bajo. Busca esas zonas por el paso largo o espera a que pase.": "close even if Kp is low. Look for those zones via the long path or wait for it to pass."
+"se cierran aunque el Kp esté bajo. Busca esas zonas por el paso largo o espera a que pase.": "close even if Kp is low. Look for those zones via the long path or wait for it to pass.",
+"Aciertos": "Accuracy",
+"¿Acierta el cálculo?": "Is the calculation right?"
 }
