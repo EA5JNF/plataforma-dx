@@ -2769,3 +2769,32 @@ html body .cs{white-space:nowrap!important}html body .cs .cty{white-space:normal
 .syncw .syb{padding:8px 4px}.syncw .sycode{font:700 1.05rem var(--f-m,monospace);letter-spacing:.08em}
 .syncw input{font:600 1rem var(--f-m,monospace);letter-spacing:.06em;text-transform:uppercase;max-width:12em}
 .syncw .syok{font-size:.78em;color:var(--ok);font-weight:600}.pushw{margin:8px 0;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+/* 2.11.230: casillas de banda sobrias (muestra de color, banda, número grande, países y línea fina) y, en pantallas
+   anchas, «Ahora» a todo el ancho cuando la columna de la derecha está vacía */
+html body .ez .ezab>.ezbd>summary.ezbr.ezt2,html body .ez .ezab>.ezbr0.ezt2{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"l s" "n n" "m m" "t t";gap:2px 8px!important;padding:9px 12px 10px!important;border-radius:8px;background:color-mix(in srgb,var(--fg) 2.5%,transparent)}
+html body .ez .ezab .ezt2>.ezbl{grid-area:l;display:inline-flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;font:600 .74rem var(--f-m,monospace);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+html body .ez .ezab .ezt2>.ezbl>b{font-weight:600;color:var(--fg)}
+html body .ez .ezab .ezt2 .ezsw{display:inline-block;width:8px;height:8px;border-radius:2px;flex:none}
+html body .ez .ezab .ezt2>.ezbn{grid-area:n;text-align:left!important;font:700 1.45rem/1.1 var(--f-d,inherit);color:var(--fg);font-variant-numeric:tabular-nums;margin-top:4px}
+html body .ez .ezab .ezt2>.ezbm{grid-area:m;font-size:.74rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.1em}
+html body .ez .ezab .ezt2>.ezbt{grid-area:t;height:2px!important;border-radius:1px!important;margin-top:7px;background:color-mix(in srgb,var(--fg) 10%,transparent)}
+html body .ez .ezab .ezt2>.ezbt i{border-radius:1px!important;opacity:.75!important}
+html body .ez .ezab .ezt2>.ezbs{grid-area:s;align-self:center;color:var(--muted)}
+html body .ez .ezab .ezt2>.ezbs::after{content:""!important;display:block;width:6px;height:6px;margin:0 2px 2px 0!important;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+html body .ez .ezab .ezbd[open]>.ezt2>.ezbs::after{transform:rotate(45deg)}
+html body .ez .ezab>.ezbd>summary.ezt2:hover>.ezbs{color:var(--accent)}
+html.redn body .ez .ezab .ezt2 .ezsw{background:rgb(170,0,0)!important}
+html body .ez .ezab{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))!important}
+@media (min-width:900px){
+ html body .ezg.ez2c>.ezcol2:empty{display:none}
+ html body .ezg.ez2c>.ezcol1:has(+.ezcol2:empty){grid-column:1/-1}
+ html body .ez .ezab{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))!important}
+}
+@media (min-width:1500px){
+ html body .ezg.ez2c>.ezcol1:has(+.ezcol2:empty) .ez.eznow:has(>.ezab:not(.ezvu)):has(>.ezvu){display:grid;grid-template-columns:var(--ezc,minmax(0,5fr) minmax(0,3fr));column-gap:24px;grid-auto-flow:row dense}
+ html body .ezg.ez2c>.ezcol1:has(+.ezcol2:empty) .ez.eznow:has(>.ezab:not(.ezvu)):has(>.ezvu)>.ezab:not(.ezvu){grid-template-columns:repeat(var(--ezh,5),minmax(0,1fr))!important}
+ html body .ezg.ez2c>.ezcol1:has(+.ezcol2:empty) .ez.eznow:has(>.ezab:not(.ezvu)):has(>.ezvu)>.ezvu{grid-template-columns:repeat(var(--ezv,3),minmax(0,1fr))!important}
+ html body .ezg.ez2c>.ezcol1:has(+.ezcol2:empty) .ez.eznow:has(>.ezab:not(.ezvu)):has(>.ezvu)>*{grid-column:1/-1}
+ html body .ezg.ez2c>.ezcol1:has(+.ezcol2:empty) .ez.eznow:has(>.ezab:not(.ezvu)):has(>.ezvu)>.ezab:not(.ezvu){grid-column:1}
+ html body .ezg.ez2c>.ezcol1:has(+.ezcol2:empty) .ez.eznow:has(>.ezab:not(.ezvu)):has(>.ezvu)>.ezvu{grid-column:2}
+}

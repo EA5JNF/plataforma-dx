@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.230
+- Ahora: en ordenador, pantallas grandes y tablet en horizontal, el resumen de la banda ocupa todo el ancho cuando no hay nada a su derecha; en pantallas muy anchas, HF y V-UHF van lado a lado con casillas del mismo tamaño.
+- Ahora: casillas de banda más sobrias: muestra de color, banda, número de estaciones grande, países y una línea fina de actividad.
+- Now: on computers, large screens and tablets in landscape, the band summary spans the full width when nothing sits to its right; on very wide screens, HF and V-UHF sit side by side with tiles of the same size.
+- Now: more sober band tiles: colour swatch, band, large station count, countries and a thin activity line.
+
 ## 2.11.229
 - Privacidad: el aviso legal y la guía explican qué se guarda en el servidor del club si compartes tus ajustes con un código o activas los avisos con la plataforma cerrada, cuánto tiempo, con qué base legal (tu consentimiento) y cómo borrarlo.
 - «Dejar de compartir y borrar del servidor» borra de verdad tus ajustes del servidor, y los demás aparatos con ese código dejan de usarlo.
