@@ -1,4 +1,4 @@
-// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 10.1
+// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 10.2
 import { connect } from "cloudflare:sockets";
 // Dos funciones, separadas:
 //  1) Recepción: lee las webs públicas de la lista PERMITIDAS y se las pasa a la plataforma (solo GET, ver abajo).
@@ -77,6 +77,7 @@ function valida(u) {
 //      (/P, /M, /MM, /AM, /QRP, /A, /B, /6, /KH6, y dos seguidos como /P/QRP), especiales largos (GB1000BAD, OL2026SANTA),
 //      los que empiezan por número (2E0ABC, 3DA0RU, 4U1ITU, 9A1A) y los cortos (K1A, T6AA). Regla: hasta 3 partes separadas
 //      por «/» (de hasta 16), solo letras y números, 3–24 caracteres en total, y al menos una parte de 3 o más con letras y números.
+// 10.2: ajustes compartidos con un código y avisos con la plataforma cerrada (más abajo, junto a su código).
 // 10.1: también indicativos sin cifras (NEPM, balizas y especiales): basta una parte de 3 o más con alguna letra.
 const INDICATIVO = { test: s => { s = String(s || ""); if (s.length < 3 || s.length > 24 || !/^[A-Z0-9]{1,16}(\/[A-Z0-9]{1,16}){0,2}$/.test(s)) return false; return s.split("/").some(p => p.length >= 3 && /[A-Z]/.test(p)); } };
 const json = (o, status, origen) => { const h = cabeceras(origen); h.set("Content-Type", "application/json; charset=utf-8"); h.set("Cache-Control", "no-store"); return new Response(JSON.stringify(o), { status, headers: h }); };
@@ -310,9 +311,165 @@ async function porTelnet(n, de, dx, f, info, limite) {
   } finally { try { sock && sock.close(); } catch (e) {} }
 }
 
+// ---- 10.2: ajustes compartidos entre tus aparatos y avisos con la plataforma cerrada ----
+// Ajustes: cada persona elige guardar sus ajustes con un código que genera su propio aparato (12 letras y números, sin
+// cuenta ni correo). Con ese código, otro aparato los recupera. No se guarda el log ADIF ni lo que oyes: eso se queda en el
+// aparato. Quien no use el código no guarda nada aquí.
+// Avisos: notificaciones del sistema (Web Push) aunque la plataforma esté cerrada. Cada 2 minutos (con el disparador
+// programado) se miran los spots de Spothole y, si alguno cumple lo que ha pedido cada aparato (DXpediciones, entidades que
+// le faltan, bandas y modos), se le avisa. Las claves de envío las crea el propio Worker la primera vez y se guardan en D1:
+// nadie tiene que copiarlas ni verlas. El aviso viaja vacío; el texto lo recoge después el propio aparato (GET /aviso).
+const b64u = b => { let s = ""; const a = new Uint8Array(b); for (let i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
+const b64uTxt = t => b64u(new TextEncoder().encode(t));
+const PUSH_HOSTS = /^(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|push\.services\.mozilla\.com|web\.push\.apple\.com|[a-z0-9-]+\.notify\.windows\.com|android\.googleapis\.com)$/;
+let tablasExtra = false;
+async function d1x(env) {
+  const db = await d1(env); if (!db) return null;
+  if (!tablasExtra) {
+    await db.prepare("CREATE TABLE IF NOT EXISTS ajustes (c TEXT PRIMARY KEY, d TEXT, ts INTEGER)").run();
+    await db.prepare("CREATE TABLE IF NOT EXISTS subs (id TEXT PRIMARY KEY, ep TEXT UNIQUE, sub TEXT, reglas TEXT, enviados TEXT, msg TEXT, ts INTEGER)").run();
+    await db.prepare("CREATE TABLE IF NOT EXISTS cfg (k TEXT PRIMARY KEY, v TEXT)").run();
+    tablasExtra = true;
+  }
+  return db;
+}
+const CODIGO = /^[A-Z2-9]{12}$/;
+async function ajustes(request, origen, env) {
+  if (!origen || origen === "null" || !ORIGENES.includes(origen)) return json({ status: "origen no permitido" }, 403, origen);
+  const db = await d1x(env); if (!db) return json({ status: "sin almacén" }, 503, origen);
+  const ip = await huella(request.headers.get("CF-Connecting-IP") || "x");
+  if (request.method === "GET") {
+    const c = String(new URL(request.url).searchParams.get("c") || "").toUpperCase();
+    if (!CODIGO.test(c)) return json({ status: "código no válido" }, 400, origen);
+    if (!await cupo("aj/g/" + ip, 3600, 120)) return json({ status: "espera unos minutos" }, 429, origen);
+    const r = await db.prepare("SELECT d, ts FROM ajustes WHERE c = ?").bind(await huella("aj:" + c)).first();
+    return r ? json({ status: "ok", d: r.d, ts: r.ts }, 200, origen) : json({ status: "no existe" }, 404, origen);
+  }
+  if (+(request.headers.get("Content-Length") || 0) > 70000) return json({ status: "demasiado largo" }, 413, origen);
+  if (!await cupo("aj/p/" + ip, 3600, 60)) return json({ status: "espera unos minutos" }, 429, origen);
+  let d; try { d = JSON.parse((await request.text()).slice(0, 70000)); } catch (e) { return json({ status: "datos no válidos" }, 400, origen); }
+  const c = String(d.c || "").toUpperCase(), datos = String(d.d || "");
+  if (!CODIGO.test(c) || !datos || datos.length > 65536) return json({ status: "datos no válidos" }, 400, origen);
+  const ts = Date.now();
+  // el código no se guarda: solo su huella, así nadie con acceso a la base puede leerlo y usarlo
+  await db.prepare("INSERT INTO ajustes (c, d, ts) VALUES (?, ?, ?) ON CONFLICT(c) DO UPDATE SET d = excluded.d, ts = excluded.ts").bind(await huella("aj:" + c), datos, ts).run();
+  if (Math.random() < 0.02) await db.prepare("DELETE FROM ajustes WHERE ts < ?").bind(ts - 400 * 864e5).run();
+  return json({ status: "ok", ts }, 200, origen);
+}
+async function clavesVapid(env) {
+  const db = await d1x(env);
+  const r = await db.prepare("SELECT v FROM cfg WHERE k = 'vapid'").first();
+  if (r) return JSON.parse(r.v);
+  const kp = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+  const priv = await crypto.subtle.exportKey("jwk", kp.privateKey), pub = b64u(await crypto.subtle.exportKey("raw", kp.publicKey));
+  const v = { priv, pub };
+  await db.prepare("INSERT OR IGNORE INTO cfg (k, v) VALUES ('vapid', ?)").bind(JSON.stringify(v)).run();
+  const r2 = await db.prepare("SELECT v FROM cfg WHERE k = 'vapid'").first();
+  return JSON.parse(r2.v);
+}
+async function enviaPush(env, ep) {
+  const V = await clavesVapid(env), u = new URL(ep);
+  const key = await crypto.subtle.importKey("jwk", V.priv, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  const cab = b64uTxt(JSON.stringify({ typ: "JWT", alg: "ES256" }));
+  const cue = b64uTxt(JSON.stringify({ aud: u.origin, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: "https://ea5jnf.github.io/plataforma-dx/" }));
+  const firma = b64u(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, new TextEncoder().encode(cab + "." + cue)));
+  const r = await fetch(ep, { method: "POST", headers: { TTL: "600", Urgency: "high", Authorization: `vapid t=${cab}.${cue}.${firma}, k=${V.pub}` }, body: "" });
+  return r.status;
+}
+async function suscribir(request, origen, env, ruta) {
+  if (!origen || origen === "null" || !ORIGENES.includes(origen)) return json({ status: "origen no permitido" }, 403, origen);
+  const db = await d1x(env); if (!db) return json({ status: "sin almacén" }, 503, origen);
+  const ip = await huella(request.headers.get("CF-Connecting-IP") || "x");
+  if (request.method === "GET" && ruta === "/vapid") return json({ status: "ok", k: (await clavesVapid(env)).pub }, 200, origen);
+  if (request.method === "GET" && ruta === "/aviso") {
+    const id = String(new URL(request.url).searchParams.get("id") || "");
+    if (!/^[0-9a-f-]{36}$/.test(id)) return json({ status: "datos no válidos" }, 400, origen);
+    const r = await db.prepare("SELECT msg FROM subs WHERE id = ?").bind(id).first();
+    return json({ status: "ok", msg: r && r.msg ? JSON.parse(r.msg) : null }, 200, origen);
+  }
+  if (!await cupo("su/" + ip, 3600, 60)) return json({ status: "espera unos minutos" }, 429, origen);
+  if (+(request.headers.get("Content-Length") || 0) > 140000) return json({ status: "demasiado largo" }, 413, origen);
+  let d; try { d = JSON.parse((await request.text()).slice(0, 140000)); } catch (e) { return json({ status: "datos no válidos" }, 400, origen); }
+  if (ruta === "/baja") {
+    const id = String(d.id || ""); if (/^[0-9a-f-]{36}$/.test(id)) await db.prepare("DELETE FROM subs WHERE id = ?").bind(id).run();
+    return json({ status: "ok" }, 200, origen);
+  }
+  const s = d.sub || {}, ep = String(s.endpoint || "");
+  let host = ""; try { const u = new URL(ep); if (u.protocol === "https:") host = u.hostname; } catch (e) {}
+  if (!PUSH_HOSTS.test(host)) return json({ status: "servicio de avisos no admitido" }, 400, origen);
+  const reglas = JSON.stringify(d.reglas || {}); if (reglas.length > 130000) return json({ status: "demasiado largo" }, 413, origen);
+  const prev = await db.prepare("SELECT id FROM subs WHERE ep = ?").bind(ep).first();
+  const id = prev ? prev.id : crypto.randomUUID();
+  await db.prepare("INSERT INTO subs (id, ep, sub, reglas, enviados, msg, ts) VALUES (?, ?, ?, ?, '{}', NULL, ?) ON CONFLICT(ep) DO UPDATE SET reglas = excluded.reglas, sub = excluded.sub, ts = excluded.ts")
+    .bind(id, ep, JSON.stringify({ endpoint: ep }), reglas, Date.now()).run();
+  if (d.prueba) {
+    await db.prepare("UPDATE subs SET msg = ? WHERE id = ?").bind(JSON.stringify({ t: "ACRACB DX", b: d.lang === "en" ? "Notifications with the platform closed are on." : "Avisos con la plataforma cerrada activados.", at: Date.now() }), id).run();
+    try { await enviaPush(env, ep); } catch (e) {}
+  }
+  return json({ status: "ok", id }, 200, origen);
+}
+// del indicativo, la parte que da el país (como en la plataforma, simplificado)
+const SUF = new Set(["P", "M", "MM", "AM", "QRP", "QRPP", "A", "B", "LH", "BCN"]);
+function parteCall(c) {
+  const p = c.split("/").filter(x => x && !SUF.has(x) && !/^\d+$/.test(x)); if (!p.length) return c;
+  if (p.length > 1) { const sh = p.slice().sort((a, b) => a.length - b.length)[0]; if (sh.length <= 4 && (sh.length > 1 || /^[FGIKMNRW]$/.test(sh))) return sh; }
+  return p.filter(x => /\d/.test(x)).sort((a, b) => b.length - a.length)[0] || p[0];
+}
+function falta(R, call) {
+  if (R.x && R.x[call] != null) return R.x[call] === 1;
+  const c = parteCall(call); if (!R.p) return false;
+  for (let n = Math.min(8, c.length); n >= 1; n--) { const v = R.p[c.slice(0, n)]; if (v != null) return v === 1; }
+  return false;
+}
+const grupoModo = (m, f) => { m = String(m || "").toUpperCase(); if (/SSB|USB|LSB|AM|FM|PHONE/.test(m)) return "PH"; if (/^CW/.test(m)) return "CW"; if (m) return "DG"; return ""; };
+async function avisos(env) {
+  const db = await d1x(env); if (!db) return;
+  const { results } = await db.prepare("SELECT id, ep, reglas, enviados FROM subs ORDER BY ts DESC LIMIT 60").all();
+  if (!results || !results.length) return;
+  let spots = [];
+  try {
+    const r = await fetch("https://spothole.app/api/v1/spots?max_age=180&limit=400", { headers: { "User-Agent": "ACRACB-PlataformaDX/2.0 (club de radioaficionados)" }, cf: { cacheTtl: 60, cacheEverything: true } });
+    if (!r.ok) return; let j = await r.json(); if (!Array.isArray(j)) j = j.spots || j.data || [];
+    const ahora = Date.now();
+    for (const s of j) {
+      if (/PSK/i.test(String(s.source || ""))) continue;
+      const call = String(s.dx_call || s.dx || s.callsign || "").toUpperCase().replace(/[^A-Z0-9/]/g, ""); if (!call) continue;
+      let f = +(s.freq ?? s.frequency); if (!(f > 0)) continue; f = f > 1e6 ? f / 1000 : f < 1000 ? f * 1000 : f; // a kHz
+      let t = s.time ?? s.time_iso ?? s.spot_time; t = typeof t === "number" ? (t < 1e12 ? t * 1000 : t) : Date.parse(t);
+      if (t && ahora - t > 5 * 60000) continue;
+      const banda = bandaDe(f); if (!banda) continue;
+      spots.push({ call, f: Math.round(f * 10) / 10, banda, mg: grupoModo(s.mode, f), modo: String(s.mode || ""), de: String(s.de_call || s.spotter || "") });
+    }
+  } catch (e) { console.warn("avisos: Spothole", String(e)); return; }
+  if (!spots.length) return;
+  for (const row of results) {
+    let R = {}, E = {}; try { R = JSON.parse(row.reglas || "{}"); E = JSON.parse(row.enviados || "{}"); } catch (e) {}
+    if (R.mute && Date.now() < R.mute) continue;
+    const bs = new Set(R.b || []), ms = new Set(R.m || []), dxp = new Set((R.d || []).map(x => String(x).toUpperCase()));
+    const nuevos = [];
+    for (const s of spots) {
+      if (bs.size && !bs.has(s.banda)) continue;
+      if (ms.size && s.mg && !ms.has(s.mg)) continue;
+      const k = s.call + "|" + s.banda; if (E[k] && Date.now() - E[k] < 6 * 3600e3) continue;
+      const base = parteCall(s.call);
+      let por = "";
+      if (dxp.has(s.call) || dxp.has(base)) por = R.lang === "en" ? "DXpedition" : "DXpedición";
+      else if (falta(R, s.call)) por = R.lang === "en" ? "you need it" : "te falta";
+      if (por) { nuevos.push({ ...s, por }); E[k] = Date.now(); }
+    }
+    if (!nuevos.length) continue;
+    for (const k of Object.keys(E)) if (Date.now() - E[k] > 6 * 3600e3) delete E[k];
+    const x = nuevos[0], en = R.lang === "en";
+    const msg = { t: `${x.call} ${en ? "on" : "en"} ${x.banda.replace("m", " m").replace("c m", " cm")} ${x.modo}`.trim(), b: `${x.f.toFixed(1)} kHz · ${x.por}${nuevos.length > 1 ? (en ? ` · and ${nuevos.length - 1} more` : ` · y ${nuevos.length - 1} más`) : ""}`, at: Date.now() };
+    await db.prepare("UPDATE subs SET enviados = ?, msg = ? WHERE id = ?").bind(JSON.stringify(E), JSON.stringify(msg), row.id).run();
+    try { const st = await enviaPush(env, row.ep); if (st === 404 || st === 410) await db.prepare("DELETE FROM subs WHERE id = ?").bind(row.id).run(); else if (st >= 400) console.warn("avisos: push", st); }
+    catch (e) { console.warn("avisos: push", String(e)); }
+  }
+}
+
 export default {
   // 10.0: disparador programado (Cron Trigger): reintentos de la difusión externa
-  async scheduled(event, env, ctx) { ctx.waitUntil(reintenta(env).catch(e => console.error("reintentos", String(e)))); },
+  async scheduled(event, env, ctx) { ctx.waitUntil(reintenta(env).catch(e => console.error("reintentos", String(e)))); ctx.waitUntil(avisos(env).catch(e => console.error("avisos", String(e)))); },
   async fetch(request, env, ctx) {
     // 10.1: la reserva de Google (Apps Script) reenvía las peticiones cuando la red bloquea Cloudflare
     const origen = request.headers.get("Origin") || (/Google-Apps-Script/.test(request.headers.get("User-Agent") || "") ? ORIGENES[0] : null);
@@ -323,6 +480,8 @@ export default {
     if (request.method === "POST" && ruta === "/retirar") return retirar(request, origen, env);
     if (request.method === "POST" && ruta === "/socio") return compruebaSocio(request, origen, env);
     if (request.method === "POST" && ruta === "/error") return errorPagina(request, origen, env);
+    if (ruta === "/ajustes" && (request.method === "GET" || request.method === "POST")) return ajustes(request, origen, env);
+    if ((request.method === "GET" && (ruta === "/vapid" || ruta === "/aviso")) || (request.method === "POST" && (ruta === "/suscribir" || ruta === "/baja"))) return suscribir(request, origen, env, ruta);
     if (request.method === "GET" && ruta === "/recientes") return recientes(origen, env);
     if (request.method !== "GET" && request.method !== "HEAD") return texto("Método no permitido", 405, origen);
     if (request.url.length > MAX_URL) return texto("Dirección demasiado larga", 414, origen);

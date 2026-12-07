@@ -7,7 +7,7 @@
 const PAGE = "acracb-page-v2", DATA = "acracb-hubs-v3";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil((async () => {
-  for (const k of await caches.keys()) if (k !== PAGE && k !== DATA) await caches.delete(k);
+  for (const k of await caches.keys()) if (k !== PAGE && k !== DATA && k !== "acracb-push") await caches.delete(k);
   await self.clients.claim();
 })()));
 /* archivos con huella (lib/app1-es-1a2b3c4d5e.js): al guardar uno nuevo se borran las versiones viejas del mismo nombre,
@@ -68,4 +68,23 @@ self.addEventListener("notificationclick", e => {
     for (const w of ws) if ("focus" in w) return w.focus();
     return self.clients.openWindow(url);
   }));
+});
+/* 2.11.227: avisos con la plataforma cerrada (Web Push). El aviso llega vacío y el texto se pide al servidor de la plataforma
+   con el número de este aparato; si no se puede, se muestra un aviso genérico (el sistema exige mostrar algo). */
+self.addEventListener("push", e => {
+  e.waitUntil((async () => {
+    let t = "ACRACB DX", b = "Hay un DX que te interesa. Toca para verlo.", en = false;
+    try {
+      const id = await (async () => { const c = await caches.open("acracb-push"); const r = await c.match("/__pushid"); return r ? (await r.text()) : ""; })();
+      const lr = await (await caches.open("acracb-push")).match("/__pushlang"); en = lr ? (await lr.text()) === "en" : false;
+      if (en) b = "There is DX you are interested in. Tap to see it.";
+      if (id) {
+        const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 8000);
+        const r = await fetch("https://acracb-dx.ea5jnf.workers.dev/aviso?id=" + encodeURIComponent(id), { credentials: "omit", cache: "no-store", signal: ctl.signal });
+        clearTimeout(tm);
+        const j = await r.json(); if (j && j.msg && j.msg.t) { t = j.msg.t; b = j.msg.b || ""; }
+      }
+    } catch (err) {}
+    await self.registration.showNotification(t, { body: b, tag: "acracb-push", renotify: true, icon: "icon-192.png", badge: "icon-192.png", lang: en ? "en" : "es", data: { url: self.registration.scope } });
+  })());
 });

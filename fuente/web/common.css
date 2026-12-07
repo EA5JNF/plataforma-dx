@@ -2764,3 +2764,8 @@ html body .cs{white-space:nowrap!important}html body .cs .cty{white-space:normal
 .sphr .spno{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}.sphr .sphx{font-size:.7rem}
 .sphn{font-weight:500;color:var(--muted);font-size:.86em}
 #verbox .vrc{background:color-mix(in srgb,var(--accent) 8%,transparent);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:10px;padding:8px 12px}
+/* 2.11.227: ajustes compartidos y avisos con la plataforma cerrada */
+.syncw{margin:6px auto 0;max-width:720px;text-align:left}.syncw>summary{cursor:pointer;color:var(--accent);font-weight:600;text-align:center}
+.syncw .syb{padding:8px 4px}.syncw .sycode{font:700 1.05rem var(--f-m,monospace);letter-spacing:.08em}
+.syncw input{font:600 1rem var(--f-m,monospace);letter-spacing:.06em;text-transform:uppercase;max-width:12em}
+.syncw .syok{font-size:.78em;color:var(--ok);font-weight:600}.pushw{margin:8px 0;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}

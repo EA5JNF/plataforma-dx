@@ -5,6 +5,13 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.227
+- Los mismos ajustes en todos tus aparatos (al pie de la página): «Crear código» en el aparato que ya tiene tus ajustes y «Usar un código» en los demás. Sin cuenta ni correo; los cambios se guardan solos. Tu log ADIF, lo que oyes, tus spots y tus calibraciones no salen nunca de cada aparato. Necesita el Worker 10.2.
+- Avisos con la plataforma cerrada: con las notificaciones activadas en DX → Avisos, «Avisarme también con la plataforma cerrada» envía notificaciones del sistema de DXpediciones y de entidades que te faltan (con tu log cargado), en tus bandas y tu modo. En el iPhone y el iPad, desde el icono de la pantalla de inicio. Necesita el Worker 10.2.
+
+- The same settings on all your devices (page footer): "Create code" on the device that already has your settings and "Use a code" on the others. No account or email; changes save automatically. Your ADIF log, what you hear, your spots and your calibrations never leave each device. Needs Worker 10.2.
+- Alerts with the platform closed: with notifications on in DX → Alerts, "Also alert me with the platform closed" sends system notifications for DXpeditions and entities you need (with your log loaded), in your bands and mode. On iPhone and iPad, from the Home Screen icon. Needs Worker 10.2.
+
 ## 2.11.226
 - Calibración automática: con 40 datos o más de al menos 2 días en «Aciertos», la plataforma sube la MUF del cálculo lo necesario para que el 85 % de lo que se oye desde tu zona caiga en bandas abiertas (como mucho +25 %). Solo sube, y cuando hay ionosonda reciente manda la ionosonda. Se ve en «Aciertos» y se apaga con «Corregir la MUF con lo que se oye hoy en el clúster».
 - Historial de tus spots: en «Tus spots» (y «Mis spots» en DX), los de los últimos 30 días con su fecha, frecuencia, cómo quedaron en cada clúster y si los retiraste. Solo en este dispositivo.
