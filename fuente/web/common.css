@@ -2827,10 +2827,10 @@ html body .ez .ezab>.ezbd[open]>summary.ezt2>.ezbt{display:none}
  html.vl .sc.scl.scl.scl>.l-r2>.r2c .xtag .xss{display:inline!important}
  html.vl .sc.scl.scl.scl>.l-call[data-n="9"] .cs{font-size:0.822em}
  html.vl .sc.scl.scl.scl>.l-call[data-n="10"] .cs{font-size:0.74em}
- html.vl .sc.scl.scl.scl>.l-call[data-n="11"] .cs{font-size:0.673em}
- html.vl .sc.scl.scl.scl>.l-call[data-n="12"] .cs{font-size:0.617em}
- html.vl .sc.scl.scl.scl>.l-call[data-n="13"] .cs{font-size:0.569em}
- html.vl .sc.scl.scl.scl>.l-call[data-n="14"] .cs{font-size:0.529em}
+ html.vl .sc.scl.scl.scl>.l-call[data-n="11"] .cs{font-size:0.636em}
+ html.vl .sc.scl.scl.scl>.l-call[data-n="12"] .cs{font-size:0.583em}
+ html.vl .sc.scl.scl.scl>.l-call[data-n="13"] .cs{font-size:0.538em}
+ html.vl .sc.scl.scl.scl>.l-call[data-n="14"] .cs{font-size:0.5em}
 }
 /* 2.11.237: anchos fijos medidos en la letra del indicativo y de la frecuencia (de ancho fijo), no en la del contenedor */
 @container (max-width:700px){
@@ -2841,4 +2841,20 @@ html body .ez .ezab>.ezbd[open]>summary.ezt2>.ezbt{display:none}
 @container (max-width:700px){
  html.vl .sc.scl.scl.scl>.l-r2>.r2c>.l-ct{display:contents!important}
  html.vl .sc.scl.scl.scl>.l-r2>.r2c>.l-ct>*{display:block!important;flex:0 1 auto!important;min-width:0!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;height:1.75em!important;line-height:calc(1.75em - 2px)!important;padding-top:0!important;padding-bottom:0!important;box-sizing:border-box!important;margin:0!important}
+}
+/* 2.11.239: listados estrechos (≤400 px de ancho, p. ej. «Ahora → Ver las estaciones» o una columna del ordenador):
+   las mismas columnas fijas, pero más justas, para que el porcentaje y «Anunciar» quepan siempre */
+@container (max-width:400px){
+ html.vl body .sc.scl.scl.scl.scl{column-gap:5px!important;padding-left:8px!important;padding-right:8px!important}
+ html.vl body .sc.scl.scl.scl.scl>.l-call{min-width:6em!important}
+ html.vl body .sc.scl.scl.scl.scl>.l-call .cs{font-size:.93em}
+ html.vl body .sc.scl.scl.scl.scl>.l-call[data-n="8"] .cs{font-size:0.887em}
+ html.vl body .sc.scl.scl.scl.scl>.l-call[data-n="9"] .cs{font-size:0.789em}
+ html.vl body .sc.scl.scl.scl.scl>.l-call[data-n="10"] .cs{font-size:0.71em}
+ html.vl body .sc.scl.scl.scl.scl>.l-call[data-n="11"] .cs{font-size:0.645em}
+ html.vl body .sc.scl.scl.scl.scl>.l-call[data-n="12"] .cs{font-size:0.592em}
+ html.vl body .sc.scl.scl.scl.scl>.l-call[data-n="13"] .cs{font-size:0.546em}
+ html.vl body .sc.scl.scl.scl.scl>.l-call[data-n="14"] .cs{font-size:0.507em}
+ html.vl body .sc.scl.scl.scl.scl>.l-f{min-width:4.5em!important}
+ html.vl body .sc.scl.scl.scl.scl>.l-m{min-width:3.4em!important;margin-left:2px}
 }

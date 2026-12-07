@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.239
+- Listas estrechas (Ahora → «Ver las estaciones» y sus bandas, columnas estrechas del ordenador): las columnas fijas se ajustan al ancho disponible y el porcentaje y «Anunciar» ya no se salen por la derecha.
+- Probado también en WebKit (el motor de Safari) en 320, 390, 820 y 1180 px, en español e inglés: sin desbordes ni etiquetas cortadas.
+- Narrow lists (Now → "See the stations" and its bands, narrow desktop columns): the fixed columns adapt to the available width and the percentage and "Spot it" no longer spill out on the right.
+- Also tested in WebKit (Safari's engine) at 320, 390, 820 and 1180 px, in Spanish and English: no overflow or cut tags.
+
 ## 2.11.238
 - DX, lista en móvil: la etiqueta del split (y las que van agrupadas con ella) se dibuja entera, con todo su borde, igual que las demás.
 - DX, list on phones: the split tag (and those grouped with it) is drawn whole, with its full border, like the rest.
