@@ -2858,3 +2858,36 @@ html body .ez .ezab>.ezbd[open]>summary.ezt2>.ezbt{display:none}
  html.vl body .sc.scl.scl.scl.scl>.l-f{min-width:4.5em!important}
  html.vl body .sc.scl.scl.scl.scl>.l-m{min-width:3.4em!important;margin-left:2px}
 }
+/* 2.11.240: la frecuencia y el indicativo nunca se encogen por debajo de lo que ocupan (en el iPhone, con la letra algo
+   mayor, la frecuencia se montaba sobre el modo): la medida fija va en el texto y la columna se adapta */
+@container (max-width:700px){
+ html.vl body .sc.scl.scl.scl.scl>.l-f{min-width:max-content!important}
+ html.vl body .sc.scl.scl.scl.scl>.l-f>b{display:inline-block;min-width:4.6em;text-align:right}
+ html.vl body .sc.scl.scl.scl.scl>.l-call{min-width:max-content!important}
+ html.vl body .sc.scl.scl.scl.scl>.l-call>.stc{display:inline-block;min-width:5.06em}
+ html.vl body .sc.scl.scl.scl.scl>.l-m{min-width:max-content!important;margin-left:3px}
+ html.vl body .sc.scl.scl.scl.scl>.l-m>*{min-width:3.1em;text-align:center}
+}
+@container (max-width:400px){
+ html.vl body .sc.scl.scl.scl.scl>.l-call>.stc{min-width:4.67em}
+ html.vl body .sc.scl.scl.scl.scl>.l-m>*{min-width:2.9em}
+}
+/* 2.11.240: con la letra del sistema más grande (accesibilidad), si el listado se queda corto para su letra, el porcentaje
+   pasa a la segunda línea en lugar de salirse (el mismo criterio que en los teléfonos más estrechos, medido en letras) */
+@container (max-width:17.3em){
+ html.vl body .sc.scl.scl.scl.scl>.l-p{display:none!important}
+ html.vl body .sc.scl.scl.scl.scl>.l-r2>.r2p{display:inline;flex:0 0 auto;color:var(--fg);white-space:nowrap}
+}
+@container (max-width:16em){
+ html.vl body .sc.scl.scl.scl.scl{column-gap:4px!important;padding-left:6px!important;padding-right:6px!important}
+ html.vl body .sc.scl.scl.scl.scl>:is(.l-call,.l-f){font-size:.86em!important}
+ html.vl body .sc.scl.scl.scl.scl>.l-m{font-size:.86em}
+ html.vl body .sc.scl.scl.scl.scl>:is(.l-x,.l-hx>.l-x){display:none!important}
+}
+@container (max-width:13.5em){
+ html.vl body .sc.scl.scl.scl.scl{grid-template-columns:auto auto auto minmax(0,1fr)!important;grid-template-areas:"cty call m ." "f f r2 r2"!important}
+ html.vl body .sc.scl.scl.scl.scl>.l-f{grid-area:f}
+ html.vl body .sc.scl.scl.scl.scl>.l-r2{grid-area:r2;justify-content:flex-end}
+ html.vl body .sc.scl.scl.scl.scl>.l-r2>:is(.r2c,.r2by){display:none}
+}
+@container (max-width:700px){html.vl body .sc.scl.scl.scl.scl>.l-r2>.r2c{row-gap:3em!important}}

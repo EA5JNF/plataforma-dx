@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.240
+- Listas en móvil: el cartel del modo ya no se pega a la frecuencia; la frecuencia y el indicativo nunca se encogen por debajo de lo que ocupan.
+- Con la letra del sistema más grande (accesibilidad), las listas se reordenan a tiempo (el porcentaje o la frecuencia pasan a la segunda línea) en lugar de salirse; probado en WebKit hasta un 140 %.
+- Fuera una raya suelta que asomaba bajo algunas etiquetas.
+- Lists on phones: the mode label no longer touches the frequency; frequency and callsign never shrink below their size.
+- With larger system text (accessibility), lists rearrange in time (percentage or frequency move to the second line) instead of spilling out; tested in WebKit up to 140 %.
+- Removed a stray line that showed under some tags.
+
 ## 2.11.239
 - Listas estrechas (Ahora → «Ver las estaciones» y sus bandas, columnas estrechas del ordenador): las columnas fijas se ajustan al ancho disponible y el porcentaje y «Anunciar» ya no se salen por la derecha.
 - Probado también en WebKit (el motor de Safari) en 320, 390, 820 y 1180 px, en español e inglés: sin desbordes ni etiquetas cortadas.
