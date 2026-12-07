@@ -5,6 +5,10 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.233
+- DX: las estaciones en 6 m, 2 m y 70 cm también se pueden anunciar (botón «Anunciar» en la lista y en las tarjetas); antes solo salía en HF.
+- DX: stations on 6 m, 2 m and 70 cm can also be spotted ("Spot it" button in the list and on the cards); before it only appeared on HF.
+
 ## 2.11.232
 - Ahora: fuera la disposición lado a lado de HF y V-UHF en pantallas muy anchas, que descolocaba las casillas al abrir una banda; todo va en una columna a todo el ancho.
 - Ahora: al abrir una banda, su casilla pasa a ser una cabecera fina de una línea y debajo salen sus entidades y estaciones.
