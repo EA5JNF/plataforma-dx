@@ -999,6 +999,10 @@ const MZ=new Map();let MZm=Math.floor(Date.now()/6e4);setInterval(()=>{if(docume
 function memo(k,f){const v=MZ.get(k);if(v!==undefined||MZ.has(k))return v;const r=f();MZ.set(k,r);return r}
 const V=JSON.parse(document.getElementById('voa').textContent);
 const L=JSON.parse(document.getElementById('live').textContent);
+/* 2.11.234: si este aparato ya tiene guardados datos más recientes que los de la página, se usan desde el primer dibujo.
+   Antes se dibujaba todo con los de la página y, nada más arrancar, se volvía a calcular todo con los guardados */
+try{const c2=JSON.parse(localStorage.getItem("acracb_live_v2")||"null",(k,v)=>k==="__proto__"||k==="constructor"||k==="prototype"?undefined:v);
+  if(c2&&c2.updatedUTC&&(!L.updatedUTC||c2.updatedUTC>L.updatedUTC)){const al=c2.alert;delete c2.alert;const ka=L.alert;Object.keys(L).forEach(k=>delete L[k]);Object.assign(L,c2);L.alert=al||ka;window.__LIVEPRE=1}}catch(_){}
 /* 2.11.117: modos corregidos por la frecuencia (ver modeFix) desde el primer momento */
 try{(L.spots||[]).forEach(x=>{if(x&&x.mode){const m=modeFix(x);if(m)x.mode=m}})}catch(_){}
 function fmtF(f){if(f==null||f==="")return f;let n=parseFloat(String(f).replace(",","."));if(!isFinite(n))return f;if(n>1000)n/=1000;const s4=n.toFixed(4);return s4.endsWith("0")?n.toFixed(3):s4}
@@ -2545,9 +2549,12 @@ let TLT=0;
    la pantalla nunca se queda bloqueada al cambiar de modo, banda, potencia o antena */
 /* calcula a trozos de 6 ms las probabilidades de esas horas (todas las zonas de tu modo, en tus bandas) y luego llama a done;
    lo que ya está calculado no se repite. Varios avisos a la vez comparten el trabajo. */
-function warmHours(hours,done,TT){const T=TT||TG().filter(inMode),B=BI0();const hs=[...new Set(hours)];let hi=0,bi=0,ti=0;const W={hs,done,step:null};
+/* 2.11.234: las horas ya calculadas (con los mismos objetivos y bandas, desde el último cambio de datos) no se vuelven a
+   recorrer: antes, cada 15 s se repasaban miles de probabilidades ya guardadas, gastando batería sin cambiar nada */
+function warmHours(hours,done,TT){const T=TT||TG().filter(inMode),B=BI0();const sig=h=>"wh|"+h+"|"+B.join(",")+"|"+T.length+"|"+(T[0]&&T[0].id)+"|"+(T.length&&T[T.length-1].id);
+  const hs=[...new Set(hours)].filter(h=>!CACHE.has(sig(h)));let hi=0,bi=0,ti=0;
   const step=()=>{const t0=performance.now();while(hi<hs.length){if(performance.now()-t0>6)return setTimeout(step,0);const t=T[ti];if(t){prob(t,hs[hi],B[bi],false);prob(t,hs[hi],B[bi],true)}
-      if(++ti>=T.length){ti=0;if(++bi>=B.length){bi=0;hi++}}}if(!B.length||!T.length||hi>=hs.length)done()};step()}
+      if(++ti>=T.length){ti=0;if(++bi>=B.length){bi=0;CACHE.set(sig(hs[hi]),1);hi++}}}if(!B.length||!T.length||hi>=hs.length)done()};step()}
 let EZW=0;function ezWarm(done){const g=++EZW;warmHours([localNow()],()=>{if(g===EZW)done()})}
 /* ejecuta las funciones de una en una, cada una en su turno, mientras siga en esa página */
 let SQG=0;function seqRun(pg,fs){const g=++SQG;let i=0;const n=()=>{if(g!==SQG||st.page!==pg)return;const f=fs[i++];if(!f)return;try{f()}catch(e){console.error(e)}setTimeout(n,0)};setTimeout(n,0)}

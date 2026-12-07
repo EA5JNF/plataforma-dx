@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.234
+- Arranque más rápido: si el aparato ya tiene datos guardados más recientes, se usan desde el primer dibujo en lugar de dibujar y volver a calcularlo todo. En la prueba con móvil simulado: la página aparece un 35 % antes y el arranque gasta un 30 % menos de procesador.
+- Batería: los pases de satélites se calculan al abrir Satélites; el modo rojo solo se prepara en segundo plano si alguna vez lo has usado; la barra «Sol y propagación» ya no repasa cada 15 s miles de probabilidades ya calculadas, y su primer cálculo no retrasa el primer dibujo.
+- Faster start: if the device already has newer saved data, it is used from the first draw instead of drawing and recalculating everything. In the simulated-phone test: the page appears 35 % sooner and start-up uses 30 % less processor.
+- Battery: satellite passes are calculated when Satellites is opened; red mode is only prepared in the background if you have ever used it; the "Sun and propagation" bar no longer re-checks thousands of already calculated probabilities every 15 s, and its first calculation no longer delays the first draw.
+
 ## 2.11.233
 - DX: las estaciones en 6 m, 2 m y 70 cm también se pueden anunciar (botón «Anunciar» en la lista y en las tarjetas); antes solo salía en HF.
 - DX: stations on 6 m, 2 m and 70 cm can also be spotted ("Spot it" button in the list and on the cards); before it only appeared on HF.

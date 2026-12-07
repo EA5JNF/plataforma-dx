@@ -85,7 +85,7 @@ function watch(on){if(OBS){OBS.disconnect();OBS=null}if(!on)return;
 let ON=false;
 /* la barra de Safari y la de estado toman el color de theme-color: en rojo, negro */
 function meta(on){const m=document.querySelector('meta[name="theme-color"]');if(!m)return;if(on){if(m.dataset.rn==null)m.dataset.rn=m.getAttribute("content")||"";m.setAttribute("content","#000000")}else if(m.dataset.rn!=null){m.setAttribute("content",m.dataset.rn);delete m.dataset.rn}}
-function apply(){const on=H.classList.contains("redn");meta(on);if(on){sheet();if(!ON||apply.iv!==inv()){if(ON)restore();fixTree(document.body,inv());apply.iv=inv()}watch(true)}
+function apply(){const on=H.classList.contains("redn");meta(on);if(on){try{localStorage.setItem("acracb_rn_used","1")}catch(_){}sheet();if(!ON||apply.iv!==inv()){if(ON)restore();fixTree(document.body,inv());apply.iv=inv()}watch(true)}
   else if(ON){watch(false);/* 2.11.139: al salir, los colores originales se devuelven a trozos (salir del rojo no necesita ser de golpe) */restoreSoon();const el=document.getElementById("rednsty");if(el)el.textContent="";
     /* al quitarlo, los colores de banda vuelven a leerse del tema y se repinta (por si quedó alguno convertido) */
     setTimeout(()=>{try{const cs=getComputedStyle(H);const v=["--b160","--b80","--b40","--b20","--b17","--b15","--b12","--b10","--b60","--b30","--b6","--b2","--b70"].map(x=>cs.getPropertyValue(x).trim());if(typeof BC!=="undefined"&&v[0])BC.splice(0,BC.length,...v);if(typeof renderTop==="function")renderTop();if(typeof renderPage==="function")renderPage()}catch(_){}},0)}ON=on}
@@ -104,8 +104,10 @@ let PG=0;function prep(){const g=++PG;let ki=0,si=0,ri=0,out=[],SS=null,els=null
     if(!ims)ims=[...document.images];
     while(ii<ims.length){const im=ims[ii++];const src=im.getAttribute("src")||"";if(!src||IMC.has(src)||!im.complete||src===IMINE.get(im))continue;try{const v=imgConv(im);if(v)IMC.set(src,v)}catch(_){IMC.set(src,"x")}return setTimeout(step,0)}};
   setTimeout(step,0)}
-const prepSoon=()=>{const f=()=>{if(!ON)prep()};if(window.requestIdleCallback)requestIdleCallback(f,{timeout:3000});else setTimeout(f,1500)};
-function boot(){if(!document.body)return setTimeout(boot,30);defs();apply();setTimeout(prepSoon,2500);setInterval(()=>{if(!document.hidden&&!ON)prepSoon()},60000);
+/* 2.11.234: la preparación en segundo plano solo se hace si alguna vez has usado el modo rojo (ahorra batería) */
+const USED=()=>{try{return localStorage.getItem("acracb_rn_used")==="1"}catch(_){return false}};
+const prepSoon=()=>{if(!USED())return;const f=()=>{if(!ON)prep()};if(window.requestIdleCallback)requestIdleCallback(f,{timeout:3000});else setTimeout(f,1500)};
+function boot(){if(!document.body)return setTimeout(boot,30);defs();apply();setTimeout(prepSoon,2500);setInterval(()=>{if(!document.hidden&&!ON)prepSoon()},600000);
   new MutationObserver(()=>{if(H.classList.contains("redn")!==ON||(ON&&apply.iv!==inv()))apply()}).observe(H,{attributes:true,attributeFilter:["class","data-theme"]})}
 /* las hojas de estilo cambian poco, pero si llega una nueva (p. ej. tras actualizar), se vuelve a convertir */
 /* para el cambio de tema: devolver los colores originales antes de sustituirlos (se vuelven a convertir en seguida) */

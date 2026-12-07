@@ -117,7 +117,7 @@ function render(){const box=document.getElementById("sats");if(!box)return;snLoa
 /* se calcula al abrir la pestaña, cada 6 h o si cambia el locator; la tarjeta se refresca cada 20 s mientras se ve */
 function visible(){const d=document.getElementById("f_sat");return d&&typeof st!=="undefined"&&st.page==="dx"&&!d.classList.contains("toff")}
 function tick(){if(!document.getElementById("sats"))return;const P=(typeof TXP!=="undefined"&&TXP)?TXP.join(","):"";
-  if(!busy&&(!PASSES&&!err||Date.now()-calcAt>6*36e5||P!==calcFor&&calcAt)){if(visible()||!PASSES)calc()}else if(visible())render()}
+  if(!busy&&(!PASSES&&!err||Date.now()-calcAt>6*36e5||P!==calcFor&&calcAt)){/* 2.11.234: los pases se calculan al abrir Satélites (o al pedirlos el mapa), no al arrancar */if(visible())calc()}else if(visible())render()}
 window.ACRACB_sats={calc,render,getTLE,SATS,get passes(){return PASSES}};
 function boot(){render();setInterval(()=>{if(!document.hidden)tick()},20000);setTimeout(tick,1500);document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest('.ptabs button,[data-pg="dx"]'))setTimeout(tick,50)},true)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();

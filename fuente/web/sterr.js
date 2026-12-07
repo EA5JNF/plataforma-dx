@@ -150,7 +150,7 @@ function swMini(sw){let m=document.getElementById("swmini");if(!m){m=document.cr
 function place(){const sw=document.getElementById("sw");if(sw){try{if(typeof L!=="undefined"&&L)swMini(sw)}catch(_){}let d=document.getElementById("st_ahora");if(!d)d=mk("st_ahora");if(sw.nextElementSibling!==d)sw.after(d);fill(d)}const old=document.getElementById("st_sol");if(old)old.remove();
   const pb=document.getElementById("propbox");if(pb){put(pb,body());const fs=document.getElementById("s_prop");if(fs)fs.innerHTML=headTxt()}}
 window.ACRACB_afterDraw=window.ACRACB_afterDraw||[];window.ACRACB_afterDraw.push(()=>{try{window.ACRACB_stPlace?ACRACB_stPlace():place()}catch(e){}});
-function boot(){if(!document.querySelector('section.page[data-pg="sol"]'))return setTimeout(boot,500);place();setInterval(()=>{if(!document.hidden)try{window.ACRACB_stPlace()}catch(e){}},15000);
+function boot(){if(!document.querySelector('section.page[data-pg="sol"]'))return setTimeout(boot,500);/* 2.11.234: la primera vez también en diferido, para no retrasar el primer dibujo */setTimeout(()=>{try{window.ACRACB_stPlace()}catch(_){try{place()}catch(e){}}},0);setInterval(()=>{if(!document.hidden)try{window.ACRACB_stPlace()}catch(e){}},15000);
   /* 2.11.18: la cabecera se rehace también en cuanto llega la previsión de la zona o termina una actualización,
      sin esperar al siguiente repaso */
   /* 2.11.139: siempre en diferido y con sus horas calculadas antes a trozos: nunca bloquea */
