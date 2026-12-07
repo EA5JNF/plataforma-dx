@@ -118,13 +118,13 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .kpg div.now{outline:2px solid #fff;outline-offset:1px}
 .kpx{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;font:500 .66rem var(--f-m);color:var(--dim);text-align:center;margin-top:3px}
 .kpd{display:grid;grid-template-columns:1fr 1fr;font:600 .85rem var(--f-d);letter-spacing:.06em;color:var(--muted);text-align:center;margin-top:2px}
-.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:10px}
 .sgrid .note b{color:#fff}
 .hopt td{font-size:.78rem}
 .legend{display:flex;flex-wrap:wrap;gap:10px 14px;font-size:.86rem;color:var(--muted);margin-top:6px}
 .legend i{display:inline-block;width:16px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
 .side{display:flex;flex-direction:column;gap:12px}
-.rec{border-left:3px solid var(--accent);padding:8px 12px;background:var(--panel2);border-radius:0 8px 8px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 22px;font-size:.95rem}
+.rec{border-left:3px solid var(--accent);padding:8px 12px;background:var(--panel2);border-radius:0 8px 8px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:6px 22px;font-size:.95rem}
 .rec b{color:#fff}
 .bands{display:flex;flex-direction:column;gap:6px}
 .brow{display:grid;grid-template-columns:62px 1fr 50px;gap:8px;align-items:center;font-size:.85rem}
@@ -149,7 +149,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .tlh{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;margin-top:3px;font:500 .72rem var(--f-m);color:var(--dim);text-align:center}
 .sun{display:flex;flex-wrap:wrap;gap:12px;font-size:.82rem;color:var(--muted);margin-top:6px}
 .sun b{color:var(--fg);font-family:var(--f-m)}
-.ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
 label.f{display:flex;flex-direction:column;gap:3px;font-size:.8rem;color:var(--muted);min-width:0}
 select,input[type=range]{font:inherit;font-size:.9rem;color:var(--fg);background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:6px 8px;min-width:0;width:100%}
 input[type=range]{padding:0;accent-color:var(--accent)}
@@ -460,7 +460,7 @@ details.tblwrap>summary{cursor:pointer;list-style:none}details.tblwrap>summary::
 .mpred{display:block;width:100%;font-size:.82rem;color:var(--muted);margin-top:4px}.mpred select{font:inherit;background:#0f1826;color:inherit;border:1px solid var(--border);border-radius:6px;padding:2px 6px}
 .seg button.pm{box-shadow:inset 0 -2px 0 var(--accent)}
 .mseg{margin:4px 0 10px}
-.mstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin:8px 0 4px}
+.mstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px;margin:8px 0 4px}
 .mst{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:8px;padding:8px 10px;min-width:0}
 .msth{font-weight:600;font-size:.85rem;margin-bottom:4px;color:var(--accent)}
 .mst table{width:100%;border-collapse:collapse;font-size:.8rem}.mst th{text-align:left;font-weight:500;color:var(--muted);padding:2px 4px}.mst th span{font-size:.7rem}.mst td{padding:2px 4px;border-top:1px solid rgba(255,255,255,.05)}
@@ -544,7 +544,7 @@ details.tblwrap>summary{cursor:pointer;list-style:none}details.tblwrap>summary::
 .ssum{flex:1 1 220px;font-size:.92rem;line-height:1.45}.stbtn{flex:0 0 auto}
 .stpanel{margin:6px 0 4px;padding:10px 0 2px;border-top:1px solid var(--border)}.stpanel .modes{margin:0 0 4px}
 .subnav{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 12px}.subnav button{background:none;border:1px solid var(--border);color:var(--muted);border-radius:999px;padding:5px 12px;font:600 .8rem var(--f-b,sans-serif);cursor:pointer}.subnav button[aria-current="page"]{border-color:var(--accent);color:var(--accent)}
-.mastiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.mastiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
 .mtile{display:flex;flex-direction:column;gap:6px;text-align:left;padding:18px;border:1px solid var(--border);border-radius:12px;background:var(--card,#111a27);color:inherit;cursor:pointer;font:inherit}.mtile b{font-size:1.1rem;color:var(--accent)}.mtile span{color:var(--muted);font-size:.88rem}.mtile:hover{border-color:var(--accent)}
 details.why{margin:6px 0 0}details.why>summary{cursor:pointer;color:var(--accent);font-size:.85rem;font-weight:600;list-style:none}details.why>summary::-webkit-details-marker{display:none}details.why>summary::before{content:"▸ ";}details.why[open]>summary::before{content:"▾ "}
 details.why[open]{padding-bottom:4px}
@@ -657,7 +657,7 @@ body.noscroll{overflow:hidden}
 /* entidades oídas */
 .xview{margin:0 0 10px;flex-wrap:wrap}
 .xhf{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:6px}.xhf .seg{flex-wrap:wrap}.xhs{max-width:240px}
-.hlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px;margin-top:8px}
+.hlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;margin-top:8px}
 .hrow{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:inherit;font:inherit;cursor:pointer}
 .hrow:hover{border-color:var(--accent)}.hn{font-size:1rem}.ht,.hc,.hp{font-size:.8rem;color:var(--muted)}.hc{font-family:var(--f-m,monospace);color:var(--fg)}
 .hb{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.hb i{font:600 .7rem var(--f-m,monospace);font-style:normal;border:1px solid;border-radius:4px;padding:0 5px}.hb em{font-style:normal;font-size:.72rem;color:var(--muted);margin-left:4px}
@@ -695,7 +695,7 @@ body.noscroll{overflow:hidden}
 }
 /* mapa: en pantallas anchas, ajustes a la izquierda y mapa a la derecha */
 @media (min-width:1100px){
- .mapcard:not(.fsm){display:grid;grid-template-columns:minmax(320px,380px) minmax(0,1fr);column-gap:18px;align-items:start}
+ .mapcard:not(.fsm){display:grid;grid-template-columns:minmax(min(100%,320px),380px) minmax(0,1fr);column-gap:18px;align-items:start}
  .mapcard:not(.fsm)>.mapctlw{grid-column:1;grid-row:1 / span 4;position:sticky;top:56px;max-height:calc(100vh - 72px);overflow:auto;padding-right:6px}
  .mapcard:not(.fsm)>.mapwrap,.mapcard:not(.fsm)>.legend,.mapcard:not(.fsm)>.mstats{grid-column:2}
  .mapcard:not(.fsm) .mapctl .mrow{grid-template-columns:minmax(0,1fr);gap:6px}.mapcard:not(.fsm) .mrt{padding-top:0}
@@ -717,7 +717,7 @@ body.noscroll{overflow:hidden}
 }
 /* aprovechar el ancho en ordenador */
 @media (min-width:1100px){
- #spots,#near{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:8px;align-items:start}
+ #spots,#near{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:8px;align-items:start}
  #spots .sp,#near .sp{margin-bottom:0}#spots>.llmore,#spots>.empty,#near>p,#near>.empty{grid-column:1 / -1}
  .ctab{max-width:980px}
  #cotejo .cotab{max-width:1100px}
@@ -1180,7 +1180,8 @@ let SPK=null;function spotK(){if(SPK!==null)return SPK;SPK={k:1,n:0};try{const k
   const ssn=ssnFrom(+$("sfi").value),h=hidx(now),m1=interp0(t,ssn,h,s.band,false,null).muf,m2=t.l?interp0(t,ssn,h,s.band,true,null).muf:0,m=Math.max(m1,m2);if(m>0){const k=MHZ[s.band]/(m*.95);if(k>1)ks.push(k)}}
   if(ks.length){ks.sort((a,b)=>a-b);SPK={k:Math.min(1.3,ks[Math.floor(ks.length/2)]),n:ks.length}}}catch(e){}return SPK}
 function ionoSrc(){if(L.iono&&L.iono.fof2&&Date.now()-Date.parse(L.iono.time)<6*3600e3)return "ionosonda";return spotK().k>1?"clúster":null}
-function ionoK(lh){return memo("iK"+lh,()=>ionoK0(lh))}
+/* 2.11.228: además, la calibración automática con lo que se oye desde tu zona (pestaña Aciertos), si no hay ionosonda reciente */
+function ionoK(lh){return memo("iK"+lh,()=>{const v=ionoK0(lh);if(!$("ionoon")||!$("ionoon").checked||window.ACRACB_NOLIVE||!window.ACRACB_calK||ionoSrc()==="ionosonda")return v;let c=1;try{c=ACRACB_calK().k}catch(_){}return Math.max(v,c)})}
 function ionoK0(lh){if(!$("ionoon")||!$("ionoon").checked)return 1;if(!L.iono||!L.iono.fof2||isNaN(Date.parse(L.iono.time))||Date.now()-Date.parse(L.iono.time)>6*3600e3){const sk=spotK();if(sk.k<=1)return 1;let dh=Math.abs(lh-localNow());dh=Math.min(dh,24-dh);const w=Math.max(0,1-dh/3);return 1+(sk.k-1)*w}
   if(!L.iono||!L.iono.fof2)return 1;const mt=Date.parse(L.iono.time);if(isNaN(mt)||Date.now()-mt>6*3600e3)return 1;
   const mlh=parseInt(new Date(mt).toLocaleString("en-GB",{timeZone:"Europe/Madrid",hour:"2-digit",hour12:false}),10)%24;let dh=Math.abs(lh-mlh);dh=Math.min(dh,24-dh);const w=Math.max(0,1-dh/4);if(!w)return 1;

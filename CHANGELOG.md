@@ -5,6 +5,17 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.226
+- Calibración automática: con 40 datos o más de al menos 2 días en «Aciertos», la plataforma sube la MUF del cálculo lo necesario para que el 85 % de lo que se oye desde tu zona caiga en bandas abiertas (como mucho +25 %). Solo sube, y cuando hay ionosonda reciente manda la ionosonda. Se ve en «Aciertos» y se apaga con «Corregir la MUF con lo que se oye hoy en el clúster».
+- Historial de tus spots: en «Tus spots» (y «Mis spots» en DX), los de los últimos 30 días con su fecha, frecuencia, cómo quedaron en cada clúster y si los retiraste. Solo en este dispositivo.
+- Pantallas muy estrechas (320 px): la lista de «Fichas» y otras rejillas ya no se salen por la derecha.
+- Antes de publicar se comprueba además, en 5 tamaños de pantalla, todas las secciones, temas y vistas: banderas separadas de su indicativo, etiquetas recortadas y textos montados. Si hay alguno, no se publica.
+
+- Automatic calibration: with 40 or more data points from at least 2 days in "Accuracy", the platform raises the calculated MUF as needed so 85 % of what is heard from your area falls on open bands (at most +25 %). It only raises, and a recent ionosonde reading takes priority. Shown in "Accuracy"; turned off with "Correct the MUF with what the cluster hears today".
+- Your spot history: under "Your spots" (and "My spots" in DX), the last 30 days with date, frequency, how they did on each cluster and whether you removed them. On this device only.
+- Very narrow screens (320 px): the "Entities" list and other grids no longer overflow to the right.
+- Before publishing, all sections, themes and views are also checked at 5 screen sizes for flags split from their callsign, clipped tags and overlapping text. If any is found, it is not published.
+
 ## 2.11.225
 - Indicativos: ahora sí, el indicativo y su bandera nunca se separan (en 2.11.222 otra regla lo anulaba en las tarjetas y las banderas seguían bajando solas).
 

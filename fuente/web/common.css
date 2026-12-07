@@ -17,7 +17,7 @@ a.btn{color:var(--fg)}
 .srci{display:inline-flex;flex-direction:column;padding:4px 8px;border-radius:6px;border:1px solid var(--line);font-size:.78rem;background:var(--panel2)}
 .srci small{font-size:.68rem;color:var(--dim)}.srci.ok{border-color:rgba(61,220,132,.45)}.srci.ko{border-color:rgba(255,90,79,.45);opacity:.85}
 /* ---- objetivos del log ---- */
-.goal{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin:8px 0}
+.goal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px;margin:8px 0}
 .goal .sp{margin:0}
 .drop input[type=file]{display:block;margin-top:8px;max-width:100%}
 
@@ -126,7 +126,7 @@ li .lnk,p .lnk,.stl .lnk,td .lnk{display:inline!important;min-height:0!important
 :root[data-theme="light"] .sp .f,:root[data-theme="light"] .sgrid .note b,:root[data-theme="light"] .rec b,:root[data-theme="light"] #info h3,:root[data-theme="light"] .mpop h3,:root[data-theme="light"] .mst tr.bst td,:root[data-theme="light"] .nav button:hover,:root[data-theme="light"] .nav button[aria-current="page"],:root[data-theme="light"] .sgrid b{color:var(--fg)}
 :root[data-theme="light"] .need{color:#9a6400}
 /* ---- visor del log ---- */
-.lvaw{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:8px 0}
+.lvaw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px;margin:8px 0}
 .lvbar{position:relative;height:7px;border-radius:4px;background:var(--q0,#1b2430);overflow:hidden;margin:6px 0 4px}
 .lvbar span{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
 .lvbar .lvw{background:#e0a030;opacity:.55}.lvbar .lvc{background:var(--ok)}
@@ -135,11 +135,11 @@ li .lnk,p .lnk,.stl .lnk,td .lnk{display:inline!important;min-height:0!important
 .lvleg .lvc,.lvmap circle.c{background:var(--ok);fill:var(--ok)}.lvleg .lvw,.lvmap circle.w{background:#e0a030;fill:#e0a030}.lvleg .lvn,.lvmap circle.n{background:#5a6878;fill:#5a6878}
 .lvmap{width:100%;max-width:760px;margin:8px auto 4px}.lvmap svg{width:100%;height:auto;display:block;background:var(--ocean,#0e1622);border-radius:10px;border:1px solid var(--line)}
 .lvmap .lvland{fill:var(--land,#1f2a37);stroke:none}.lvmap circle.n{opacity:.55}
-.lvcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 24px}
+.lvcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:4px 24px}
 .lvt{width:100%}.lvt td,.lvt th{padding:5px 8px 5px 0;text-align:left;font-variant-numeric:tabular-nums}.lvt .lvbc{width:38%}.lvt .lvbar{margin:0}
 .lvf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}.lvf .seg{margin:0}
 .lvf select,.lvf input{height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--border);background:var(--panel2);color:var(--fg);font:inherit;font-size:.88rem}
-.lvl{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:6px;margin:6px 0 10px}
+.lvl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:6px;margin:6px 0 10px}
 .lvi{display:flex;flex-direction:column;gap:5px;padding:8px 10px;border:1px solid var(--line);border-left:3px solid #5a6878;border-radius:8px;background:var(--panel2)}
 .lvi.c{border-left-color:var(--ok)}.lvi.w{border-left-color:#e0a030}
 .lvi small{color:var(--muted);font-size:.72rem;margin-left:4px}
@@ -2293,7 +2293,7 @@ html.vc .sc-f>.sc-br,html.vl .sc-f>.sc-br{display:none}
    A) misma estructura: el país siempre en su línea bajo el indicativo y la fila «Línea gris» siempre presente.
    B) misma altura por fila: cuadrícula en vez de columnas sueltas, y «Ya la tengo» (y «¿Lo oyes?») abajo del todo,
    alineados entre tarjetas de la misma fila. */
-#dxl{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;align-items:stretch!important;column-width:auto}
+#dxl{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;align-items:stretch!important;column-width:auto}
 #dxl>.dxc{align-self:stretch!important}
 #dxl>.sc{margin:0!important;break-inside:auto}
 #dxl>.dxoffh,#dxl>.llmore,#dxl>.note{grid-column:1/-1}
@@ -2754,3 +2754,13 @@ html body .cs{white-space:nowrap!important}html body .cs .cty{white-space:normal
 #verbox td:not(:first-child),#verbox th:not(:first-child){text-align:right}
 #verbox .lv-g{color:var(--ok)}#verbox .lv-y{color:var(--warn)}#verbox .lv-r{color:var(--bad,#d9534f)}
 #s_ver .lv-g{color:var(--ok)}#s_ver .lv-y{color:var(--warn)}#s_ver .lv-r{color:var(--bad,#d9534f)}
+/* 2.11.227: historial de tus spots */
+.sphist{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.sphist>summary{cursor:pointer;font-weight:600;color:var(--accent);list-style:none}.sphist>summary::-webkit-details-marker{display:none}
+.sphist>summary::before{content:"▸ ";}.sphist[open]>summary::before{content:"▾ "}
+.sphl{max-height:280px;overflow:auto;margin-top:6px}
+.sphr{padding:6px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);font-size:.9rem}
+.sphr .sphd{color:var(--muted);font:500 .76rem var(--f-m,monospace);margin-right:6px}.sphr .sphf{color:var(--muted)}
+.sphr .spno{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}.sphr .sphx{font-size:.7rem}
+.sphn{font-weight:500;color:var(--muted);font-size:.86em}
+#verbox .vrc{background:color-mix(in srgb,var(--accent) 8%,transparent);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:10px;padding:8px 12px}
