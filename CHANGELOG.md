@@ -5,6 +5,10 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.237
+- DX, lista en móvil: los indicativos largos (NI6BB/NEPM, OL2026SANTA) se ven algo más pequeños para que la frecuencia de todas las filas siga en la misma columna, también en 144 y 432 MHz; el split sale en corto («Split +5», «Split ↑») en lugar de cortarse.
+- DX, list on phones: long callsigns (NI6BB/NEPM, OL2026SANTA) are shown slightly smaller so every row's frequency stays in the same column, also on 144 and 432 MHz; split is shown in short form ("Split +5", "Split ↑") instead of being cut.
+
 ## 2.11.236
 - DX, lista en móvil: las etiquetas de la segunda línea («en 2 clústeres», «POTA…», «LoTW») se dibujan enteras, con todo su borde y sin el difuminado del borde derecho, con cualquier tamaño de letra.
 - DX, list on phones: second-line tags ("on 2 clusters", "POTA…", "LoTW") are drawn whole, with their full border and without the right-edge fade, at any text size.

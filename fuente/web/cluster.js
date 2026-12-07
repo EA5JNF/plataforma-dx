@@ -204,7 +204,7 @@ function listRow(o){const strip0=h=>String(h||"").replace(/<[^>]+>/g," ").replac
     `<span class="l-f">${o.f?`<b style="color:${BC[o.band]||"inherit"}">${e2(o.f)}</b>`:""}</span>`+
     `<span class="l-m">${o.mode?(o.mg?`<span class="mguess" title="${T("Modo deducido de la frecuencia o del comentario: el spot no lo dice","Mode worked out from the frequency or comment: the spot does not say")}">${mb(o.mode)}<i>?</i></span>`:mb(o.mode)):""}</span>`+
     `<span class="l-b" style="color:${BC[o.band]||"inherit"}">${o.band!=null&&BANDS[o.band]?BANDS[o.band].replace(" ",""):""}</span>`+
-    `<span class="l-call"><span class="stc sc-call" data-stc="${e2(SK(o.call))}" data-stb="${o.band!=null&&o.band<10?o.band:""}"><span class="cs" data-call="${e2(o.call)}">${e2(o.call)}</span></span></span>`+
+    `<span class="l-call" data-n="${Math.min(14,String(o.call||"").length)}"><span class="stc sc-call" data-stc="${e2(SK(o.call))}" data-stb="${o.band!=null&&o.band<10?o.band:""}"><span class="cs" data-call="${e2(o.call)}">${e2(o.call)}</span></span></span>`+
     `<span class="l-cty" title="${e2(cty)}">${fu?`<img class="fl" src="${fu}" alt="" width="18" height="12">`:""}${e2(cty)}</span>`+
     `<span class="l-tags" title="${e2(comT)}">${com}</span>`+
     `<span class="l-by" title="${e2(byc.join(", "))}">${e2(byTx)}</span>`+
@@ -392,7 +392,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
 
 setTimeout(syncAll,600);document.addEventListener("click",ev=>{if(ev.target.closest&&ev.target.closest("[data-mmall],[data-mm]"))setTimeout(syncAll,50)},true);window.ACRACB_geo=geoOf;window.ACRACB_split2=s=>splitTags(s);window.ACRACB_ago=ago;
 /* separa las etiquetas de split/QSL (van en su sección) de las de programa (van junto a la frecuencia) */
-function splitTags(s){const t=window.ACRACB_tags?ACRACB_tags(s):"";const xs=[],pr=[];(t.match(/<span class="xtag[^"]*"[^>]*>.*?<\/span>/g)||[]).forEach(x=>(/xtag x[sq]\b/.test(x)?xs:pr).push(x));return {xs:xs.join(""),pr}}
+function splitTags(s){const t=window.ACRACB_tags?ACRACB_tags(s):"";const xs=[],pr=[];(t.match(/<span class="xtag[^"]*"[^>]*>(?:[^<]|<span[^>]*>[^<]*<\/span>)*<\/span>/g)||[]).forEach(x=>(/xtag x[sq]\b/.test(x)?xs:pr).push(x));return {xs:xs.join(""),pr}}
 /* 2.5.2: probabilidad de QSO de cada spot: equilibrio entre la previsión VOACAP y lo que dicen los clústeres ahora mismo.
    1) Previsión: VOACAP con tu estación (potencia, antenas, altura, cable, entorno, calibración con tu log y la ionosfera de hoy),
       en el MODO del spot (FT8 o CW necesitan bastante menos señal que la SSB).

@@ -2819,3 +2819,21 @@ html body .ez .ezab>.ezbd[open]>summary.ezt2>.ezbt{display:none}
  html.vl .sc.scl.scl.scl>.l-r2>.r2c{height:1.75em!important;padding:2px 0!important;box-sizing:content-box;row-gap:6px;-webkit-mask-image:none!important;mask-image:none!important}
  html.vl .sc.scl.scl.scl>.l-r2>.r2c>*{height:1.75em!important;line-height:calc(1.75em - 2px)!important;padding-top:0!important;padding-bottom:0!important;box-sizing:border-box!important}
 }
+/* 2.11.237: en la lista estrecha, el split en corto («Split +5», «Split ↑»); los indicativos largos, algo más pequeños
+   para que la frecuencia siga en su columna */
+.xtag .xss{display:none!important}
+@container (max-width:700px){
+ html.vl .sc.scl.scl.scl>.l-r2>.r2c .xtag .xsl{display:none!important}
+ html.vl .sc.scl.scl.scl>.l-r2>.r2c .xtag .xss{display:inline!important}
+ html.vl .sc.scl.scl.scl>.l-call[data-n="9"] .cs{font-size:0.822em}
+ html.vl .sc.scl.scl.scl>.l-call[data-n="10"] .cs{font-size:0.74em}
+ html.vl .sc.scl.scl.scl>.l-call[data-n="11"] .cs{font-size:0.673em}
+ html.vl .sc.scl.scl.scl>.l-call[data-n="12"] .cs{font-size:0.617em}
+ html.vl .sc.scl.scl.scl>.l-call[data-n="13"] .cs{font-size:0.569em}
+ html.vl .sc.scl.scl.scl>.l-call[data-n="14"] .cs{font-size:0.529em}
+}
+/* 2.11.237: anchos fijos medidos en la letra del indicativo y de la frecuencia (de ancho fijo), no en la del contenedor */
+@container (max-width:700px){
+ html.vl .sc.scl.scl.scl>.l-call{min-width:6.5em!important}
+ html.vl .sc.scl.scl.scl>.l-f{min-width:4.75em!important}
+}

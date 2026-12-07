@@ -19,10 +19,10 @@ window.ACRACB_split=function(c){c=String(c||"");const m=c.match(/\b(?:UP|QSX)\s*
   if(v>60)return null;const w=m[2]?parseFloat(m[2].replace(",",".")):null;return {rel:String(+v.toFixed(1)),rel2:w!=null&&w>v&&w<=60?String(+w.toFixed(1)):null}};
 window.ACRACB_tags=function(s,inline){const c=String((s&&s.c)||"");if(!c)return "";const out=[];
   let m=null;const sp=ACRACB_split(c);
-  if(sp&&sp.abs)out.push(`<span class="xtag xs" title="Opera en split: transmite en su frecuencia y escucha en otra">Split · escucha en ${esc2(sp.abs)}</span>`);
-  else if(sp)out.push(`<span class="xtag xs" title="Opera en split: transmite en su frecuencia y escucha más arriba">Split · escucha +${esc2(sp.rel)}${sp.rel2?"–"+esc2(sp.rel2):""} kHz</span>`);
-  else if(/\bUP\b|\bSPLIT\b/i.test(c))out.push(`<span class="xtag xs" title="Opera en split: escucha más arriba de su frecuencia">Split · escucha arriba</span>`);
-  else if(/\bDOWN\s*\d*/i.test(c)){m=c.match(/\bDOWN\s*(\d+)?/i);out.push(`<span class="xtag xs">Split · escucha −${m&&m[1]?esc2(m[1])+" kHz":"abajo"}</span>`)}
+  if(sp&&sp.abs)out.push(`<span class="xtag xs" title="Opera en split: transmite en su frecuencia y escucha en otra"><span class="xsl">Split · escucha en ${esc2(sp.abs)}</span><span class="xss">Split → ${esc2(sp.abs)}</span></span>`);
+  else if(sp)out.push(`<span class="xtag xs" title="Opera en split: transmite en su frecuencia y escucha más arriba"><span class="xsl">Split · escucha +${esc2(sp.rel)}${sp.rel2?"–"+esc2(sp.rel2):""} kHz</span><span class="xss">Split +${esc2(sp.rel)}${sp.rel2?"–"+esc2(sp.rel2):""}</span></span>`);
+  else if(/\bUP\b|\bSPLIT\b/i.test(c))out.push(`<span class="xtag xs" title="Opera en split: escucha más arriba de su frecuencia"><span class="xsl">Split · escucha arriba</span><span class="xss">Split ↑</span></span>`);
+  else if(/\bDOWN\s*\d*/i.test(c)){m=c.match(/\bDOWN\s*(\d+)?/i);out.push(`<span class="xtag xs"><span class="xsl">Split · escucha −${m&&m[1]?esc2(m[1])+" kHz":"abajo"}</span><span class="xss">Split −${m&&m[1]?esc2(m[1]):"↓"}</span></span>`)}
   const q=[];if(/\bLOTW\b/i.test(c))q.push("LoTW");if(/\bOQRS\b/i.test(c))q.push("OQRS");if(/\bCLUB ?LOG\b/i.test(c)&&!q.includes("OQRS"))q.push("Club Log");
   m=c.match(/\bQSL\s*(?:VIA|MGR|:)?\s*([A-Z0-9]{1,3}[0-9][A-Z0-9]{1,4})\b/i);if(m&&!/^(OQRS|LOTW)$/i.test(m[1]))q.push("vía "+m[1].toUpperCase());
   if(/\bDIRECT[OA]?\b/i.test(c))q.push("directa");if(/\bBUREAU|\bBURO\b/i.test(c))q.push("buró");
