@@ -5,6 +5,10 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.236
+- DX, lista en móvil: las etiquetas de la segunda línea («en 2 clústeres», «POTA…», «LoTW») se dibujan enteras, con todo su borde y sin el difuminado del borde derecho, con cualquier tamaño de letra.
+- DX, list on phones: second-line tags ("on 2 clusters", "POTA…", "LoTW") are drawn whole, with their full border and without the right-edge fade, at any text size.
+
 ## 2.11.235
 - DX, vista de lista en móvil y pantallas estrechas: el indicativo, la frecuencia, el modo y el porcentaje están siempre en la misma columna en todas las filas (las cifras, alineadas por la derecha); la hora y «Anunciar» siempre en su sitio; una etiqueta que no cabe entera se acorta con «…» en lugar de cortarse a medias.
 - DX, list view on phones and narrow screens: callsign, frequency, mode and percentage always sit in the same column on every row (figures right-aligned); the time and "Spot it" always in place; a tag that does not fit is shortened with "…" instead of being cut in half.

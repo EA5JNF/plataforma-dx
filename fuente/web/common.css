@@ -2813,3 +2813,9 @@ html body .ez .ezab>.ezbd[open]>summary.ezt2>.ezbt{display:none}
  html.vl .sc.scl.scl.scl>.l-r2>.r2c>*{display:block!important;flex:0 1 auto!important;min-width:0!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
 }
 @container (max-width:700px){html.vl .sc.scl.scl.scl>.l-r2>.r2c>*::before{display:inline-block!important;margin-right:4px}}
+/* 2.11.236: las etiquetas de la segunda línea se ven enteras (con su borde completo) con cualquier tamaño de letra */
+@container (max-width:700px){
+ html.vl .sc.scl.scl.scl>.l-r2{height:auto!important;min-height:24px;overflow:visible!important}
+ html.vl .sc.scl.scl.scl>.l-r2>.r2c{height:1.75em!important;padding:2px 0!important;box-sizing:content-box;row-gap:6px;-webkit-mask-image:none!important;mask-image:none!important}
+ html.vl .sc.scl.scl.scl>.l-r2>.r2c>*{height:1.75em!important;line-height:calc(1.75em - 2px)!important;padding-top:0!important;padding-bottom:0!important;box-sizing:border-box!important}
+}
