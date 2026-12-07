@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.229
+- Privacidad: el aviso legal y la guía explican qué se guarda en el servidor del club si compartes tus ajustes con un código o activas los avisos con la plataforma cerrada, cuánto tiempo, con qué base legal (tu consentimiento) y cómo borrarlo.
+- «Dejar de compartir y borrar del servidor» borra de verdad tus ajustes del servidor, y los demás aparatos con ese código dejan de usarlo.
+- Las altas en avisos sin renovar en 60 días se borran solas (Worker 10.3).
+- Privacy: the legal notice and the guide explain what is stored on the club's server if you share your settings with a code or turn on alerts with the platform closed, for how long, on what legal basis (your consent) and how to erase it.
+- "Stop sharing and erase from the server" really erases your settings from the server, and other devices with that code stop using it.
+- Alert sign-ups not renewed in 60 days are erased automatically (Worker 10.3).
+
 ## 2.11.228
 - Mapa, recuadro «Clúster»: el punto de color de cada banda ya no se queda solo al final de una línea; cada banda y su número van siempre juntos.
 - Map, "Cluster" box: each band's coloured dot no longer sits alone at the end of a line; each band and its count always stay together.

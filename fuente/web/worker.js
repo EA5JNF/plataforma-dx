@@ -1,4 +1,4 @@
-// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 10.2
+// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 10.3
 import { connect } from "cloudflare:sockets";
 // Dos funciones, separadas:
 //  1) Recepción: lee las webs públicas de la lista PERMITIDAS y se las pasa a la plataforma (solo GET, ver abajo).
@@ -77,6 +77,8 @@ function valida(u) {
 //      (/P, /M, /MM, /AM, /QRP, /A, /B, /6, /KH6, y dos seguidos como /P/QRP), especiales largos (GB1000BAD, OL2026SANTA),
 //      los que empiezan por número (2E0ABC, 3DA0RU, 4U1ITU, 9A1A) y los cortos (K1A, T6AA). Regla: hasta 3 partes separadas
 //      por «/» (de hasta 16), solo letras y números, 3–24 caracteres en total, y al menos una parte de 3 o más con letras y números.
+// 10.3: protección de datos: «Dejar de compartir» borra los ajustes del servidor, y las altas en avisos que llevan más de
+//      60 días sin renovarse (el aparato las renueva solo cada semana mientras está activo) se borran solas.
 // 10.2: ajustes compartidos con un código y avisos con la plataforma cerrada (más abajo, junto a su código).
 // 10.1: también indicativos sin cifras (NEPM, balizas y especiales): basta una parte de 3 o más con alguna letra.
 const INDICATIVO = { test: s => { s = String(s || ""); if (s.length < 3 || s.length > 24 || !/^[A-Z0-9]{1,16}(\/[A-Z0-9]{1,16}){0,2}$/.test(s)) return false; return s.split("/").some(p => p.length >= 3 && /[A-Z]/.test(p)); } };
@@ -349,6 +351,8 @@ async function ajustes(request, origen, env) {
   if (!await cupo("aj/p/" + ip, 3600, 60)) return json({ status: "espera unos minutos" }, 429, origen);
   let d; try { d = JSON.parse((await request.text()).slice(0, 70000)); } catch (e) { return json({ status: "datos no válidos" }, 400, origen); }
   const c = String(d.c || "").toUpperCase(), datos = String(d.d || "");
+  // 10.3: borrar los ajustes guardados con ese código (derecho de supresión)
+  if (d.borrar && CODIGO.test(c)) { await db.prepare("DELETE FROM ajustes WHERE c = ?").bind(await huella("aj:" + c)).run(); return json({ status: "ok" }, 200, origen); }
   if (!CODIGO.test(c) || !datos || datos.length > 65536) return json({ status: "datos no válidos" }, 400, origen);
   const ts = Date.now();
   // el código no se guarda: solo su huella, así nadie con acceso a la base puede leerlo y usarlo
@@ -424,6 +428,8 @@ function falta(R, call) {
 const grupoModo = (m, f) => { m = String(m || "").toUpperCase(); if (/SSB|USB|LSB|AM|FM|PHONE/.test(m)) return "PH"; if (/^CW/.test(m)) return "CW"; if (m) return "DG"; return ""; };
 async function avisos(env) {
   const db = await d1x(env); if (!db) return;
+  // 10.3: fuera las altas que nadie ha renovado en 60 días
+  await db.prepare("DELETE FROM subs WHERE ts < ?").bind(Date.now() - 60 * 864e5).run();
   const { results } = await db.prepare("SELECT id, ep, reglas, enviados FROM subs ORDER BY ts DESC LIMIT 60").all();
   if (!results || !results.length) return;
   let spots = [];
