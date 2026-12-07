@@ -5,6 +5,10 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.235
+- DX, vista de lista en móvil y pantallas estrechas: el indicativo, la frecuencia, el modo y el porcentaje están siempre en la misma columna en todas las filas (las cifras, alineadas por la derecha); la hora y «Anunciar» siempre en su sitio; una etiqueta que no cabe entera se acorta con «…» en lugar de cortarse a medias.
+- DX, list view on phones and narrow screens: callsign, frequency, mode and percentage always sit in the same column on every row (figures right-aligned); the time and "Spot it" always in place; a tag that does not fit is shortened with "…" instead of being cut in half.
+
 ## 2.11.234
 - Arranque más rápido: si el aparato ya tiene datos guardados más recientes, se usan desde el primer dibujo en lugar de dibujar y volver a calcularlo todo. En la prueba con móvil simulado: la página aparece un 35 % antes y el arranque gasta un 30 % menos de procesador.
 - Batería: los pases de satélites se calculan al abrir Satélites; el modo rojo solo se prepara en segundo plano si alguna vez lo has usado; la barra «Sol y propagación» ya no repasa cada 15 s miles de probabilidades ya calculadas, y su primer cálculo no retrasa el primer dibujo.

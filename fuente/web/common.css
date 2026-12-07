@@ -2795,3 +2795,21 @@ html body .ez .ezab{align-content:start;align-items:start}
 html body .ez .ezab>.ezbd[open]>summary.ezbr.ezt2{grid-template-columns:auto auto minmax(0,1fr) auto!important;grid-template-areas:"l n m s";align-items:center;gap:0 14px!important;padding:8px 12px!important}
 html body .ez .ezab>.ezbd[open]>summary.ezt2>.ezbn{margin-top:0;font-size:1.1rem}
 html body .ez .ezab>.ezbd[open]>summary.ezt2>.ezbt{display:none}
+/* 2.11.235: lista estrecha sin «baile»: indicativo, frecuencia y modo empiezan siempre en la misma columna en todas las filas
+   (anchos fijos en caracteres, cifras alineadas por la derecha); en la segunda línea, la hora y «Anunciar» siempre en su
+   sitio, y las etiquetas que no caben enteras se ocultan enteras en lugar de cortarse por la mitad */
+@container (max-width:700px){
+ html.vl .sc.scl.scl.scl>.l-call{min-width:8.4ch!important}
+ html.vl .sc.scl.scl.scl>.l-f{min-width:7ch!important;text-align:right!important;font-variant-numeric:tabular-nums}
+ html.vl .sc.scl.scl.scl>.l-m{min-width:3.9em!important;justify-self:start}
+ html.vl .sc.scl.scl.scl>.l-p{min-width:4ch!important;text-align:right!important;font-variant-numeric:tabular-nums}
+ html.vl .sc.scl.scl.scl>.l-r2>.r2c{flex:1 1 0!important;flex-wrap:wrap!important;align-content:flex-start;row-gap:8px}
+ html.vl .sc.scl.scl.scl>.l-r2>.r2by{flex:0 1 auto;margin-left:auto;text-align:right}
+ html.vl .sc.scl.scl.scl>.l-r2>.r2a{min-width:6.2ch;text-align:right}
+ html.vl .sc.scl.scl.scl>.l-r2:not(:has(>.r2sp))::after{content:"";flex:0 0 30px}
+}
+@container (max-width:330px){html.vl .sc.scl.scl.scl>.l-call{min-width:8ch!important}html.vl .sc.scl.scl.scl>.l-f{min-width:6.6ch!important}}
+@container (max-width:700px){
+ html.vl .sc.scl.scl.scl>.l-r2>.r2c>*{display:block!important;flex:0 1 auto!important;min-width:0!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+}
+@container (max-width:700px){html.vl .sc.scl.scl.scl>.l-r2>.r2c>*::before{display:inline-block!important;margin-right:4px}}
