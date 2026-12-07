@@ -2790,11 +2790,8 @@ html body .ez .ezab{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))!im
  html body .ezg.ez2c>.ezcol1:has(+.ezcol2:empty){grid-column:1/-1}
  html body .ez .ezab{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))!important}
 }
-@media (min-width:1500px){
- html body .ezg.ez2c>.ezcol1:has(+.ezcol2:empty) .ez.eznow:has(>.ezab:not(.ezvu)):has(>.ezvu){display:grid;grid-template-columns:var(--ezc,minmax(0,5fr) minmax(0,3fr));column-gap:24px;grid-auto-flow:row dense}
- html body .ezg.ez2c>.ezcol1:has(+.ezcol2:empty) .ez.eznow:has(>.ezab:not(.ezvu)):has(>.ezvu)>.ezab:not(.ezvu){grid-template-columns:repeat(var(--ezh,5),minmax(0,1fr))!important}
- html body .ezg.ez2c>.ezcol1:has(+.ezcol2:empty) .ez.eznow:has(>.ezab:not(.ezvu)):has(>.ezvu)>.ezvu{grid-template-columns:repeat(var(--ezv,3),minmax(0,1fr))!important}
- html body .ezg.ez2c>.ezcol1:has(+.ezcol2:empty) .ez.eznow:has(>.ezab:not(.ezvu)):has(>.ezvu)>*{grid-column:1/-1}
- html body .ezg.ez2c>.ezcol1:has(+.ezcol2:empty) .ez.eznow:has(>.ezab:not(.ezvu)):has(>.ezvu)>.ezab:not(.ezvu){grid-column:1}
- html body .ezg.ez2c>.ezcol1:has(+.ezcol2:empty) .ez.eznow:has(>.ezab:not(.ezvu)):has(>.ezvu)>.ezvu{grid-column:2}
-}
+html body .ez .ezab{align-content:start;align-items:start}
+/* 2.11.232: la casilla abierta se convierte en una cabecera de una sola línea sobre su listado */
+html body .ez .ezab>.ezbd[open]>summary.ezbr.ezt2{grid-template-columns:auto auto minmax(0,1fr) auto!important;grid-template-areas:"l n m s";align-items:center;gap:0 14px!important;padding:8px 12px!important}
+html body .ez .ezab>.ezbd[open]>summary.ezt2>.ezbn{margin-top:0;font-size:1.1rem}
+html body .ez .ezab>.ezbd[open]>summary.ezt2>.ezbt{display:none}

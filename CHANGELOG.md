@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.232
+- Ahora: fuera la disposición lado a lado de HF y V-UHF en pantallas muy anchas, que descolocaba las casillas al abrir una banda; todo va en una columna a todo el ancho.
+- Ahora: al abrir una banda, su casilla pasa a ser una cabecera fina de una línea y debajo salen sus entidades y estaciones.
+- Now: removed the side-by-side HF and V-UHF layout on very wide screens, which misplaced the tiles when a band was opened; everything sits in one full-width column.
+- Now: when a band is opened, its tile becomes a slim one-line header with its entities and stations below.
+
 ## 2.11.231
 - Ahora: se cuentan entidades en lugar de países, como en el DXCC.
 - Now: entities are counted instead of countries, as in DXCC.
