@@ -5,6 +5,10 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.228
+- Mapa, recuadro «Clúster»: el punto de color de cada banda ya no se queda solo al final de una línea; cada banda y su número van siempre juntos.
+- Map, "Cluster" box: each band's coloured dot no longer sits alone at the end of a line; each band and its count always stay together.
+
 ## 2.11.227
 - Los mismos ajustes en todos tus aparatos (al pie de la página): «Crear código» en el aparato que ya tiene tus ajustes y «Usar un código» en los demás. Sin cuenta ni correo; los cambios se guardan solos. Tu log ADIF, lo que oyes, tus spots y tus calibraciones no salen nunca de cada aparato. Necesita el Worker 10.2.
 - Avisos con la plataforma cerrada: con las notificaciones activadas en DX → Avisos, «Avisarme también con la plataforma cerrada» envía notificaciones del sistema de DXpediciones y de entidades que te faltan (con tu log cargado), en tus bandas y tu modo. En el iPhone y el iPad, desde el icono de la pantalla de inicio. Necesita el Worker 10.2.
