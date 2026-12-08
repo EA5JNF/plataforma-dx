@@ -5,6 +5,10 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.242
+- Al cerrar una estación cerca del final de la página, el iPhone y el iPad ya no dan un salto de un instante hacia arriba y vuelven: la página nunca se intenta desplazar más allá de su final.
+- Closing a station near the end of the page no longer makes iPhone and iPad jump up for an instant and come back: the page is never asked to scroll beyond its end.
+
 ## 2.11.241
 - Al abrir o cerrar una estación en una lista, la página ya no da un salto hacia arriba y vuelve (pasaba sobre todo en el iPhone y el iPad, cuando la misma estación salía en otro listado oculto).
 - Avisos con la plataforma cerrada: en DX → Avisos se ve el estado (último aviso enviado y qué respondió Apple, Google o Mozilla, último repaso del servidor y de qué te avisa) y hay un botón «Enviar un aviso de prueba». Si la red bloquea Cloudflare, los ajustes y los avisos usan la reserva de Google. Requiere el Worker 10.4.
