@@ -51,7 +51,10 @@ function nextChange(t){const d0=isDay(t);for(let x=t+6e4;x<t+864e5;x+=6e4)if(isD
 /* 2.11.176: el tema sigue al del dispositivo (móvil, tableta u ordenador en modo claro u oscuro). El botón lo cambia a mano
    hasta que el dispositivo cambie de modo. Antes iba con la hora del día en el locator. */
 const devTheme=()=>{try{return matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch(e){return "dark"}};
-function themeNow(){const dv=devTheme();try{const m=JSON.parse(S.get("acracb_theme_manual")||"null");if(m&&(m.t==="light"||m.t==="dark")&&m.dev===dv)return m.t}catch(e){}return dv}
+/* 2.11.248: el cambio a mano se guarda solo en este aparato (antes se copiaba a los demás con «Los mismos ajustes en todos tus
+   aparatos», y un iPad en oscuro podía quedarse en claro) y se olvida en cuanto el aparato cambia de modo (antes volvía a
+   aplicarse cada vez que el aparato regresaba al modo en que se pulsó, por ejemplo cada mañana) */
+function themeNow(){const dv=devTheme();try{try{localStorage.removeItem("acracb_theme_manual")}catch(_){}const m=JSON.parse(localStorage.getItem("acracb_thman")||"null");if(m&&(m.t==="light"||m.t==="dark")&&m.dev===dv)return m.t;if(m)localStorage.removeItem("acracb_thman")}catch(e){}return dv}
 try{const mq=matchMedia("(prefers-color-scheme: dark)"),f=()=>{const t=themeNow();if(document.documentElement.getAttribute("data-theme")!==t)setTheme(t,true)};mq.addEventListener?mq.addEventListener("change",f):mq.addListener&&mq.addListener(f)}catch(e){}
 try{if(S.get("acracb_theme")){S.del?S.del("acracb_theme"):localStorage.removeItem("acracb_theme")}}catch(e){}
 setTheme(themeNow(),false);window.ACRACB_theme={isDay,qthPos,nextChange,themeNow};
@@ -59,11 +62,14 @@ setInterval(()=>{if(document.visibilityState!=="visible")return;const t=themeNow
 /* 2.6.8: al cambiar el locator (o cualquier ajuste que recalcula la plataforma) el tema se revisa en el acto, sin esperar al minuto */
 (function(){const chk=()=>{try{const t=themeNow();if(document.documentElement.getAttribute("data-theme")!==t)setTheme(t,true)}catch(e){}};
   ["input","change"].forEach(ev=>document.addEventListener(ev,e=>{if(e.target&&e.target.id==="loc")setTimeout(chk,60)},true));let n=0;const h=setInterval(()=>{if(typeof refresh==="function"&&!window.__hkTh){window.__hkTh=1;const r0=refresh;const w=function(){const v=r0.apply(this,arguments);chk();return v};w.__th=1;try{refresh=w}catch(e){window.refresh=w}clearInterval(h)}else if(++n>100)clearInterval(h)},100)})();
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){const t=themeNow();if(document.documentElement.getAttribute("data-theme")!==t)setTheme(t,true)}});
+/* 2.11.248: también al volver a la app en el iPad (pageshow y focus: con la pantalla dividida o desde el selector de apps
+   no siempre llega visibilitychange) */
+{const thv=()=>{if(document.visibilityState==="visible"){const t=themeNow();if(document.documentElement.getAttribute("data-theme")!==t)setTheme(t,true)}};
+  document.addEventListener("visibilitychange",thv);addEventListener("pageshow",thv);addEventListener("focus",thv)}
 function themeBtn(){if($("thbtn"))return;const ck=document.querySelector(".brow1 .clock")||document.querySelector(".brow1");if(!ck)return;
   const b=document.createElement("button");b.id="thbtn";b.className="thbtn";b.type="button";
   b.innerHTML='<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
-  b.onclick=()=>{const t=document.documentElement.getAttribute("data-theme")==="light"?"dark":"light";try{S.set("acracb_theme_manual",JSON.stringify({t,dev:devTheme()}))}catch(e){}setTheme(t,true)};ck.appendChild(b);setTheme(document.documentElement.getAttribute("data-theme"),false)}
+  b.onclick=()=>{const t=document.documentElement.getAttribute("data-theme")==="light"?"dark":"light";try{const d=devTheme();if(t===d)localStorage.removeItem("acracb_thman");else localStorage.setItem("acracb_thman",JSON.stringify({t,dev:d}))}catch(e){}setTheme(t,true)};ck.appendChild(b);setTheme(document.documentElement.getAttribute("data-theme"),false)}
 /* ---------- textos largos: se ve un resumen y se despliega al tocar ---------- */
 const LIM=260;let CT=null;const OPENED=new Set();const ckey=el=>(el.textContent||"").trim().slice(0,48);
 /* 2.10.32: solo se repasa lo que está a la vista (cabecera y la sección abierta), no las ocho secciones a la vez; al cambiar de sección se repasa la nueva */

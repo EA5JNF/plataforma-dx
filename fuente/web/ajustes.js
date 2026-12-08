@@ -6,7 +6,7 @@
 (function(){
 "use strict";
 const T=(a,b)=>window.ACRACB_LANG==="en"?b:a,$=id=>document.getElementById(id);
-const SKIP=/^(acracb_live|acracb_tle|acracb_nseen|acracb_nlast|acracb_ctnotif|acracb_spotlast|acracb_vuhfseen)|cache/i;
+const SKIP=/^(acracb_push|acracb_thman|acracb_theme_manual|acracb_live|acracb_tle|acracb_nseen|acracb_nlast|acracb_ctnotif|acracb_spotlast|acracb_vuhfseen)|cache/i;
 function dump(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||SKIP.test(k))continue;o[k]=localStorage.getItem(k)}}catch(_){}return o}
 function exp(){const data={app:"ACRACB",v:1,at:new Date().toISOString(),keys:dump()};const b=new Blob([JSON.stringify(data)],{type:"application/json"});
   const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="acracb-ajustes-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();

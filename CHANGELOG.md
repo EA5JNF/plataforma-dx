@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.248
+- Tema claro u oscuro: vuelve a seguir siempre al del aparato (iPad incluido). El cambio a mano con el botón ya no se copia a tus otros aparatos y se olvida en cuanto el aparato cambia de modo. Antes podía quedarse guardado y volver a aplicarse cada vez que el aparato regresaba a ese modo. Además, el tema se revisa al volver a la app.
+- Avisos con la plataforma cerrada en el iPad y el iPhone: al activarlos se pide primero el permiso de notificaciones, y la clave del servidor ya está preparada antes de pulsar, porque Safari solo deja suscribirse justo al tocar el botón. Si el aparato anula la suscripción (por ejemplo, al actualizarse), se renueva sola al abrir la plataforma, o se avisa en DX › Avisos para volver a activarla. Si las notificaciones están bloqueadas en Ajustes, se dice dónde cambiarlo.
+- Exportar e Importar ajustes ya no copian el estado de los avisos de otro aparato.
+- Light or dark theme: it again always follows the device (iPad included). The manual change with the button is no longer copied to your other devices and is forgotten as soon as the device changes mode. Before, it could stay stored and apply again every time the device went back to that mode. The theme is also checked when you return to the app.
+- Alerts with the platform closed on iPad and iPhone: when turning them on, notification permission is requested first, and the server key is ready before you tap, because Safari only allows subscribing right when the button is tapped. If the device cancels the subscription (for example, after an update), it renews itself when the platform opens, or DX › Alerts tells you to turn it on again. If notifications are blocked in Settings, it says where to change it.
+- Export and Import settings no longer copy another device's alert status.
+
 ## 2.11.247
 - Batería en móviles y tabletas (y portátiles sin enchufar): menos veces despierta la radio del aparato, sin perder rapidez ni funciones.
   - Las actualizaciones automáticas (cada 3 min) siguen trayendo los spots cada vez, pero el Sol y el espacio se piden como mucho cada 9 min. Antes se pedían 25 fuentes cada 3 min porque el ahorro que ya existía no llegaba a funcionar. «Actualizar» lo sigue pidiendo todo al momento.

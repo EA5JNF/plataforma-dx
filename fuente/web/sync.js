@@ -12,7 +12,7 @@ const API="https://acracb-dx.ea5jnf.workers.dev";
 const KS="acracb_sync",KST="acracb_sync_ts",KSH="acracb_sync_h",KP="acracb_push",KPH="acracb_push_h",KPT="acracb_push_t";
 const get=k=>{try{return localStorage.getItem(k)||""}catch(_){return ""}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}},del=k=>{try{localStorage.removeItem(k)}catch(_){}};
 /* lo que nunca sale del aparato */
-const NOSYNC=/^(adif|adifst|acracb_logpart|acracb_spothist|acracb_myspots2|acracb_verif|acracb_sociocod|acracb_sync|acracb_push|acracb_calib|calf|obs)|acracb_live|acracb_tle|acracb_tropo|acracb_glotec|acracb_nseen|acracb_nlast|acracb_errs|acracb_news|acracb_spotlast|acracb_vuhfseen|acracb_ctnotif|cache|^fold:|^page$/i;
+const NOSYNC=/^(acracb_thman|acracb_theme_manual|adif|adifst|acracb_logpart|acracb_spothist|acracb_myspots2|acracb_verif|acracb_sociocod|acracb_sync|acracb_push|acracb_calib|calf|obs)|acracb_live|acracb_tle|acracb_tropo|acracb_glotec|acracb_nseen|acracb_nlast|acracb_errs|acracb_news|acracb_spotlast|acracb_vuhfseen|acracb_ctnotif|cache|^fold:|^page$/i;
 function dump(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||NOSYNC.test(k))continue;const v=localStorage.getItem(k);if(v!=null&&v.length<20000)o[k]=v}}catch(_){}return o}
 const hash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return String(h)};
 const fmt=c=>c.replace(/(.{4})(?=.)/g,"$1-");
@@ -84,18 +84,31 @@ window.ACRACB_reglas=()=>reglas();
 async function swr(){try{return await Promise.race([navigator.serviceWorker.ready,new Promise(ok=>setTimeout(()=>ok(null),10000))])}catch(_){return null}}
 async function saveId(id){try{const c=await caches.open("acracb-push");await c.put("/__pushid",new Response(id||""));await c.put("/__pushlang",new Response(window.ACRACB_LANG==="en"?"en":"es"))}catch(_){}}
 let PMSG="",PBUSY=false;
-async function pushOn(){if(PBUSY)return;PBUSY=true;PMSG=T("Activando…","Turning on…");pushUI();
-  try{const reg=await swr();if(!reg||!reg.pushManager)throw new Error(T("el service worker no está listo","the service worker is not ready"));
-    const v=await api("/vapid");if(!v.ok||!v.j||!v.j.k)throw new Error(T("no se ha podido hablar con el servidor","could not reach the server"));
-    let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b2u(v.j.k)});
+/* 2.11.248: en el iPad y el iPhone, Safari solo deja suscribirse justo al tocar el botón: antes se esperaba al servidor
+   (clave de avisos) y a veces se perdía ese permiso y fallaba. Ahora se pide el permiso de notificaciones lo primero, la clave
+   se trae antes (al pintar el botón) y se guarda; y si el sistema borra la suscripción, se renueva sola al abrir la plataforma */
+let VKEY="";try{VKEY=localStorage.getItem("acracb_pushk")||""}catch(_){}
+async function vkey(){if(VKEY)return VKEY;const v=await api("/vapid");if(v.ok&&v.j&&v.j.k){VKEY=v.j.k;try{localStorage.setItem("acracb_pushk",VKEY)}catch(_){}}return VKEY}
+async function pushOn(){if(PBUSY)return;PBUSY=true;
+  let perm="default";try{perm=Notification.permission;if(perm!=="granted")perm=await Notification.requestPermission()}catch(_){}
+  PMSG=T("Activando…","Turning on…");pushUI();
+  try{if(perm==="denied")throw new Error(T("las notificaciones de la plataforma están bloqueadas en los ajustes del aparato (Ajustes › Notificaciones › ACRACB DX)","notifications for the platform are blocked in the device settings (Settings › Notifications › ACRACB DX)"));
+    const reg=await swr();if(!reg||!reg.pushManager)throw new Error(T("el service worker no está listo","the service worker is not ready"));
+    let sub=await reg.pushManager.getSubscription();if(!sub){const k=await vkey();if(!k)throw new Error(T("no se ha podido hablar con el servidor","could not reach the server"));sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b2u(k)})}
     const R=reglas(),r=await api("/suscribir",{sub:sub.toJSON(),reglas:R,prueba:1,lang:R.lang},20000);if(!r.ok||!r.j||!r.j.id)throw new Error((r.j&&r.j.status)||("HTTP "+r.status));
-    put(KP,r.j.id);put(KPH,hash(JSON.stringify(R)));put(KPT,String(Date.now()));await saveId(r.j.id);PMSG=T("Activado. Te llegará un aviso de prueba en unos segundos.","On. A test notification will arrive in a few seconds.")+(r.j.push?" ("+stTxt(await svcName(),r.j.push)+")":"");PDT=0}
+    put(KP,r.j.id);put(KPH,hash(JSON.stringify(R)));put(KPT,String(Date.now()));put("acracb_push_ep",sub.endpoint||"");await saveId(r.j.id);PMSG=T("Activado. Te llegará un aviso de prueba en unos segundos.","On. A test notification will arrive in a few seconds.")+(r.j.push?" ("+stTxt(await svcName(),r.j.push)+")":"");PDT=0}
   catch(e){PMSG=T("No se ha podido activar: ","Could not turn it on: ")+String(e&&e.message||e)}PBUSY=false;pushUI()}
-async function pushOff(){const id=get(KP);del(KP);del(KPH);del(KPT);try{const reg=await swr();const s=reg&&reg.pushManager&&await reg.pushManager.getSubscription();if(s)await s.unsubscribe()}catch(_){}
+async function pushOff(){const id=get(KP);del(KP);del(KPH);del(KPT);del("acracb_push_ep");try{const reg=await swr();const s=reg&&reg.pushManager&&await reg.pushManager.getSubscription();if(s)await s.unsubscribe()}catch(_){}
   try{if(id)await api("/baja",{id})}catch(_){}await saveId("");PMSG=T("Desactivado en este aparato.","Turned off on this device.");pushUI()}
-async function pushRefresh(){const id=get(KP);if(!id)return;const R=reglas(),h=hash(JSON.stringify(R));if(h===get(KPH)&&Date.now()-(+get(KPT)||0)<7*864e5)return;
-  try{const reg=await swr();const s=reg&&reg.pushManager&&await reg.pushManager.getSubscription();if(!s){del(KP);pushUI();return}
-    const r=await api("/suscribir",{sub:s.toJSON(),reglas:R},20000);if(r.ok&&r.j&&r.j.id){put(KP,r.j.id);put(KPH,h);put(KPT,String(Date.now()));saveId(r.j.id)}}catch(_){}}
+async function pushRefresh(){const id=get(KP);if(!id)return;const R=reglas(),h=hash(JSON.stringify(R));
+  try{const reg=await swr();let s=reg&&reg.pushManager&&await reg.pushManager.getSubscription();
+    /* 2.11.248: el iPhone y el iPad a veces borran la suscripción (al actualizar el sistema o la app): se renueva sola si el
+       permiso sigue concedido; si no se puede, se avisa en DX › Avisos en vez de quedarse «activado» sin llegar nada */
+    if(!s&&reg&&reg.pushManager){try{if(Notification.permission==="granted"){const k=await vkey();if(k)s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b2u(k)})}}catch(_){s=null}
+      if(!s){del(KP);del(KPH);del(KPT);PMSG=T("El aparato ha anulado los avisos con la plataforma cerrada: vuelve a activarlos.","The device cancelled the alerts with the platform closed: turn them on again.");PSIG="";pushUI();return}
+      put(KPH,"")}
+    const ep=s.endpoint||"";if(ep===get("acracb_push_ep")&&h===get(KPH)&&Date.now()-(+get(KPT)||0)<7*864e5)return;
+    const r=await api("/suscribir",{sub:s.toJSON(),reglas:R},20000);if(r.ok&&r.j&&r.j.id){put(KP,r.j.id);put(KPH,h);put(KPT,String(Date.now()));put("acracb_push_ep",ep);saveId(r.j.id)}}catch(_){}}
 let PSIG="",PDIAG="",PDT=0,PDBUSY=false;
 /* 2.11.241: estado de los avisos con la plataforma cerrada, tal como lo ve el servidor */
 const SVC=h=>/apple/.test(h)?"Apple":/google|fcm/.test(h)?"Google":/mozilla/.test(h)?"Mozilla":/windows/.test(h)?"Microsoft":h;
@@ -121,7 +134,7 @@ async function pushTest(){const reg=await swr();const sub=reg&&await reg.pushMan
   catch(e){PMSG=T("No se ha podido enviar: ","Could not send: ")+String(e&&e.message||e)}PSIG="";pushDiag(true)}
 function pushUI(){const nw=$("notifw");let w=$("pushw");if(!nw){if(w)w.remove();return}
   const on=!!(window.ACRACB_notifOn&&ACRACB_notifOn());if(!on||!canPush()){if(w)w.remove();return}
-  const act=!!get(KP),sig=act+"|"+PMSG+"|"+PBUSY+"|"+PDIAG+"|"+window.ACRACB_LANG;if(act)pushDiag(false);
+  const act=!!get(KP),sig=act+"|"+PMSG+"|"+PBUSY+"|"+PDIAG+"|"+window.ACRACB_LANG;if(act)pushDiag(false);if(!act&&!VKEY)vkey().catch(()=>{});
   if(w&&w.previousElementSibling===nw&&sig===PSIG)return;PSIG=sig;
   if(!w||w.previousElementSibling!==nw){if(w)w.remove();w=document.createElement("div");w.id="pushw";w.className="pushw";nw.insertAdjacentElement("afterend",w)}
   w.innerHTML=`<button type="button" class="btn" id="pushb" aria-pressed="${act}"${PBUSY?" disabled":""}>${act?T("Avisos con la plataforma cerrada: activados","Alerts with the platform closed: on"):T("Avisarme también con la plataforma cerrada","Also alert me with the platform closed")}</button>
