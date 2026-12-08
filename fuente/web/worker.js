@@ -1,4 +1,4 @@
-// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 10.3
+// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 10.4
 import { connect } from "cloudflare:sockets";
 // Dos funciones, separadas:
 //  1) Recepción: lee las webs públicas de la lista PERMITIDAS y se las pasa a la plataforma (solo GET, ver abajo).
@@ -77,6 +77,8 @@ function valida(u) {
 //      (/P, /M, /MM, /AM, /QRP, /A, /B, /6, /KH6, y dos seguidos como /P/QRP), especiales largos (GB1000BAD, OL2026SANTA),
 //      los que empiezan por número (2E0ABC, 3DA0RU, 4U1ITU, 9A1A) y los cortos (K1A, T6AA). Regla: hasta 3 partes separadas
 //      por «/» (de hasta 16), solo letras y números, 3–24 caracteres en total, y al menos una parte de 3 o más con letras y números.
+// 10.4: diagnóstico de los avisos: cada alta guarda cómo respondió el servicio de avisos (Apple, Google, Mozilla…) la
+//      última vez, y el repaso de cada 2 minutos guarda su resumen; la plataforma lo enseña en DX → Avisos.
 // 10.3: protección de datos: «Dejar de compartir» borra los ajustes del servidor, y las altas en avisos que llevan más de
 //      60 días sin renovarse (el aparato las renueva solo cada semana mientras está activo) se borran solas.
 // 10.2: ajustes compartidos con un código y avisos con la plataforma cerrada (más abajo, junto a su código).
@@ -331,6 +333,7 @@ async function d1x(env) {
     await db.prepare("CREATE TABLE IF NOT EXISTS ajustes (c TEXT PRIMARY KEY, d TEXT, ts INTEGER)").run();
     await db.prepare("CREATE TABLE IF NOT EXISTS subs (id TEXT PRIMARY KEY, ep TEXT UNIQUE, sub TEXT, reglas TEXT, enviados TEXT, msg TEXT, ts INTEGER)").run();
     await db.prepare("CREATE TABLE IF NOT EXISTS cfg (k TEXT PRIMARY KEY, v TEXT)").run();
+    try { await db.prepare("ALTER TABLE subs ADD COLUMN ult TEXT").run(); } catch (e) {}
     tablasExtra = true;
   }
   return db;
@@ -377,9 +380,12 @@ async function enviaPush(env, ep) {
   const cab = b64uTxt(JSON.stringify({ typ: "JWT", alg: "ES256" }));
   const cue = b64uTxt(JSON.stringify({ aud: u.origin, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: "https://ea5jnf.github.io/plataforma-dx/" }));
   const firma = b64u(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, new TextEncoder().encode(cab + "." + cue)));
-  const r = await fetch(ep, { method: "POST", headers: { TTL: "600", Urgency: "high", Authorization: `vapid t=${cab}.${cue}.${firma}, k=${V.pub}` }, body: "" });
-  return r.status;
+  const r = await fetch(ep, { method: "POST", headers: { TTL: "600", Urgency: "high", "Content-Length": "0", Authorization: `vapid t=${cab}.${cue}.${firma}, k=${V.pub}` }, body: "" });
+  let txt = ""; try { txt = (await r.text()).replace(/[\u0000-\u001f<>]/g, " ").trim().slice(0, 160); } catch (e) {}
+  return { st: r.status, txt };
 }
+// 10.4: se guarda la última respuesta del servicio de avisos de cada alta (para el diagnóstico)
+async function ultimo(db, id, o) { try { await db.prepare("UPDATE subs SET ult = ? WHERE id = ?").bind(JSON.stringify(Object.assign({ at: Date.now() }, o)), id).run(); } catch (e) {} }
 async function suscribir(request, origen, env, ruta) {
   if (!origen || origen === "null" || !ORIGENES.includes(origen)) return json({ status: "origen no permitido" }, 403, origen);
   const db = await d1x(env); if (!db) return json({ status: "sin almacén" }, 503, origen);
@@ -388,8 +394,10 @@ async function suscribir(request, origen, env, ruta) {
   if (request.method === "GET" && ruta === "/aviso") {
     const id = String(new URL(request.url).searchParams.get("id") || "");
     if (!/^[0-9a-f-]{36}$/.test(id)) return json({ status: "datos no válidos" }, 400, origen);
-    const r = await db.prepare("SELECT msg FROM subs WHERE id = ?").bind(id).first();
-    return json({ status: "ok", msg: r && r.msg ? JSON.parse(r.msg) : null }, 200, origen);
+    const r = await db.prepare("SELECT msg, ult, reglas FROM subs WHERE id = ?").bind(id).first();
+    let diag = null; try { const g = await db.prepare("SELECT v FROM cfg WHERE k = 'diag'").first(); diag = g ? JSON.parse(g.v) : null; } catch (e) {}
+    let rg = null; try { const R = JSON.parse(r && r.reglas || "{}"); rg = { b: (R.b || []).length, m: R.m || [], d: (R.d || []).length, p: Object.values(R.p || {}).filter(x => x === 1).length }; } catch (e) {}
+    return json({ status: "ok", existe: !!r, msg: r && r.msg ? JSON.parse(r.msg) : null, ult: r && r.ult ? JSON.parse(r.ult) : null, reglas: rg, diag }, 200, origen);
   }
   if (!await cupo("su/" + ip, 3600, 60)) return json({ status: "espera unos minutos" }, 429, origen);
   if (+(request.headers.get("Content-Length") || 0) > 140000) return json({ status: "demasiado largo" }, 413, origen);
@@ -408,7 +416,9 @@ async function suscribir(request, origen, env, ruta) {
     .bind(id, ep, JSON.stringify({ endpoint: ep }), reglas, Date.now()).run();
   if (d.prueba) {
     await db.prepare("UPDATE subs SET msg = ? WHERE id = ?").bind(JSON.stringify({ t: "ACRACB DX", b: d.lang === "en" ? "Notifications with the platform closed are on." : "Avisos con la plataforma cerrada activados.", at: Date.now() }), id).run();
-    try { await enviaPush(env, ep); } catch (e) {}
+    let p = { st: 0, txt: "" }; try { p = await enviaPush(env, ep); } catch (e) { p = { st: 0, txt: String(e && e.message || e).slice(0, 120) }; }
+    await ultimo(db, id, { st: p.st, txt: p.txt, prueba: 1 });
+    return json({ status: "ok", id, push: p }, 200, origen);
   }
   return json({ status: "ok", id }, 200, origen);
 }
@@ -432,10 +442,12 @@ async function avisos(env) {
   await db.prepare("DELETE FROM subs WHERE ts < ?").bind(Date.now() - 60 * 864e5).run();
   const { results } = await db.prepare("SELECT id, ep, reglas, enviados FROM subs ORDER BY ts DESC LIMIT 60").all();
   if (!results || !results.length) return;
+  const D = { at: Date.now(), subs: results.length, sh: 0, spots: 0, enviados: 0, err: "" };
+  const guarda = async () => { try { await db.prepare("INSERT INTO cfg (k, v) VALUES ('diag', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v").bind(JSON.stringify(D)).run(); } catch (e) {} };
   let spots = [];
   try {
     const r = await fetch("https://spothole.app/api/v1/spots?max_age=180&limit=400", { headers: { "User-Agent": "ACRACB-PlataformaDX/2.0 (club de radioaficionados)" }, cf: { cacheTtl: 60, cacheEverything: true } });
-    if (!r.ok) return; let j = await r.json(); if (!Array.isArray(j)) j = j.spots || j.data || [];
+    D.sh = r.status; if (!r.ok) { D.err = "Spothole " + r.status; await guarda(); return; } let j = await r.json(); if (!Array.isArray(j)) j = j.spots || j.data || [];
     const ahora = Date.now();
     for (const s of j) {
       if (/PSK/i.test(String(s.source || ""))) continue;
@@ -446,8 +458,9 @@ async function avisos(env) {
       const banda = bandaDe(f); if (!banda) continue;
       spots.push({ call, f: Math.round(f * 10) / 10, banda, mg: grupoModo(s.mode, f), modo: String(s.mode || ""), de: String(s.de_call || s.spotter || "") });
     }
-  } catch (e) { console.warn("avisos: Spothole", String(e)); return; }
-  if (!spots.length) return;
+  } catch (e) { console.warn("avisos: Spothole", String(e)); D.err = "Spothole: " + String(e && e.message || e).slice(0, 80); await guarda(); return; }
+  D.spots = spots.length;
+  if (!spots.length) { await guarda(); return; }
   for (const row of results) {
     let R = {}, E = {}; try { R = JSON.parse(row.reglas || "{}"); E = JSON.parse(row.enviados || "{}"); } catch (e) {}
     if (R.mute && Date.now() < R.mute) continue;
@@ -468,9 +481,11 @@ async function avisos(env) {
     const x = nuevos[0], en = R.lang === "en";
     const msg = { t: `${x.call} ${en ? "on" : "en"} ${x.banda.replace("m", " m").replace("c m", " cm")} ${x.modo}`.trim(), b: `${x.f.toFixed(1)} kHz · ${x.por}${nuevos.length > 1 ? (en ? ` · and ${nuevos.length - 1} more` : ` · y ${nuevos.length - 1} más`) : ""}`, at: Date.now() };
     await db.prepare("UPDATE subs SET enviados = ?, msg = ? WHERE id = ?").bind(JSON.stringify(E), JSON.stringify(msg), row.id).run();
-    try { const st = await enviaPush(env, row.ep); if (st === 404 || st === 410) await db.prepare("DELETE FROM subs WHERE id = ?").bind(row.id).run(); else if (st >= 400) console.warn("avisos: push", st); }
-    catch (e) { console.warn("avisos: push", String(e)); }
+    try { const p = await enviaPush(env, row.ep); D.enviados++; await ultimo(db, row.id, { st: p.st, txt: p.txt, t: msg.t });
+      if (p.st === 404 || p.st === 410) await db.prepare("DELETE FROM subs WHERE id = ?").bind(row.id).run(); else if (p.st >= 400) console.warn("avisos: push", p.st, p.txt); }
+    catch (e) { console.warn("avisos: push", String(e)); await ultimo(db, row.id, { st: 0, txt: String(e && e.message || e).slice(0, 120) }); }
   }
+  await guarda();
 }
 
 export default {

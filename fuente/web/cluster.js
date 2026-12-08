@@ -998,9 +998,13 @@ const SCOPEN=new Set();
    si tú mueves la página, se deja de corregir. */
 let PINU=0;["touchstart","wheel","keydown"].forEach(e=>addEventListener(e,()=>{PINU=Date.now()},{passive:true,capture:true}));
 function pinAt(c,y0){const t0=Date.now(),k=scKey(c);
-  const fix=()=>{if(PINU>t0+50)return;let el=c;if(!el.isConnected&&k){el=[...document.querySelectorAll(".sc")].find(x=>scKey(x)===k)||null}if(!el)return;
-    const dy=el.getBoundingClientRect().top-y0;if(Math.abs(dy)>1)window.scrollBy(0,dy)};
-  requestAnimationFrame(()=>{fix();requestAnimationFrame(fix)});[120,300,600,1000].forEach(ms=>setTimeout(fix,ms))}
+  /* 2.11.241: la misma estación sale en varios listados (Ahora, DX, Qué hacer…). Al redibujarse, a veces se tomaba la fila de
+     otro listado oculto (arriba del todo) y la página saltaba un instante hacia arriba y volvía: ahora solo vale una fila visible,
+     y un salto mayor que la pantalla se descarta. Además se corrige justo al recolocarse la página, antes de pintar */
+  const fix=()=>{if(PINU>t0+50)return;let el=c;if(!el.isConnected||!el.offsetParent){el=k?[...document.querySelectorAll(".sc")].find(x=>x.offsetParent&&scKey(x)===k)||null:null}if(!el)return;
+    const dy=el.getBoundingClientRect().top-y0;if(Math.abs(dy)>1&&Math.abs(dy)<innerHeight*0.8)window.scrollBy(0,dy)};
+  requestAnimationFrame(()=>{fix();requestAnimationFrame(fix)});[120,300,600,1000].forEach(ms=>setTimeout(fix,ms));
+  try{const ro=new ResizeObserver(()=>fix());ro.observe(document.body);setTimeout(()=>ro.disconnect(),1200)}catch(_){}}
 function scKey(c){const box=c.closest("[id]");const st=c.querySelector("[data-stc]"),cs=c.querySelector("[data-call]");
   const who=c.dataset.dxi!=null?"dx"+(st?st.dataset.stc:c.dataset.dxi):(st?st.dataset.stc:cs?cs.dataset.call:"");if(!who)return "";
   const f=c.dataset.f||((c.querySelector(".l-f,.sc-fq,.f")||{}).textContent||"").trim();return (box?box.id:"")+"|"+who+"|"+f}

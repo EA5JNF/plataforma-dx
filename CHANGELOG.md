@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.241
+- Al abrir o cerrar una estación en una lista, la página ya no da un salto hacia arriba y vuelve (pasaba sobre todo en el iPhone y el iPad, cuando la misma estación salía en otro listado oculto).
+- Avisos con la plataforma cerrada: en DX → Avisos se ve el estado (último aviso enviado y qué respondió Apple, Google o Mozilla, último repaso del servidor y de qué te avisa) y hay un botón «Enviar un aviso de prueba». Si la red bloquea Cloudflare, los ajustes y los avisos usan la reserva de Google. Requiere el Worker 10.4.
+- Opening or closing a station in a list no longer makes the page jump up and back (it happened mostly on iPhone and iPad, when the same station was also in another hidden list).
+- Alerts with the platform closed: DX → Alerts shows the status (last alert sent and what Apple, Google or Mozilla answered, last server check and what you are alerted about) and has a "Send a test alert" button. If the network blocks Cloudflare, settings and alerts use the Google fallback. Requires Worker 10.4.
+
 ## 2.11.240
 - Listas en móvil: el cartel del modo ya no se pega a la frecuencia; la frecuencia y el indicativo nunca se encogen por debajo de lo que ocupan.
 - Con la letra del sistema más grande (accesibilidad), las listas se reordenan a tiempo (el porcentaje o la frecuencia pasan a la segunda línea) en lugar de salirse; probado en WebKit hasta un 140 %.

@@ -16,7 +16,9 @@ const NOSYNC=/^(adif|adifst|acracb_logpart|acracb_spothist|acracb_myspots2|acrac
 function dump(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||NOSYNC.test(k))continue;const v=localStorage.getItem(k);if(v!=null&&v.length<20000)o[k]=v}}catch(_){}return o}
 const hash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return String(h)};
 const fmt=c=>c.replace(/(.{4})(?=.)/g,"$1-");
-async function api(path,body,ms){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),ms||12000);
+/* 2.11.241: si la red bloquea Cloudflare (pasa con algunas operadoras durante el fútbol), se intenta por la reserva de Google */
+async function api(path,body,ms){try{return await api0(path,body,ms)}catch(e){if(!window.ACRACB_gas)throw e;const g=await ACRACB_gas(path,body==null?null:body,ms||20000);let j=null;try{j=JSON.parse(g.t)}catch(_){}return {ok:g.ok,status:g.status,j}}}
+async function api0(path,body,ms){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),ms||12000);
   try{const r=await fetch(API+path,body==null?{cache:"no-store",credentials:"omit",signal:ac.signal}:{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(body),cache:"no-store",credentials:"omit",signal:ac.signal});
     let j=null;try{j=await r.json()}catch(_){}return {ok:r.ok,status:r.status,j}}finally{clearTimeout(tm)}}
 /* ===================== ajustes ===================== */
@@ -69,22 +71,43 @@ async function pushOn(){if(PBUSY)return;PBUSY=true;PMSG=T("Activando…","Turnin
     const v=await api("/vapid");if(!v.ok||!v.j||!v.j.k)throw new Error(T("no se ha podido hablar con el servidor","could not reach the server"));
     let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b2u(v.j.k)});
     const R=reglas(),r=await api("/suscribir",{sub:sub.toJSON(),reglas:R,prueba:1,lang:R.lang},20000);if(!r.ok||!r.j||!r.j.id)throw new Error((r.j&&r.j.status)||("HTTP "+r.status));
-    put(KP,r.j.id);put(KPH,hash(JSON.stringify(R)));put(KPT,String(Date.now()));await saveId(r.j.id);PMSG=T("Activado. Te llegará un aviso de prueba en unos segundos.","On. A test notification will arrive in a few seconds.")}
+    put(KP,r.j.id);put(KPH,hash(JSON.stringify(R)));put(KPT,String(Date.now()));await saveId(r.j.id);PMSG=T("Activado. Te llegará un aviso de prueba en unos segundos.","On. A test notification will arrive in a few seconds.")+(r.j.push?" ("+stTxt(await svcName(),r.j.push)+")":"");PDT=0}
   catch(e){PMSG=T("No se ha podido activar: ","Could not turn it on: ")+String(e&&e.message||e)}PBUSY=false;pushUI()}
 async function pushOff(){const id=get(KP);del(KP);del(KPH);del(KPT);try{const reg=await swr();const s=reg&&reg.pushManager&&await reg.pushManager.getSubscription();if(s)await s.unsubscribe()}catch(_){}
   try{if(id)await api("/baja",{id})}catch(_){}await saveId("");PMSG=T("Desactivado en este aparato.","Turned off on this device.");pushUI()}
 async function pushRefresh(){const id=get(KP);if(!id)return;const R=reglas(),h=hash(JSON.stringify(R));if(h===get(KPH)&&Date.now()-(+get(KPT)||0)<7*864e5)return;
   try{const reg=await swr();const s=reg&&reg.pushManager&&await reg.pushManager.getSubscription();if(!s){del(KP);pushUI();return}
     const r=await api("/suscribir",{sub:s.toJSON(),reglas:R},20000);if(r.ok&&r.j&&r.j.id){put(KP,r.j.id);put(KPH,h);put(KPT,String(Date.now()));saveId(r.j.id)}}catch(_){}}
-let PSIG="";
+let PSIG="",PDIAG="",PDT=0,PDBUSY=false;
+/* 2.11.241: estado de los avisos con la plataforma cerrada, tal como lo ve el servidor */
+const SVC=h=>/apple/.test(h)?"Apple":/google|fcm/.test(h)?"Google":/mozilla/.test(h)?"Mozilla":/windows/.test(h)?"Microsoft":h;
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?T("ahora","now"):m<60?T(`hace ${m} min`,`${m} min ago`):m<1440?T(`hace ${Math.round(m/60)} h`,`${Math.round(m/60)} h ago`):T(`hace ${Math.round(m/1440)} días`,`${Math.round(m/1440)} days ago`)};
+const stTxt=(svc,o)=>!o?"":o.st>=200&&o.st<300?T(`${svc} lo aceptó (${o.st})`,`${svc} accepted it (${o.st})`):o.st?T(`${svc} lo rechazó: ${o.st}${o.txt?" "+o.txt:""}`,`${svc} rejected it: ${o.st}${o.txt?" "+o.txt:""}`):T(`no se pudo enviar${o.txt?": "+o.txt:""}`,`could not be sent${o.txt?": "+o.txt:""}`);
+async function svcName(){try{const reg=await swr();const s=reg&&await reg.pushManager.getSubscription();return s?SVC(new URL(s.endpoint).hostname):T("el servicio de avisos","the notification service")}catch(_){return T("el servicio de avisos","the notification service")}}
+async function pushDiag(force){const id=get(KP);if(!id||PDBUSY)return;if(!force&&Date.now()-PDT<60000)return;PDBUSY=true;PDT=Date.now();
+  try{const r=await api("/aviso?id="+encodeURIComponent(id));const j=r.j||{},svc=await svcName(),L2=[];
+    if(!r.ok){PDIAG=T("No se ha podido consultar el estado (","Could not check the status (")+r.status+").";return}
+    if(j.existe===false){PDIAG=T("El servidor no tiene este aparato dado de alta. Desactívalo y vuelve a activarlo.","The server does not have this device signed up. Turn it off and on again.");return}
+    if(j.existe===undefined){PDIAG=T("El servidor tiene una versión antigua del Worker: pega la última.","The server runs an old Worker version: paste the latest one.");return}
+    if(j.ult)L2.push(T("Último aviso: ","Last alert: ")+ago(j.ult.at)+" · "+stTxt(svc,j.ult));else L2.push(T("Todavía no se ha enviado ningún aviso a este aparato.","No alert has been sent to this device yet."));
+    const g=j.diag;if(!g)L2.push(T("El servidor aún no ha hecho ningún repaso: comprueba en Cloudflare el disparador de cada 2 minutos.","The server has not checked yet: check the every-2-minutes trigger in Cloudflare."));
+    else if(Date.now()-g.at>10*6e4)L2.push(T("El último repaso del servidor fue ","The server last checked ")+ago(g.at)+T(": el disparador de cada 2 minutos no está funcionando.",": the every-2-minutes trigger is not working."));
+    else L2.push(T("Repaso del servidor: ","Server check: ")+ago(g.at)+" · "+(g.err?g.err:T(`${g.spots} spots de los últimos 5 min`,`${g.spots} spots from the last 5 min`)));
+    const R=j.reglas;if(R){L2.push(T(`Te avisa de: ${R.d} DXpediciones anunciadas`,`Alerts you about: ${R.d} announced DXpeditions`)+(R.p?T(` y ${R.p} prefijos que te faltan`,` and ${R.p} prefixes you need`):T(" (sin log cargado, no sabe qué entidades te faltan)"," (with no log loaded, it does not know which entities you need)"))+T(` · ${R.b||"todas las"} bandas · ${R.m.length?R.m.join("/"):"todos los modos"}`,` · ${R.b||"all"} bands · ${R.m.length?R.m.join("/"):"all modes"}`))}
+    PDIAG=L2.join("<br>")}catch(e){PDIAG=T("No se ha podido consultar el estado.","Could not check the status.")}finally{PDBUSY=false;PSIG="";try{pushUI()}catch(_){}}}
+async function pushTest(){const reg=await swr();const sub=reg&&await reg.pushManager.getSubscription();if(!sub){PMSG=T("Este aparato ya no tiene la suscripción: desactiva y vuelve a activar.","This device no longer has the subscription: turn it off and on again.");PSIG="";pushUI();return}
+  PMSG=T("Enviando aviso de prueba…","Sending a test alert…");PSIG="";pushUI();
+  try{const R=reglas(),r=await api("/suscribir",{sub:sub.toJSON(),reglas:R,prueba:1,lang:R.lang},20000);const svc=await svcName();
+    PMSG=r.j&&r.j.push?T("Aviso de prueba enviado: ","Test alert sent: ")+stTxt(svc,r.j.push)+(r.j.push.st>=200&&r.j.push.st<300?T(". Si no te llega, el bloqueo está en el aparato (permisos de notificaciones o modo Concentración).",". If it does not arrive, the block is on the device (notification permissions or Focus mode)."):"."):T("Respuesta del servidor: ","Server response: ")+(r.status||"?")}
+  catch(e){PMSG=T("No se ha podido enviar: ","Could not send: ")+String(e&&e.message||e)}PSIG="";pushDiag(true)}
 function pushUI(){const nw=$("notifw");let w=$("pushw");if(!nw){if(w)w.remove();return}
   const on=!!(window.ACRACB_notifOn&&ACRACB_notifOn());if(!on||!canPush()){if(w)w.remove();return}
-  const act=!!get(KP),sig=act+"|"+PMSG+"|"+PBUSY+"|"+window.ACRACB_LANG;
+  const act=!!get(KP),sig=act+"|"+PMSG+"|"+PBUSY+"|"+PDIAG+"|"+window.ACRACB_LANG;if(act)pushDiag(false);
   if(w&&w.previousElementSibling===nw&&sig===PSIG)return;PSIG=sig;
   if(!w||w.previousElementSibling!==nw){if(w)w.remove();w=document.createElement("div");w.id="pushw";w.className="pushw";nw.insertAdjacentElement("afterend",w)}
   w.innerHTML=`<button type="button" class="btn" id="pushb" aria-pressed="${act}"${PBUSY?" disabled":""}>${act?T("Avisos con la plataforma cerrada: activados","Alerts with the platform closed: on"):T("Avisarme también con la plataforma cerrada","Also alert me with the platform closed")}</button>
-<span class="note">${T("De DXpediciones y de entidades que te faltan (con tu log cargado), en tus bandas y tu modo. Llegan como cualquier notificación del sistema. En el iPhone y el iPad, solo desde el icono de la pantalla de inicio. Al activarlo, el servidor del club guarda la dirección de avisos que da tu navegador (de Apple, Google, Mozilla o Microsoft), tus bandas, tu modo y la lista de prefijos que te faltan; nunca tu log ni tu indicativo. Se borra al desactivarlo, o sola tras 60 días sin abrir la plataforma.","DXpeditions and entities you need (with your log loaded), in your bands and mode. They arrive like any system notification. On iPhone and iPad, only from the Home Screen icon. When you turn it on, the club’s server keeps the notification address your browser provides (from Apple, Google, Mozilla or Microsoft), your bands, your mode and the list of prefixes you need; never your log or your callsign. It is erased when you turn it off, or automatically after 60 days without opening the platform.")}</span>${PMSG?`<p class="note">${PMSG}</p>`:""}`;
-  $("pushb").onclick=()=>{PMSG="";if(get(KP))pushOff();else pushOn()}}
+<span class="note">${T("De DXpediciones y de entidades que te faltan (con tu log cargado), en tus bandas y tu modo. Llegan como cualquier notificación del sistema. En el iPhone y el iPad, solo desde el icono de la pantalla de inicio. Al activarlo, el servidor del club guarda la dirección de avisos que da tu navegador (de Apple, Google, Mozilla o Microsoft), tus bandas, tu modo y la lista de prefijos que te faltan; nunca tu log ni tu indicativo. Se borra al desactivarlo, o sola tras 60 días sin abrir la plataforma.","DXpeditions and entities you need (with your log loaded), in your bands and mode. They arrive like any system notification. On iPhone and iPad, only from the Home Screen icon. When you turn it on, the club’s server keeps the notification address your browser provides (from Apple, Google, Mozilla or Microsoft), your bands, your mode and the list of prefixes you need; never your log or your callsign. It is erased when you turn it off, or automatically after 60 days without opening the platform.")}</span>${PMSG?`<p class="note">${PMSG}</p>`:""}${act?`<p class="note pushst">${PDIAG||T("Consultando el estado…","Checking the status…")}</p><button type="button" class="btn" id="pusht">${T("Enviar un aviso de prueba","Send a test alert")}</button>`:""}`;
+  $("pushb").onclick=()=>{PMSG="";PDIAG="";if(get(KP))pushOff();else pushOn()};const pt=$("pusht");if(pt)pt.onclick=()=>{pushTest()}}
 /* ===================== arranque ===================== */
 async function start(){
   const c=get(KS);if(c){const r=await pullSettings(c,false);if(r==="changed"){location.reload();return}
