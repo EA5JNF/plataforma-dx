@@ -73,8 +73,12 @@ const saveVia2=()=>{try{localStorage.setItem("acracb_via2",JSON.stringify({t:Dat
    aviso de «datos de hace…» no cambiaban. Ahora cada consulta tiene un tope que se cumple siempre, conteste o no la red */
 function req1(url,type,tm){let hard;const cut=new Promise((_,no)=>{hard=setTimeout(()=>{const e=new Error("sin respuesta");e.name="AbortError";no(e)},tm+1500)});
   return Promise.race([req1b(url,type,tm),cut]).finally(()=>clearTimeout(hard))}
+/* 2.11.246: los spots nunca se toman de la copia del navegador (en el iPhone, al volver de segundo plano, «Actualizar»
+   recibía en 0,2 s spots de hace media hora guardados por el navegador y seguía el aviso rojo); y al pulsar «Actualizar»
+   nada sale de esa copia */
+let HTTPF=false;
 async function req1b(url,type,tm){const ac=new AbortController();const t=setTimeout(()=>ac.abort(),tm);
-  try{/* 2.11.136: lo que pasa por el intermediario se reutiliza mientras él lo marca como vigente (10 min): menos peticiones al Worker */const r=await fetch(url,{signal:ac.signal,cache:url.startsWith(PROXY)?"default":"no-store",mode:"cors",credentials:"omit",referrerPolicy:"no-referrer"});if(!r.ok)throw new Error("HTTP "+r.status);
+  try{/* 2.11.136: lo que pasa por el intermediario se reutiliza mientras él lo marca como vigente (10 min): menos peticiones al Worker */const r=await fetch(url,{signal:ac.signal,cache:url.startsWith(PROXY)&&!HTTPF&&!/spothole|hamqth|wspr/i.test(url)?"default":"no-store",mode:"cors",credentials:"omit",referrerPolicy:"no-referrer"});if(!r.ok)throw new Error("HTTP "+r.status);
     /* límite de tamaño: una fuente que devuelva algo enorme (por error o a propósito) se descarta sin colgar la página */
     if((+r.headers.get("content-length")||0)>MAXR)throw new Error("datos no válidos");const x=await r.text();if(x.length>MAXR)throw new Error("datos no válidos");
     return type==="json"?JSON.parse(x,SAFE):x}
@@ -378,7 +382,7 @@ function lateMerge(){if(MERGEQ)return;const ps=Object.values(PEND);if(!ps.length
 /* 2.11.121: como mucho 8 consultas a la vez (antes, unas 25 de golpe): en el móvil con poca cobertura no se atasca la red
    y la radio del teléfono no se queda a plena potencia con todas abiertas a la vez */
 const GATE={n:0,q:[],max:6};const gated=async f=>{if(GATE.n>=GATE.max)await new Promise(ok=>GATE.q.push(ok));else GATE.n++;try{return await f()}finally{const nx=GATE.q.shift();if(nx)nx();else GATE.n--}};
-async function updateAll(auto,merge){if(BUSY)return;BUSY=true;const t0=merge?LASTRUN:Date.now();if(!merge){LASTRUN=t0;setBtn(true,auto);status(auto?"Actualización automática en curso…":"Buscando datos en todas las fuentes a la vez…","updst-run")}
+async function updateAll(auto,merge){if(BUSY)return;BUSY=true;if(!merge)HTTPF=!auto;const t0=merge?LASTRUN:Date.now();if(!merge){LASTRUN=t0;setBtn(true,auto);status(auto?"Actualización automática en curso…":"Buscando datos en todas las fuentes a la vez…","updst-run")}
   const dl=new Promise(ok=>setTimeout(ok,DL,RES));
   const run=async(tab,n)=>{if(merge){const r=RES[n];return [n,r?r.v:null]}
     /* 2.11.245: una consulta de la vuelta anterior que lleva más de 40 s sin terminar (por ejemplo, cortada al pasar la app a

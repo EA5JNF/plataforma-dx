@@ -5,6 +5,10 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.246
+- Actualizar: en el iPhone, al volver de segundo plano, «Actualizar» recibía en 0,2 s los spots guardados por el navegador (de hace media hora) y seguía el aviso rojo «Los datos son de hace…». Ahora los spots nunca se toman de esa copia y, al pulsar «Actualizar», todo se pide de nuevo a las fuentes.
+- Update: on iPhone, after coming back from the background, "Update" received in 0.2 s the spots stored by the browser (half an hour old) and the red "The data is from … ago" warning stayed. Now spots are never taken from that copy and, when you press "Update", everything is requested again from the sources.
+
 ## 2.11.245
 - Actualizar: en el iPhone, tras un rato con la app en segundo plano, alguna consulta que quedó a medias no terminaba nunca; «Actualizar» la seguía esperando, los datos no cambiaban y seguía el aviso «Los datos son de hace…» hasta cerrar y volver a abrir la app. Ahora cada consulta tiene un tope que se cumple siempre y las que se quedan colgadas se vuelven a pedir.
 - Update: on iPhone, after a while with the app in the background, a request left halfway never finished; "Update" kept waiting for it, the data did not change and the "The data is from … ago" warning stayed until the app was closed and reopened. Now every request has a limit that always applies, and stuck ones are requested again.
