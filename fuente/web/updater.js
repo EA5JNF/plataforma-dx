@@ -68,7 +68,12 @@ const RESCUE=new Set(["services.swpc.noaa.gov","spothole.app","www.hamqth.com","
    (antes, solo durante la sesión), así que al volver a abrir la plataforma se piden ya por el intermediario sin esperar al fallo */
 try{const v=JSON.parse(localStorage.getItem("acracb_via2")||"null");if(v&&Date.now()-v.t<864e5)(v.h||[]).forEach(h=>{if(RESCUE.has(h))VIA2.add(h)})}catch(e){}
 const saveVia2=()=>{try{localStorage.setItem("acracb_via2",JSON.stringify({t:Date.now(),h:[...VIA2]}))}catch(e){}};
-async function req1(url,type,tm){const ac=new AbortController();const t=setTimeout(()=>ac.abort(),tm);
+/* 2.11.245: en el iPhone, al volver a la plataforma tras un rato en segundo plano, alguna consulta que quedó a medias no
+   terminaba nunca (ni con su tiempo máximo) y «Actualizar» la daba por «sigue buscando» hasta cerrar la app: los datos y el
+   aviso de «datos de hace…» no cambiaban. Ahora cada consulta tiene un tope que se cumple siempre, conteste o no la red */
+function req1(url,type,tm){let hard;const cut=new Promise((_,no)=>{hard=setTimeout(()=>{const e=new Error("sin respuesta");e.name="AbortError";no(e)},tm+1500)});
+  return Promise.race([req1b(url,type,tm),cut]).finally(()=>clearTimeout(hard))}
+async function req1b(url,type,tm){const ac=new AbortController();const t=setTimeout(()=>ac.abort(),tm);
   try{/* 2.11.136: lo que pasa por el intermediario se reutiliza mientras él lo marca como vigente (10 min): menos peticiones al Worker */const r=await fetch(url,{signal:ac.signal,cache:url.startsWith(PROXY)?"default":"no-store",mode:"cors",credentials:"omit",referrerPolicy:"no-referrer"});if(!r.ok)throw new Error("HTTP "+r.status);
     /* límite de tamaño: una fuente que devuelva algo enorme (por error o a propósito) se descarta sin colgar la página */
     if((+r.headers.get("content-length")||0)>MAXR)throw new Error("datos no válidos");const x=await r.text();if(x.length>MAXR)throw new Error("datos no válidos");
@@ -362,28 +367,32 @@ for(const n in SLOW){if(!SRC[n])continue;const f=SRC[n];SRC[n]=async()=>{const m
    Ahora se pintan los datos a los DL ms con todo lo que haya llegado; las fuentes lentas siguen buscando por detrás y,
    cuando terminan, se vuelve a montar todo sin pedir nada otra vez (con los resultados ya recibidos en esta vuelta).
    Una fuente que aún sigue buscando de la vuelta anterior no se pide dos veces: se mantiene su último dato bueno. */
-const DL=2000,RES={},PEND={};let MERGEQ=false;
+const DL=2000,RES={},PEND={},PENDT={};let MERGEQ=false;
 /* 2.11.1: mientras se consulta, la lista de fuentes se va rellenando en directo (✓ o ✕ según responde cada una) y la línea
    de estado cuenta cuántas han respondido; antes no se veía nada hasta el final */
 let LIVET=0;function liveSrc(){if(LIVET)return;LIVET=setTimeout(()=>{LIVET=0;if(!BUSY)return;const v=Object.values(LAST),ok=v.filter(x=>x.ok).length,done=v.filter(x=>!x.wait).length;
   const EN=window.ACRACB_LANG==="en";status(EN?`Querying the sources… ${done} of ${v.length} answered (${ok} with data)`:`Consultando las fuentes… ${done} de ${v.length} han contestado (${ok} con datos)`,"updst-run");renderSrc()},150)}
 function lateMerge(){if(MERGEQ)return;const ps=Object.values(PEND);if(!ps.length)return;MERGEQ=true;
-  Promise.allSettled(ps).then(()=>{const go=()=>{if(BUSY)return setTimeout(go,500);MERGEQ=false;updateAll(true,true)};go()})}
+  /* 2.11.245: con tope de 40 s: antes, una consulta que no terminaba nunca dejaba sin completar todas las siguientes */
+  Promise.race([Promise.allSettled(ps),new Promise(ok=>setTimeout(ok,40000))]).then(()=>{const go=()=>{if(BUSY)return setTimeout(go,500);MERGEQ=false;updateAll(true,true)};go()})}
 /* 2.11.121: como mucho 8 consultas a la vez (antes, unas 25 de golpe): en el móvil con poca cobertura no se atasca la red
    y la radio del teléfono no se queda a plena potencia con todas abiertas a la vez */
 const GATE={n:0,q:[],max:6};const gated=async f=>{if(GATE.n>=GATE.max)await new Promise(ok=>GATE.q.push(ok));else GATE.n++;try{return await f()}finally{const nx=GATE.q.shift();if(nx)nx();else GATE.n--}};
 async function updateAll(auto,merge){if(BUSY)return;BUSY=true;const t0=merge?LASTRUN:Date.now();if(!merge){LASTRUN=t0;setBtn(true,auto);status(auto?"Actualización automática en curso…":"Buscando datos en todas las fuentes a la vez…","updst-run")}
   const dl=new Promise(ok=>setTimeout(ok,DL,RES));
   const run=async(tab,n)=>{if(merge){const r=RES[n];return [n,r?r.v:null]}
-    if(PEND[n]){LAST[n]={ok:false,late:true,ms:0,err:"sigue buscando"};return [n,null]}
+    /* 2.11.245: una consulta de la vuelta anterior que lleva más de 40 s sin terminar (por ejemplo, cortada al pasar la app a
+       segundo plano) se da por perdida y se vuelve a pedir */
+    if(PEND[n]&&Date.now()-(PENDT[n]||0)<40000){LAST[n]={ok:false,late:true,ms:0,err:"sigue buscando"};return [n,null]}
+    delete PEND[n];
     /* 2.11.164: ahorro de batería: las fuentes que cambian despacio no se piden en cada actualización automática, se reutiliza su último dato
        bueno mientras sea reciente (TTLM); «Actualizar» las pide siempre */
     if(auto&&TTLM(n)&&RES[n]&&RES[n].v!=null&&RES[n].t&&Date.now()-RES[n].t<TTLM(n)*6e4){LAST[n]={ok:true,cached:true,ms:0};return [n,RES[n].v]}
     const s=Date.now();LAST[n]={ok:false,late:true,wait:true,ms:0,err:"consultando…"};liveSrc();
     const p=(async()=>{try{const v=await (tab===SRC?gated(()=>tab[n]()):tab[n]());LAST[n]={ok:v!=null&&!(Array.isArray(v)&&!v.length&&tab===SRC&&n!=="NASA DONKI"&&n!=="NOAA avisos"),ms:Date.now()-s,note:v&&v.__note||""};if(LAST[n].ok)goodSet(n);RES[n]={v,t:LAST[n].ok?Date.now():0};liveSrc();return v}
       catch(e){if(e&&e.nd)LAST[n]={ok:false,nd:true,ms:Date.now()-s,err:e.nd};else LAST[n]={ok:false,ms:Date.now()-s,err:e&&e.name==="AbortError"?"sin respuesta":/^HTTP \d+/.test(e&&e.message||"")?"respondió "+e.message.replace("HTTP ","error "):(e instanceof TypeError?"conexión rechazada":"datos no válidos")};RES[n]={v:null};liveSrc();return null}
-      finally{delete PEND[n]}})();
-    PEND[n]=p;const r=await Promise.race([p,dl]);
+      finally{if(PEND[n]===p){delete PEND[n];delete PENDT[n]}}})();
+    PEND[n]=p;PENDT[n]=Date.now();const r=await Promise.race([p,dl]);
     if(r===RES&&PEND[n]){LAST[n]={ok:false,late:true,ms:DL,err:"sigue buscando"};return [n,null]}
     return [n,r===RES?null:r]};
   if(!merge){for(const k in LAST)delete LAST[k];for(const k in RES)delete RES[k]}

@@ -5,6 +5,10 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.245
+- Actualizar: en el iPhone, tras un rato con la app en segundo plano, alguna consulta que quedó a medias no terminaba nunca; «Actualizar» la seguía esperando, los datos no cambiaban y seguía el aviso «Los datos son de hace…» hasta cerrar y volver a abrir la app. Ahora cada consulta tiene un tope que se cumple siempre y las que se quedan colgadas se vuelven a pedir.
+- Update: on iPhone, after a while with the app in the background, a request left halfway never finished; "Update" kept waiting for it, the data did not change and the "The data is from … ago" warning stayed until the app was closed and reopened. Now every request has a limit that always applies, and stuck ones are requested again.
+
 ## 2.11.244
 - Clúster: las referencias de los diplomas españoles salen con su distintivo, como en el clúster de la URE: castillos (DCE), ermitas (DEE), estaciones de ferrocarril (DEFE), monumentos y vestigios (DMVE), vértices geodésicos (DVGE), islas, faros, puentes, World Castles Award (WCA) y municipios (DME), con el nombre del diploma y la provincia al pasar el ratón por encima. Se reconocen con el nombre del diploma delante y, en estaciones españolas, también sin él (VGAB-303, MVA-0356, EFB-075…). Las activaciones que solo traen estas referencias salen también en la lista de programas. POTA, SOTA y WWFF siguen igual.
 - Cluster: Spanish award references now show with their own tag, as on the URE cluster: castles (DCE), hermitages (DEE), railway stations (DEFE), monuments and remains (DMVE), geodetic points (DVGE), islands, lighthouses, bridges, World Castles Award (WCA) and municipalities (DME), with the award name and province on mouse hover. They are recognised with the award name in front and, for Spanish stations, also without it (VGAB-303, MVA-0356, EFB-075…). Activations that only carry these references also appear in the programmes list. POTA, SOTA and WWFF are unchanged.
