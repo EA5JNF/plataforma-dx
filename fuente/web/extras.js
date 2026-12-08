@@ -30,8 +30,39 @@ window.ACRACB_tags=function(s,inline){const c=String((s&&s.c)||"");if(!c)return 
   m=c.match(/\b(POTA|WWFF|SOTA|IOTA|GMA)[ :#-]*([A-Z0-9]{1,4}[\/-][A-Z0-9-]{2,8}|[A-Z]{2}-\d{3})\b/i);
   if(m)out.push(`<span class="xtag xr">${esc2(m[1].toUpperCase())} ${esc2(m[2].toUpperCase())}</span>`);
   else{m=c.match(/\b(POTA|WWFF|SOTA)\b/i);if(m)out.push(`<span class="xtag xr">${esc2(m[1].toUpperCase())}</span>`)}
+  try{EAREF(c+" "+String((s&&s.ref)||""),s&&s.call).forEach(x=>out.push(x))}catch(e){}
   if(!out.length){m=c.match(/skimmer/i);return m?" · "+esc2(m[0]):""}
   return (inline?" ":"<br>")+out.join(" ")};
+/* 2.11.244: referencias de los diplomas españoles (castillos, ermitas, estaciones de ferrocarril, monumentos y vestigios,
+   vértices geodésicos, islas, faros, puentes, municipios…) con su distintivo, como en el clúster de la URE. Se reconocen
+   con el nombre del diploma delante («DCE CA-111», «DME-03014», «WCA EA-000111») y, en estaciones españolas, también sin
+   él, por su forma: VG+provincia (DVGE), MV+provincia (DMVE), EF+provincia (DEFE), C+provincia (DCE) y E+provincia (DEE),
+   seguidas de guion y número. La provincia sale de las letras de la referencia o de las dos primeras cifras del DME (INE) */
+const EAPV={A:"Alicante",AB:"Albacete",AL:"Almería",AV:"Ávila",B:"Barcelona",BA:"Badajoz",BI:"Bizkaia",BU:"Burgos",C:"A Coruña",CA:"Cádiz",CC:"Cáceres",CE:"Ceuta",CO:"Córdoba",CR:"Ciudad Real",CS:"Castellón",CU:"Cuenca",GC:"Las Palmas",GI:"Girona",GR:"Granada",GU:"Guadalajara",H:"Huelva",HU:"Huesca",IB:"Illes Balears",J:"Jaén",L:"Lleida",LE:"León",LO:"La Rioja",LU:"Lugo",M:"Madrid",MA:"Málaga",ML:"Melilla",MU:"Murcia",NA:"Navarra",O:"Asturias",OR:"Ourense",P:"Palencia",PM:"Illes Balears",PO:"Pontevedra",S:"Cantabria",SA:"Salamanca",SE:"Sevilla",SG:"Segovia",SO:"Soria",SS:"Gipuzkoa",T:"Tarragona",TE:"Teruel",TF:"Santa Cruz de Tenerife",TO:"Toledo",V:"Valencia",VA:"Valladolid",VI:"Álava",Z:"Zaragoza",ZA:"Zamora"};
+const EAINE=",Álava,Albacete,Alicante,Almería,Ávila,Badajoz,Illes Balears,Barcelona,Burgos,Cáceres,Cádiz,Castellón,Ciudad Real,Córdoba,A Coruña,Cuenca,Girona,Granada,Guadalajara,Gipuzkoa,Huelva,Huesca,Jaén,León,Lleida,La Rioja,Lugo,Madrid,Málaga,Murcia,Navarra,Ourense,Asturias,Palencia,Las Palmas,Pontevedra,Salamanca,Santa Cruz de Tenerife,Cantabria,Segovia,Sevilla,Soria,Tarragona,Teruel,Toledo,Valencia,Valladolid,Bizkaia,Zamora,Zaragoza,Ceuta,Melilla".split(",");
+const EADIP={DME:["Diploma Municipios de España","Spanish Municipalities Award"],DCE:["Diploma Castillos de España","Castles of Spain Award"],DEE:["Diploma Ermitas de España","Hermitages of Spain Award"],
+  DEFE:["Diploma Estaciones de Ferrocarril de España","Railway Stations of Spain Award"],DMVE:["Diploma Monumentos y Vestigios de España","Monuments and Remains of Spain Award"],DVGE:["Diploma Vértices Geodésicos de España","Geodetic Points of Spain Award"],
+  DIE:["Diploma Islas Españolas","Spanish Islands Award"],FEA:["Diploma Faros de España","Lighthouses of Spain Award"],DFE:["Diploma español DFE","Spanish award DFE"],DPAE:["Diploma Puentes y Acueductos de España","Bridges and Aqueducts of Spain Award"],
+  DRE:["Diploma Ríos de España","Rivers of Spain Award"],DPEE:["Diploma Parques Eólicos de España","Wind Farms of Spain Award"],DERESP:["Diploma Edificios Románicos de España","Romanesque Buildings of Spain Award"],
+  DCIB:["Diploma Castillos de las Islas Baleares","Castles of the Balearic Islands Award"],WCA:["World Castles Award","World Castles Award"]};
+const EAPRE={DCE:"C",DEE:"E",DEFE:"EF",DMVE:"MV",DVGE:"VG"},EAPRE2={C:"DCE",E:"DEE",EF:"DEFE",MV:"DMVE",VG:"DVGE"};
+const EAPVK=Object.keys(EAPV).sort((a,b)=>b.length-a.length).join("|");
+const EABARE=new RegExp("\\b(VG|MV|EF|C|E)("+EAPVK+")-(\\d{3,4})\\b","g");
+function EALIST(t,call){t=String(t||"").toUpperCase();const out=[],seen=new Set();
+  const es=String(call||"").toUpperCase().split("/").some(p=>/^(E[A-H]|A[M-O])\d/.test(p));
+  const add=(p,r,pv)=>{const k=p+" "+r;if(seen.has(k))return;seen.add(k);out.push({p,r,pv:pv||""})};
+  const pvOf=(p,r)=>{const pre=EAPRE[p];if(!pre||r.indexOf(pre)!==0)return "";const m=r.slice(pre.length).match(/^([A-Z]{1,2})-/);return m&&EAPV[m[1]]||""};
+  let dme=null;t=t.replace(/\bDME[ :#-]*(\d{5})\b/g,(z,n)=>{if(!dme)dme=n;return " "});
+  t=t.replace(/\b(DCE|DEE|DEFE|DMVE|DVGE|DIE|DFE|FEA|DPAE|DRE|DPEE|DERESP|DCIB|WCA)[ :#-]*([A-Z]{1,4}-?\d{2,6})\b/g,(z,p,r)=>{add(p,r,pvOf(p,r));return " "});
+  /* las referencias POTA de España («EA-0123», cuatro cifras) no son ermitas: fuera antes de buscar las que van sin nombre */
+  t=t.replace(/\b(POTA|WWFF|SOTA|IOTA|GMA|LLOTA)[ :#-]*\S+/g," ");
+  if(es)t.replace(EABARE,(z,pre,pv,n)=>{if(n.length===4&&pre!=="MV")return z;add(EAPRE2[pre],pre+pv+"-"+n,EAPV[pv]);return z});
+  if(dme)add("DME",dme,EAINE[+dme.slice(0,2)]||"");
+  return out}
+const EATAG=x=>{const n=EADIP[x.p]||["Diploma español","Spanish award"];return `<span class="xtag xr" title="${esc2((window.ACRACB_LANG==="en"?n[1]:n[0])+(x.pv?" · "+x.pv:""))}">${esc2(x.p)} ${esc2(x.r)}</span>`};
+function EAREF(t,call){return EALIST(t,call).map(EATAG)}
+window.ACRACB_earefList=EALIST;
+window.ACRACB_earef=EAREF;window.ACRACB_eatag=x=>EADIP[x.p]?EATAG(x):"";
 function esc2(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
 /* =================== intercambio habitual de cada concurso =================== */
