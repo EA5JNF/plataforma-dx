@@ -76,7 +76,11 @@ function putMine(){if(document.hidden)return;try{if(typeof L==="undefined"||!L||
    nada. Así el intermediario no pasa del límite diario del plan gratuito de Cloudflare aunque muchos socios la dejen abierta */
 let ACTV=Date.now(),LASTP=0;["pointerdown","keydown","wheel","touchstart","scroll"].forEach(ev=>addEventListener(ev,()=>{const idle=Date.now()-ACTV>3e5;ACTV=Date.now();if(idle)pullRec()},{passive:true}));
 /* 2.11.136: cada 30 s con la plataforma en uso (antes 15 s) y cada 2 min si no se toca: la mitad de peticiones al Worker */
-function tickRec(){if(document.hidden)return;const gap=Date.now()-ACTV>3e5?12e4:3e4;if(Date.now()-LASTP>=gap-500){LASTP=Date.now();pullRec()}}
+/* 2.11.247: en móviles y tabletas, cada minuto con la plataforma en uso y cada 3 min si no se toca (antes 30 s y 2 min),
+   y además justo después de cada actualización automática, cuando la radio del móvil ya está despierta: menos batería */
+const LOWP=()=>{try{return !!(window.ACRACB_lowPower&&ACRACB_lowPower())}catch(_){return false}};
+addEventListener("acracb-upd",()=>{if(!document.hidden&&LOWP()&&Date.now()-LASTP>2e4){LASTP=Date.now();pullRec()}});
+function tickRec(){if(document.hidden)return;const lp=LOWP(),gap=Date.now()-ACTV>3e5?(lp?18e4:12e4):(lp?6e4:3e4);if(Date.now()-LASTP>=gap-500){LASTP=Date.now();pullRec()}}
 setInterval(putMine,15000);setTimeout(putMine,4000);setInterval(tickRec,15000);setTimeout(()=>{LASTP=Date.now();pullRec()},3000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){LASTP=Date.now();pullRec()}});
 /* etiqueta «Socio» en las tarjetas y filas del clúster: un spot comunicado por un socio no es una predicción ni una
    observación automática de la red */
@@ -184,6 +188,7 @@ function top(){const r=document.querySelector(".updrow");if(!r)return false;if($
   const b=document.createElement("button");b.type="button";b.id="sptop";b.className="sptop";b.innerHTML=`<span class="ic">${ICON}</span><span class="tx">${T("Anunciar spot","Post spot")}</span>`;b.title=T("Anunciar en el clúster de la plataforma una estación que oyes","Post to the platform cluster a station you hear");b.onclick=()=>open();const u=document.getElementById("updbtn");if(u)u.after(b);else r.appendChild(b);return true}
 /* 2.11.51: antes se dejaba de intentar a los 15 s; en un iPad con la carga lenta el buscador de DX aparece más tarde
    y se quedaba sin botón. Ahora se comprueba después de cada dibujado y cada segundo (es solo mirar si existe) */
-const ens=()=>{if(document.hidden)return;try{btn();top();mbtn()}catch(e){}};ens();setInterval(ens,1000);
+/* 2.11.247: cada 4 s (antes cada segundo): también se comprueba tras cada dibujado, que es cuando pueden faltar */
+const ens=()=>{if(document.hidden)return;try{btn();top();mbtn()}catch(e){}};ens();setInterval(ens,4000);
 window.ACRACB_afterDraw=window.ACRACB_afterDraw||[];window.ACRACB_afterDraw.push(ens);
 })();

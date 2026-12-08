@@ -391,7 +391,10 @@ async function updateAll(auto,merge){if(BUSY)return;BUSY=true;if(!merge)HTTPF=!a
     delete PEND[n];
     /* 2.11.164: ahorro de batería: las fuentes que cambian despacio no se piden en cada actualización automática, se reutiliza su último dato
        bueno mientras sea reciente (TTLM); «Actualizar» las pide siempre */
-    if(auto&&TTLM(n)&&RES[n]&&RES[n].v!=null&&RES[n].t&&Date.now()-RES[n].t<TTLM(n)*6e4){LAST[n]={ok:true,cached:true,ms:0};return [n,RES[n].v]}
+    /* 2.11.247: en móviles y tabletas (o con el portátil sin enchufar), el Sol y el espacio se piden como mucho cada 9 minutos
+       en las actualizaciones automáticas; los spots, en cada una (cada 3 min), como antes. «Actualizar» lo pide todo */
+    const ttl=Math.max(TTLM(n),tab!==SP&&LOWP()?9:0);
+    if(auto&&ttl&&RES[n]&&RES[n].v!=null&&RES[n].t&&Date.now()-RES[n].t<ttl*6e4){LAST[n]={ok:true,cached:true,ms:0};return [n,RES[n].v]}
     const s=Date.now();LAST[n]={ok:false,late:true,wait:true,ms:0,err:"consultando…"};liveSrc();
     const p=(async()=>{try{const v=await (tab===SRC?gated(()=>tab[n]()):tab[n]());LAST[n]={ok:v!=null&&!(Array.isArray(v)&&!v.length&&tab===SRC&&n!=="NASA DONKI"&&n!=="NOAA avisos"),ms:Date.now()-s,note:v&&v.__note||""};if(LAST[n].ok)goodSet(n);RES[n]={v,t:LAST[n].ok?Date.now():0};liveSrc();return v}
       catch(e){if(e&&e.nd)LAST[n]={ok:false,nd:true,ms:Date.now()-s,err:e.nd};else LAST[n]={ok:false,ms:Date.now()-s,err:e&&e.name==="AbortError"?"sin respuesta":/^HTTP \d+/.test(e&&e.message||"")?"respondió "+e.message.replace("HTTP ","error "):(e instanceof TypeError?"conexión rechazada":"datos no válidos")};RES[n]={v:null};liveSrc();return null}
@@ -399,7 +402,9 @@ async function updateAll(auto,merge){if(BUSY)return;BUSY=true;if(!merge)HTTPF=!a
     PEND[n]=p;PENDT[n]=Date.now();const r=await Promise.race([p,dl]);
     if(r===RES&&PEND[n]){LAST[n]={ok:false,late:true,ms:DL,err:"sigue buscando"};return [n,null]}
     return [n,r===RES?null:r]};
-  if(!merge){for(const k in LAST)delete LAST[k];for(const k in RES)delete RES[k]}
+  /* 2.11.247: los datos que se reutilizan (RES) ya no se borran en las automáticas: antes se borraban siempre y el ahorro de
+     arriba solo funcionaba a medias */
+  if(!merge){for(const k in LAST)delete LAST[k];if(!auto)for(const k in RES)delete RES[k]}
   /* 2.11.128: los clústeres salen los primeros y sin cola (con la cola de 2.11.121 llegaban tarde y las listas se veían vacías al abrir) */
   const bP=Promise.all(Object.keys(SP).map(n=>run(SP,n)));const [a,b]=await Promise.all([Promise.all(Object.keys(SRC).map(n=>run(SRC,n))),bP]);
   const R=Object.fromEntries(a),C=Object.fromEntries(b);
@@ -451,7 +456,9 @@ async function updateAll(auto,merge){if(BUSY)return;BUSY=true;if(!merge)HTTPF=!a
   {const EN=window.ACRACB_LANG==="en",hm=hmLocal(merge?Date.now():t0);
    status(EN?`${merge?"Completed with the slow sources":auto?"Automatic update":"Updated"} at ${hm}${merge?"":` in ${secs.replace(",",".")} s`} · ${nAct} of ${tot} sources up to date${cl.ok.length?` · ${cl.spots.length} spots (${cl.spotsNew} new)`:" · cluster not responding"}${late?` · ${late} slow ${late===1?"source is still searching: it will be added when it arrives":"sources are still searching: they will be added when they arrive"}`:""}`
      :`${merge?"Completado con las fuentes lentas":auto?"Actualización automática":"Actualizado"} a las ${hm}${merge?"":` en ${secs} s`} · ${nAct} de ${tot} fuentes al día${cl.ok.length?` · ${cl.spots.length} spots (${cl.spotsNew} nuevos)`:" · clúster sin respuesta"}${late?` · ${late} ${late===1?"fuente lenta sigue buscando: se añadirá al llegar":"fuentes lentas siguen buscando: se añadirán al llegar"}`:""}`,okn?"updst-ok":"updst-err")}
-  renderSrc();setBtn(false);BUSY=false;if(!merge)sched();lateMerge()}
+  renderSrc();setBtn(false);BUSY=false;if(!merge)sched();lateMerge();
+  /* 2.11.247: aviso para que el resto de consultas (spots de los socios, esporádica) aprovechen que la radio del móvil ya está despierta */
+  if(!merge)try{dispatchEvent(new Event("acracb-upd"))}catch(_){}}
 const hmLocal=t=>new Date(t).toLocaleTimeString("es-ES",{timeZone:"Europe/Madrid",hour:"2-digit",minute:"2-digit"});
 
 /* ---------------- interfaz ---------------- */
@@ -492,7 +499,7 @@ const TOUCH=(()=>{try{return matchMedia("(hover:none),(pointer:coarse)").matches
 let POWER=null;try{if(navigator.getBattery)navigator.getBattery().then(b=>{const up=()=>{const was=POWER;POWER=b.charging?"ac":"bat";if(was!==POWER){powerTxt();if(vis()&&!BUSY){const g=Date.now()-LASTRUN,e=every();sched(g>=e?800:e-g)}}};up();b.addEventListener("chargingchange",up)}).catch(()=>{})}catch(e){}
 const bgOK=()=>{try{return !!(window.ACRACB_notifOn&&ACRACB_notifOn()&&!(window.ACRACB_alMuted&&ACRACB_alMuted()))}catch(e){return false}};
 /* 2.8.3: con notificaciones activadas, en segundo plano se sigue mirando cada 3 minutos para poder avisar */
-const every=()=>!vis()?18e4:Date.now()-ACT>3e5?6e5:POWER==="ac"?6e4:POWER==="bat"?18e4:TOUCH?18e4:6e4;window.ACRACB_every=()=>every()/6e4;window.ACRACB_lowPower=()=>POWER==="bat"||(POWER==null&&TOUCH);
+const every=()=>!vis()?18e4:Date.now()-ACT>3e5?6e5:POWER==="ac"?6e4:POWER==="bat"?18e4:TOUCH?18e4:6e4;window.ACRACB_every=()=>every()/6e4;const LOWP=()=>POWER==="bat"||(POWER==null&&TOUCH);window.ACRACB_lowPower=LOWP;
 const powerTxt=()=>{const e=$("updst");if(!e||!/^Datos del /.test(e.textContent))return;e.textContent=e.textContent.replace(/\. Se actualizan solos.*$/,freqTxt())};
 const freqTxt=()=>POWER==="ac"?". Se actualizan solos cada minuto (el aparato está enchufado) y también al pulsar Actualizar.":POWER==="bat"?". Se actualizan solos cada 3 minutos (para ahorrar batería) y al momento al pulsar Actualizar.":TOUCH?". Se actualizan solos cada 3 minutos (para ahorrar batería) y al momento al pulsar Actualizar.":". Se actualizan solos cada minuto y también al pulsar Actualizar.";
 /* 2.11.121: sin cobertura se dice claramente (se ven los últimos datos guardados) y al volver se actualiza en seguida */

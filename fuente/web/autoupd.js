@@ -20,7 +20,8 @@ async function check(){if(pend||!navigator.onLine)return;const me=mine();if(!me)
 /* recarga solo cuando no molesta: al pasar a segundo plano o tras 2 min sin tocar nada */
 document.addEventListener("visibilitychange",()=>{if(document.hidden){if(pend)go()}else check()});
 setInterval(()=>{if(pend&&!document.hidden&&Date.now()-last>120000)go()},15000);
-setInterval(()=>{if(!document.hidden)check()},600000);
+/* 2.11.247: en móviles y tabletas, cada 30 min (al volver a la app también se mira) */
+let LCK=Date.now();setInterval(()=>{if(document.hidden)return;const lp=(()=>{try{return !!(window.ACRACB_lowPower&&ACRACB_lowPower())}catch(_){return false}})();if(Date.now()-LCK<(lp?18e5:6e5)-5e3)return;LCK=Date.now();check()},600000);
 setTimeout(check,60000);
 /* tras la actualización, vuelve al mismo punto de la página */
 try{const y=sessionStorage.getItem("acracb_upd_y");if(y!=null){const k=+y,t0=Date.now();let ok=0;const end=()=>{clearInterval(t);try{sessionStorage.removeItem("acracb_upd_y")}catch(_){}};const t=setInterval(()=>{if(last>t0)return end();if(Math.abs(scrollY-k)<4){if(++ok>=4&&Date.now()-t0>4500)end()}else{ok=0;scrollTo(0,k)}if(Date.now()-t0>8000)end()},250)}}catch(_){}

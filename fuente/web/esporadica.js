@@ -70,6 +70,9 @@ function render(){const box=document.getElementById("esbox");if(!box)return;
 window.ACRACB_es={poll,render,analyze,get state(){return ST}};
 function boot(){if(typeof ART!=="undefined"&&ART){const v0=document.getElementById("vhfo");if(v0&&!document.getElementById("esbox")){const h=document.createElement("div");h.className="esw";h.innerHTML=`<h3 class="esh">${T("Esporádica E ahora","Sporadic E now")}</h3><div id="esbox"></div>`;v0.parentNode.insertBefore(h,v0)}render();return}
   const v=document.getElementById("vhfo");if(v&&!document.getElementById("esbox")){const h=document.createElement("div");h.className="esw";h.innerHTML=`<h3 class="esh">${T("Esporádica E ahora","Sporadic E now")}</h3><div id="esbox"></div>`;v.parentNode.insertBefore(h,v)}
-  render();setTimeout(()=>poll(false),4000);setInterval(()=>poll(false),60000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")poll(false)})}
+  render();setTimeout(()=>poll(false),4000);/* 2.11.247: en móviles y tabletas se consulta justo después de cada actualización automática (la radio ya está despierta)
+     en vez de con un reloj propio; en el ordenador, como antes */
+  const LOWP=()=>{try{return !!(window.ACRACB_lowPower&&ACRACB_lowPower())}catch(_){return false}};
+  setInterval(()=>{if(!LOWP())poll(false)},60000);addEventListener("acracb-upd",()=>poll(false));document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")poll(false)})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 })();

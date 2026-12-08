@@ -132,7 +132,8 @@ async function start(){
   const c=get(KS);if(c){const r=await pullSettings(c,false);if(r==="changed"){location.reload();return}
     if(r==="none"){del(KS);del(KST);del(KSH)}else if(Date.now()-(+get(KST)||0)>90*864e5)pushSettings(true)}
   setInterval(()=>{pushSettings(false)},60000);
-  setInterval(()=>{try{syncUI()}catch(_){}try{pushUI()}catch(_){}},3000);
+  /* 2.11.247: cada 5 s y solo con la plataforma a la vista (antes cada 3 s siempre) */
+  setInterval(()=>{if(document.hidden)return;try{syncUI()}catch(_){}try{pushUI()}catch(_){}},5000);
   setTimeout(pushRefresh,8000);setInterval(pushRefresh,10*60000);
   /* 2.11.243: al tocar un interruptor de avisos o «Ya la tengo», el servidor se entera enseguida */
   document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-alx],[data-alhave],[data-alundo]"))setTimeout(pushRefresh,1500)},true);

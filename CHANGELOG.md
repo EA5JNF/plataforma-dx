@@ -5,6 +5,22 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.247
+- Batería en móviles y tabletas (y portátiles sin enchufar): menos veces despierta la radio del aparato, sin perder rapidez ni funciones.
+  - Las actualizaciones automáticas (cada 3 min) siguen trayendo los spots cada vez, pero el Sol y el espacio se piden como mucho cada 9 min. Antes se pedían 25 fuentes cada 3 min porque el ahorro que ya existía no llegaba a funcionar. «Actualizar» lo sigue pidiendo todo al momento.
+  - Spots de los socios: cada minuto con la plataforma en uso (antes 30 s) y cada 3 min si no se toca, y también justo después de cada actualización.
+  - La esporádica de 6 m y 2 m se consulta justo después de cada actualización, aprovechando que la radio ya está despierta, en vez de con su propio reloj.
+  - Comprobación de versión nueva: cada 30 min (y al volver a la app).
+  - Menos trabajo de fondo: comprobaciones cada 4–5 s en vez de cada 1–3 s, y solo con la plataforma a la vista.
+- En el ordenador enchufado todo sigue igual.
+- Battery on phones and tablets (and unplugged laptops): the device radio wakes up less often, with no loss of speed or features.
+  - Automatic updates (every 3 min) still bring spots every time, but Sun and space data are requested at most every 9 min. Before, 25 sources were requested every 3 min because the existing saving never actually worked. "Update" still requests everything right away.
+  - Members' spots: every minute while the platform is in use (was 30 s) and every 3 min when idle, and also right after each update.
+  - 6 m and 2 m sporadic-E is checked right after each update, while the radio is already awake, instead of on its own timer.
+  - New version check: every 30 min (and when returning to the app).
+  - Less background work: checks every 4–5 s instead of every 1–3 s, and only while the platform is on screen.
+- On a plugged-in computer everything stays the same.
+
 ## 2.11.246
 - Actualizar: en el iPhone, al volver de segundo plano, «Actualizar» recibía en 0,2 s los spots guardados por el navegador (de hace media hora) y seguía el aviso rojo «Los datos son de hace…». Ahora los spots nunca se toman de esa copia y, al pulsar «Actualizar», todo se pide de nuevo a las fuentes.
 - Update: on iPhone, after coming back from the background, "Update" received in 0.2 s the spots stored by the browser (half an hour old) and the red "The data is from … ago" warning stayed. Now spots are never taken from that copy and, when you press "Update", everything is requested again from the sources.
