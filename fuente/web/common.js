@@ -422,7 +422,12 @@ window.ACRACB_afterDraw=window.ACRACB_afterDraw||[];
     const t=m!=null&&m>30?(EN()?`The data is from ${age(m)} ago: the sources have not responded. Press Update or check your connection.`:`Los datos son de hace ${age(m)}: las fuentes no han respondido. Pulsa Actualizar o revisa la conexión.`):(EN()?"No source responded in the last update: you are seeing the previous data. Press Update or check your connection.":"Ninguna fuente respondió en la última actualización: ves los datos anteriores. Pulsa Actualizar o revisa la conexión.");
     if(b.textContent!==t)b.textContent=t}catch(e){}}
   setInterval(()=>{if(!document.hidden)chk()},30000);(window.ACRACB_afterDraw=window.ACRACB_afterDraw||[]).push(chk);
-  document.addEventListener("visibilitychange",chk);setTimeout(chk,2500);setTimeout(chk,8000);setTimeout(chk,16000)})();
+  document.addEventListener("visibilitychange",chk);setTimeout(chk,2500);setTimeout(chk,8000);setTimeout(chk,16000);
+  /* 2.11.249: también justo después de recibir datos nuevos. Antes solo se revisaba al dibujar el mapa, cada 30 s o al volver a
+     la app: fuera de la sección Mapa, tras pulsar «Actualizar» los datos ya eran de ahora pero el aviso rojo seguía hasta
+     salir y volver a entrar */
+  {let n=0;const hk=()=>{if(typeof applyLive!=="function"){if(++n<200)setTimeout(hk,100);return}if(applyLive.__stk)return;const f=applyLive,w=function(){const r=f.apply(this,arguments);setTimeout(chk,0);return r};w.__stk=1;try{applyLive=w}catch(_){window.applyLive=w}};hk()}
+  addEventListener("acracb-upd",()=>setTimeout(chk,0))})();
 
 document.addEventListener("click",ev=>{if(ev.target.closest&&ev.target.closest(".nav button,[data-pg]"))setTimeout(()=>{try{clampAll()}catch(e){}},150)},true);
 

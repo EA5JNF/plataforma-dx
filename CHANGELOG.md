@@ -5,6 +5,10 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.249
+- Aviso rojo «Los datos son de hace…»: se quita en cuanto llegan datos nuevos. Antes solo se revisaba al dibujar el mapa, cada 30 s o al volver a la app, y fuera de la sección Mapa seguía tras pulsar «Actualizar» aunque los datos ya fueran de ahora. Lo mismo para la cifra «datos de hace…» de Sol y propagación.
+- Red "The data is from … ago" warning: it goes away as soon as new data arrives. Before, it was only checked when the map was drawn, every 30 s or when returning to the app, so outside the Map section it stayed after pressing "Update" even though the data was already current. The same applies to the "data from … ago" figure in Sun and propagation.
+
 ## 2.11.248
 - Tema claro u oscuro: vuelve a seguir siempre al del aparato (iPad incluido). El cambio a mano con el botón ya no se copia a tus otros aparatos y se olvida en cuanto el aparato cambia de modo. Antes podía quedarse guardado y volver a aplicarse cada vez que el aparato regresaba a ese modo. Además, el tema se revisa al volver a la app.
 - Avisos con la plataforma cerrada en el iPad y el iPhone: al activarlos se pide primero el permiso de notificaciones, y la clave del servidor ya está preparada antes de pulsar, porque Safari solo deja suscribirse justo al tocar el botón. Si el aparato anula la suscripción (por ejemplo, al actualizarse), se renueva sola al abrir la plataforma, o se avisa en DX › Avisos para volver a activarla. Si las notificaciones están bloqueadas en Ajustes, se dice dónde cambiarlo.
