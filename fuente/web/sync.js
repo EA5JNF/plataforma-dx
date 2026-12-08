@@ -53,16 +53,34 @@ function syncUI(force){const host=$("ajf");if(!host)return;let w=$("syncw");cons
 /* ===================== avisos con la plataforma cerrada ===================== */
 const canPush=()=>"serviceWorker" in navigator&&"PushManager" in window&&location.protocol==="https:";
 const b2u=s=>{const p="=".repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,"+").replace(/_/g,"/"));const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a};
-function reglas(){const R={lang:window.ACRACB_LANG==="en"?"en":"es",b:[],m:[],d:[],p:{},x:{}};
-  try{if(typeof BSEL!=="undefined"&&BSEL.size)R.b=[...BSEL].map(b=>String(BANDS[b]||"").replace(/\s+/g,""))}catch(_){}
-  try{const s=String((MD()||{}).s||"").toUpperCase();R.m=/SSB|AM|FM/.test(s)?["PH"]:/CW/.test(s)?["CW"]:s?["DG"]:[]}catch(_){}
-  try{const tk=new Set();for(const d of (L.dx||[])){if(d.end&&Date.parse(d.end)<Date.now()-864e5)continue;for(const t of String(d.call||"").toUpperCase().split(/[\s,;]+/))if(/\d/.test(t)&&/[A-Z]/.test(t)&&t.length<=12)tk.add(t.replace(/[^A-Z0-9/]/g,""))}R.d=[...tk].slice(0,300)}catch(_){}
-  try{if(typeof LOG!=="undefined"&&LOG&&LOG.e){const g=DXDg(),need=x=>{const E=LOG.e[x];return !E||!Object.values(E).includes("C")};
-      for(const [p,v] of Object.entries(g.p))R.p[p]=need(v)?1:0;
-      const pl=c=>{for(let n=Math.min(8,c.length);n>=1;n--){const v=g.p[c.slice(0,n)];if(v!=null)return v}return null};
-      for(const [c,v] of Object.entries(g.x)){const pv=pl(c);if(pv==null||need(pv)!==need(v))R.x[c]=need(v)?1:0}}}catch(_){}
+/* 2.11.243: los avisos con la plataforma cerrada siguen los mismos criterios que con la plataforma abierta: tu modo y tus
+   bandas, entidad nueva o sin confirmar, banda o modo nuevo (con tu log), DXpediciones, y los interruptores de
+   «Avisar también de» (indicativos curiosos, DX lejano, socios de ACRACB y activaciones). «Ya la tengo» también vale aquí.
+   Del log solo sale el estado de cada entidad (nueva, trabajada o confirmada, y en qué bandas y modos); nunca el log */
+function reglas(){const R={v:2,lang:window.ACRACB_LANG==="en"?"en":"es",b:[],m:[],d:[],X:{},loc:null,p:{},x:{},E:{},h:[],log:0,lm:0};
+  const lab=b=>String(BANDS[b]||"").replace(/\s+/g,"");
+  try{const cb=typeof CMBANDS==="function"?CMBANDS():null;for(let b=0;b<=10;b++){if(typeof BSEL!=="undefined"&&BSEL.size&&!BSEL.has(b))continue;if(cb&&!cb.has(b))continue;R.b.push(lab(b))}}catch(_){}
+  try{const ms=typeof CMS==="function"?CMS():[];const g=new Set();for(const k of ms){const x=String((MODES[k]||{}).s||k).toUpperCase();if(/SSB|AM|FM|FON|PHONE/.test(x))g.add("PH");else if(/CW/.test(x))g.add("CW");else if(x)g.add("DG")}R.m=g.size&&g.size<3?[...g]:[]}catch(_){}
+  try{let o={};try{o=JSON.parse(get("acracb_alx")||"{}")||{}}catch(_){}R.X={cur:o.cur!==0,far:o.far!==0,soc:o.soc!==0,act:o.act===1}}catch(_){}
+  try{if(typeof TXP!=="undefined"&&TXP&&isFinite(TXP[0])&&isFinite(TXP[1]))R.loc=[Math.round(TXP[1]),Math.round(TXP[0])]}catch(_){}
+  try{const tk=new Set(),now=Date.now();for(const d of (L.dx||[])){if(d.end&&Date.parse(d.end)<now-864e5)continue;const st=String(d.start||"").replace(/-/g,"");
+      for(const t of String(d.call||"").toUpperCase().split(/[\s,;]+/)){if(!(/\d/.test(t)&&/[A-Z]/.test(t)&&t.length<=12))continue;const c=t.replace(/[^A-Z0-9/]/g,"");
+        const wk=typeof LOG!=="undefined"&&LOG&&LOG.calls?LOG.calls[c]:null;if(wk&&(!st||wk>=st))continue;tk.add(c)}}R.d=[...tk].slice(0,300)}catch(_){}
+  try{const g=DXDg();for(const [p,v] of Object.entries(g.p))R.p[p]=+v}catch(_){}
+  try{if(typeof LOG!=="undefined"&&LOG&&LOG.e){R.log=1;R.lm=LOG.m?1:0;
+      for(const [dx,E] of Object.entries(LOG.e)){const anyC=Object.values(E).includes("C"),cb=[],cm=[];
+        for(let b=0;b<=10;b++){const k=typeof BKEY!=="undefined"?BKEY[b]:b;if(E[k]==="C")cb.push(lab(b))}
+        const M=LOG.m&&LOG.m[dx];if(M)for(const g of ["CW","PH","DG"])if(M[g]==="C")cm.push(g);
+        R.E[dx]=[anyC?2:1,cb.join(","),cm.join(",")]}}}catch(_){}
+  /* indicativos con excepción (su entidad no es la de su prefijo): solo los que cambian algo para los avisos, para no mandar miles */
+  try{const g=DXDg(),pl=c=>{for(let n=Math.min(8,c.length);n>=1;n--){const v=g.p[c.slice(0,n)];if(v!=null)return +v}return null},
+      sig=d=>d==null?"?":(d===13||d===281)?"k"+d:R.log?String((R.E[d]||[0])[0]):"0";
+    for(const [c,v0] of Object.entries(g.x||{})){const v=+v0,pv=pl(c);if(pv===v)continue;if(sig(v)!==sig(pv))R.x[c]=v}}catch(_){}
+  try{const H=JSON.parse(get("acracb_alhave")||"{}"),now=Date.now();for(const [k,t] of Object.entries(H)){if(!(t>now))continue;
+      if(k.startsWith("C:"))R.h.push(k);else if(k.startsWith("E:")){const m=k.slice(2).split("|");const bi=typeof BKEY!=="undefined"?BKEY.indexOf(m[1]):-1;R.h.push("E:"+m[0]+"|"+(bi>=0?lab(bi):m[1])+"|"+m[2])}}}catch(_){}
   try{const v=get("acracb_almute");if(v)R.mute=v==="inf"?9e15:+v||0}catch(_){}
   return R}
+window.ACRACB_reglas=()=>reglas();
 async function swr(){try{return await Promise.race([navigator.serviceWorker.ready,new Promise(ok=>setTimeout(()=>ok(null),10000))])}catch(_){return null}}
 async function saveId(id){try{const c=await caches.open("acracb-push");await c.put("/__pushid",new Response(id||""));await c.put("/__pushlang",new Response(window.ACRACB_LANG==="en"?"en":"es"))}catch(_){}}
 let PMSG="",PBUSY=false;
@@ -93,7 +111,8 @@ async function pushDiag(force){const id=get(KP);if(!id||PDBUSY)return;if(!force&
     const g=j.diag;if(!g)L2.push(T("El servidor aún no ha hecho ningún repaso: comprueba en Cloudflare el disparador de cada 2 minutos.","The server has not checked yet: check the every-2-minutes trigger in Cloudflare."));
     else if(Date.now()-g.at>10*6e4)L2.push(T("El último repaso del servidor fue ","The server last checked ")+ago(g.at)+T(": el disparador de cada 2 minutos no está funcionando.",": the every-2-minutes trigger is not working."));
     else L2.push(T("Repaso del servidor: ","Server check: ")+ago(g.at)+" · "+(g.err?g.err:T(`${g.spots} spots de los últimos 5 min`,`${g.spots} spots from the last 5 min`)));
-    const R=j.reglas;if(R){L2.push(T(`Te avisa de: ${R.d} DXpediciones anunciadas`,`Alerts you about: ${R.d} announced DXpeditions`)+(R.p?T(` y ${R.p} prefijos que te faltan`,` and ${R.p} prefixes you need`):T(" (sin log cargado, no sabe qué entidades te faltan)"," (with no log loaded, it does not know which entities you need)"))+T(` · ${R.b||"todas las"} bandas · ${R.m.length?R.m.join("/"):"todos los modos"}`,` · ${R.b||"all"} bands · ${R.m.length?R.m.join("/"):"all modes"}`))}
+    const R=j.reglas;if(R){const X=R.X||{},xs=[X.cur&&T("indicativos curiosos","unusual calls"),X.far&&T("DX lejano","far DX"),X.soc&&T("socios de ACRACB","ACRACB members"),X.act&&T("activaciones","activations")].filter(Boolean);
+      L2.push(T("Te avisa de: ","Alerts you about: ")+[R.log?T("entidades, bandas y modos que te faltan","entities, bands and modes you need"):T("entidades nuevas (sin log cargado, no sabe cuáles tienes)","new entities (with no log loaded, it does not know which you have)"),R.d?T(`${R.d} DXpediciones`,`${R.d} DXpeditions`):"",...xs].filter(Boolean).join(", ")+T(` · ${R.b||"todas las"} bandas · ${R.m.length?R.m.join("/"):"todos los modos"}`,` · ${R.b||"all"} bands · ${R.m.length?R.m.join("/"):"all modes"}`))}
     PDIAG=L2.join("<br>")}catch(e){PDIAG=T("No se ha podido consultar el estado.","Could not check the status.")}finally{PDBUSY=false;PSIG="";try{pushUI()}catch(_){}}}
 async function pushTest(){const reg=await swr();const sub=reg&&await reg.pushManager.getSubscription();if(!sub){PMSG=T("Este aparato ya no tiene la suscripción: desactiva y vuelve a activar.","This device no longer has the subscription: turn it off and on again.");PSIG="";pushUI();return}
   PMSG=T("Enviando aviso de prueba…","Sending a test alert…");PSIG="";pushUI();
@@ -106,7 +125,7 @@ function pushUI(){const nw=$("notifw");let w=$("pushw");if(!nw){if(w)w.remove();
   if(w&&w.previousElementSibling===nw&&sig===PSIG)return;PSIG=sig;
   if(!w||w.previousElementSibling!==nw){if(w)w.remove();w=document.createElement("div");w.id="pushw";w.className="pushw";nw.insertAdjacentElement("afterend",w)}
   w.innerHTML=`<button type="button" class="btn" id="pushb" aria-pressed="${act}"${PBUSY?" disabled":""}>${act?T("Avisos con la plataforma cerrada: activados","Alerts with the platform closed: on"):T("Avisarme también con la plataforma cerrada","Also alert me with the platform closed")}</button>
-<span class="note">${T("De DXpediciones y de entidades que te faltan (con tu log cargado), en tus bandas y tu modo. Llegan como cualquier notificación del sistema. En el iPhone y el iPad, solo desde el icono de la pantalla de inicio. Al activarlo, el servidor del club guarda la dirección de avisos que da tu navegador (de Apple, Google, Mozilla o Microsoft), tus bandas, tu modo y la lista de prefijos que te faltan; nunca tu log ni tu indicativo. Se borra al desactivarlo, o sola tras 60 días sin abrir la plataforma.","DXpeditions and entities you need (with your log loaded), in your bands and mode. They arrive like any system notification. On iPhone and iPad, only from the Home Screen icon. When you turn it on, the club’s server keeps the notification address your browser provides (from Apple, Google, Mozilla or Microsoft), your bands, your mode and the list of prefixes you need; never your log or your callsign. It is erased when you turn it off, or automatically after 60 days without opening the platform.")}</span>${PMSG?`<p class="note">${PMSG}</p>`:""}${act?`<p class="note pushst">${PDIAG||T("Consultando el estado…","Checking the status…")}</p><button type="button" class="btn" id="pusht">${T("Enviar un aviso de prueba","Send a test alert")}</button>`:""}`;
+<span class="note">${T("Con los mismos criterios que los avisos de la plataforma abierta: lo que te falta (con tu log cargado), DXpediciones y lo que elijas en «Avisar también de», en tus bandas y tu modo. Llegan como cualquier notificación del sistema. En el iPhone y el iPad, solo desde el icono de la pantalla de inicio. Al activarlo, el servidor del club guarda la dirección de avisos que da tu navegador (de Apple, Google, Mozilla o Microsoft), tus bandas, tu modo, tus interruptores de «Avisar también de», tu zona aproximada (un cuadro de 1°) y el estado de cada entidad de tu log (nueva, trabajada o confirmada, y en qué bandas y modos); nunca el log ni tu indicativo. Se borra al desactivarlo, o sola tras 60 días sin abrir la plataforma.","With the same criteria as alerts with the platform open: what you need (with your log loaded), DXpeditions and whatever you choose in “Also alert me to”, in your bands and mode. They arrive like any system notification. On iPhone and iPad, only from the Home Screen icon. When you turn it on, the club’s server keeps the notification address your browser provides (from Apple, Google, Mozilla or Microsoft), your bands, your mode, your “Also alert me to” switches, your approximate area (a 1° square) and the status of each entity in your log (new, worked or confirmed, and on which bands and modes); never the log or your callsign. It is erased when you turn it off, or automatically after 60 days without opening the platform.")}</span>${PMSG?`<p class="note">${PMSG}</p>`:""}${act?`<p class="note pushst">${PDIAG||T("Consultando el estado…","Checking the status…")}</p><button type="button" class="btn" id="pusht">${T("Enviar un aviso de prueba","Send a test alert")}</button>`:""}`;
   $("pushb").onclick=()=>{PMSG="";PDIAG="";if(get(KP))pushOff();else pushOn()};const pt=$("pusht");if(pt)pt.onclick=()=>{pushTest()}}
 /* ===================== arranque ===================== */
 async function start(){
@@ -115,6 +134,8 @@ async function start(){
   setInterval(()=>{pushSettings(false)},60000);
   setInterval(()=>{try{syncUI()}catch(_){}try{pushUI()}catch(_){}},3000);
   setTimeout(pushRefresh,8000);setInterval(pushRefresh,10*60000);
+  /* 2.11.243: al tocar un interruptor de avisos o «Ya la tengo», el servidor se entera enseguida */
+  document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-alx],[data-alhave],[data-alundo]"))setTimeout(pushRefresh,1500)},true);
   try{syncUI()}catch(_){}try{pushUI()}catch(_){}}
 window.ACRACB_sync={pushSettings,pullSettings,reglas,pushUI,syncUI};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(start,1500));else setTimeout(start,1500);

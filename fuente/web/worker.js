@@ -1,4 +1,4 @@
-// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 10.4
+// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 10.5
 import { connect } from "cloudflare:sockets";
 // Dos funciones, separadas:
 //  1) Recepción: lee las webs públicas de la lista PERMITIDAS y se las pasa a la plataforma (solo GET, ver abajo).
@@ -77,6 +77,9 @@ function valida(u) {
 //      (/P, /M, /MM, /AM, /QRP, /A, /B, /6, /KH6, y dos seguidos como /P/QRP), especiales largos (GB1000BAD, OL2026SANTA),
 //      los que empiezan por número (2E0ABC, 3DA0RU, 4U1ITU, 9A1A) y los cortos (K1A, T6AA). Regla: hasta 3 partes separadas
 //      por «/» (de hasta 16), solo letras y números, 3–24 caracteres en total, y al menos una parte de 3 o más con letras y números.
+// 10.5: los avisos con la plataforma cerrada siguen los mismos criterios que con la plataforma abierta (entidad nueva o sin
+//      confirmar, banda o modo nuevo, DXpediciones, indicativos curiosos, DX lejano, socios de ACRACB y activaciones, cada
+//      uno según lo que hayas elegido en la plataforma) y respetan «Ya la tengo».
 // 10.4: diagnóstico de los avisos: cada alta guarda cómo respondió el servicio de avisos (Apple, Google, Mozilla…) la
 //      última vez, y el repaso de cada 2 minutos guarda su resumen; la plataforma lo enseña en DX → Avisos.
 // 10.3: protección de datos: «Dejar de compartir» borra los ajustes del servidor, y las altas en avisos que llevan más de
@@ -400,8 +403,8 @@ async function suscribir(request, origen, env, ruta) {
     return json({ status: "ok", existe: !!r, msg: r && r.msg ? JSON.parse(r.msg) : null, ult: r && r.ult ? JSON.parse(r.ult) : null, reglas: rg, diag }, 200, origen);
   }
   if (!await cupo("su/" + ip, 3600, 60)) return json({ status: "espera unos minutos" }, 429, origen);
-  if (+(request.headers.get("Content-Length") || 0) > 140000) return json({ status: "demasiado largo" }, 413, origen);
-  let d; try { d = JSON.parse((await request.text()).slice(0, 140000)); } catch (e) { return json({ status: "datos no válidos" }, 400, origen); }
+  if (+(request.headers.get("Content-Length") || 0) > 400000) return json({ status: "demasiado largo" }, 413, origen);
+  let d; try { d = JSON.parse((await request.text()).slice(0, 400000)); } catch (e) { return json({ status: "datos no válidos" }, 400, origen); }
   if (ruta === "/baja") {
     const id = String(d.id || ""); if (/^[0-9a-f-]{36}$/.test(id)) await db.prepare("DELETE FROM subs WHERE id = ?").bind(id).run();
     return json({ status: "ok" }, 200, origen);
@@ -409,7 +412,7 @@ async function suscribir(request, origen, env, ruta) {
   const s = d.sub || {}, ep = String(s.endpoint || "");
   let host = ""; try { const u = new URL(ep); if (u.protocol === "https:") host = u.hostname; } catch (e) {}
   if (!PUSH_HOSTS.test(host)) return json({ status: "servicio de avisos no admitido" }, 400, origen);
-  const reglas = JSON.stringify(d.reglas || {}); if (reglas.length > 130000) return json({ status: "demasiado largo" }, 413, origen);
+  const reglas = JSON.stringify(d.reglas || {}); if (reglas.length > 390000) return json({ status: "demasiado largo" }, 413, origen);
   const prev = await db.prepare("SELECT id FROM subs WHERE ep = ?").bind(ep).first();
   const id = prev ? prev.id : crypto.randomUUID();
   await db.prepare("INSERT INTO subs (id, ep, sub, reglas, enviados, msg, ts) VALUES (?, ?, ?, ?, '{}', NULL, ?) ON CONFLICT(ep) DO UPDATE SET reglas = excluded.reglas, sub = excluded.sub, ts = excluded.ts")
@@ -436,6 +439,41 @@ function falta(R, call) {
   return false;
 }
 const grupoModo = (m, f) => { m = String(m || "").toUpperCase(); if (/SSB|USB|LSB|AM|FM|PHONE/.test(m)) return "PH"; if (/^CW/.test(m)) return "CW"; if (m) return "DG"; return ""; };
+// 10.5: el mismo orden que en la plataforma: 5 entidad nueva o sin confirmar, 4 DXpedición, 3 banda nueva, 2 modo nuevo,
+// 1 indicativo curioso, DX lejano, spot de un socio o activación (según los interruptores de cada aparato)
+function entDe(R, call) {
+  if (R.x && R.x[call] != null) return +R.x[call];
+  const c = parteCall(call); if (!R.p) return null;
+  for (let n = Math.min(8, c.length); n >= 1; n--) { const v = R.p[c.slice(0, n)]; if (v != null) return +v; }
+  return null;
+}
+function km(a, b) { const r = Math.PI / 180, d1 = (b[0] - a[0]) * r, d2 = (b[1] - a[1]) * r, h = Math.sin(d1 / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(d2 / 2) ** 2; return 12742 * Math.asin(Math.min(1, Math.sqrt(h))); }
+function criterio(R, s, dxp, base) {
+  const en = R.lang === "en", t = (es, e) => en ? e : es, X = R.X || {}, H = new Set(R.h || []);
+  if (H.has("C:" + s.call) || H.has("C:" + base)) return ["", 0];
+  const dx = entDe(R, s.call);
+  // como en la plataforma: las estaciones de España solo avisan si son de un socio o una activación (con su interruptor)
+  const cerca = dx === 281;
+  if (dx != null && H.has("E:" + dx + "|" + s.banda + "|" + s.mg)) return ["", 0];
+  const bl = s.banda.replace("m", " m").replace("c m", " cm"), mgn = { CW: ["CW", "CW"], PH: ["fonía", "phone"], DG: ["digital", "digital"] }[s.mg];
+  if (!cerca) {
+    if (R.log && dx != null) { const e = R.E && R.E[dx];
+      if (!e || e[0] < 2) return [e ? t("Entidad sin confirmar", "Entity not confirmed") : t("Entidad nueva", "New entity"), 5];
+      if (dxp.has(s.call) || dxp.has(base)) return [t("DXpedición", "DXpedition"), 4];
+      if (!String(e[1]).split(",").includes(s.banda)) return [t("Banda nueva: ", "New band: ") + bl, 3];
+      if (R.lm && mgn && !String(e[2]).split(",").includes(s.mg)) return [t("Modo nuevo: ", "New mode: ") + mgn[en ? 1 : 0], 2];
+    } else if (dxp.has(s.call) || dxp.has(base)) return [t("DXpedición", "DXpedition"), 4];
+    if (X.cur) { const p = s.call.split("/"), suf = p.length > 1 ? p[p.length - 1] : "", core = p.reduce((a, x) => x.length > a.length ? x : a, "");
+      if (suf === "MM") return [t("Móvil marítimo", "Maritime mobile"), 1];
+      if (suf === "AM") return [t("Móvil aeronáutico", "Aeronautical mobile"), 1];
+      if (dx === 13) return [t("Base en la Antártida", "Antarctic base"), 1];
+      if (/\d{3,}/.test(core) || /^[A-Z]{2}\d{2,}[A-Z]/.test(core) || (core.length >= 7 && /^[A-Z0-9]+$/.test(core) && /\d/.test(core))) return [t("Indicativo especial", "Special event call"), 1]; }
+    if (X.far && R.loc && s.pos) { const d = km(R.loc, s.pos); if (d >= 15000) return [t("DX lejano · ", "Far DX · ") + Math.round(d).toLocaleString(en ? "en-US" : "es-ES") + " km", 1]; }
+  }
+  if (X.soc && s.soc) return [t("Spot de un socio", "Member's spot"), 1];
+  if (X.act && s.act) return [t("Activación · ", "Activation · ") + s.act.split(/\s+/).slice(0, 2).join(" "), 1];
+  return ["", 0];
+}
 async function avisos(env) {
   const db = await d1x(env); if (!db) return;
   // 10.3: fuera las altas que nadie ha renovado en 60 días
@@ -456,9 +494,16 @@ async function avisos(env) {
       let t = s.time ?? s.time_iso ?? s.spot_time; t = typeof t === "number" ? (t < 1e12 ? t * 1000 : t) : Date.parse(t);
       if (t && ahora - t > 5 * 60000) continue;
       const banda = bandaDe(f); if (!banda) continue;
-      spots.push({ call, f: Math.round(f * 10) / 10, banda, mg: grupoModo(s.mode, f), modo: String(s.mode || ""), de: String(s.de_call || s.spotter || "") });
+      const la = +(s.dx_latitude ?? s.dx_lat), lo = +(s.dx_longitude ?? s.dx_lon);
+      const refs = s.sig_refs ? [].concat(s.sig_refs).map(x => typeof x === "string" ? x : (x && x.id) || "").filter(Boolean).join(" ") : "";
+      spots.push({ call, f: Math.round(f * 10) / 10, banda, mg: grupoModo(s.mode, f), modo: String(s.mode || ""), de: String(s.de_call || s.spotter || ""),
+        pos: isFinite(la) && isFinite(lo) && (la || lo) ? [la, lo] : null, act: refs ? ((s.sig ? s.sig + " " : "") + refs).trim() : "", soc: false });
     }
   } catch (e) { console.warn("avisos: Spothole", String(e)); D.err = "Spothole: " + String(e && e.message || e).slice(0, 80); await guarda(); return; }
+  // 10.5: también los spots que comunican los socios desde la plataforma (clúster interno, últimos 5 minutos)
+  try { const { results: rs } = await db.prepare("SELECT dx, f, banda, modo, info FROM spots WHERE ts > ? AND retirado = 0").bind(Date.now() - 5 * 60000).all();
+    for (const x of (rs || [])) { const b = x.banda || bandaDe(x.f); if (!b) continue; const o = spots.find(z => z.call === x.dx && Math.abs(z.f - x.f) <= 1);
+      if (o) o.soc = true; else spots.push({ call: x.dx, f: x.f, banda: b, mg: grupoModo(x.modo || modoDe(x.info) || "", x.f), modo: x.modo || "", de: "", pos: null, act: "", soc: true }); } } catch (e) {}
   D.spots = spots.length;
   if (!spots.length) { await guarda(); return; }
   for (const row of results) {
@@ -471,11 +516,13 @@ async function avisos(env) {
       if (ms.size && s.mg && !ms.has(s.mg)) continue;
       const k = s.call + "|" + s.banda; if (E[k] && Date.now() - E[k] < 6 * 3600e3) continue;
       const base = parteCall(s.call);
-      let por = "";
-      if (dxp.has(s.call) || dxp.has(base)) por = R.lang === "en" ? "DXpedition" : "DXpedición";
-      else if (falta(R, s.call)) por = R.lang === "en" ? "you need it" : "te falta";
-      if (por) { nuevos.push({ ...s, por }); E[k] = Date.now(); }
+      let por = "", rk = 0;
+      if (R.v === 2) { const c = criterio(R, s, dxp, base); por = c[0]; rk = c[1]; }
+      else if (dxp.has(s.call) || dxp.has(base)) { por = R.lang === "en" ? "DXpedition" : "DXpedición"; rk = 4; }
+      else if (falta(R, s.call)) { por = R.lang === "en" ? "you need it" : "te falta"; rk = 5; }
+      if (por) { nuevos.push({ ...s, por, rk }); E[k] = Date.now(); }
     }
+    nuevos.sort((a, b) => b.rk - a.rk);
     if (!nuevos.length) continue;
     for (const k of Object.keys(E)) if (Date.now() - E[k] > 6 * 3600e3) delete E[k];
     const x = nuevos[0], en = R.lang === "en";

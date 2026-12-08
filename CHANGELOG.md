@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.243
+- Avisos con la plataforma cerrada: los mismos criterios y las mismas opciones que con la plataforma abierta: entidad nueva o sin confirmar, banda o modo nuevo (con tu log), DXpediciones y lo que elijas en «Avisar también de» (indicativos curiosos, DX lejano, socios de ACRACB, activaciones), en tu modo y tus bandas; «Ya la tengo» también vale. Al tocar un interruptor, el servidor se entera al momento. Requiere el Worker 10.5.
+- Privacidad actualizada: además de bandas y modo, el servidor guarda tus interruptores, tu zona aproximada (un cuadro de 1°) y el estado de cada entidad de tu log; nunca el log ni tu indicativo.
+- Alerts with the platform closed: the same criteria and options as with the platform open: new or unconfirmed entity, new band or mode (with your log), DXpeditions and whatever you choose in "Also alert me to" (unusual calls, far DX, ACRACB members, activations), in your mode and bands; "Got it" also applies. Touching a switch updates the server at once. Requires Worker 10.5.
+- Privacy updated: besides bands and mode, the server keeps your switches, your approximate area (a 1° square) and the status of each entity in your log; never the log or your callsign.
+
 ## 2.11.242
 - Al cerrar una estación cerca del final de la página, el iPhone y el iPad ya no dan un salto de un instante hacia arriba y vuelven: la página nunca se intenta desplazar más allá de su final.
 - Closing a station near the end of the page no longer makes iPhone and iPad jump up for an instant and come back: the page is never asked to scroll beyond its end.
