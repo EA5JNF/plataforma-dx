@@ -593,7 +593,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
    por la batería). Encima, una rejilla de casillas invisibles: al pasar o enfocar sale la cifra, y al tocar se buscan esas
    estaciones. A la derecha (debajo en el móvil): de dónde se oye, lo más activo y la leyenda */
 const HBALL=[12,11,10,7,6,5,4,3,9,2,8,1,0],HBDEF=[10,7,6,5,4,3,9,2,8,1,0],HC=["EU","NA","SA","AS","AF","OC"];
-let HFROM="",HOPEN=true,HRO=null,HLAST=null,HSEL="";
+let HFROM="",HOPEN=true,HRO=null,HLAST=null,HSEL="",HPOP=null;
 function heatRes(scroll){const w=$("clheat"),r=w&&w.querySelector(".hres"),d=HLAST;if(!r||!d)return;
   w.querySelectorAll(".hcell.sel,.htop button.sel").forEach(e=>e.classList.remove("sel"));
   const m=HSEL&&d.N.get(HSEL);if(!m||!m.size){r.hidden=true;r.innerHTML="";return}
@@ -601,7 +601,7 @@ function heatRes(scroll){const w=$("clheat"),r=w&&w.querySelector(".hres"),d=HLA
   const L2=[...m.values()].sort((x,y)=>(x.a??1e9)-(y.a??1e9));
   r.innerHTML=`<div class="hresh"><b>${e2(BANDS[+b])} · ${e2(d.cn(c))}</b> <span>${T(`${L2.length} ${L2.length>1?"estaciones":"estación"} en la última hora`,`${L2.length} station${L2.length>1?"s":""} in the last hour`)}</span><button type="button" class="hrx" data-hclose="1" aria-label="${T("Cerrar","Close")}">×</button></div>${L2.map(({s,a})=>nearRow(s,a)).join("")}`;
   r.hidden=false;if(scroll)try{r.scrollIntoView({behavior:"smooth",block:"nearest"})}catch(_){}}
-try{HFROM=localStorage.getItem("acracb_heatfrom")||(localStorage.getItem("acracb_heatall")==="1"?"ALL":"");{const v=localStorage.getItem("acracb_heatopen");HOPEN=v==null?innerWidth>=900:v!=="0"}}catch(_){}
+try{HFROM=localStorage.getItem("acracb_heatfrom2")||"ALL";{const v=localStorage.getItem("acracb_heatopen");HOPEN=v==null?innerWidth>=900:v!=="0"}}catch(_){}
 /* escala de color de DX Heat: azul marino > azul > cian > verde > amarillo > naranja > rojo */
 const HSTOP=[[0,[10,20,120]],[.18,[20,70,230]],[.38,[0,190,230]],[.55,[40,205,90]],[.7,[235,225,30]],[.84,[255,130,0]],[1,[225,20,20]]];
 const HLUT=(()=>{const a=new Uint8ClampedArray(256*3);for(let k=0;k<256;k++){const t=k/255;let j=0;while(j<HSTOP.length-2&&t>HSTOP[j+1][0])j++;const [t0,c0]=HSTOP[j],[t1,c1]=HSTOP[j+1],u=(t-t0)/(t1-t0);for(let q=0;q<3;q++)a[k*3+q]=c0[q]+(c1[q]-c0[q])*u}return a})();
@@ -626,17 +626,21 @@ function heatDraw(){const w=$("clheat"),cv=w&&w.querySelector("canvas.hcv"),d=HL
 function heatRender(){const sp=$("spots");if(!sp)return;let w=$("clheat");
   if(!w){w=document.createElement("details");w.id="clheat";w.className="clheat";sp.parentNode.insertBefore(w,sp);
     w.addEventListener("toggle",()=>{HOPEN=w.open;try{localStorage.setItem("acracb_heatopen",HOPEN?"1":"0")}catch(_){}if(w.open)heatRender()});
-    w.addEventListener("change",ev=>{if(ev.target&&ev.target.id==="hfrom"){HFROM=ev.target.value;try{localStorage.setItem("acracb_heatfrom",HFROM)}catch(_){}heatRender()}});
+    w.addEventListener("change",ev=>{if(ev.target&&ev.target.id==="hfrom"){HFROM=ev.target.value;try{localStorage.setItem("acracb_heatfrom2",HFROM)}catch(_){}heatRender()}});
     /* 2.11.265: al tocar una casilla, sus estaciones salen justo debajo del mapa (antes se iba al buscador, arriba del todo) */
     w.addEventListener("click",ev=>{const x=ev.target.closest&&ev.target.closest("[data-hclose]");if(x){ev.preventDefault();HSEL="";heatRes(true);return}
       const t=ev.target.closest&&ev.target.closest("[data-hc]");if(!t||!t.dataset.hb)return;ev.preventDefault();const k=t.dataset.hb+"|"+t.dataset.hc;HSEL=HSEL===k?"":k;heatRes(true)});
     try{let lw=0;HRO=new ResizeObserver(()=>{const nw=w.clientWidth;if(nw!==lw){lw=nw;heatDraw()}});HRO.observe(w)}catch(_){}}
   w.open=HOPEN;const me=contLL(typeof TXP!=="undefined"?TXP:null)||"EU",from=HFROM==="ALL"?"ALL":(HC.includes(HFROM)?HFROM:me);const N=new Map();
-  const bands=BSEL.size?HBALL.filter(b=>BSEL.has(b)):HBDEF;
-  for(const s of SPOTS()){const a=spotAge(s);if(a==null||a>60||!bands.includes(s.band))continue;
-    if(from!=="ALL"){const fp=Array.isArray(s.from)&&s.from[0]?s.from[0]:null,by0=(Array.isArray(s.by)?s.by:[s.by])[0];if(contLL(fp||(by0&&window.ACRACB_areaPos&&ACRACB_areaPos(by0)))!==from)continue}
-    let c=s.cont||contLL(s.dx||(window.ACRACB_areaPos&&ACRACB_areaPos(s.call)));if(!c){try{const e=spotEval(s,LH);c=e&&e.t&&e.t.cont}catch(_){}}if(!HC.includes(c))continue;
-    const k=s.band+"|"+c;let m=N.get(k);if(!m){m=new Map();N.set(k,m)}const sk=SK(s.call),o2=m.get(sk);if(!o2||a<o2.a)m.set(sk,{s,a})}
+  /* 2.11.268: el mapa cuenta EXACTAMENTE las estaciones de la lista del clúster de debajo (mismo modo, mismas bandas, mismos
+     tipos DX/activaciones, misma ventana de tiempo): las da render() en HPOP. Antes contaba por su cuenta (solo la última
+     hora y solo las oídas desde tu continente, y se perdía las que no traen de dónde es quien las oye) y no cuadraba */
+  const POP=HPOP||[];const NOC=new Set(),NOF=new Set(),ALLK=new Set();
+  const bset=new Set(BSEL.size?HBALL.filter(b=>BSEL.has(b)):HBDEF);POP.forEach(x=>{if(HBALL.includes(x.band))bset.add(x.band)});const bands=HBALL.filter(b=>bset.has(b));
+  for(const x of POP){const sk=SK(x.call);ALLK.add(sk);
+    if(from!=="ALL"){const fc=contLL(x.from||(x.by&&window.ACRACB_areaPos&&ACRACB_areaPos(x.by)));if(!fc){NOF.add(sk);continue}if(fc!==from)continue}
+    const c=x.cont;if(!HC.includes(c)){NOC.add(sk);continue}
+    const k=x.band+"|"+c;let m=N.get(k);if(!m){m=new Map();N.set(k,m)}const o2=m.get(sk);if(!o2||(x.a??1e9)<(o2.a??1e9))m.set(sk,x)}
   const n=(b,c)=>(N.get(b+"|"+c)||{size:0}).size,tot=bands.reduce((x,b)=>x+HC.reduce((y,c)=>y+n(b,c),0),0);
   const mx=Math.max(1,...bands.flatMap(b=>HC.map(c=>n(b,c))));
   const cn=c=>T({EU:"Europa",NA:"Norteamérica",SA:"Sudamérica",AS:"Asia",AF:"África",OC:"Oceanía"}[c],{EU:"Europe",NA:"North America",SA:"South America",AS:"Asia",AF:"Africa",OC:"Oceania"}[c]);
@@ -645,22 +649,26 @@ function heatRender(){const sp=$("spots");if(!sp)return;let w=$("clheat");
   const top=[];for(const b of bands)for(const c of HC){const v=n(b,c);if(v)top.push([b,c,v])}top.sort((x,y)=>y[2]-x[2]);
   const est=v=>T(`${v} ${v>1?"estaciones":"estación"}`,`${v} station${v>1?"s":""}`);
   const cells=bands.map(b=>HC.map(c=>{const v=n(b,c);return `<button type="button" class="hcell${v?"":" h0"}" data-hb="${b}" data-hc="${c}" data-hm="${from}" ${v?"":'tabindex="-1" '}title="${e2(v?T(`${BANDS[b]} · ${cn(c)}: ${est(v)}. Toca para verlas.`,`${BANDS[b]} · ${cn(c)}: ${est(v)}. Tap to see them.`):`${BANDS[b]} · ${cn(c)}: 0`)}" aria-label="${e2(`${BANDS[b]} ${cn(c)}: ${v}`)}"><span>${v||""}</span></button>`}).join("")).join("");
-  const opts=HC.map(c=>`<option value="${c}"${from===c?" selected":""}>${e2(cn(c))}${c===me?T(" (el tuyo)"," (yours)"):""}</option>`).join("")+`<option value="ALL"${from==="ALL"?" selected":""}>${T("Todo el mundo","Anywhere")}</option>`;
+  const opts=HC.map(c=>`<option value="${c}"${from===c?" selected":""}>${e2(cn(c))}${c===me?T(" (el tuyo)"," (yours)"):""}</option>`).join("")+`<option value="ALL"${from==="ALL"?" selected":""}>${T("Todo el mundo (como el clúster)","Anywhere (as in the cluster)")}</option>`;
+  const shown=new Set();N.forEach(m=>m.forEach((_,k)=>shown.add(k)));const NA0=ALLK.size,ND=new Set(POP.filter(x=>x.k==="dx").map(x=>SK(x.call))).size,NAC=new Set(POP.filter(x=>x.k==="act").map(x=>SK(x.call)+"|"+x.band)).size;
+  const brk=ND&&NAC?T(` (${ND} DX y ${NAC} ${NAC>1?"activaciones":"activación"})`,` (${ND} DX and ${NAC} activation${NAC>1?"s":""})`):"";
+  const hsum=!NA0?T("el clúster no tiene estaciones ahora con tus filtros","the cluster has no stations now with your filters"):from==="ALL"?T(`${NA0} ${NA0===1?"estación":"estaciones"}, las del clúster${brk}`,`${NA0} station${NA0===1?"":"s"}, those in the cluster${brk}`):T(`${shown.size} de las ${NA0} del clúster, oídas desde ${cn(from)}`,`${shown.size} of the ${NA0} in the cluster, heard from ${cn(from)}`);
+  const hmiss=(NOC.size?" "+T(`${NOC.size} sin continente conocido no salen en el mapa.`,`${NOC.size} with no known continent are not on the map.`):"")+(NOF.size?" "+T(`${NOF.size} no dicen desde dónde se oyeron.`,`${NOF.size} do not say where they were heard from.`):"");
   w.style.setProperty("--hnr",bands.length);
-  w.innerHTML=`<summary><span class="htit">${T("Actividad por banda y continente","Activity by band and continent")}</span> <span class="hsum">${tot?T(`${tot} ${tot===1?"estación":"estaciones"} en la última hora`,`${tot} station${tot===1?"":"s"} in the last hour`):T("sin estaciones en la última hora","no stations in the last hour")}</span></summary>
+  w.innerHTML=`<summary><span class="htit">${T("Actividad por banda y continente","Activity by band and continent")}</span> <span class="hsum">${hsum}</span></summary>
 <div class="hlay"><div class="hplot" role="group" aria-label="${T("Mapa de actividad: bandas en filas, continentes en columnas","Activity map: bands in rows, continents in columns")}">
 <span class="hcor"></span>${HC.map(c=>`<span class="hch" title="${e2(cn(c))}">${c}</span>`).join("")}
 <span class="hrl">${bands.map(b=>`<span>${e2(bn(b))}</span>`).join("")}</span>
-<div class="hcvw"><canvas class="hcv" aria-hidden="true"></canvas><div class="hcells">${cells}</div>${tot?"":`<div class="hnone">${T("Sin actividad","No activity")}</div>`}</div></div>
+<div class="hcvw"><canvas class="hcv" aria-hidden="true"></canvas><div class="hcells">${cells}</div>${shown.size?"":`<div class="hnone">${T("Sin actividad","No activity")}</div>`}</div></div>
 <div class="hside"><label class="hfrom">${T("Oído desde","Heard from")} <select id="hfrom">${opts}</select></label>
-${top.length?`<div class="htop"><b>${T("Lo más activo","Busiest")}</b><ol>${top.slice(0,3).map(([b,c,v])=>`<li><button type="button" data-hb="${b}" data-hc="${c}" data-hm="${from}"><span>${e2(BANDS[b])} · ${e2(cn(c))}</span><em>${est(v)}</em></button></li>`).join("")}</ol></div>`:`<p class="htop0">${from==="ALL"?T("Ninguna estación en la última hora con tu modo y tus bandas.","No stations in the last hour with your mode and bands."):T(`Nada oído desde ${cn(from)} en la última hora con tu modo y tus bandas.`,`Nothing heard from ${cn(from)} in the last hour with your mode and bands.`)}</p>`}
+${top.length?`<div class="htop"><b>${T("Lo más activo","Busiest")}</b><ol>${top.slice(0,3).map(([b,c,v])=>`<li><button type="button" data-hb="${b}" data-hc="${c}" data-hm="${from}"><span>${e2(BANDS[b])} · ${e2(cn(c))}</span><em>${est(v)}</em></button></li>`).join("")}</ol></div>`:`<p class="htop0">${from==="ALL"?T("El clúster no tiene ahora estaciones con tu modo, tus bandas y tus tipos.","The cluster has no stations now with your mode, bands and types."):T(`Ninguna de las estaciones del clúster se ha oído desde ${cn(from)}.`,`None of the cluster stations has been heard from ${cn(from)}.`)}</p>`}
 <div class="hleg2"><span class="hgbar2" style="background:${hGrad()}"></span><span class="hgw"><span>${T("Sin actividad","No activity")}</span><span>${T("Mucha actividad","Very busy")}</span></span></div>
-<p class="note hnote">${T("Estaciones distintas anunciadas en la última hora con tu modo y las bandas de tus filtros. Pasa por encima de una casilla para ver la cifra; tócala para ver esas estaciones aquí debajo.","Different stations spotted in the last hour with your mode and the bands in your filters. Hover over a box to see the figure; tap it to see those stations just below.")}</p></div></div>
+<p class="note hnote">${T("Las mismas estaciones de la lista del clúster de debajo, con tus filtros (modo, bandas, DX y activaciones), por banda y por el continente donde están. Pasa por encima de una casilla para ver la cifra; tócala para ver esas estaciones aquí debajo.","The same stations as in the cluster list below, with your filters (mode, bands, DX and activations), by band and by the continent they are in. Hover over a box to see the figure; tap it to see those stations just below.")}${hmiss}</p></div></div>
 <div class="hres" hidden></div>`;
   requestAnimationFrame(heatDraw);heatRes(false)}
 try{new MutationObserver(()=>heatDraw()).observe(document.documentElement,{attributes:true,attributeFilter:["class"]})}catch(_){}
 window.ACRACB_heat=heatRender;
-function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS!=="function")return;if(LH==null)LH=st.mhour;try{heatRender()}catch(e){console.error(e)}try{clubStrip()}catch(e){console.error(e)}
+function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS!=="function")return;if(LH==null)LH=st.mhour;try{clubStrip()}catch(e){console.error(e)}
   let bx=$("clbar");if(!bx){bx=document.createElement("div");bx.id="clbar";const cf=$("clfilt");if(cf)cf.appendChild(bx);else box.parentNode.insertBefore(bx,box)}
   const bs=bandsOK();
   /* DX */
@@ -670,6 +678,12 @@ function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS
   /* programas */
   const pa=progAll().filter(o=>bs.has(o.band)&&modeOK(o)&&(o.a==null||o.a<=60));
   const counts={dx:dxs.length};PROGS.forEach(p=>counts[p]=pa.filter(o=>catOf(o)===p).length);
+  /* 2.11.268: el mapa de actividad, con las mismas estaciones que esta lista */
+  try{const inB0=b=>!BSEL.size||BSEL.has(b),cOf=(dx,call,s0,e0)=>{let c=(s0&&s0.cont)||contLL(dx||(window.ACRACB_areaPos&&ACRACB_areaPos(call)));if(!c&&e0&&e0.t)c=e0.t.cont;return c},sps=L.spots||[];
+    HPOP=(TYPES.has("dx")?dxs.filter(x=>inB0(x.s.band)).map(x=>({call:x.s.call,band:x.s.band,cont:cOf(x.s.dx,x.s.call,x.s,x.e),from:Array.isArray(x.s.from)&&x.s.from[0]?x.s.from[0]:null,by:(Array.isArray(x.s.by)?x.s.by:[x.s.by])[0],a:x.a,s:x.s,k:"dx"})):[])
+      .concat(pa.filter(o=>TYPES.has(catOf(o))&&inB0(o.band)).map(o=>{const s0=sps.find(z=>z.call===o.call&&z.band===o.band)||{call:o.call,f:o.f,band:o.band,mode:o.mode,t:o.t,by:[o.by],dx:o.dx,c:(o.prog||"")+" "+(o.ref||"")};
+        return {call:o.call,band:o.band,cont:cOf(o.dx,o.call,s0),from:Array.isArray(s0.from)&&s0.from[0]?s0.from[0]:null,by:o.by,a:o.a,s:s0,k:"act"}}))}catch(e){console.error(e);HPOP=[]}
+  try{heatRender()}catch(e){console.error(e)}
   const cur=(TYPES.has("dx")?dxs.map(x=>x.s.band):[]).concat(pa.filter(o=>TYPES.has(catOf(o))).map(o=>o.band));
   const bcounts={};cur.forEach(b=>bcounts[b]=(bcounts[b]||0)+1);
   bx.innerHTML=bar(counts,bcounts)+legend();wire(bx);

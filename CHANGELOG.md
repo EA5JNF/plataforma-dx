@@ -5,6 +5,13 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.268
+
+- Actividad por banda y continente cuenta ahora exactamente las estaciones de la lista del clúster de debajo, con los mismos filtros (modo, bandas, DX y activaciones) y la misma ventana de tiempo; el título dice cuántas son y cuántas son DX y cuántas activaciones. Antes contaba por su cuenta: solo la última hora y, por defecto, solo las oídas desde tu continente, y perdía las que no dicen desde dónde se oyeron, así que no cuadraba con la lista.
+- «Oído desde» empieza en «Todo el mundo (como el clúster)». Si eliges un continente, dice cuántas de las del clúster se oyen desde allí y cuántas no dicen desde dónde se oyeron.
+- Activity by band and continent now counts exactly the stations in the cluster list below, with the same filters (mode, bands, DX and activations) and the same time window; the title says how many there are and how many are DX and activations. Before it counted on its own: only the last hour and, by default, only those heard from your continent, and it lost those that do not say where they were heard from, so it did not match the list.
+- «Heard from» starts at «Anywhere (as in the cluster)». If you pick a continent, it says how many of the cluster stations are heard from there and how many do not say where they were heard from.
+
 ## 2.11.267
 
 - «Mi modo / Todos los modos» en Ahora cambia al instante. Antes tardaba medio segundo en un ordenador y varios en un móvil, porque también repintaba el clúster entero (otra sección) y el aviso de arriba, y la columna dos veces.
