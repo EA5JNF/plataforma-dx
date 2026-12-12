@@ -583,6 +583,19 @@ const HB=[0,1,8,2,9,3,4,5,6,7,10],HBALL=[0,1,8,2,9,3,4,5,6,7,10,11,12],HC=["EU",
    que va de suave a intenso según cuántas estaciones hay (antes, colores distintos sin significado), totales por banda y por
    continente, y arriba lo más activo en una frase */
 let HRO=null,HNB=11;
+/* 2.11.260: degradado continuo, como un mapa de calor de verdad: cada casilla toma el tono exacto que le toca
+   (azul > celeste > verde > amarillo > naranja > rojo), mezclado en OKLab para que el paso de un color a otro sea suave */
+const HGS=["#3557c9","#3e8fd8","#3fb7b0","#7cc95b","#d8cf3c","#f0a23a","#e4572e","#c3261f"];
+const hLab=h=>{const f=x=>(x/=255)<=.04045?x/12.92:((x+.055)/1.055)**2.4,r=f(parseInt(h.slice(1,3),16)),g=f(parseInt(h.slice(3,5),16)),b=f(parseInt(h.slice(5,7),16));
+  const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),q=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
+  return [.2104542553*l+.793617785*m-.0040720468*q,1.9779984951*l-2.428592205*m+.4505937099*q,.0259040371*l+.7827717662*m-.8086757660*q]};
+const HGL=HGS.map(hLab);
+function hcol(t){t=Math.max(0,Math.min(1,t));const x=t*(HGL.length-1),i=Math.min(HGL.length-2,Math.floor(x)),u=x-i,a=HGL[i],b=HGL[i+1],L=a[0]+(b[0]-a[0])*u,A=a[1]+(b[1]-a[1])*u,B=a[2]+(b[2]-a[2])*u;
+  const l=(L+.3963377774*A+.2158037573*B)**3,m=(L-.1055613458*A-.0638541728*B)**3,q=(L-.0894841775*A-1.291485548*B)**3;
+  const lin=[4.0767416621*l-3.3077115913*m+.2309699292*q,-1.2684380046*l+2.6097574011*m-.3413193965*q,-.0041960863*l-.7034186147*m+1.707614701*q].map(v=>Math.max(0,Math.min(1,v)));
+  const Y=.2126*lin[0]+.7152*lin[1]+.0722*lin[2],hex="#"+lin.map(v=>Math.round(255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055)).toString(16).padStart(2,"0")).join("");
+  return [hex,Y>.2?"#14181f":"#fff"]}
+
 /* ancho: la fila de nombres (11,5em)  + total; si no cabe, las bandas pasan a filas */
 function heatWide(w,nb){let fs=16;try{fs=Math.max(parseFloat(getComputedStyle(w).fontSize)||16,parseFloat(getComputedStyle(document.documentElement).fontSize)||16)}catch(_){}const cw=w.clientWidth||Math.min(innerWidth,1400)-40;return cw>=fs*(5+4+6*8.5)}
 function heatRender(){const sp=$("spots");if(!sp)return;let w=$("clheat");
@@ -600,11 +613,12 @@ function heatRender(){const sp=$("spots");if(!sp)return;let w=$("clheat");
     let c=s.cont||contLL(s.dx||(window.ACRACB_areaPos&&ACRACB_areaPos(s.call)));if(!c){try{const e=spotEval(s,LH);c=e&&e.t&&e.t.cont}catch(_){}}if(!HC.includes(c))continue;
     const k=s.band+"|"+c;let m=N.get(k);if(!m){m=new Set();N.set(k,m)}m.add(SK(s.call))}
   const n=(b,c)=>(N.get(b+"|"+c)||{size:0}).size,bt=b=>HC.reduce((x,c)=>x+n(b,c),0),ct=c=>bands.reduce((x,b)=>x+n(b,c),0),tot=HC.reduce((x,c)=>x+ct(c),0);
-  const mx=Math.max(1,...bands.flatMap(b=>HC.map(c=>n(b,c)))),lv=v=>!v?0:Math.min(5,1+Math.floor(4.999*Math.sqrt((v-1)/Math.max(1,mx-1))));
+  const mx=Math.max(1,...bands.flatMap(b=>HC.map(c=>n(b,c)))),ht=v=>mx>1?Math.sqrt((v-1)/(mx-1)):0,lv=v=>!v?0:Math.min(5,1+Math.floor(4.999*Math.sqrt((v-1)/Math.max(1,mx-1))));
   const cn=c=>T({EU:"Europa",NA:"Norteamérica",SA:"Sudamérica",AS:"Asia",AF:"África",OC:"Oceanía"}[c],{EU:"Europe",NA:"North America",SA:"South America",AS:"Asia",AF:"Africa",OC:"Oceania"}[c]);
   const bn=b=>e2(BANDS[b]);let best=null;for(const b of bands)for(const c of HC){const v=n(b,c);if(v&&(!best||v>best[2]))best=[b,c,v]}
-  const hlegend=()=>{const r={};for(let v=1;v<=mx;v++){const q=lv(v);(r[q]=r[q]||[v,v])[1]=v}const qs=[1,2,3,4,5].filter(q=>r[q]),nm=q=>q===qs[0]?T("poca","low"):q===qs[qs.length-1]&&qs.length>1?T("mucha","high"):"";return qs.map(q=>`<span class="hli"><i class="hq q${q}">${r[q][0]===r[q][1]?r[q][0]:r[q][0]+"–"+r[q][1]}</i><em>${nm(q)||"&nbsp;"}</em></span>`).join("")};
-  const cell=(b,c)=>{const v=n(b,c);return v?`<td><button type="button" class="hq q${lv(v)}" data-hb="${b}" data-hc="${c}" data-hm="${me}" title="${e2(T(`${v} ${v>1?"estaciones":"estación"} de ${cn(c)} en ${BANDS[b]}. Toca para verlas.`,`${v} station${v>1?"s":""} in ${cn(c)} on ${BANDS[b]}. Tap to see them.`))}">${v}</button></td>`:`<td><span class="hq q0" aria-label="0"></span></td>`};
+  const hlegend=()=>{const tk=[...new Set([1,Math.round(1+(mx-1)*.25),Math.round(1+(mx-1)*.5),mx])].filter(v=>v>=1&&v<=mx);
+    return `<span class="hgb"><span class="hgbar" style="background:linear-gradient(90deg,${Array.from({length:13},(_,k)=>hcol(k/12)[0]).join(",")})"></span><span class="hgtk">${tk.map(v=>`<span style="left:${(mx>1?ht(v):0)*100}%">${v}</span>`).join("")}</span><span class="hgw"><span>${T("poca","low")}</span><span>${T("mucha","high")}</span></span></span>`};
+  const cell=(b,c)=>{const v=n(b,c);return v?`<td><button type="button" class="hq hv" style="--hb:${hcol(ht(v))[0]};--ht:${hcol(ht(v))[1]}" data-hb="${b}" data-hc="${c}" data-hm="${me}" title="${e2(T(`${v} ${v>1?"estaciones":"estación"} de ${cn(c)} en ${BANDS[b]}. Toca para verlas.`,`${v} station${v>1?"s":""} in ${cn(c)} on ${BANDS[b]}. Tap to see them.`))}">${v}</button></td>`:`<td><span class="hq q0" aria-label="0"></span></td>`};
   const wide=heatWide(w,bands.length);
   const tb=`<table class="heat ht${wide?" hfull":""}"><colgroup><col class="hbn">${HC.map(()=>"<col>").join("")}<col class="htc"></colgroup><thead><tr><th scope="col"><span class="hcap">${T("Banda","Band")}</span></th>${HC.map(c=>`<th scope="col" title="${e2(cn(c))}">${wide?e2(cn(c)):c}<small>${ct(c)||""}</small></th>`).join("")}<th scope="col" class="htot">${T("Total","Total")}</th></tr></thead>
 <tbody>${bands.map(b=>`<tr><th scope="row">${bn(b)}</th>${HC.map(c=>cell(b,c)).join("")}<td class="htot">${bt(b)||""}</td></tr>`).join("")}</tbody></table>`;

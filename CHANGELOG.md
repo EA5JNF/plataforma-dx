@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.260
+
+- Actividad por banda y continente: degradado de color continuo, como un mapa de calor de verdad. Cada casilla toma el tono exacto que le toca, de azul (poca actividad) a celeste, verde, amarillo, naranja y rojo (mucha), con pasos suaves entre colores. La leyenda es una barra de degradado con las cifras.
+- Activity by band and continent: a continuous colour gradient, like a real heat map. Each box gets its exact shade, from blue (little activity) through light blue, green, yellow and orange to red (a lot), with smooth steps between colours. The key is a gradient bar with the figures.
+
 ## 2.11.259
 
 - Actividad por banda y continente: los mismos colores que DX Heat (dxheat.com): azul para poca actividad, celeste, verde, amarillo y rojo para mucha.
