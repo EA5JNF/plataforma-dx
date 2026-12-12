@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.262
+
+- Diplomas de ACRACB (DCE, DEFE y DMVE) a la vista: en DX › Clúster hay una franja con sus logos y cuántas activaciones hay en el aire; al tocarla lleva a DX › Club, donde ahora salen arriba del todo, cada uno con su logo, su nombre y quién está activando ahora.
+- ACRACB awards (DCE, DEFE and DMVE) in plain sight: DX › Cluster has a strip with their logos and how many activations are on the air; tapping it takes you to DX › Club, where they now come first, each with its logo, its name and who is activating now.
+
 ## 2.11.261
 
 - Actividad por banda y continente: colores de semáforo suave, de verde (poca actividad) a amarillo, naranja y rojo (mucha), en tonos claros y con paso continuo.

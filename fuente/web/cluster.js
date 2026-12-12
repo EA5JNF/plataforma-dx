@@ -530,12 +530,20 @@ function renderClub(){const box=$("club");if(!box||typeof SPOTS!=="function")ret
   let ct="";try{const n=(window.ACRACB_ctNow?ACRACB_ctNow():[]).length;if(n&&cl.length)ct=T(` · ${n} concurso${n>1?"s":""} en marcha`,` · ${n} contest${n>1?"s":""} running`)}catch(_){}
   const cd=clubDip();
   try{setSum("club",(cl.length?T(`${cl.length} spot${cl.length>1?"s":""} de ${who.size} socio${who.size>1?"s":""}`,`${cl.length} spot${cl.length>1?"s":""} from ${who.size} member${who.size>1?"s":""}`)+ct:T("Ningún spot de socios ahora","No member spots right now"))+(cd.n?T(` · ${cd.n} activaci${cd.n>1?"ones":"ón"} de diplomas del club`,` · ${cd.n} club award activation${cd.n>1?"s":""}`):""))}catch(_){}
-  box.innerHTML=(cl.length?cl.map(({s,a})=>nearRow(s,a)).join(""):`<div class="empty">${T("Ahora no hay spots de socios en el clúster. Cuando un socio anuncia una estación con «Anunciar», sale aquí para todos.","No member spots on the cluster right now. When a member posts a station with «Spot it», it shows here for everyone.")}</div>`)+cd.h}
+  box.innerHTML=cd.h+`<h3 class="cdiph cdsoc">${T("Spots de socios","Member spots")}</h3>`+(cl.length?cl.map(({s,a})=>nearRow(s,a)).join(""):`<div class="empty">${T("Ahora no hay spots de socios en el clúster. Cuando un socio anuncia una estación con «Anunciar», sale aquí para todos.","No member spots on the cluster right now. When a member posts a station with «Spot it», it shows here for everyone.")}</div>`)}
 /* 2.11.255: activaciones de los tres diplomas de ACRACB (DCE, DEFE y DMVE) que hay ahora en el clúster */
+/* 2.11.262: franja con los tres diplomas de ACRACB en «Clúster», para que se vean sin buscarlos; lleva a «Club» */
+function clubStrip(){const sp=$("spots"),lg=window.ACRACB_eaclub;if(!sp||!lg)return;let w=$("cdstrip");
+  if(!w){w=document.createElement("button");w.type="button";w.id="cdstrip";w.className="cdstrip";const h=$("clheat");sp.parentNode.insertBefore(w,h||sp);
+    w.addEventListener("click",()=>{try{selTab("dx","f_club",true);const c=$("f_club");if(c){c.open=true;c.scrollIntoView({behavior:"smooth",block:"start"})}}catch(_){}})}
+  const n=clubDip().n;
+  w.innerHTML=`${["DCE","DEFE","DMVE"].map(k=>lg[k]?`<img src="${lg[k]}" alt="${k}" width="28" height="32" decoding="async">`:"").join("")}<span><b>${T("Diplomas de ACRACB","ACRACB awards")}</b> · ${n?T(`${n} activaci${n>1?"ones":"ón"} en el aire`,`${n} activation${n>1?"s":""} on the air`):T("ninguna activación ahora","no activations now")}</span><span class="cdgo" aria-hidden="true">›</span>`}
 function clubDip(){const lg=window.ACRACB_eaclub||{},LS=window.ACRACB_earefList;if(!LS)return {h:"",n:0};
   const dl=SPOTS().map(s=>({s,a:spotAge(s),r:LS(String(s.c||"")+" "+String(s.ref||""),s.call).filter(x=>lg[x.p])})).filter(o=>o.r.length&&(o.a==null||o.a<=60)).sort((x,y)=>(x.a??1e9)-(y.a??1e9));
-  const hd=`<h3 class="cdiph">${["DCE","DEFE","DMVE"].map(k=>lg[k]?`<img class="cdlogo" src="${lg[k]}" alt="${k}" width="28" height="32" decoding="async">`:"").join("")}<span>${T("Diplomas del club en el aire","Club awards on the air")}</span></h3>
-<p class="note cdipn">${T("Castillos (DCE), estaciones de ferrocarril (DEFE) y monumentos y vestigios (DMVE) de España: activaciones de la última hora.","Castles (DCE), railway stations (DEFE) and monuments and remains (DMVE) of Spain: activations in the last hour.")}</p>`;
+  const cnt=k=>dl.filter(o=>o.r.some(x=>x.p===k)).length,NM={DCE:[T("Castillos de España","Castles of Spain"),"DCE"],DEFE:[T("Estaciones de Ferrocarril de España","Railway Stations of Spain"),"DEFE"],DMVE:[T("Monumentos y Vestigios de España","Monuments and Remains of Spain"),"DMVE"]};
+  const hd=`<h3 class="cdiph">${T("Diplomas de ACRACB","ACRACB awards")}</h3>
+<div class="cdcards">${["DCE","DEFE","DMVE"].map(k=>`<div class="cdcard">${lg[k]?`<img class="cdlogo" src="${lg[k]}" alt="" width="56" height="64" decoding="async">`:""}<div><b>${k}</b><span>${NM[k][0]}</span><small class="${cnt(k)?"on":""}">${cnt(k)?T(`${cnt(k)} en el aire ahora`,`${cnt(k)} on the air now`):T("nadie en el aire ahora","none on the air now")}</small></div></div>`).join("")}</div>
+<p class="note cdipn">${T("Activaciones de la última hora en el clúster. En la lista de estaciones llevan el distintivo del diploma.","Activations in the last hour on the cluster. In the station list they carry the award badge.")}</p>`;
   return {n:dl.length,h:`<div class="cdip">${hd}${dl.length?dl.map(({s,a})=>nearRow(s,a)).join(""):`<div class="empty">${T("Ahora no hay activaciones de DCE, DEFE ni DMVE en el clúster.","No DCE, DEFE or DMVE activations on the cluster right now.")}</div>`}</div>`}}
 
 /* ---------- clúster ---------- */
@@ -629,7 +637,7 @@ ${!tot?`<div class="empty">${HALL?T("Ninguna estación en la última hora con tu
 <div class="hleg"><span class="hlt">${T("Estaciones por casilla:","Stations per box:")}</span>${hlegend()}</div>`}
 <p class="note hnote">${T("Estaciones distintas anunciadas en la última hora con tu modo y las bandas de tus filtros. Toca una casilla para verlas.","Different stations spotted in the last hour with your mode and the bands in your filters. Tap a box to see them.")}</p>`}
 window.ACRACB_heat=heatRender;
-function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS!=="function")return;if(LH==null)LH=st.mhour;try{heatRender()}catch(e){console.error(e)}
+function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS!=="function")return;if(LH==null)LH=st.mhour;try{heatRender()}catch(e){console.error(e)}try{clubStrip()}catch(e){console.error(e)}
   let bx=$("clbar");if(!bx){bx=document.createElement("div");bx.id="clbar";const cf=$("clfilt");if(cf)cf.appendChild(bx);else box.parentNode.insertBefore(bx,box)}
   const bs=bandsOK();
   /* DX */
