@@ -23,6 +23,11 @@ const {chromium}=require("playwright");
       const d=await p.evaluate(()=>{const v=document.getElementById("vant");const n=v.querySelectorAll("optgroup[data-dia] option").length;v.value="v.x510";const g=[vhfEIRPgain(11),vhfEIRPgain(12)];return [n,g]});
       chk(lang+": verticales Diamond",d[0]===12,d);
       await c.close()}
+    // 4b) «Mis spots» vuelve detrás de «Anunciar spot» si la búsqueda se redibuja en otro orden (2.11.252)
+    {const {c,p}=await abre(lang,{ctx:{viewport:{width:390,height:844},isMobile:true,hasTouch:true}});await p.evaluate(()=>go("dx"));await p.waitForTimeout(1500);
+      const r=await p.evaluate(async()=>{const r=document.querySelector("#srch .srrow"),o=document.getElementById("spopen"),m=document.getElementById("spmy");if(!o||!m)return "sin botones";r.appendChild(m);r.appendChild(o);await new Promise(z=>setTimeout(z,4600));
+        const a=document.getElementById("spopen").getBoundingClientRect(),b=document.getElementById("spmy").getBoundingClientRect();return document.getElementById("spopen").nextElementSibling===document.getElementById("spmy")&&Math.abs(a.top-b.top)<4});
+      chk(lang+": «Mis spots» junto a «Anunciar spot» en el móvil",r===true,r);await c.close()}
     // 5) con «Varias antenas» guardado, el panel de la estación no se abre solo (2.11.250)
     {const {c,p}=await abre(lang,{ls:{c_antsel:"mix",acracb_antmix:"vq",acracb_vant:"none"}});const r=await p.evaluate(()=>[document.getElementById("antsel").value,document.getElementById("stpanel").hidden]);
       chk(lang+": panel de la estación cerrado al abrir con varias antenas",r[1]===true,r);await c.close()}

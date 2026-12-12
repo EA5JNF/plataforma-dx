@@ -5,6 +5,10 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.252
+- DX › Clúster, en el móvil: «Mis spots» vuelve a salir en la misma fila que «Anunciar spot», a su derecha. Si la búsqueda se volvía a dibujar, los dos botones podían quedar en filas distintas y en orden cambiado.
+- DX › Cluster, on phones: "My spots" is again on the same row as "Post spot", to its right. When the search box was redrawn, the two buttons could end up on different rows and in the wrong order.
+
 ## 2.11.251
 - Concursos › En directo: cuando los multiplicadores del clúster están en una sola banda, se reparten en columnas a lo ancho (en orden, de arriba abajo) en vez de ocupar una sola columna estrecha, y se ven hasta 24 antes de «Ver más». En el móvil sigue siendo una columna.
 - Contests › Live: when the cluster multipliers are on a single band, they are spread across columns over the full width (in order, top to bottom) instead of one narrow column, and up to 24 show before "Show more". On phones it is still one column.

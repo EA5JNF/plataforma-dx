@@ -176,8 +176,11 @@ window.ACRACB_spotFill=open;
 function btn(){const r=document.querySelector("#srch .srrow");if(!r)return false;if($("spopen"))return true;
   const b=document.createElement("button");b.type="button";b.id="spopen";b.className="btn spopen";b.innerHTML=`${ICON}<span>${T("Anunciar spot","Post spot")}</span>`;b.setAttribute("aria-label",T("Anunciar un spot","Post a spot"));b.title=T("Anunciar un spot en el clúster de la plataforma","Post a spot to the platform cluster");b.onclick=()=>open();r.appendChild(b);return true}
 /* botón «Mis spots (N)» junto a «Anunciar spot»: solo si has anunciado alguno en la última hora */
-function mbtn(){const r=document.querySelector("#srch .srrow");if(!r)return;let b=$("spmy");const n=mineAll().length;
-  if(!b){b=document.createElement("button");b.type="button";b.id="spmy";b.className="btn spmy";b.onclick=()=>open(null,null,true);const o=$("spopen");o?o.after(b):r.appendChild(b)}
+/* 2.11.252: «Mis spots» va siempre detrás de «Anunciar spot». Si la búsqueda se volvía a dibujar y este botón se ponía antes
+   que el otro, en el móvil quedaban en dos filas distintas y descolocados */
+function mbtn(){const r=document.querySelector("#srch .srrow");if(!r)return;btn();let b=$("spmy");const n=mineAll().length;
+  if(!b){b=document.createElement("button");b.type="button";b.id="spmy";b.className="btn spmy";b.onclick=()=>open(null,null,true)}
+  {const o=$("spopen");if(o&&o.nextElementSibling!==b)o.after(b);else if(!o&&b.parentNode!==r)r.appendChild(b)}
   /* 2.11.164: solo escribe si algo cambia (antes reescribía el botón cada segundo y eso redibujaba las barras: gasto de batería) */
   const h=`${T("Mis spots","My spots")}${n?` <b>${n}</b>`:""}`,ti=T("Ver y retirar tus spots de la última hora","See and remove your spots from the last hour");
   if(b.hidden)b.hidden=false;if(b.__h!==h){b.__h=h;b.innerHTML=h}if(b.title!==ti)b.title=ti}
