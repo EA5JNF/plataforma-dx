@@ -589,7 +589,14 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
    por la batería). Encima, una rejilla de casillas invisibles: al pasar o enfocar sale la cifra, y al tocar se buscan esas
    estaciones. A la derecha (debajo en el móvil): de dónde se oye, lo más activo y la leyenda */
 const HBALL=[12,11,10,7,6,5,4,3,9,2,8,1,0],HBDEF=[10,7,6,5,4,3,9,2,8,1,0],HC=["EU","NA","SA","AS","AF","OC"];
-let HFROM="",HOPEN=true,HRO=null,HLAST=null;
+let HFROM="",HOPEN=true,HRO=null,HLAST=null,HSEL="";
+function heatRes(scroll){const w=$("clheat"),r=w&&w.querySelector(".hres"),d=HLAST;if(!r||!d)return;
+  w.querySelectorAll(".hcell.sel,.htop button.sel").forEach(e=>e.classList.remove("sel"));
+  const m=HSEL&&d.N.get(HSEL);if(!m||!m.size){r.hidden=true;r.innerHTML="";return}
+  const [b,c]=HSEL.split("|");w.querySelectorAll(`[data-hb="${b}"][data-hc="${c}"]`).forEach(e=>e.classList.add("sel"));
+  const L2=[...m.values()].sort((x,y)=>(x.a??1e9)-(y.a??1e9));
+  r.innerHTML=`<div class="hresh"><b>${e2(BANDS[+b])} · ${e2(d.cn(c))}</b> <span>${T(`${L2.length} ${L2.length>1?"estaciones":"estación"} en la última hora`,`${L2.length} station${L2.length>1?"s":""} in the last hour`)}</span><button type="button" class="hrx" data-hclose="1" aria-label="${T("Cerrar","Close")}">×</button></div>${L2.map(({s,a})=>nearRow(s,a)).join("")}`;
+  r.hidden=false;if(scroll)try{r.scrollIntoView({behavior:"smooth",block:"nearest"})}catch(_){}}
 try{HFROM=localStorage.getItem("acracb_heatfrom")||(localStorage.getItem("acracb_heatall")==="1"?"ALL":"");{const v=localStorage.getItem("acracb_heatopen");HOPEN=v==null?innerWidth>=900:v!=="0"}}catch(_){}
 /* escala de color de DX Heat: azul marino > azul > cian > verde > amarillo > naranja > rojo */
 const HSTOP=[[0,[10,20,120]],[.18,[20,70,230]],[.38,[0,190,230]],[.55,[40,205,90]],[.7,[235,225,30]],[.84,[255,130,0]],[1,[225,20,20]]];
@@ -600,9 +607,9 @@ function heatDraw(){const w=$("clheat"),cv=w&&w.querySelector("canvas.hcv"),d=HL
   if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph}const g=cv.getContext("2d");if(!g)return;
   const nc=HC.length,nr=d.bands.length,cw=pw/nc,ch=ph/nr,red=document.documentElement.classList.contains("redn");
   /* 1) intensidad: manchas suaves en gris, que se suman */
-  const o=document.createElement("canvas");o.width=pw;o.height=ph;const og=o.getContext("2d");const R=Math.max(cw,ch)*.85;
+  const o=document.createElement("canvas");o.width=pw;o.height=ph;const og=o.getContext("2d");const R=Math.max(cw,ch)*.95;
   d.bands.forEach((b,r)=>HC.forEach((c,k)=>{const v=d.n(b,c);if(!v)return;const t=v/d.mx,x=(k+.5)*cw,y=(r+.5)*ch,rg=og.createRadialGradient(x,y,0,x,y,R);
-    const al=.12+.68*t;rg.addColorStop(0,`rgba(0,0,0,${al})`);rg.addColorStop(.4,`rgba(0,0,0,${al*.5})`);rg.addColorStop(1,"rgba(0,0,0,0)");og.fillStyle=rg;og.fillRect(x-R,y-R,2*R,2*R)}));
+    const al=.12+.68*t;rg.addColorStop(0,`rgba(0,0,0,${al})`);rg.addColorStop(.42,`rgba(0,0,0,${al*.5})`);rg.addColorStop(1,"rgba(0,0,0,0)");og.fillStyle=rg;og.fillRect(x-R,y-R,2*R,2*R)}));
   /* 2) color: cada punto toma el de la escala según su intensidad */
   const im=og.getImageData(0,0,pw,ph),px=im.data;let am=1;for(let q=3;q<px.length;q+=4)if(px[q]>am)am=px[q];const sc=255/am;
   for(let q=0;q<px.length;q+=4){const a=px[q+3];if(!a)continue;const k=Math.min(255,Math.round(a*sc))*3;let r0=HLUT[k],g0=HLUT[k+1],b0=HLUT[k+2];if(red){const L=.2126*r0+.7152*g0+.0722*b0;r0=Math.min(255,40+L*1.1);g0=L*.12;b0=L*.08}
@@ -616,19 +623,20 @@ function heatRender(){const sp=$("spots");if(!sp)return;let w=$("clheat");
   if(!w){w=document.createElement("details");w.id="clheat";w.className="clheat";sp.parentNode.insertBefore(w,sp);
     w.addEventListener("toggle",()=>{HOPEN=w.open;try{localStorage.setItem("acracb_heatopen",HOPEN?"1":"0")}catch(_){}if(w.open)heatRender()});
     w.addEventListener("change",ev=>{if(ev.target&&ev.target.id==="hfrom"){HFROM=ev.target.value;try{localStorage.setItem("acracb_heatfrom",HFROM)}catch(_){}heatRender()}});
-    w.addEventListener("click",ev=>{const t=ev.target.closest&&ev.target.closest("[data-hc]");if(!t)return;ev.preventDefault();
-      const i=$("srchq");if(!i)return;const set=(id,v)=>{const e=$(id);if(e)e.value=v};set("srdx",t.dataset.hc);set("srcs",t.dataset.hm==="ALL"?"":(t.dataset.hm||""));set("sra","60");
-      i.value=String(BANDS[+t.dataset.hb]||"").replace(/\s/g,"");try{window.ACRACB_search(i.value)}catch(_){}const f=$("srf");if(f)f.open=true;const s=$("srch");if(s)s.scrollIntoView({behavior:"smooth",block:"start"})});
+    /* 2.11.265: al tocar una casilla, sus estaciones salen justo debajo del mapa (antes se iba al buscador, arriba del todo) */
+    w.addEventListener("click",ev=>{const x=ev.target.closest&&ev.target.closest("[data-hclose]");if(x){ev.preventDefault();HSEL="";heatRes(true);return}
+      const t=ev.target.closest&&ev.target.closest("[data-hc]");if(!t||!t.dataset.hb)return;ev.preventDefault();const k=t.dataset.hb+"|"+t.dataset.hc;HSEL=HSEL===k?"":k;heatRes(true)});
     try{let lw=0;HRO=new ResizeObserver(()=>{const nw=w.clientWidth;if(nw!==lw){lw=nw;heatDraw()}});HRO.observe(w)}catch(_){}}
   w.open=HOPEN;const me=contLL(typeof TXP!=="undefined"?TXP:null)||"EU",from=HFROM==="ALL"?"ALL":(HC.includes(HFROM)?HFROM:me);const N=new Map();
   const bands=BSEL.size?HBALL.filter(b=>BSEL.has(b)):HBDEF;
   for(const s of SPOTS()){const a=spotAge(s);if(a==null||a>60||!bands.includes(s.band))continue;
     if(from!=="ALL"){const fp=Array.isArray(s.from)&&s.from[0]?s.from[0]:null,by0=(Array.isArray(s.by)?s.by:[s.by])[0];if(contLL(fp||(by0&&window.ACRACB_areaPos&&ACRACB_areaPos(by0)))!==from)continue}
     let c=s.cont||contLL(s.dx||(window.ACRACB_areaPos&&ACRACB_areaPos(s.call)));if(!c){try{const e=spotEval(s,LH);c=e&&e.t&&e.t.cont}catch(_){}}if(!HC.includes(c))continue;
-    const k=s.band+"|"+c;let m=N.get(k);if(!m){m=new Set();N.set(k,m)}m.add(SK(s.call))}
+    const k=s.band+"|"+c;let m=N.get(k);if(!m){m=new Map();N.set(k,m)}const sk=SK(s.call),o2=m.get(sk);if(!o2||a<o2.a)m.set(sk,{s,a})}
   const n=(b,c)=>(N.get(b+"|"+c)||{size:0}).size,tot=bands.reduce((x,b)=>x+HC.reduce((y,c)=>y+n(b,c),0),0);
-  const mx=Math.max(1,...bands.flatMap(b=>HC.map(c=>n(b,c))));HLAST={bands,n,mx};
+  const mx=Math.max(1,...bands.flatMap(b=>HC.map(c=>n(b,c))));
   const cn=c=>T({EU:"Europa",NA:"Norteamérica",SA:"Sudamérica",AS:"Asia",AF:"África",OC:"Oceanía"}[c],{EU:"Europe",NA:"North America",SA:"South America",AS:"Asia",AF:"Africa",OC:"Oceania"}[c]);
+  HLAST={bands,n,mx,N,cn};
   const bn=b=>String(BANDS[b]).replace(/\s*m$/,"").replace(/\s*cm$/,"cm");
   const top=[];for(const b of bands)for(const c of HC){const v=n(b,c);if(v)top.push([b,c,v])}top.sort((x,y)=>y[2]-x[2]);
   const est=v=>T(`${v} ${v>1?"estaciones":"estación"}`,`${v} station${v>1?"s":""}`);
@@ -643,8 +651,9 @@ function heatRender(){const sp=$("spots");if(!sp)return;let w=$("clheat");
 <div class="hside"><label class="hfrom">${T("Oído desde","Heard from")} <select id="hfrom">${opts}</select></label>
 ${top.length?`<div class="htop"><b>${T("Lo más activo","Busiest")}</b><ol>${top.slice(0,3).map(([b,c,v])=>`<li><button type="button" data-hb="${b}" data-hc="${c}" data-hm="${from}"><span>${e2(BANDS[b])} · ${e2(cn(c))}</span><em>${est(v)}</em></button></li>`).join("")}</ol></div>`:`<p class="htop0">${from==="ALL"?T("Ninguna estación en la última hora con tu modo y tus bandas.","No stations in the last hour with your mode and bands."):T(`Nada oído desde ${cn(from)} en la última hora con tu modo y tus bandas.`,`Nothing heard from ${cn(from)} in the last hour with your mode and bands.`)}</p>`}
 <div class="hleg2"><span class="hgbar2" style="background:${hGrad()}"></span><span class="hgw"><span>${T("Sin actividad","No activity")}</span><span>${T("Mucha actividad","Very busy")}</span></span></div>
-<p class="note hnote">${T("Estaciones distintas anunciadas en la última hora con tu modo y las bandas de tus filtros. Pasa por encima de una casilla para ver la cifra; tócala para ver esas estaciones.","Different stations spotted in the last hour with your mode and the bands in your filters. Hover over a box to see the figure; tap it to see those stations.")}</p></div></div>`;
-  requestAnimationFrame(heatDraw)}
+<p class="note hnote">${T("Estaciones distintas anunciadas en la última hora con tu modo y las bandas de tus filtros. Pasa por encima de una casilla para ver la cifra; tócala para ver esas estaciones aquí debajo.","Different stations spotted in the last hour with your mode and the bands in your filters. Hover over a box to see the figure; tap it to see those stations just below.")}</p></div></div>
+<div class="hres" hidden></div>`;
+  requestAnimationFrame(heatDraw);heatRes(false)}
 try{new MutationObserver(()=>heatDraw()).observe(document.documentElement,{attributes:true,attributeFilter:["class"]})}catch(_){}
 window.ACRACB_heat=heatRender;
 function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS!=="function")return;if(LH==null)LH=st.mhour;try{heatRender()}catch(e){console.error(e)}try{clubStrip()}catch(e){console.error(e)}
@@ -694,7 +703,7 @@ function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS
     srcs.push(e2(L.spotsSrc||"—"))}
   const ps=PROGS.filter(p=>TYPES.has(p));
   if(ps.length){const rows=pa.filter(o=>ps.includes(catOf(o))&&inB(o.band)).sort((a,b)=>(a.a??1e9)-(b.a??1e9));const N=80;
-    const psn=ps.map(p=>p==="OTROS"?T("otros programas (GMA, castillos, faros…)","other programs (GMA, castles, lighthouses…)"):p);const pl=psn.length>1?psn.slice(0,-1).join(", ")+T(" y "," and ")+psn[psn.length-1]:psn[0];
+    const psn=ps.map(p=>p==="OTROS"?T("otros programas (diplomas de ACRACB: DCE, DEFE y DMVE; GMA, faros…)","other programs (ACRACB awards: DCE, DEFE and DMVE; GMA, lighthouses…)"):p);const pl=psn.length>1?psn.slice(0,-1).join(", ")+T(" y "," and ")+psn[psn.length-1]:psn[0];
     bx.insertAdjacentHTML("beforeend",`<p class="note clnote">${T(`Activadores de ${pl} de todo el mundo en la última hora, en ${CMSTXT()}${bl}. Los más recientes, arriba.`,`${pl} activators worldwide in the last hour, in ${CMSTXT()}${bl}. Newest first.`)}</p>`);
     if(TYPES.has("dx"))h+=`<p class="note clsec">${pl}</p>`;
     h+=rows.length?rows.slice(0,N).map(progRow).join("")+(rows.length>N?`<p class="note">${T(`Y ${rows.length-N} más.`,`And ${rows.length-N} more.`)}</p>`:""):`<div class="empty">${T(`Ningún activador de ${pl} en ${CMSTXT()}${bl} en la última hora.`,`No ${pl} activators in ${CMSTXT()}${bl} in the last hour.`)}</div>`;
@@ -1056,7 +1065,7 @@ function srchInit(){const sec=document.querySelector('section[data-pg="dx"]');if
       <label><span>${T("Oído desde","Heard from")}</span><select id="srcs"><option value="">${T("Todos","All")}</option>${CONTS.map(x=>`<option value="${x[0]}">${T(x[1],x[2])} (${x[0]})</option>`).join("")}</select></label>
 
       <label><span>${T("Antigüedad","Age")}</span><select id="sra"><option value="">${T("Todas","All")}</option><option value="15">${T("Últimos 15 min","Last 15 min")}</option><option value="30">${T("Últimos 30 min","Last 30 min")}</option><option value="60">${T("Última hora","Last hour")}</option></select></label>
-    </div><p class="note srsrc">${T("Busca en los spots recientes del clúster DX y el RBN, en POTA, SOTA, WWFF, IOTA, LLOTA y otros programas (GMA, castillos, faros…) y en las DXpediciones anunciadas. Usa el mismo modo, las mismas bandas y los mismos tipos (DX, POTA…) que el clúster y el mapa, salvo que escribas otros en la búsqueda. En el texto, el asterisco * vale por cualquier cosa (EA8/* o */MM) y también puedes escribir banda o modo (20m FT8).","Searches recent DX cluster and RBN spots, POTA, SOTA, WWFF, IOTA, LLOTA and other programs (GMA, castles, lighthouses…) and announced DXpeditions. It uses the same mode, bands and types (DX, POTA…) as the cluster and the map, unless you type others in the search. In the text box the asterisk * matches anything (EA8/* or */MM) and you can also type a band or mode (20m FT8).")}</p></details>
+    </div><p class="note srsrc">${T("Busca en los spots recientes del clúster DX y el RBN, en POTA, SOTA, WWFF, IOTA, LLOTA y otros programas (diplomas de ACRACB DCE, DEFE y DMVE, GMA, faros…) y en las DXpediciones anunciadas. Usa el mismo modo, las mismas bandas y los mismos tipos (DX, POTA…) que el clúster y el mapa, salvo que escribas otros en la búsqueda. En el texto, el asterisco * vale por cualquier cosa (EA8/* o */MM) y también puedes escribir banda o modo (20m FT8).","Searches recent DX cluster and RBN spots, POTA, SOTA, WWFF, IOTA, LLOTA and other programs (ACRACB awards DCE, DEFE and DMVE, GMA, lighthouses…) and announced DXpeditions. It uses the same mode, bands and types (DX, POTA…) as the cluster and the map, unless you type others in the search. In the text box the asterisk * matches anything (EA8/* or */MM) and you can also type a band or mode (20m FT8).")}</p></details>
     <div id="srchres" hidden aria-live="polite"></div>`;
   {const pt=sec.querySelector(":scope>.ptabs");if(pt)pt.after(w);else sec.insertBefore(w,sec.firstElementChild)}let tm=0;const inp=$("srchq"),x=$("srchx");
   inp.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(srchRun,220)});x.onclick=()=>{inp.value="";w.querySelectorAll("select").forEach(s=>s.value="");srchRun();inp.focus()};w.querySelectorAll("select").forEach(s=>s.addEventListener("change",srchRun));

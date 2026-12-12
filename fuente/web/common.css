@@ -2970,6 +2970,13 @@ html body div#sw.sw.swwrap>.chip{min-width:0;border-bottom:1px solid color-mix(i
 .clheat .hgbar2{display:block;height:12px;border-radius:6px}
 .clheat .hgw{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
 .clheat .hnote{margin:0}
+.clheat .hres{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.clheat .hresh{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-bottom:8px;color:var(--fg)}
+.clheat .hresh span{color:var(--muted);flex:1}
+.clheat .hrx{all:unset;cursor:pointer;font-size:1.4rem;line-height:1;padding:4px 10px;border-radius:8px;color:var(--muted)}
+.clheat .hrx:hover,.clheat .hrx:focus-visible{color:var(--fg);background:var(--panel2)}
+.clheat .hcell.sel{outline:3px solid #fff;outline-offset:-3px}.clheat .hcell.sel span{opacity:1}
+.clheat .htop button.sel{border-color:var(--fg);box-shadow:inset 0 0 0 1px var(--fg)}
 @media (max-width:420px){.clheat{padding:8px 10px}.clheat .hplot{font-size:.88rem;grid-template-columns:2.8em repeat(6,1fr);grid-template-rows:auto calc(var(--hnr,11)*2em)}}
 
 /* 2.11.260: las casillas llevan su color exacto en el propio botón (degradado continuo); estas clases quedan para el modo rojo y por si acaso

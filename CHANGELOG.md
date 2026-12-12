@@ -5,6 +5,13 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.265
+
+- Actividad por banda y continente: manchas algo más grandes, proporcionales a cada casilla, sin desbordarse en pantallas pequeñas. Al tocar una casilla o una de «Lo más activo», sus estaciones salen justo debajo del mapa (antes saltaba al buscador, arriba de la página); se cierran con la ×.
+- La sección de POTA, SOTA, WWFF, IOTA, LLOTA y otros programas nombra los diplomas de ACRACB (DCE, DEFE y DMVE), y los spots de DEFE se reconocen también como activaciones.
+- Activity by band and continent: slightly bigger blobs, sized to each box, without overflowing on small screens. Tapping a box or one of the «Busiest» entries now lists its stations right below the map (before it jumped to the search box at the top of the page); close them with ×.
+- The POTA, SOTA, WWFF, IOTA, LLOTA and other programs section names the ACRACB awards (DCE, DEFE and DMVE), and DEFE spots are now also recognised as activations.
+
 ## 2.11.264
 
 - Actividad por banda y continente, como el «Band Activity» de DX Heat: un mapa de calor de verdad, con manchas que se funden de azul (poca actividad) a cian, verde, amarillo y rojo (mucha) sobre fondo oscuro, bandas de 6 a 160 m de arriba abajo. Al lado (debajo en el móvil): de qué continente se oyen (el tuyo por defecto, cualquiera o todo el mundo), las tres combinaciones más activas y la leyenda. Al pasar por una casilla sale la cifra; al tocarla, esas estaciones. Se dibuja una sola vez por actualización, sin animaciones.
