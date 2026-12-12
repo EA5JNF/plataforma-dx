@@ -1,4 +1,4 @@
-const {chromium}=require("playwright");(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2});const p=await ctx.newPage();const errs=[];p.on("pageerror",e=>errs.push(e.message));
+const {chromium}=require("playwright");(async()=>{const b=await chromium.launch(require("./nav")());const ctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2});const p=await ctx.newPage();const errs=[];p.on("pageerror",e=>errs.push(e.message));
 const now=Date.now();const iso=t=>new Date(t).toISOString();
 const H={"Access-Control-Allow-Origin":"*","Content-Type":"application/json"};
 await p.route(/^https?:/,r=>{const u=r.request().url();

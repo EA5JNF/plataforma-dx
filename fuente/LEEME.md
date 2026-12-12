@@ -41,8 +41,11 @@ Si algún archivo tiene un error, no copia nada.
 
 ```
 python3 gzs.py web/out 8768 &
-cd pub && node full.js 1,2 "" index && node full.js 1,2 "" en && node xss.js && node cspchk.js
+cd pub && node regresion.js && node full.js 1,2 "" index && node full.js 1,2 "" en && node xss.js && node cspchk.js
 ```
+
+`regresion.js` comprueba fallos ya arreglados (aviso rojo, panel de la estación, tema, distintivos de diplomas, antenas Diamond) en español e inglés.
+Las pruebas usan el Chromium de Playwright si está instalado (`npx playwright install chromium`) y, si no, el Chrome o Chromium del sistema (`nav.js`; otro con `CHROME=/ruta`).
 
 ## Normas de la plataforma
 

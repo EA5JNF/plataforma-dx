@@ -1,6 +1,6 @@
 // Inyecta cargas maliciosas en todas las fuentes externas y recorre la plataforma buscando código ejecutado.
 const {chromium}=require("playwright");const URL=process.argv[2]||"http://localhost:8768/index.html";
-(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1280,height:900},bypassCSP:process.argv[3]!=="csp"});const p=await ctx.newPage();
+(async()=>{const b=await chromium.launch(require("./nav")());const ctx=await b.newContext({viewport:{width:1280,height:900},bypassCSP:process.argv[3]!=="csp"});const p=await ctx.newPage();
 const hits=[];await p.exposeFunction("__x",k=>hits.push(k));const errs=[];p.on("pageerror",e=>errs.push(e.message));
 const now=Date.now(),iso=t=>new Date(t).toISOString(),H={"Access-Control-Allow-Origin":"*","Content-Type":"application/json"};
 const P=k=>`Z<img src=x onerror=__x("${k}")>"'><svg/onload=__x("${k}s")><a href="javascript:__x('${k}j')">j</a>`;

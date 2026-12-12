@@ -1,4 +1,4 @@
-const {chromium}=require("playwright");(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});const errs=[];p.on("pageerror",e=>errs.push(e.message));p.on("console",m=>{if(m.type()==="error")errs.push(m.text())});
+const {chromium}=require("playwright");(async()=>{const b=await chromium.launch(require("./nav")());const p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});const errs=[];p.on("pageerror",e=>errs.push(e.message));p.on("console",m=>{if(m.type()==="error")errs.push(m.text())});
 await p.route(/^https?:\/\/(?!localhost)/,r=>r.abort());await p.goto("http://localhost:8768/index.html");await p.waitForTimeout(3000);
 await p.evaluate(()=>{try{sessionStorage.removeItem("aloff")}catch(e){}L.alert={at:new Date().toISOString(),items:[1,2,3,4,5].map(i=>({call:["3Y0K","VP8A","ZD9Z","C8K","3X4U"][i-1],mode:"CW",f:14023,band:4,t:"05:10",need:"DXpedición",by:"EA5XX"}))};renderAlerts();go("ahora")});
 await p.waitForTimeout(500);
@@ -6,4 +6,4 @@ const st=()=>p.evaluate(()=>({page:st.page,albar:!document.getElementById("albar
 console.log("antes",JSON.stringify(await st()));
 const r=await p.evaluate(()=>{const b=document.getElementById("algo");const r=b.getBoundingClientRect();const top=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return {inview:r.top>=0&&r.bottom<=innerHeight,top:top&&(top.id||top.className)}});console.log(r);
 await p.click("#algo").catch(e=>console.log("click err",e.message.slice(0,200)));await p.waitForTimeout(800);console.log("después",JSON.stringify(await st()));
-await p.screenshot({path:"/home/claude/work/algo.png"});console.log(errs.filter(e=>!/ERR_FAILED/.test(e)));await p.evaluate(()=>go("ahora"));await p.click(".nav button[data-pg=ahora]").catch(()=>{});await p.waitForTimeout(300);console.log("vuelta a inicio, aviso visible:",await p.evaluate(()=>!document.getElementById("albar").hidden));await b.close()})()
+await p.screenshot({path:"/tmp/algo.png"});console.log(errs.filter(e=>!/ERR_FAILED/.test(e)));await p.evaluate(()=>go("ahora"));await p.click(".nav button[data-pg=ahora]").catch(()=>{});await p.waitForTimeout(300);console.log("vuelta a inicio, aviso visible:",await p.evaluate(()=>!document.getElementById("albar").hidden));await b.close()})()

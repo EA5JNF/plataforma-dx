@@ -1,4 +1,4 @@
-const {chromium}=require("playwright");(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:3});const p=await c.newPage();
+const {chromium}=require("playwright");(async()=>{const b=await chromium.launch(require("./nav")());const c=await b.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:3});const p=await c.newPage();
 const cdp=await c.newCDPSession(p);await cdp.send("Emulation.setCPUThrottlingRate",{rate:4});await cdp.send("Profiler.enable");await cdp.send("Profiler.setSamplingInterval",{interval:200});await cdp.send("Profiler.start");
 const sizes={};p.on("response",async r=>{try{const u=r.url();if(!u.includes("localhost"))return;const bd=await r.body();sizes[u.split("/").pop().slice(0,40)]=bd.length}catch(e){}});
 await p.route(/^https?:\/\/(?!localhost)/,r=>r.abort());const t0=Date.now();await p.goto("http://localhost:8768/index.html",{waitUntil:"load"});const tl=Date.now()-t0;await p.waitForTimeout(6000);

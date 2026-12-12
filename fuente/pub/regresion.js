@@ -1,0 +1,34 @@
+// Pruebas de regresión de fallos ya arreglados (2.11.244–2.11.251). Sin internet: todo sale de localhost.
+// Uso: python3 gzs.py web/out 8768 &   y luego   cd pub && node regresion.js
+// Sale con código 1 si algo falla.
+const {chromium}=require("playwright");
+(async()=>{const b=await chromium.launch(require("./nav")());const fallos=[],ok=[];
+  const chk=(n,c,d)=>{(c?ok:fallos).push(n+(c?"":"  →  "+JSON.stringify(d)))};
+  const abre=async(lang,o={})=>{const c=await b.newContext(Object.assign({viewport:{width:1366,height:900}},o.ctx||{}));
+    await c.addInitScript(ls=>{try{localStorage.setItem("acracb_tour","1");for(const k in ls)localStorage.setItem(k,ls[k])}catch(e){}},o.ls||{});
+    const p=await c.newPage();const errs=[];p.on("pageerror",e=>errs.push(e.message));await p.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+    if(o.dark!=null)await p.emulateMedia({colorScheme:o.dark?"dark":"light"});
+    await p.goto(`http://localhost:8768/${lang}.html`);await p.waitForTimeout(3500);return {c,p,errs}};
+  for(const lang of ["index","en"]){
+    // 1) sin errores al abrir
+    {const {c,p,errs}=await abre(lang);chk(lang+": sin errores al abrir",!errs.length,errs);
+      // 2) aviso rojo: sale con datos viejos y se quita en cuanto llegan datos nuevos (2.11.249)
+      const r=await p.evaluate(async()=>{const W=t=>new Promise(z=>setTimeout(z,t));const n=JSON.parse(JSON.stringify(L));n.spotsUTC=new Date(Date.now()-45*6e4).toISOString();n.updatedUTC=new Date().toISOString();n.upd=Object.assign({},n.upd||{},{ok:5,tot:5});applyLive(n);await W(800);const a=!!document.getElementById("stalebn");
+        const m=JSON.parse(JSON.stringify(L));m.spotsUTC=new Date().toISOString();m.updatedUTC=new Date(Date.now()+1000).toISOString();applyLive(m);await W(800);return [a,!!document.getElementById("stalebn")]});
+      chk(lang+": aviso rojo aparece y se quita al llegar datos nuevos",r[0]&&!r[1],r);
+      // 3) distintivos de diplomas españoles (2.11.244)
+      const t=await p.evaluate(()=>window.ACRACB_earefList("DCE: CA-111 WCA: EA-000111 DMVE: MVA-0356 DME: 03014 POTA EA-0123","EA5RKB").map(x=>x.p+" "+x.r+(x.pv?" "+x.pv:"")));
+      chk(lang+": referencias de diplomas",JSON.stringify(t)===JSON.stringify(["DCE CA-111 Alicante","WCA EA-000111","DMVE MVA-0356 Alicante","DME 03014 Alicante"]),t);
+      // 4) verticales Diamond en «2 m · 70 cm» con su ganancia (2.11.250)
+      const d=await p.evaluate(()=>{const v=document.getElementById("vant");const n=v.querySelectorAll("optgroup[data-dia] option").length;v.value="v.x510";const g=[vhfEIRPgain(11),vhfEIRPgain(12)];return [n,g]});
+      chk(lang+": verticales Diamond",d[0]===12,d);
+      await c.close()}
+    // 5) con «Varias antenas» guardado, el panel de la estación no se abre solo (2.11.250)
+    {const {c,p}=await abre(lang,{ls:{c_antsel:"mix",acracb_antmix:"vq",acracb_vant:"none"}});const r=await p.evaluate(()=>[document.getElementById("antsel").value,document.getElementById("stpanel").hidden]);
+      chk(lang+": panel de la estación cerrado al abrir con varias antenas",r[1]===true,r);await c.close()}
+    // 6) el tema sigue al del aparato aunque llegue un cambio a mano copiado de otro aparato (2.11.248)
+    {const {c,p}=await abre(lang,{dark:true,ls:{acracb_theme_manual:JSON.stringify({t:"light",dev:"dark"})}});
+      chk(lang+": tema oscuro del aparato",(await p.evaluate(()=>document.documentElement.getAttribute("data-theme")))==="dark");await c.close()}
+  }
+  console.log(ok.map(x=>"bien   "+x).join("\n"));if(fallos.length)console.log(fallos.map(x=>"FALLA  "+x).join("\n"));
+  await b.close();process.exit(fallos.length?1:0)})();
