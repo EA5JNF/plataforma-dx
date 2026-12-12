@@ -2914,3 +2914,65 @@ html body .ez .ezab>.ezbd[open]>summary.ezt2>.ezbt{display:none}
 /* · tira de índices del Sol: si en una fila no caben todos, se reparte en varias en vez de cortar los últimos */
 html body div#sw.sw.swwrap{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr))!important;flex-wrap:wrap!important}
 html body div#sw.sw.swwrap>.chip{min-width:0;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)!important}
+
+/* 2.11.255: diplomas de ACRACB: logotipo en el distintivo y bloque en DX › Club */
+.xtag.xclub{display:inline-flex;align-items:center;gap:.3em}
+.xtag .xlogo{height:1.15em;width:auto;flex:none;vertical-align:-.2em;margin:-.1em .3em -.1em 0}.xtag.xclub{gap:0}
+.cdip{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.cdiph{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 4px;font-size:1.05rem}
+.cdiph .cdlogo{height:32px;width:auto}.cdiph span{margin-left:4px}
+.cdipn{margin:0 0 10px}
+
+/* 2.11.255: actividad por banda y continente */
+.clheat{margin:10px 0 14px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--panel)}
+.clheat>summary{cursor:pointer;font-weight:700;font-size:1rem;padding:4px 0}
+.clheat .hsum{font-weight:500;color:var(--muted);font-size:.92rem;margin-left:6px}
+.clheat .hsw{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.clheat .hsw .btn{min-height:34px;font-size:.88rem}
+.clheat .hsw .btn.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.clheat .hwrap{overflow-x:auto}
+.clheat table.heat{border-collapse:separate;border-spacing:4px 3px;margin:0 auto;font-variant-numeric:tabular-nums}
+.clheat .heat th{font:700 .95rem/1.2 var(--f-m,monospace);color:var(--fg);padding:2px 6px;text-align:center;white-space:nowrap}
+.clheat .heat tbody th{text-align:right;padding-right:8px}
+.clheat .heat td{padding:0}
+.clheat .hcell{display:flex;align-items:center;justify-content:center;width:3.2em;min-height:1.9em;border-radius:7px;border:1px solid transparent;font:800 1rem/1 var(--f-m,monospace);color:var(--fg);background:transparent;cursor:pointer;padding:0 .2em;box-sizing:border-box}
+.clheat span.hcell{cursor:default;color:var(--muted);font-weight:400}
+.clheat .h1{background:color-mix(in srgb,#2563eb 22%,transparent);border-color:color-mix(in srgb,#2563eb 45%,transparent)}
+.clheat .h2{background:color-mix(in srgb,#0d9488 38%,transparent);border-color:color-mix(in srgb,#0d9488 60%,transparent)}
+.clheat .h3{background:#65a30d;color:#fff}
+.clheat .h4{background:#d97706;color:#fff}
+.clheat .h5{background:#dc2626;color:#fff}
+.clheat button.hcell:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.clheat .hnote{margin:6px 0 2px}
+.clheat .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:420px){.clheat .hcell{width:2.5em}.clheat table.heat{border-spacing:3px}}
+
+/* 2.11.255: LEGIBILIDAD. Todo el texto con contraste suficiente (WCAG AA como mínimo) en claro, oscuro y rojo, y las letras
+   más pequeñas, algo más grandes. Medido sección a sección con un programa: ningún texto por debajo de 4,5:1 (3:1 si es grande) */
+:root[data-theme="light"],html[data-theme="light"]{--b160:#b91c1c;--b80:#c2410c;--b60:#8a5300;--b40:#3f6212;--b2:#4b5563}
+:root[data-theme="light"] a:not(.btn):not([class*="btn"]):not([class*="chip"]):not([class*="tab"]){color:#0d5fa8}
+:root[data-theme="light"] .sst,:root[data-theme="light"] .vxt{color:var(--warn)!important}
+.kpg>div>span{color:#fff!important;text-shadow:0 0 2px rgba(0,0,0,.85)}
+:root:not([data-theme="light"]) .kpg>div>span{color:#06101c!important;text-shadow:none}
+:root:not([data-theme="light"]) button[data-recm][aria-pressed="true"]{color:#111!important}
+:root:not([data-theme="light"]) .sthstale{background:#c62828!important;color:#fff!important}
+:root:not([data-theme="light"]) .c0,:root:not([data-theme="light"]) .bp,:root:not([data-theme="light"]) .pill.c0{color:#8b9db0!important}
+/* letras pequeñas: un poco más grandes */
+html body div#sw.sw>.chip .k{font-size:.72rem!important}
+header small{font-size:max(.7rem,11.5px)}
+.sst,.sthstale{font-size:max(.75rem,12px)!important}
+section.page h4{font-size:max(.8rem,12.8px)}
+html body .ptabs button{font-size:max(.8rem,12.8px)!important}
+section.page th{font-size:max(.78rem,12.4px)}
+.note{font-size:max(.86em,12.5px)}
+
+/* 2.11.255: ahora que la vista en lista es la de partida, sin desbordes con letra grande:
+   · Países y log › Explorar: con poco ancho para el tamaño de letra, cada fila en dos líneas (antes solo se miraba en píxeles) */
+@container (max-width:48em){
+ html.vl .hrow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n t" "b c";row-gap:3px;column-gap:10px}
+ html.vl .hrow .hn{grid-area:n}html.vl .hrow .ht{grid-area:t;text-align:right}
+ html.vl .hrow .hb{grid-area:b}html.vl .hrow .hc{grid-area:c;text-align:right;max-width:42vw}
+ html.vl .hrow .hp{display:none}}
+/* · DXpediciones: si no caben en una línea, el estado y la probabilidad bajan debajo del indicativo */
+.sc.dxc>.sc-h{flex-wrap:wrap}
+.sc.dxc .dxh-r{max-width:100%}

@@ -235,7 +235,8 @@ window.CSF=function(call){try{const c=esc(call),e=callEnt(call);if(!e||e.mm)retu
    Completa: todo como siempre, con sus desplegables. Compacta: lo esencial de un vistazo (una o dos líneas por estación,
    sin explicaciones). Se elige con el botón de la cabecera y se recuerda en el dispositivo hasta que se vuelva a cambiar. */
 (function(){var EN=window.ACRACB_LANG==="en",K="acracb_view";
- function cur(){try{return localStorage.getItem(K)==="compact"?"compact":"full"}catch(e){return "full"}}
+ /* 2.11.255: si no has elegido nada, la vista es compacta (antes, completa) */
+function cur(){try{const v=localStorage.getItem(K);return v==null||v==="compact"?"compact":"full"}catch(e){return "compact"}}
  function apply(){var c=cur()==="compact";document.documentElement.classList.toggle("vc",c);var b=document.getElementById("viewbtn");
   if(b){b.setAttribute("aria-pressed",String(c));b.title=c?(EN?"Compact view (tap for full view)":"Vista compacta (pulsa para la completa)"):(EN?"Full view (tap for compact view)":"Vista completa (pulsa para la compacta)");b.setAttribute("aria-label",b.title)}}
  apply();
@@ -249,7 +250,8 @@ window.CSF=function(call){try{const c=esc(call),e=callEnt(call);if(!e||e.mm)retu
  window.ACRACB_view=function(v){if(v==null)return cur();try{localStorage.setItem(K,v==="compact"?"compact":"full")}catch(e){}apply()}})();
 /* ---- 2.10.31: vista de lista para todos los listados de estaciones, independiente de completa o compacta ---- */
 (function(){var EN=window.ACRACB_LANG==="en",K="acracb_list";
- function on(){try{return localStorage.getItem(K)==="1"}catch(e){return false}}
+ /* 2.11.255: si no has elegido nada, las estaciones salen en lista (antes, en tarjetas) */
+function on(){try{const v=localStorage.getItem(K);return v==null||v==="1"}catch(e){return true}}
  function apply(){document.documentElement.classList.toggle("vl",on());var b=document.getElementById("listbtn");if(b){b.setAttribute("aria-pressed",String(on()));b.title=on()?(EN?"List view (tap for cards)":"Vista de lista (pulsa para tarjetas)"):(EN?"Card view (tap for list)":"Vista de tarjetas (pulsa para lista)");b.setAttribute("aria-label",b.title)}}
  apply();
  function btn(){if(document.getElementById("listbtn"))return true;var v=document.getElementById("viewbtn");if(!v)return false;var b=document.createElement("button");b.id="listbtn";b.type="button";b.className="thbtn viewbtn listbtn";

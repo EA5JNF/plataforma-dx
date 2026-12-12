@@ -5,6 +5,38 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.255
+- Vista de partida: compacta y con las estaciones en lista en toda la plataforma. Quien ya había elegido otra cosa en «Vista» la conserva; para más detalle, «Vista › Completa» o «Tarjetas».
+- Diplomas de ACRACB: los distintivos de Castillos de España (DCE), Estaciones de Ferrocarril de España (DEFE) y Monumentos y Vestigios de España (DMVE) llevan su logotipo, y DX › Club tiene un apartado «Diplomas del club en el aire» con sus activaciones de la última hora.
+- DX › Clúster: «Actividad por banda y continente», al estilo del Band Activity de DX Heat pero a nuestra manera:
+  - cuenta estaciones distintas (no spots repetidos) de la última hora, con tu modo y tus bandas;
+  - por defecto, solo lo oído desde tu continente (lo que de verdad está abierto desde aquí), o desde todo el mundo;
+  - cada casilla lleva su número, no solo el color, y al tocarla se buscan esas estaciones.
+  - Abierto en el ordenador, plegado en el móvil.
+- Corregido: la costa de Murcia, Alicante, Valencia, Castellón, el sur de Cataluña, Baleares y Cerdeña se tomaban por África al calcular el continente desde el que se oye un spot (filtro «Oído desde» de la búsqueda).
+- Legibilidad: revisado el contraste de todos los textos en claro, oscuro y rojo (mínimo WCAG AA):
+  - en tema claro, colores de banda más oscuros (160, 80, 60, 40 m y 2 m) y enlaces en azul oscuro;
+  - etiquetas «antiguo» y «posible» legibles;
+  - Kp de los próximos días legible sobre su barra;
+  - «Mi modo» en tema oscuro, aviso «datos de hace…» y casillas vacías de las tablas;
+  - letras pequeñas algo más grandes: índices del Sol, pestañas, títulos de apartado, cabeceras de tablas y notas.
+- Lista con letra grande: las DXpediciones y Países y log › Explorar ya no se salen de la pantalla.
+- Start view: compact, with stations as a list across the platform. Anyone who already chose something else in "View" keeps it; for more detail, "View › Full" or "Cards".
+- ACRACB awards: the Castles of Spain (DCE), Railway Stations of Spain (DEFE) and Monuments and Remains of Spain (DMVE) tags carry their logo, and DX › Club has a "Club awards on the air" section with their activations in the last hour.
+- DX › Cluster: "Activity by band and continent", in the spirit of DX Heat's Band Activity but our way:
+  - it counts different stations (not repeated spots) in the last hour, with your mode and bands;
+  - by default only what is heard from your continent (what is really open from here), or from anywhere;
+  - each box shows its number, not only a colour, and tapping it searches for those stations.
+  - Open on computers, folded on phones.
+- Fixed: the coast of Murcia, Alicante, Valencia, Castellón, southern Catalonia, the Balearics and Sardinia was taken as Africa when working out where a spot is heard from (the search's "Heard from" filter).
+- Readability: contrast of all texts checked in light, dark and red (WCAG AA minimum):
+  - in the light theme, darker band colours (160, 80, 60, 40 m and 2 m) and dark blue links;
+  - readable "old" and "possible" labels;
+  - readable Kp of the coming days on its bar;
+  - "My mode" in the dark theme, the "data from … ago" badge and empty table cells;
+  - small text a bit larger: Sun indices, tabs, section titles, table headers and notes.
+- List view with large text: DXpeditions and Countries & log › Explore no longer run off the screen.
+
 ## 2.11.254
 - Letra grande (botón Aa al 200 %):
   - Ahora › Resumen: en móviles pequeños, «3 estaciones · 3 entidades · último…» ya no se sale de la pantalla.

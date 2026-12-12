@@ -392,7 +392,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
 
 setTimeout(syncAll,600);document.addEventListener("click",ev=>{if(ev.target.closest&&ev.target.closest("[data-mmall],[data-mm]"))setTimeout(syncAll,50)},true);window.ACRACB_geo=geoOf;window.ACRACB_split2=s=>splitTags(s);window.ACRACB_ago=ago;
 /* separa las etiquetas de split/QSL (van en su sección) de las de programa (van junto a la frecuencia) */
-function splitTags(s){const t=window.ACRACB_tags?ACRACB_tags(s):"";const xs=[],pr=[];(t.match(/<span class="xtag[^"]*"[^>]*>(?:[^<]|<span[^>]*>[^<]*<\/span>)*<\/span>/g)||[]).forEach(x=>(/xtag x[sq]\b/.test(x)?xs:pr).push(x));return {xs:xs.join(""),pr}}
+function splitTags(s){const t=window.ACRACB_tags?ACRACB_tags(s):"";const xs=[],pr=[];(t.match(/<span class="xtag[^"]*"[^>]*>(?:[^<]|<img[^>]*>|<span[^>]*>[^<]*<\/span>)*<\/span>/g)||[]).forEach(x=>(/xtag x[sq]\b/.test(x)?xs:pr).push(x));return {xs:xs.join(""),pr}}
 /* 2.5.2: probabilidad de QSO de cada spot: equilibrio entre la previsión VOACAP y lo que dicen los clústeres ahora mismo.
    1) Previsión: VOACAP con tu estación (potencia, antenas, altura, cable, entorno, calibración con tu log y la ionosfera de hoy),
       en el MODO del spot (FT8 o CW necesitan bastante menos señal que la SSB).
@@ -528,8 +528,15 @@ function renderClub(){const box=$("club");if(!box||typeof SPOTS!=="function")ret
   const cl=SPOTS().filter(s=>String(s.src||"").includes("ACRACB")).map(s=>({s,a:spotAge(s)})).sort((x,y)=>(x.a??1e9)-(y.a??1e9));
   const who=new Set();cl.forEach(({s})=>(Array.isArray(s.by)?s.by:[s.by]).filter(Boolean).forEach(c=>who.add(String(c).toUpperCase())));
   let ct="";try{const n=(window.ACRACB_ctNow?ACRACB_ctNow():[]).length;if(n&&cl.length)ct=T(` · ${n} concurso${n>1?"s":""} en marcha`,` · ${n} contest${n>1?"s":""} running`)}catch(_){}
-  try{setSum("club",cl.length?T(`${cl.length} spot${cl.length>1?"s":""} de ${who.size} socio${who.size>1?"s":""}`,`${cl.length} spot${cl.length>1?"s":""} from ${who.size} member${who.size>1?"s":""}`)+ct:T("Ningún spot de socios ahora","No member spots right now"))}catch(_){}
-  box.innerHTML=cl.length?cl.map(({s,a})=>nearRow(s,a)).join(""):`<div class="empty">${T("Ahora no hay spots de socios en el clúster. Cuando un socio anuncia una estación con «Anunciar», sale aquí para todos.","No member spots on the cluster right now. When a member posts a station with «Spot it», it shows here for everyone.")}</div>`}
+  const cd=clubDip();
+  try{setSum("club",(cl.length?T(`${cl.length} spot${cl.length>1?"s":""} de ${who.size} socio${who.size>1?"s":""}`,`${cl.length} spot${cl.length>1?"s":""} from ${who.size} member${who.size>1?"s":""}`)+ct:T("Ningún spot de socios ahora","No member spots right now"))+(cd.n?T(` · ${cd.n} activaci${cd.n>1?"ones":"ón"} de diplomas del club`,` · ${cd.n} club award activation${cd.n>1?"s":""}`):""))}catch(_){}
+  box.innerHTML=(cl.length?cl.map(({s,a})=>nearRow(s,a)).join(""):`<div class="empty">${T("Ahora no hay spots de socios en el clúster. Cuando un socio anuncia una estación con «Anunciar», sale aquí para todos.","No member spots on the cluster right now. When a member posts a station with «Spot it», it shows here for everyone.")}</div>`)+cd.h}
+/* 2.11.255: activaciones de los tres diplomas de ACRACB (DCE, DEFE y DMVE) que hay ahora en el clúster */
+function clubDip(){const lg=window.ACRACB_eaclub||{},LS=window.ACRACB_earefList;if(!LS)return {h:"",n:0};
+  const dl=SPOTS().map(s=>({s,a:spotAge(s),r:LS(String(s.c||"")+" "+String(s.ref||""),s.call).filter(x=>lg[x.p])})).filter(o=>o.r.length&&(o.a==null||o.a<=60)).sort((x,y)=>(x.a??1e9)-(y.a??1e9));
+  const hd=`<h3 class="cdiph">${["DCE","DEFE","DMVE"].map(k=>lg[k]?`<img class="cdlogo" src="${lg[k]}" alt="${k}" width="28" height="32" decoding="async">`:"").join("")}<span>${T("Diplomas del club en el aire","Club awards on the air")}</span></h3>
+<p class="note cdipn">${T("Castillos (DCE), estaciones de ferrocarril (DEFE) y monumentos y vestigios (DMVE) de España: activaciones de la última hora.","Castles (DCE), railway stations (DEFE) and monuments and remains (DMVE) of Spain: activations in the last hour.")}</p>`;
+  return {n:dl.length,h:`<div class="cdip">${hd}${dl.length?dl.map(({s,a})=>nearRow(s,a)).join(""):`<div class="empty">${T("Ahora no hay activaciones de DCE, DEFE ni DMVE en el clúster.","No DCE, DEFE or DMVE activations on the cluster right now.")}</div>`}</div>`}}
 
 /* ---------- clúster ---------- */
 let LH=null;let CLALL=false,CLOPEN=false;try{CLALL=localStorage.getItem("acracb_clall")==="1"}catch(_){}
@@ -566,7 +573,32 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
   S.set("acracb_cltypes",JSON.stringify([...TYPES]));{const a2=ALL.every(y=>TYPES.has(y));b.parentElement.querySelectorAll("[data-mct]").forEach(x=>x.setAttribute("aria-pressed",String(!MAPNONE&&(x.dataset.mct==="*"?a2:(TYPES.has(x.dataset.mct)&&!a2)))))}
   MSC=null;try{render()}catch(_){}catChanged()});
 (window.ACRACB_afterDraw=window.ACRACB_afterDraw||[]).push(()=>{try{mapCat()}catch(_){}});
-function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS!=="function")return;if(LH==null)LH=st.mhour;
+/* 2.11.255: actividad por banda y continente en la última hora, como el «Band Activity» de DX Heat pero a nuestra manera:
+   cuenta estaciones distintas (no spots repetidos), con tu modo y tus bandas, y por defecto solo lo que se oye desde tu
+   continente (lo que de verdad está abierto desde aquí). Cada casilla lleva su número, no solo el color, y al tocarla se
+   buscan esas estaciones */
+const HB=[10,7,6,5,4,3,9,2,8,1,0],HC=["EU","NA","SA","AS","AF","OC"];let HALL=false,HOPEN=true;try{HALL=localStorage.getItem("acracb_heatall")==="1";{const v=localStorage.getItem("acracb_heatopen");HOPEN=v==null?innerWidth>=900:v!=="0"}}catch(_){}
+function heatRender(){const sp=$("spots");if(!sp)return;let w=$("clheat");
+  if(!w){w=document.createElement("details");w.id="clheat";w.className="clheat";sp.parentNode.insertBefore(w,sp);
+    w.addEventListener("toggle",()=>{HOPEN=w.open;try{localStorage.setItem("acracb_heatopen",HOPEN?"1":"0")}catch(_){}});
+    w.addEventListener("click",ev=>{const t=ev.target.closest&&ev.target.closest("[data-hall],[data-hc]");if(!t)return;ev.preventDefault();
+      if(t.dataset.hall!=null){HALL=t.dataset.hall==="1";try{localStorage.setItem("acracb_heatall",HALL?"1":"")}catch(_){}heatRender();return}
+      const i=$("srchq");if(!i)return;const set=(id,v)=>{const e=$(id);if(e)e.value=v};set("srdx",t.dataset.hc);set("srcs",HALL?"":(t.dataset.hm||""));set("sra","60");
+      i.value=String(BANDS[+t.dataset.hb]||"").replace(/\s/g,"");try{window.ACRACB_search(i.value)}catch(_){}const f=$("srf");if(f)f.open=true;const s=$("srch");if(s)s.scrollIntoView({behavior:"smooth",block:"start"})})}
+  w.open=HOPEN;const me=contLL(typeof TXP!=="undefined"?TXP:null)||"EU";const N=new Map();let tot=0;
+  for(const s of SPOTS()){const a=spotAge(s);if(a==null||a>60||!HB.includes(s.band))continue;
+    if(!HALL){const fp=Array.isArray(s.from)&&s.from[0]?s.from[0]:null,by0=(Array.isArray(s.by)?s.by:[s.by])[0];if(contLL(fp||(by0&&window.ACRACB_areaPos&&ACRACB_areaPos(by0)))!==me)continue}
+    let c=s.cont||contLL(s.dx||(window.ACRACB_areaPos&&ACRACB_areaPos(s.call)));if(!c){try{const e=spotEval(s,LH);c=e&&e.t&&e.t.cont}catch(_){}}if(!HC.includes(c))continue;
+    const k=s.band+"|"+c;let m=N.get(k);if(!m){m=new Set();N.set(k,m)}const before=m.size;m.add(SK(s.call));if(m.size>before)tot++}
+  const mx=Math.max(1,...[...N.values()].map(x=>x.size)),lv=n=>!n?0:Math.min(5,1+Math.floor(4*Math.log(n)/Math.log(Math.max(2,mx))));
+  const cn=c=>T({EU:"Europa",NA:"Norteamérica",SA:"Sudamérica",AS:"Asia",AF:"África",OC:"Oceanía"}[c],{EU:"Europe",NA:"North America",SA:"South America",AS:"Asia",AF:"Africa",OC:"Oceania"}[c]);
+  const rows=HB.map(b=>`<tr><th scope="row">${e2(BANDS[b])}</th>${HC.map(c=>{const n=(N.get(b+"|"+c)||{size:0}).size;return `<td>${n?`<button type="button" class="hcell h${lv(n)}" data-hb="${b}" data-hc="${c}" data-hm="${me}" title="${e2(T(`${n} ${n>1?"estaciones":"estación"} de ${cn(c)} en ${BANDS[b]}`,`${n} station${n>1?"s":""} in ${cn(c)} on ${BANDS[b]}`))}">${n}</button>`:`<span class="hcell h0" aria-hidden="true">·</span>`}</td>`}).join("")}</tr>`).join("");
+  w.innerHTML=`<summary>${T("Actividad por banda y continente","Activity by band and continent")} <span class="hsum">${T(`${tot} ${tot===1?"estación":"estaciones"} en la última hora`,`${tot} station${tot===1?"":"s"} in the last hour`)}</span></summary>
+<div class="hsw" role="group" aria-label="${T("Qué spots contar","Which spots to count")}"><button type="button" class="btn${HALL?"":" on"}" data-hall="0" aria-pressed="${!HALL}">${T("Oído desde ","Heard from ")}${e2(cn(me))}</button><button type="button" class="btn${HALL?" on":""}" data-hall="1" aria-pressed="${HALL}">${T("Desde todo el mundo","From anywhere")}</button></div>
+${!tot?`<div class="empty">${HALL?T("Ninguna estación en la última hora con tu modo y tus bandas.","No stations in the last hour with your mode and bands."):T(`Nada oído desde ${cn(me)} en la última hora con tu modo y tus bandas. Prueba «Desde todo el mundo».`,`Nothing heard from ${cn(me)} in the last hour with your mode and bands. Try “From anywhere”.`)}</div>`:`<div class="hwrap"><table class="heat"><thead><tr><th scope="col" aria-label="${T("Banda","Band")}"></th>${HC.map(c=>`<th scope="col" title="${e2(cn(c))}">${c}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`}
+<p class="note hnote">${T("Estaciones distintas anunciadas en la última hora, con tu modo y tus bandas. Toca una casilla para verlas.","Different stations spotted in the last hour, with your mode and bands. Tap a box to see them.")}</p>`}
+window.ACRACB_heat=heatRender;
+function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS!=="function")return;if(LH==null)LH=st.mhour;try{heatRender()}catch(e){console.error(e)}
   let bx=$("clbar");if(!bx){bx=document.createElement("div");bx.id="clbar";const cf=$("clfilt");if(cf)cf.appendChild(bx);else box.parentNode.insertBefore(bx,box)}
   const bs=bandsOK();
   /* DX */
@@ -939,7 +971,10 @@ function contLL(p){if(!p||!isFinite(p[0])||!isFinite(p[1]))return null;let [lon,
   if(lon<=-25){if(lon>-32&&lat>35&&lat<41)return "EU";if(lat>=48&&lon<-130)return "NA";if(lon<-120&&lat<30)return "OC";if(lat<0)return "SA";if(lat<13&&(lat<7.2||lon>-77.5))return "SA";return "NA"}
   if(lon<60){if(lat<=12)return lat<-50?"AN":"AF";if(lon>=34.9&&lat<42)return "AS";if(lon>=32&&lon<34.9&&lat>=34.4&&lat<=35.8)return "AS";
     if(lat>=42){if(lon>=46.5&&lat<=51.5&&lon<60&&lat>=40.5&&!(lon<50&&lat>45))return "AS";if(lon>=40&&lat<43.6&&lon<51)return "AS";return "EU"}
-    if(lon>29&&lat>=36)return "AS";if(lat>=36&&lon<-1)return "EU";if(lat>=36&&lon>=12)return "EU";
+    if(lon>29&&lat>=36)return "AS";if(lat>=36&&lon<-1)return "EU";
+    /* 2.11.255: la costa de Murcia, Alicante, Valencia, Castellón, el sur de Cataluña, Baleares, Cerdeña y Pantelaria salían en
+       África (entre 36° y 42° de latitud solo se miraba al oeste de 1° O y al este de 12° E). La costa africana no pasa de 37,5° N */
+    if(lat>=37.55&&lon<12)return "EU";if(lat>=36.6&&lon>=11.8&&lon<12.3)return "EU";if(lat>=36&&lon>=12)return "EU";
     if((lon>=14&&lon<=14.7&&lat>=35.7)||(lon>=23.4&&lon<=29&&lat>=34.8)||(lon>=12.3&&lon<=15.7&&lat>=36.6))return "EU";return "AF"}
   if(lat<-10&&lon<80)return "AF";
   if(lon>=95&&lat<=7&&!(lon<104.5&&lat>1))return "OC";if(lon>=116&&lon<=127&&lat>4.5&&lat<=21)return "OC";if(lon>=130&&lat<24)return "OC";return "AS"}

@@ -31,6 +31,11 @@ const {chromium}=require("playwright");
     // 4c) un solo bloque «Tus ajustes en otros aparatos» con código y archivo (2.11.253)
     {const {c,p}=await abre(lang);const r=await p.evaluate(()=>{const w=document.getElementById("syncw");return !!w&&!!w.querySelector("#ajexp")&&!!w.querySelector("#ajimp")&&!document.querySelector("#ajf #ajexp")});
       chk(lang+": un solo bloque de ajustes en otros aparatos",r===true,r);await c.close()}
+    // 4d) sin elegir nada: vista compacta y en lista (2.11.255); quien eligió tarjetas, tarjetas
+    {const {c,p}=await abre(lang);const r=await p.evaluate(()=>[document.documentElement.classList.contains("vc"),document.documentElement.classList.contains("vl")]);chk(lang+": compacta y lista por defecto",r[0]&&r[1],r);await c.close()}
+    {const {c,p}=await abre(lang,{ls:{acracb_view:"full",acracb_list:""}});const r=await p.evaluate(()=>[document.documentElement.classList.contains("vc"),document.documentElement.classList.contains("vl")]);chk(lang+": se respeta completa y tarjetas si se eligió",!r[0]&&!r[1],r);await c.close()}
+    // 4e) la costa de Alicante, Valencia y Baleares es Europa (2.11.255)
+    {const {c,p}=await abre(lang);const r=await p.evaluate(()=>[ACRACB_cont([-0.49,38.35]),ACRACB_cont([2.65,39.57]),ACRACB_cont([3.06,36.75])]);chk(lang+": continente de Alicante, Palma y Argel",r.join()==="EU,EU,AF",r);await c.close()}
     // 5) con «Varias antenas» guardado, el panel de la estación no se abre solo (2.11.250)
     {const {c,p}=await abre(lang,{ls:{c_antsel:"mix",acracb_antmix:"vq",acracb_vant:"none"}});const r=await p.evaluate(()=>[document.getElementById("antsel").value,document.getElementById("stpanel").hidden]);
       chk(lang+": panel de la estación cerrado al abrir con varias antenas",r[1]===true,r);await c.close()}
