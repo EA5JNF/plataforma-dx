@@ -5,6 +5,13 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.270
+
+- Listas en vista «Lista»: al abrir una estación, su fila ya no se desplaza a la derecha; las columnas quedan donde estaban.
+- Satélites en vista «Lista»: los pases van en filas con columnas alineadas, como el clúster (satélite, cuándo empieza, hora UTC, hora local, duración, altura máxima, modo y SatNOGS). Al tocar una fila se abren el rumbo, las frecuencias y cómo trabajarlo. En el móvil, cada pase va en tres líneas ordenadas.
+- Lists in «List» view: opening a station no longer shifts its row to the right; the columns stay where they were.
+- Satellites in «List» view: passes come in rows with aligned columns, like the cluster (satellite, when it starts, UTC time, local time, duration, maximum height, mode and SatNOGS). Tapping a row opens the bearing, frequencies and how to work it. On phones, each pass is on three tidy lines.
+
 ## 2.11.269
 
 - «¿Con qué señal?»: los números ya no se montan («+10», «+20»…). Con poco ancho, la escala va en dos filas (S0–S9 y +5…+60), y los números se leen mejor.

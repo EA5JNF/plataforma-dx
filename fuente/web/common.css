@@ -2553,7 +2553,8 @@ html.vc .sc.scx .sc-d>.scxd{display:revert!important}
 }
 /* 2.11.194: vista compacta: con la tarjeta cerrada ya no se gasta una línea entera en «¿Lo oyes?» y «Anunciar»: queda
    el icono de «Anunciar» en la esquina; «¿Lo oyes?» y todo lo demás, al abrir la tarjeta */
-html.vc .sc.ohc:not(.scx){position:relative;padding-right:52px!important}
+/* 2.11.270: solo en tarjetas; en la lista, la fila abierta y la cerrada tienen el mismo margen y las columnas no se mueven */
+html.vc .sc.ohc:not(.scx):not(.scl){position:relative;padding-right:52px!important}
 html.vc .sc.ohc:not(.scx)>.ohbox :is(.ohq,.ohs){display:none!important}
 html.vc .sc.ohc:not(.scx)>.ohbox .ohsp{position:absolute!important;right:10px!important;bottom:8px!important;left:auto!important;top:auto!important;display:inline-flex!important;align-items:center;justify-content:center;width:32px;height:26px;min-height:0!important;padding:0!important;margin:0!important;border-radius:8px!important}
 html.vc .sc.ohc:not(.scx)>.ohbox .ohsp>span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -3074,3 +3075,31 @@ html.hicon a{text-decoration:underline}
 .smb button:hover{opacity:.95!important}
 .smb button[aria-pressed="true"]{opacity:1!important;outline:2px solid #fff;outline-offset:-2px}
 @container (max-width:46em){.smb{grid-template-columns:repeat(10,minmax(0,1fr))!important}.smb button{font-size:min(1rem,4.3cqi)!important;letter-spacing:0!important;padding:10px 0 8px!important}}
+
+/* 2.11.270: pases de satélites en vista «Lista»: filas con columnas alineadas, como el clúster */
+.satrl{container-type:inline-size;margin-top:8px;border-top:1px solid var(--line)}
+.satrh,.satr>summary{display:grid;grid-template-columns:6.5rem 8rem 10.5rem 10.5rem 4.5rem 9.5rem 5rem 9rem minmax(0,1fr) 1rem;column-gap:12px;align-items:center;padding:6px 10px}
+.satrh{color:var(--muted);font-size:.85rem;font-weight:700;border-bottom:1px solid var(--line)}
+.satr,.satr[open]{border:0!important;border-bottom:1px solid var(--line)!important;padding:0!important;margin:0!important;border-radius:0!important;box-shadow:none!important;background:transparent}
+.satr>summary{cursor:pointer;list-style:none;min-height:2.6em}
+.satr>summary::-webkit-details-marker{display:none}
+.satr>summary:hover{background:var(--panel2)}
+.satr.live>summary{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.satr .sr-n{font-weight:800;font-size:1.05rem;color:var(--fg);white-space:nowrap}
+.satr .sr-w{color:var(--muted);white-space:nowrap}
+.satr .sr-u{font-family:var(--f-m);white-space:nowrap}.satr :is(.sr-u,.sr-l) small{margin-left:.25em}.satr .sr-u b{font-size:1.02rem;color:var(--fg)}
+.satr :is(.sr-u,.sr-l) small{color:var(--muted);font-family:var(--f-b);font-size:.8rem}
+.satr .sr-l,.satr .sr-d{color:var(--fg);white-space:nowrap;font-variant-numeric:tabular-nums}
+.satr :is(.sr-q,.sr-k,.sr-s){min-width:0;overflow:hidden}
+.satr :is(.sr-q,.sr-k,.sr-s) .xtag{white-space:nowrap;margin:0}
+.satr .sr-x::after{content:"";display:inline-block;width:.5em;height:.5em;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-bottom:.2em}
+.satr[open] .sr-x::after{transform:rotate(-135deg);margin-bottom:-.2em}
+.satr .sr-b{padding:4px 14px 12px;border-left:3px solid var(--accent);margin:0 10px 10px}
+.satr .sr-b details.satx{margin-top:8px}
+@container (max-width:74em){
+ .satrh{display:none}
+ .satr>summary{grid-template-columns:auto 1fr auto 1em;grid-template-areas:"n w q x" "u u l l" "d k s s";row-gap:4px;column-gap:10px}
+ .satr .sr-sp{display:none}.satr .sr-n{grid-area:n}.satr .sr-w{grid-area:w}.satr .sr-q{grid-area:q;justify-self:end}.satr .sr-x{grid-area:x}
+ .satr .sr-u{grid-area:u}.satr .sr-l{grid-area:l;justify-self:end}.satr .sr-d{grid-area:d}.satr .sr-k{grid-area:k}.satr .sr-s{grid-area:s;justify-self:end}
+}
+.satrh>span,.satr>summary>span{text-align:left!important;justify-self:start!important;justify-content:flex-start!important}
