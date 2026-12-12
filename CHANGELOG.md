@@ -5,6 +5,13 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.264
+
+- Actividad por banda y continente, como el «Band Activity» de DX Heat: un mapa de calor de verdad, con manchas que se funden de azul (poca actividad) a cian, verde, amarillo y rojo (mucha) sobre fondo oscuro, bandas de 6 a 160 m de arriba abajo. Al lado (debajo en el móvil): de qué continente se oyen (el tuyo por defecto, cualquiera o todo el mundo), las tres combinaciones más activas y la leyenda. Al pasar por una casilla sale la cifra; al tocarla, esas estaciones. Se dibuja una sola vez por actualización, sin animaciones.
+- Diplomas de ACRACB en DX › Clúster: ahora es una línea fina y discreta con logos pequeños, que solo resalta cuando hay activaciones.
+- Activity by band and continent, like DX Heat's Band Activity: a real heat map, with blobs blending from blue (little activity) through cyan, green and yellow to red (a lot) on a dark background, bands from 6 to 160 m top to bottom. Alongside (below on phones): which continent they are heard from (yours by default, any other, or anywhere), the three busiest combinations and the key. Hover over a box to see the figure; tap it for those stations. It is drawn once per update, with no animation.
+- ACRACB awards in DX › Cluster: now a thin, discreet line with small logos, highlighted only when there are activations.
+
 ## 2.11.263
 
 - Diplomas de ACRACB: los tres logos van alineados, cada uno en una caja del mismo tamaño, en las tarjetas, en la franja del clúster y en los distintivos de la lista.

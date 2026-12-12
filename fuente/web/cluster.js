@@ -536,8 +536,9 @@ function renderClub(){const box=$("club");if(!box||typeof SPOTS!=="function")ret
 function clubStrip(){const sp=$("spots"),lg=window.ACRACB_eaclub;if(!sp||!lg)return;let w=$("cdstrip");
   if(!w){w=document.createElement("button");w.type="button";w.id="cdstrip";w.className="cdstrip";const h=$("clheat");sp.parentNode.insertBefore(w,h||sp);
     w.addEventListener("click",()=>{try{selTab("dx","f_club",true);const c=$("f_club");if(c){c.open=true;c.scrollIntoView({behavior:"smooth",block:"start"})}}catch(_){}})}
-  const n=clubDip().n;
-  w.innerHTML=`${["DCE","DEFE","DMVE"].map(k=>lg[k]?`<img src="${lg[k]}" alt="${k}" width="28" height="32" decoding="async">`:"").join("")}<span><b>${T("Diplomas de ACRACB","ACRACB awards")}</b> · ${n?T(`${n} activaci${n>1?"ones":"ón"} en el aire`,`${n} activation${n>1?"s":""} on the air`):T("ninguna activación ahora","no activations now")}</span><span class="cdgo" aria-hidden="true">›</span>`}
+  const n=clubDip().n;w.classList.toggle("on",!!n);
+  /* 2.11.264: más discreta: una línea fina con logos pequeños, como la del estado del clúster; resalta solo si hay activaciones */
+  w.innerHTML=`${["DCE","DEFE","DMVE"].map(k=>lg[k]?`<img src="${lg[k]}" alt="" width="20" height="20" decoding="async">`:"").join("")}<span>${T("Diplomas de ACRACB","ACRACB awards")}: ${n?`<b>${T(`${n} en el aire`,`${n} on the air`)}</b>`:T("ninguno en el aire","none on the air")}</span><span class="cdgo" aria-hidden="true">›</span>`}
 function clubDip(){const lg=window.ACRACB_eaclub||{},LS=window.ACRACB_earefList;if(!LS)return {h:"",n:0};
   const dl=SPOTS().map(s=>({s,a:spotAge(s),r:LS(String(s.c||"")+" "+String(s.ref||""),s.call).filter(x=>lg[x.p])})).filter(o=>o.r.length&&(o.a==null||o.a<=60)).sort((x,y)=>(x.a??1e9)-(y.a??1e9));
   const cnt=k=>dl.filter(o=>o.r.some(x=>x.p===k)).length,NM={DCE:[T("Castillos de España","Castles of Spain"),"DCE"],DEFE:[T("Estaciones de Ferrocarril de España","Railway Stations of Spain"),"DEFE"],DMVE:[T("Monumentos y Vestigios de España","Monuments and Remains of Spain"),"DMVE"]};
@@ -581,61 +582,70 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
   S.set("acracb_cltypes",JSON.stringify([...TYPES]));{const a2=ALL.every(y=>TYPES.has(y));b.parentElement.querySelectorAll("[data-mct]").forEach(x=>x.setAttribute("aria-pressed",String(!MAPNONE&&(x.dataset.mct==="*"?a2:(TYPES.has(x.dataset.mct)&&!a2)))))}
   MSC=null;try{render()}catch(_){}catChanged()});
 (window.ACRACB_afterDraw=window.ACRACB_afterDraw||[]).push(()=>{try{mapCat()}catch(_){}});
-/* 2.11.255: actividad por banda y continente en la última hora, como el «Band Activity» de DX Heat pero a nuestra manera:
-   cuenta estaciones distintas (no spots repetidos), con tu modo y tus bandas, y por defecto solo lo que se oye desde tu
-   continente (lo que de verdad está abierto desde aquí). Cada casilla lleva su número, no solo el color, y al tocarla se
-   buscan esas estaciones */
-const HB=[0,1,8,2,9,3,4,5,6,7,10],HBALL=[0,1,8,2,9,3,4,5,6,7,10,11,12],HC=["EU","NA","SA","AS","AF","OC"];let HALL=false,HOPEN=true;try{HALL=localStorage.getItem("acracb_heatall")==="1";{const v=localStorage.getItem("acracb_heatopen");HOPEN=v==null?innerWidth>=900:v!=="0"}}catch(_){}
-/* 2.11.256: rediseño. Ocupa todo el ancho: en pantallas anchas, una fila por continente y una columna por banda (de 160 a 6 m,
-   como se leen las bandas); en el móvil, al revés. Solo las bandas que tienes elegidas en los filtros del clúster. Un solo color
-   que va de suave a intenso según cuántas estaciones hay (antes, colores distintos sin significado), totales por banda y por
-   continente, y arriba lo más activo en una frase */
-let HRO=null,HNB=11;
-/* 2.11.260: degradado continuo, como un mapa de calor de verdad: cada casilla toma el tono exacto que le toca
-   (2.11.261: semáforo suave, verde > amarillo > naranja > rojo), mezclado en OKLab para que el paso de un color a otro sea suave */
-const HGS=["#b7dfa0","#dcefa0","#fbe596","#fbc47c","#f38f68","#cf4a45"];
-const hLab=h=>{const f=x=>(x/=255)<=.04045?x/12.92:((x+.055)/1.055)**2.4,r=f(parseInt(h.slice(1,3),16)),g=f(parseInt(h.slice(3,5),16)),b=f(parseInt(h.slice(5,7),16));
-  const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),q=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
-  return [.2104542553*l+.793617785*m-.0040720468*q,1.9779984951*l-2.428592205*m+.4505937099*q,.0259040371*l+.7827717662*m-.8086757660*q]};
-const HGL=HGS.map(hLab);
-function hcol(t){t=Math.max(0,Math.min(1,t));const x=t*(HGL.length-1),i=Math.min(HGL.length-2,Math.floor(x)),u=x-i,a=HGL[i],b=HGL[i+1],L=a[0]+(b[0]-a[0])*u,A=a[1]+(b[1]-a[1])*u,B=a[2]+(b[2]-a[2])*u;
-  const l=(L+.3963377774*A+.2158037573*B)**3,m=(L-.1055613458*A-.0638541728*B)**3,q=(L-.0894841775*A-1.291485548*B)**3;
-  const lin=[4.0767416621*l-3.3077115913*m+.2309699292*q,-1.2684380046*l+2.6097574011*m-.3413193965*q,-.0041960863*l-.7034186147*m+1.707614701*q].map(v=>Math.max(0,Math.min(1,v)));
-  const Y=.2126*lin[0]+.7152*lin[1]+.0722*lin[2],hex="#"+lin.map(v=>Math.round(255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055)).toString(16).padStart(2,"0")).join("");
-  return [hex,1.05/(Y+.05)>=(Y+.05)/.06?"#fff":"#14181f"]}
-
-/* ancho: la fila de nombres (11,5em)  + total; si no cabe, las bandas pasan a filas */
-function heatWide(w,nb){let fs=16;try{fs=Math.max(parseFloat(getComputedStyle(w).fontSize)||16,parseFloat(getComputedStyle(document.documentElement).fontSize)||16)}catch(_){}const cw=w.clientWidth||Math.min(innerWidth,1400)-40;return cw>=fs*(5+4+6*8.5)}
+/* 2.11.264: actividad por banda y continente en la última hora, como el «Band Activity» de DX Heat: un mapa de calor de
+   verdad, con manchas que se funden de azul (poca actividad) a cian, verde, amarillo y rojo (mucha), sobre fondo oscuro.
+   Cuenta estaciones distintas (no spots repetidos), con tu modo y las bandas de tus filtros, oídas desde el continente que
+   elijas (por defecto el tuyo). Se dibuja una vez en un canvas cuando cambian los datos o el tamaño (nada de animaciones,
+   por la batería). Encima, una rejilla de casillas invisibles: al pasar o enfocar sale la cifra, y al tocar se buscan esas
+   estaciones. A la derecha (debajo en el móvil): de dónde se oye, lo más activo y la leyenda */
+const HBALL=[12,11,10,7,6,5,4,3,9,2,8,1,0],HBDEF=[10,7,6,5,4,3,9,2,8,1,0],HC=["EU","NA","SA","AS","AF","OC"];
+let HFROM="",HOPEN=true,HRO=null,HLAST=null;
+try{HFROM=localStorage.getItem("acracb_heatfrom")||(localStorage.getItem("acracb_heatall")==="1"?"ALL":"");{const v=localStorage.getItem("acracb_heatopen");HOPEN=v==null?innerWidth>=900:v!=="0"}}catch(_){}
+/* escala de color de DX Heat: azul marino > azul > cian > verde > amarillo > naranja > rojo */
+const HSTOP=[[0,[10,20,120]],[.18,[20,70,230]],[.38,[0,190,230]],[.55,[40,205,90]],[.7,[235,225,30]],[.84,[255,130,0]],[1,[225,20,20]]];
+const HLUT=(()=>{const a=new Uint8ClampedArray(256*3);for(let k=0;k<256;k++){const t=k/255;let j=0;while(j<HSTOP.length-2&&t>HSTOP[j+1][0])j++;const [t0,c0]=HSTOP[j],[t1,c1]=HSTOP[j+1],u=(t-t0)/(t1-t0);for(let q=0;q<3;q++)a[k*3+q]=c0[q]+(c1[q]-c0[q])*u}return a})();
+const hGrad=()=>"linear-gradient(90deg,"+HSTOP.map(([t,c])=>`rgb(${c.join(",")}) ${Math.round(t*100)}%`).join(",")+")";
+function heatDraw(){const w=$("clheat"),cv=w&&w.querySelector("canvas.hcv"),d=HLAST;if(!cv||!d||!w.open)return;
+  const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;const dpr=Math.min(2,window.devicePixelRatio||1),pw=Math.round(W*dpr),ph=Math.round(H*dpr);
+  if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph}const g=cv.getContext("2d");if(!g)return;
+  const nc=HC.length,nr=d.bands.length,cw=pw/nc,ch=ph/nr,red=document.documentElement.classList.contains("redn");
+  /* 1) intensidad: manchas suaves en gris, que se suman */
+  const o=document.createElement("canvas");o.width=pw;o.height=ph;const og=o.getContext("2d");const R=Math.max(cw,ch)*.85;
+  d.bands.forEach((b,r)=>HC.forEach((c,k)=>{const v=d.n(b,c);if(!v)return;const t=v/d.mx,x=(k+.5)*cw,y=(r+.5)*ch,rg=og.createRadialGradient(x,y,0,x,y,R);
+    const al=.12+.68*t;rg.addColorStop(0,`rgba(0,0,0,${al})`);rg.addColorStop(.4,`rgba(0,0,0,${al*.5})`);rg.addColorStop(1,"rgba(0,0,0,0)");og.fillStyle=rg;og.fillRect(x-R,y-R,2*R,2*R)}));
+  /* 2) color: cada punto toma el de la escala según su intensidad */
+  const im=og.getImageData(0,0,pw,ph),px=im.data;let am=1;for(let q=3;q<px.length;q+=4)if(px[q]>am)am=px[q];const sc=255/am;
+  for(let q=0;q<px.length;q+=4){const a=px[q+3];if(!a)continue;const k=Math.min(255,Math.round(a*sc))*3;let r0=HLUT[k],g0=HLUT[k+1],b0=HLUT[k+2];if(red){const L=.2126*r0+.7152*g0+.0722*b0;r0=Math.min(255,40+L*1.1);g0=L*.12;b0=L*.08}
+    px[q]=r0;px[q+1]=g0;px[q+2]=b0;px[q+3]=Math.min(255,60+a*sc*1.2)}
+  og.putImageData(im,0,0);
+  g.clearRect(0,0,pw,ph);g.fillStyle=red?"#0d0000":"#070b16";g.fillRect(0,0,pw,ph);g.drawImage(o,0,0);
+  /* 3) rejilla fina encima */
+  g.strokeStyle=red?"rgba(255,60,60,.16)":"rgba(150,170,210,.16)";g.lineWidth=Math.max(1,dpr);g.beginPath();
+  for(let k=1;k<nc;k++){const x=Math.round(k*cw)+.5;g.moveTo(x,0);g.lineTo(x,ph)}for(let r=1;r<nr;r++){const y=Math.round(r*ch)+.5;g.moveTo(0,y);g.lineTo(pw,y)}g.stroke()}
 function heatRender(){const sp=$("spots");if(!sp)return;let w=$("clheat");
   if(!w){w=document.createElement("details");w.id="clheat";w.className="clheat";sp.parentNode.insertBefore(w,sp);
     w.addEventListener("toggle",()=>{HOPEN=w.open;try{localStorage.setItem("acracb_heatopen",HOPEN?"1":"0")}catch(_){}if(w.open)heatRender()});
-    w.addEventListener("click",ev=>{const t=ev.target.closest&&ev.target.closest("[data-hall],[data-hc]");if(!t)return;ev.preventDefault();
-      if(t.dataset.hall!=null){HALL=t.dataset.hall==="1";try{localStorage.setItem("acracb_heatall",HALL?"1":"")}catch(_){}heatRender();return}
-      const i=$("srchq");if(!i)return;const set=(id,v)=>{const e=$(id);if(e)e.value=v};set("srdx",t.dataset.hc);set("srcs",HALL?"":(t.dataset.hm||""));set("sra","60");
+    w.addEventListener("change",ev=>{if(ev.target&&ev.target.id==="hfrom"){HFROM=ev.target.value;try{localStorage.setItem("acracb_heatfrom",HFROM)}catch(_){}heatRender()}});
+    w.addEventListener("click",ev=>{const t=ev.target.closest&&ev.target.closest("[data-hc]");if(!t)return;ev.preventDefault();
+      const i=$("srchq");if(!i)return;const set=(id,v)=>{const e=$(id);if(e)e.value=v};set("srdx",t.dataset.hc);set("srcs",t.dataset.hm==="ALL"?"":(t.dataset.hm||""));set("sra","60");
       i.value=String(BANDS[+t.dataset.hb]||"").replace(/\s/g,"");try{window.ACRACB_search(i.value)}catch(_){}const f=$("srf");if(f)f.open=true;const s=$("srch");if(s)s.scrollIntoView({behavior:"smooth",block:"start"})});
-    try{let lw=0;HRO=new ResizeObserver(()=>{const nw=heatWide(w);if(nw!==lw){lw=nw;if(w.open)heatRender()}});HRO.observe(w)}catch(_){}}
-  w.open=HOPEN;const me=contLL(typeof TXP!=="undefined"?TXP:null)||"EU";const N=new Map();
-  const bands=BSEL.size?HBALL.filter(b=>BSEL.has(b)):HB;
+    try{let lw=0;HRO=new ResizeObserver(()=>{const nw=w.clientWidth;if(nw!==lw){lw=nw;heatDraw()}});HRO.observe(w)}catch(_){}}
+  w.open=HOPEN;const me=contLL(typeof TXP!=="undefined"?TXP:null)||"EU",from=HFROM==="ALL"?"ALL":(HC.includes(HFROM)?HFROM:me);const N=new Map();
+  const bands=BSEL.size?HBALL.filter(b=>BSEL.has(b)):HBDEF;
   for(const s of SPOTS()){const a=spotAge(s);if(a==null||a>60||!bands.includes(s.band))continue;
-    if(!HALL){const fp=Array.isArray(s.from)&&s.from[0]?s.from[0]:null,by0=(Array.isArray(s.by)?s.by:[s.by])[0];if(contLL(fp||(by0&&window.ACRACB_areaPos&&ACRACB_areaPos(by0)))!==me)continue}
+    if(from!=="ALL"){const fp=Array.isArray(s.from)&&s.from[0]?s.from[0]:null,by0=(Array.isArray(s.by)?s.by:[s.by])[0];if(contLL(fp||(by0&&window.ACRACB_areaPos&&ACRACB_areaPos(by0)))!==from)continue}
     let c=s.cont||contLL(s.dx||(window.ACRACB_areaPos&&ACRACB_areaPos(s.call)));if(!c){try{const e=spotEval(s,LH);c=e&&e.t&&e.t.cont}catch(_){}}if(!HC.includes(c))continue;
     const k=s.band+"|"+c;let m=N.get(k);if(!m){m=new Set();N.set(k,m)}m.add(SK(s.call))}
-  const n=(b,c)=>(N.get(b+"|"+c)||{size:0}).size,bt=b=>HC.reduce((x,c)=>x+n(b,c),0),ct=c=>bands.reduce((x,b)=>x+n(b,c),0),tot=HC.reduce((x,c)=>x+ct(c),0);
-  const mx=Math.max(1,...bands.flatMap(b=>HC.map(c=>n(b,c)))),ht=v=>mx>1?Math.sqrt((v-1)/(mx-1)):0,lv=v=>!v?0:Math.min(5,1+Math.floor(4.999*Math.sqrt((v-1)/Math.max(1,mx-1))));
+  const n=(b,c)=>(N.get(b+"|"+c)||{size:0}).size,tot=bands.reduce((x,b)=>x+HC.reduce((y,c)=>y+n(b,c),0),0);
+  const mx=Math.max(1,...bands.flatMap(b=>HC.map(c=>n(b,c))));HLAST={bands,n,mx};
   const cn=c=>T({EU:"Europa",NA:"Norteamérica",SA:"Sudamérica",AS:"Asia",AF:"África",OC:"Oceanía"}[c],{EU:"Europe",NA:"North America",SA:"South America",AS:"Asia",AF:"Africa",OC:"Oceania"}[c]);
-  const bn=b=>e2(BANDS[b]);let best=null;for(const b of bands)for(const c of HC){const v=n(b,c);if(v&&(!best||v>best[2]))best=[b,c,v]}
-  const hlegend=()=>{const tk=[...new Set([1,Math.round(1+(mx-1)*.25),Math.round(1+(mx-1)*.5),mx])].filter(v=>v>=1&&v<=mx);
-    return `<span class="hgb"><span class="hgbar" style="background:linear-gradient(90deg,${Array.from({length:13},(_,k)=>hcol(k/12)[0]).join(",")})"></span><span class="hgtk">${tk.map(v=>`<span style="left:${(mx>1?ht(v):0)*100}%">${v}</span>`).join("")}</span><span class="hgw"><span>${T("poca","low")}</span><span>${T("mucha","high")}</span></span></span>`};
-  const cell=(b,c)=>{const v=n(b,c);return v?`<td><button type="button" class="hq hv" style="--hb:${hcol(ht(v))[0]};--ht:${hcol(ht(v))[1]}" data-hb="${b}" data-hc="${c}" data-hm="${me}" title="${e2(T(`${v} ${v>1?"estaciones":"estación"} de ${cn(c)} en ${BANDS[b]}. Toca para verlas.`,`${v} station${v>1?"s":""} in ${cn(c)} on ${BANDS[b]}. Tap to see them.`))}">${v}</button></td>`:`<td><span class="hq q0" aria-label="0"></span></td>`};
-  const wide=heatWide(w,bands.length);
-  const tb=`<table class="heat ht${wide?" hfull":""}"><colgroup><col class="hbn">${HC.map(()=>"<col>").join("")}<col class="htc"></colgroup><thead><tr><th scope="col"><span class="hcap">${T("Banda","Band")}</span></th>${HC.map(c=>`<th scope="col" title="${e2(cn(c))}">${wide?e2(cn(c)):c}<small>${ct(c)||""}</small></th>`).join("")}<th scope="col" class="htot">${T("Total","Total")}</th></tr></thead>
-<tbody>${bands.map(b=>`<tr><th scope="row">${bn(b)}</th>${HC.map(c=>cell(b,c)).join("")}<td class="htot">${bt(b)||""}</td></tr>`).join("")}</tbody></table>`;
-  const head=best?T(`Lo más activo: <b>${bn(best[0])} · ${e2(cn(best[1]))}</b> (${best[2]} ${best[2]>1?"estaciones":"estación"})`,`Busiest: <b>${bn(best[0])} · ${e2(cn(best[1]))}</b> (${best[2]} station${best[2]>1?"s":""})`):"";
+  const bn=b=>String(BANDS[b]).replace(/\s*m$/,"").replace(/\s*cm$/,"cm");
+  const top=[];for(const b of bands)for(const c of HC){const v=n(b,c);if(v)top.push([b,c,v])}top.sort((x,y)=>y[2]-x[2]);
+  const est=v=>T(`${v} ${v>1?"estaciones":"estación"}`,`${v} station${v>1?"s":""}`);
+  const cells=bands.map(b=>HC.map(c=>{const v=n(b,c);return `<button type="button" class="hcell${v?"":" h0"}" data-hb="${b}" data-hc="${c}" data-hm="${from}" ${v?"":'tabindex="-1" '}title="${e2(v?T(`${BANDS[b]} · ${cn(c)}: ${est(v)}. Toca para verlas.`,`${BANDS[b]} · ${cn(c)}: ${est(v)}. Tap to see them.`):`${BANDS[b]} · ${cn(c)}: 0`)}" aria-label="${e2(`${BANDS[b]} ${cn(c)}: ${v}`)}"><span>${v||""}</span></button>`}).join("")).join("");
+  const opts=HC.map(c=>`<option value="${c}"${from===c?" selected":""}>${e2(cn(c))}${c===me?T(" (el tuyo)"," (yours)"):""}</option>`).join("")+`<option value="ALL"${from==="ALL"?" selected":""}>${T("Todo el mundo","Anywhere")}</option>`;
+  w.style.setProperty("--hnr",bands.length);
   w.innerHTML=`<summary><span class="htit">${T("Actividad por banda y continente","Activity by band and continent")}</span> <span class="hsum">${tot?T(`${tot} ${tot===1?"estación":"estaciones"} en la última hora`,`${tot} station${tot===1?"":"s"} in the last hour`):T("sin estaciones en la última hora","no stations in the last hour")}</span></summary>
-<div class="hbar"><div class="hsw" role="group" aria-label="${T("Qué spots contar","Which spots to count")}"><button type="button" class="${HALL?"":"on"}" data-hall="0" aria-pressed="${!HALL}">${T("Oído desde ","Heard from ")}${e2(cn(me))}</button><button type="button" class="${HALL?"on":""}" data-hall="1" aria-pressed="${HALL}">${T("Desde todo el mundo","From anywhere")}</button></div>${head?`<p class="hbest">${head}</p>`:""}</div>
-${!tot?`<div class="empty">${HALL?T("Ninguna estación en la última hora con tu modo y tus bandas.","No stations in the last hour with your mode and bands."):T(`Nada oído desde ${cn(me)} en la última hora con tu modo y tus bandas. Prueba «Desde todo el mundo».`,`Nothing heard from ${cn(me)} in the last hour with your mode and bands. Try “From anywhere”.`)}</div>`:`<div class="hwrap">${tb}</div>
-<div class="hleg"><span class="hlt">${T("Estaciones por casilla:","Stations per box:")}</span>${hlegend()}</div>`}
-<p class="note hnote">${T("Estaciones distintas anunciadas en la última hora con tu modo y las bandas de tus filtros. Toca una casilla para verlas.","Different stations spotted in the last hour with your mode and the bands in your filters. Tap a box to see them.")}</p>`}
+<div class="hlay"><div class="hplot" role="group" aria-label="${T("Mapa de actividad: bandas en filas, continentes en columnas","Activity map: bands in rows, continents in columns")}">
+<span class="hcor"></span>${HC.map(c=>`<span class="hch" title="${e2(cn(c))}">${c}</span>`).join("")}
+<span class="hrl">${bands.map(b=>`<span>${e2(bn(b))}</span>`).join("")}</span>
+<div class="hcvw"><canvas class="hcv" aria-hidden="true"></canvas><div class="hcells">${cells}</div>${tot?"":`<div class="hnone">${T("Sin actividad","No activity")}</div>`}</div></div>
+<div class="hside"><label class="hfrom">${T("Oído desde","Heard from")} <select id="hfrom">${opts}</select></label>
+${top.length?`<div class="htop"><b>${T("Lo más activo","Busiest")}</b><ol>${top.slice(0,3).map(([b,c,v])=>`<li><button type="button" data-hb="${b}" data-hc="${c}" data-hm="${from}"><span>${e2(BANDS[b])} · ${e2(cn(c))}</span><em>${est(v)}</em></button></li>`).join("")}</ol></div>`:`<p class="htop0">${from==="ALL"?T("Ninguna estación en la última hora con tu modo y tus bandas.","No stations in the last hour with your mode and bands."):T(`Nada oído desde ${cn(from)} en la última hora con tu modo y tus bandas.`,`Nothing heard from ${cn(from)} in the last hour with your mode and bands.`)}</p>`}
+<div class="hleg2"><span class="hgbar2" style="background:${hGrad()}"></span><span class="hgw"><span>${T("Sin actividad","No activity")}</span><span>${T("Mucha actividad","Very busy")}</span></span></div>
+<p class="note hnote">${T("Estaciones distintas anunciadas en la última hora con tu modo y las bandas de tus filtros. Pasa por encima de una casilla para ver la cifra; tócala para ver esas estaciones.","Different stations spotted in the last hour with your mode and the bands in your filters. Hover over a box to see the figure; tap it to see those stations.")}</p></div></div>`;
+  requestAnimationFrame(heatDraw)}
+try{new MutationObserver(()=>heatDraw()).observe(document.documentElement,{attributes:true,attributeFilter:["class"]})}catch(_){}
 window.ACRACB_heat=heatRender;
 function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS!=="function")return;if(LH==null)LH=st.mhour;try{heatRender()}catch(e){console.error(e)}try{clubStrip()}catch(e){console.error(e)}
   let bx=$("clbar");if(!bx){bx=document.createElement("div");bx.id="clbar";const cf=$("clfilt");if(cf)cf.appendChild(bx);else box.parentNode.insertBefore(bx,box)}

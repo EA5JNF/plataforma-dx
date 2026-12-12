@@ -2929,37 +2929,49 @@ html body div#sw.sw.swwrap>.chip{min-width:0;border-bottom:1px solid color-mix(i
 .cdcard span{font-size:.92rem;color:var(--fg)}
 .cdcard small{font-size:.85rem;color:var(--muted)}
 .cdcard small.on{color:var(--ok,#2e7d32);font-weight:700}
-.cdstrip{display:flex!important;align-items:center;gap:6px;width:100%;margin:8px 0 0;padding:8px 12px!important;min-height:44px;border:1px solid var(--line)!important;border-radius:12px!important;background:var(--panel)!important;color:var(--fg)!important;font:400 .95rem/1.3 var(--f-b,inherit)!important;text-transform:none!important;letter-spacing:0!important;text-align:left;cursor:pointer}
-.cdstrip img{height:32px;width:auto}
-.cdstrip span{margin-left:6px;flex:1;min-width:0}
-.cdstrip .cdgo{flex:none;font-size:1.4rem;color:var(--muted)}.cdiph span{margin-left:4px}
+.cdstrip{display:inline-flex!important;align-items:center;gap:4px;width:auto;max-width:100%;margin:6px 0 0;padding:4px 2px!important;min-height:32px;border:0!important;border-radius:6px!important;background:transparent!important;color:var(--muted)!important;font:400 .9rem/1.3 var(--f-b,inherit)!important;text-transform:none!important;letter-spacing:0!important;text-align:left;cursor:pointer}
+.cdstrip:hover span:not(.cdgo),.cdstrip:focus-visible span:not(.cdgo){text-decoration:underline}
+.cdstrip.on{color:var(--fg)!important}
+.cdstrip.on b{color:var(--ok,#2e7d32)}
+.cdstrip span{margin-left:4px;min-width:0}
+.cdstrip .cdgo{flex:none;font-size:1.1rem;margin-left:2px}.cdiph span{margin-left:4px}
 .cdipn{margin:0 0 10px}
 
-/* 2.11.256: actividad por banda y continente (rediseño): a todo el ancho, una sola tinta de suave a intensa, totales */
-.clheat{margin:10px 0 14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px 12px;background:var(--panel);--hm:var(--accent);--hmt:#111}
-:root[data-theme="light"] .clheat{--hmt:#fff}
+/* 2.11.264: actividad por banda y continente como mapa de calor (canvas), al estilo de DX Heat */
+.clheat{margin:10px 0 14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px 12px;background:var(--panel)}
 .clheat>summary{cursor:pointer;padding:4px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
 .clheat .htit{font-weight:700;font-size:1.05rem;color:var(--fg)}
 .clheat .hsum{color:var(--muted);font-size:.95rem}
-.clheat .hbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:10px 0 12px}
-.clheat .hsw{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--panel2)}
-.clheat .hsw button{border:0;background:transparent;color:var(--muted);font:600 .92rem/1 var(--f-b,inherit);padding:9px 14px;border-radius:999px;cursor:pointer;min-height:36px}
-.clheat .hsw button.on{background:var(--fg);color:var(--bg)}
-.clheat .hbest{margin:0;font-size:1rem;color:var(--fg)}
-.clheat .hwrap{overflow-x:auto}
-.clheat table.heat{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:3px;font-variant-numeric:tabular-nums}
-.clheat .heat col.hcn{width:11.5em}.clheat .heat col.hbn{width:4.8em}.clheat .heat col.htc{width:4em}
-.clheat .heat th{font-weight:700;font-size:.95rem;color:var(--fg);padding:4px 4px;text-align:center;white-space:nowrap}
-.clheat .heat thead th small{display:block;font-weight:500;font-size:.8rem;color:var(--muted);min-height:1.1em}
-.clheat .heat tbody th{text-align:left;font-weight:600;overflow:hidden;text-overflow:ellipsis}
-.clheat .heat .hcl{display:inline-block;min-width:2.1em;font:700 .85rem/1 var(--f-m,monospace);color:var(--muted)}
-.clheat .heat .hcap{font-size:.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.clheat .heat td{padding:0;height:2.5em}
-.clheat .heat td.htot{text-align:center;font-weight:700;font-size:1rem;color:var(--fg)}
-.clheat .heat th.htot{color:var(--muted);font-size:.85rem}
-.clheat .hq{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:2.3em;border:0;border-radius:6px;font:800 1.02rem/1 var(--f-m,monospace);padding:0;box-sizing:border-box}
-.clheat button.hq{cursor:pointer}
-.clheat .hq.q0{background:var(--panel2)}
+.clheat .hlay{display:grid;grid-template-columns:minmax(0,30em) minmax(14em,1fr);gap:14px 22px;margin-top:10px;align-items:start}
+@container (max-width:44em){.clheat .hlay{grid-template-columns:1fr}}
+@media (max-width:760px){.clheat .hlay{grid-template-columns:1fr}}
+.clheat .hplot{display:grid;grid-template-columns:3.2em repeat(6,1fr);grid-template-rows:auto calc(var(--hnr,11)*2.15em);background:#070b16;border-radius:10px;padding:8px 10px 10px 4px;color:#a9c4ee;font:700 .95rem/1 var(--f-m,monospace)}
+.clheat .hch{text-align:center;padding:2px 0 8px}
+.clheat .hrl{grid-row:2;grid-column:1;display:grid;grid-template-rows:repeat(var(--hnr,11),1fr);align-items:center;justify-items:end;padding-right:8px}
+.clheat .hcvw{grid-row:2;grid-column:2/-1;position:relative;border:1px solid rgba(150,170,210,.22);border-radius:4px;overflow:hidden}
+.clheat canvas.hcv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.clheat .hcells{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(var(--hnr,11),1fr)}
+.clheat .hcell{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font:800 .95rem/1 var(--f-m,monospace);text-shadow:0 0 3px #000,0 0 6px #000}
+.clheat .hcell span{opacity:0;transition:opacity .12s}
+.clheat .hcell:hover span,.clheat .hcell:focus-visible span{opacity:1}
+.clheat .hcell:hover,.clheat .hcell:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:-2px}
+.clheat .hcell.h0{cursor:default}.clheat .hcell.h0:hover{outline:none}
+.clheat .hnone{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7f93b5;font:600 1rem/1.2 var(--f-b,inherit);pointer-events:none}
+.clheat .hside{display:flex;flex-direction:column;gap:12px;min-width:0}
+.clheat .hfrom{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:600;color:var(--fg)}
+.clheat .hfrom select{font:600 1rem/1.2 var(--f-b,inherit);padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);min-height:40px}
+.clheat .htop b{display:block;margin-bottom:6px;color:var(--fg)}
+.clheat .htop ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.clheat .htop button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:10px;width:100%;padding:8px 10px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);cursor:pointer;color:var(--fg);font-size:.95rem}
+.clheat .htop button:hover,.clheat .htop button:focus-visible{border-color:var(--fg)}
+.clheat .htop em{font-style:normal;color:var(--muted);white-space:nowrap}
+.clheat .htop0{margin:0;color:var(--muted)}
+.clheat .hleg2{display:flex;flex-direction:column;gap:4px}
+.clheat .hgbar2{display:block;height:12px;border-radius:6px}
+.clheat .hgw{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
+.clheat .hnote{margin:0}
+@media (max-width:420px){.clheat{padding:8px 10px}.clheat .hplot{font-size:.88rem;grid-template-columns:2.8em repeat(6,1fr);grid-template-rows:auto calc(var(--hnr,11)*2em)}}
+
 /* 2.11.260: las casillas llevan su color exacto en el propio botón (degradado continuo); estas clases quedan para el modo rojo y por si acaso
    2.11.259: los mismos colores que DX Heat (dxheat.com): azul (poca actividad), celeste, verde, amarillo y rojo (mucha) */
 .clheat .hq.q1{background:#2f4ef7;color:#fff}
@@ -3018,6 +3030,6 @@ section.page th{font-size:max(.78rem,12.4px)}
 @media (max-width:560px){.cdcard{padding:8px 10px;gap:10px}.cdcard .cdlogo{height:48px}}
 /* 2.11.263: los tres logos tienen formas distintas; cada uno va en una caja del mismo tamaño, centrado, para que todo quede alineado */
 .cdcard .cdlogo{width:64px;height:64px;object-fit:contain;object-position:center}
-.cdstrip img{width:32px;height:32px;object-fit:contain;object-position:center;flex:none}
+.cdstrip img{width:20px;height:20px;object-fit:contain;object-position:center;flex:none}
 .xtag .xlogo{width:1.25em;height:1.25em;object-fit:contain;object-position:center;vertical-align:-.25em}
 @media (max-width:560px){.cdcard .cdlogo{width:52px;height:52px}}
