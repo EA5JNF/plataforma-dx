@@ -3016,3 +3016,8 @@ section.page th{font-size:max(.78rem,12.4px)}
 .sc.dxc>.sc-h{flex-wrap:wrap}
 .sc.dxc .dxh-r{max-width:100%}
 @media (max-width:560px){.cdcard{padding:8px 10px;gap:10px}.cdcard .cdlogo{height:48px}}
+/* 2.11.263: los tres logos tienen formas distintas; cada uno va en una caja del mismo tamaño, centrado, para que todo quede alineado */
+.cdcard .cdlogo{width:64px;height:64px;object-fit:contain;object-position:center}
+.cdstrip img{width:32px;height:32px;object-fit:contain;object-position:center;flex:none}
+.xtag .xlogo{width:1.25em;height:1.25em;object-fit:contain;object-position:center;vertical-align:-.25em}
+@media (max-width:560px){.cdcard .cdlogo{width:52px;height:52px}}

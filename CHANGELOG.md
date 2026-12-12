@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.263
+
+- Diplomas de ACRACB: los tres logos van alineados, cada uno en una caja del mismo tamaño, en las tarjetas, en la franja del clúster y en los distintivos de la lista.
+- ACRACB awards: the three logos are aligned, each in a box of the same size, on the cards, on the cluster strip and on the badges in the list.
+
 ## 2.11.262
 
 - Diplomas de ACRACB (DCE, DEFE y DMVE) a la vista: en DX › Clúster hay una franja con sus logos y cuántas activaciones hay en el aire; al tocarla lleva a DX › Club, donde ahora salen arriba del todo, cada uno con su logo, su nombre y quién está activando ahora.
