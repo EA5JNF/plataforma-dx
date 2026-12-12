@@ -5,6 +5,15 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.271
+
+- Ahora › Resumen: una línea con la combinación de banda y continente con más actividad en el clúster (por ejemplo «20 m · Europa, 15 estaciones»), con las mismas cuentas que el mapa de actividad; al tocarla, abre ese mapa en DX › Clúster.
+- Sol: en el móvil, la gráfica del Kp ya no monta las cifras ni las horas: se ve una de cada dos.
+- Barrido de errores en todas las pestañas, en español e inglés, con alto contraste, en vista de tarjetas y en lista, del móvil al televisor y con letra normal y doble.
+- Now › Summary: one line with the band and continent combination with the most activity on the cluster (for example «20 m · Europe, 15 stations»), with the same counts as the activity map; tapping it opens that map in DX › Cluster.
+- Sun: on phones the Kp chart no longer overlaps its figures and hours: every other one is shown.
+- Bug sweep across every tab, in Spanish and English, with high contrast, in cards and list views, from phones to TVs and with normal and double text size.
+
 ## 2.11.270
 
 - Listas en vista «Lista»: al abrir una estación, su fila ya no se desplaza a la derecha; las columnas quedan donde estaban.

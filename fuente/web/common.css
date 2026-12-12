@@ -3103,3 +3103,17 @@ html.hicon a{text-decoration:underline}
  .satr .sr-u{grid-area:u}.satr .sr-l{grid-area:l;justify-self:end}.satr .sr-d{grid-area:d}.satr .sr-k{grid-area:k}.satr .sr-s{grid-area:s;justify-self:end}
 }
 .satrh>span,.satr>summary>span{text-align:left!important;justify-self:start!important;justify-content:flex-start!important}
+
+/* 2.11.271: línea de actividad del clúster en Ahora › Resumen */
+.ezheat{display:flex!important;flex-wrap:wrap;align-items:baseline;gap:4px 10px;width:100%;margin:4px 0 12px;padding:10px 14px!important;border:1px solid var(--line)!important;border-radius:10px!important;background:var(--panel2)!important;color:var(--fg)!important;font:400 1rem/1.35 var(--f-b,inherit)!important;text-align:left;cursor:pointer;min-height:44px}
+.ezheat .ezhk{color:var(--muted)}
+.ezheat .ezhn{color:var(--muted)}
+.ezheat .ezhgo{margin-left:auto;color:var(--accent);font-weight:700}
+.ezheat:hover,.ezheat:focus-visible{border-color:var(--accent)!important}
+/* 2.11.271: gráfica del Kp en el móvil: con 24 barras estrechas, las cifras de encima y las horas de debajo se montaban.
+   Se ve una de cada dos (la barra conserva su altura y su color, y al tocarla dice su valor) */
+@media (max-width:560px){
+ .kpg{gap:2px}.kpg div span{font-size:.62rem;letter-spacing:-.04em!important}
+ .kpg>div:nth-child(even)>span{display:none}
+ .kpx{gap:2px;font-size:.6rem}.kpx>*:nth-child(even){visibility:hidden}
+}

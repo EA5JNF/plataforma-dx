@@ -665,9 +665,35 @@ ${top.length?`<div class="htop"><b>${T("Lo más activo","Busiest")}</b><ol>${top
 <div class="hleg2"><span class="hgbar2" style="background:${hGrad()}"></span><span class="hgw"><span>${T("Sin actividad","No activity")}</span><span>${T("Mucha actividad","Very busy")}</span></span></div>
 <p class="note hnote">${T("Las mismas estaciones de la lista del clúster de debajo, con tus filtros (modo, bandas, DX y activaciones), por banda y por el continente donde están. Pasa por encima de una casilla para ver la cifra; tócala para ver esas estaciones aquí debajo.","The same stations as in the cluster list below, with your filters (mode, bands, DX and activations), by band and by the continent they are in. Hover over a box to see the figure; tap it to see those stations just below.")}${hmiss}</p></div></div>
 <div class="hres" hidden></div>`;
-  requestAnimationFrame(heatDraw);heatRes(false)}
+  requestAnimationFrame(heatDraw);heatRes(false);try{heatAhora(top,cn)}catch(_){}}
+/* 2.11.271: en Ahora › Resumen, una sola línea con lo más activo del mapa de calor del clúster, que lleva a él (sin repetir el mapa) */
+function heatAhora(top,cn){const fe=$("f_easy"),ez=$("easy");if(!fe||!ez)return;let l=$("ezheat");
+  if(!top||!top.length){if(l)l.hidden=true;return}
+  if(!l){l=document.createElement("button");l.type="button";l.id="ezheat";l.className="ezheat";ez.parentNode.insertBefore(l,ez);
+    l.addEventListener("click",()=>{try{HOPEN=true;try{localStorage.setItem("acracb_heatopen","1")}catch(_){}go("dx");selTab("dx","f_cl",true);const h=$("clheat");if(h){h.open=true;setTimeout(()=>h.scrollIntoView({behavior:"smooth",block:"start"}),60)}}catch(_){}})}
+  const [b,c,v]=top[0];l.hidden=false;
+  l.innerHTML=`<span class="ezhk">${T("Más actividad en el clúster","Busiest on the cluster")}</span> <b>${e2(BANDS[b])} · ${e2(cn(c))}</b> <span class="ezhn">${T(`${v} ${v>1?"estaciones":"estación"}`,`${v} station${v>1?"s":""}`)}</span><span class="ezhgo">${T("Ver el mapa de actividad","See the activity map")} ›</span>`}
 try{new MutationObserver(()=>heatDraw()).observe(document.documentElement,{attributes:true,attributeFilter:["class"]})}catch(_){}
 window.ACRACB_heat=heatRender;
+/* 2.11.271: las estaciones del clúster tal como las enseña la lista (DX y activaciones con tus filtros), para el mapa de calor
+   y para la línea de Ahora › Resumen */
+function buildHPOP(dxs,pa){let HPOP=[];
+  try{const inB0=b=>!BSEL.size||BSEL.has(b),cOf=(dx,call,s0,e0)=>{let c=(s0&&s0.cont)||contLL(dx||(window.ACRACB_areaPos&&ACRACB_areaPos(call)));if(!c&&e0&&e0.t)c=e0.t.cont;return c},sps=L.spots||[];
+    HPOP=(TYPES.has("dx")?dxs.filter(x=>inB0(x.s.band)).map(x=>({call:x.s.call,band:x.s.band,cont:cOf(x.s.dx,x.s.call,x.s,x.e),from:Array.isArray(x.s.from)&&x.s.from[0]?x.s.from[0]:null,by:(Array.isArray(x.s.by)?x.s.by:[x.s.by])[0],a:x.a,s:x.s,k:"dx"})):[])
+      .concat(pa.filter(o=>TYPES.has(catOf(o))&&inB0(o.band)).map(o=>{const s0=sps.find(z=>z.call===o.call&&z.band===o.band)||{call:o.call,f:o.f,band:o.band,mode:o.mode,t:o.t,by:[o.by],dx:o.dx,c:(o.prog||"")+" "+(o.ref||"")};
+        return {call:o.call,band:o.band,cont:cOf(o.dx,o.call,s0),from:Array.isArray(s0.from)&&s0.from[0]?s0.from[0]:null,by:o.by,a:o.a,s:s0,k:"act"}}))}catch(e){console.error(e);HPOP=[]}
+  return HPOP}
+function clPop(){const LH0=LH==null?st.mhour:LH;const sp=SPOTS().filter(s=>!isActSpot(s)).map(s=>({s,e:spotEval(s,LH0),a:spotAge(s)})).filter(x=>x.e&&(spotKind(x.s)==="dx"||spotKind(x.s)==="ind"));
+  const bs=bandsOK(),pa=progAll().filter(o=>bs.has(o.band)&&modeOK(o)&&(o.a==null||o.a<=60));return buildHPOP(sp,pa)}
+/* en Ahora: la línea se calcula sin pintar el clúster entero (solo cuenta), cuando cambian los datos */
+function ezHeatUpd(){try{if(typeof st==="undefined"||st.page!=="ahora")return;const P=clPop(),N=new Map();
+  for(const x of P){if(!HC.includes(x.cont))continue;const k=x.band+"|"+x.cont;let m=N.get(k);if(!m){m=new Set();N.set(k,m)}m.add(SK(x.call))}
+  const top=[...N.entries()].map(([k,m])=>{const [b,c]=k.split("|");return [+b,c,m.size]}).sort((a,b)=>b[2]-a[2]);
+  const cn=c=>T({EU:"Europa",NA:"Norteamérica",SA:"Sudamérica",AS:"Asia",AF:"África",OC:"Oceanía"}[c],{EU:"Europe",NA:"North America",SA:"South America",AS:"Asia",AF:"Africa",OC:"Oceania"}[c]);heatAhora(top,cn)}catch(e){console.error(e)}}
+(window.ACRACB_afterDraw=window.ACRACB_afterDraw||[]).push(ezHeatUpd);
+/* también al arrancar (el primer dibujo es anterior a esta parte) y al volver a Ahora */
+setTimeout(()=>{window.requestIdleCallback?requestIdleCallback(ezHeatUpd,{timeout:3000}):ezHeatUpd()},800);
+document.addEventListener("click",ev=>{if(ev.target.closest&&ev.target.closest(".nav button"))setTimeout(ezHeatUpd,80)});
 function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS!=="function")return;if(LH==null)LH=st.mhour;try{clubStrip()}catch(e){console.error(e)}
   let bx=$("clbar");if(!bx){bx=document.createElement("div");bx.id="clbar";const cf=$("clfilt");if(cf)cf.appendChild(bx);else box.parentNode.insertBefore(bx,box)}
   const bs=bandsOK();
@@ -679,10 +705,7 @@ function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS
   const pa=progAll().filter(o=>bs.has(o.band)&&modeOK(o)&&(o.a==null||o.a<=60));
   const counts={dx:dxs.length};PROGS.forEach(p=>counts[p]=pa.filter(o=>catOf(o)===p).length);
   /* 2.11.268: el mapa de actividad, con las mismas estaciones que esta lista */
-  try{const inB0=b=>!BSEL.size||BSEL.has(b),cOf=(dx,call,s0,e0)=>{let c=(s0&&s0.cont)||contLL(dx||(window.ACRACB_areaPos&&ACRACB_areaPos(call)));if(!c&&e0&&e0.t)c=e0.t.cont;return c},sps=L.spots||[];
-    HPOP=(TYPES.has("dx")?dxs.filter(x=>inB0(x.s.band)).map(x=>({call:x.s.call,band:x.s.band,cont:cOf(x.s.dx,x.s.call,x.s,x.e),from:Array.isArray(x.s.from)&&x.s.from[0]?x.s.from[0]:null,by:(Array.isArray(x.s.by)?x.s.by:[x.s.by])[0],a:x.a,s:x.s,k:"dx"})):[])
-      .concat(pa.filter(o=>TYPES.has(catOf(o))&&inB0(o.band)).map(o=>{const s0=sps.find(z=>z.call===o.call&&z.band===o.band)||{call:o.call,f:o.f,band:o.band,mode:o.mode,t:o.t,by:[o.by],dx:o.dx,c:(o.prog||"")+" "+(o.ref||"")};
-        return {call:o.call,band:o.band,cont:cOf(o.dx,o.call,s0),from:Array.isArray(s0.from)&&s0.from[0]?s0.from[0]:null,by:o.by,a:o.a,s:s0,k:"act"}}))}catch(e){console.error(e);HPOP=[]}
+  HPOP=buildHPOP(dxs,pa);
   try{heatRender()}catch(e){console.error(e)}
   const cur=(TYPES.has("dx")?dxs.map(x=>x.s.band):[]).concat(pa.filter(o=>TYPES.has(catOf(o))).map(o=>o.band));
   const bcounts={};cur.forEach(b=>bcounts[b]=(bcounts[b]||0)+1);
