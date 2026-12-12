@@ -431,3 +431,9 @@ window.ACRACB_afterDraw=window.ACRACB_afterDraw||[];
 
 document.addEventListener("click",ev=>{if(ev.target.closest&&ev.target.closest(".nav button,[data-pg]"))setTimeout(()=>{try{clampAll()}catch(e){}},150)},true);
 
+
+/* 2.11.254: la tira de índices del Sol se reparte en varias filas si en una no caben todos (letra grande, pantallas justas) */
+(function(){let ro=null,busy=false;const fit=()=>{const s=document.getElementById("sw");if(!s||busy)return;busy=true;try{s.classList.remove("swwrap");if(s.offsetParent&&s.scrollWidth>s.clientWidth+1)s.classList.add("swwrap")}finally{busy=false}};
+  const hook=()=>{const s=document.getElementById("sw");if(!s){setTimeout(hook,500);return}fit();try{ro=new ResizeObserver(()=>requestAnimationFrame(fit));ro.observe(s)}catch(_){addEventListener("resize",fit)}};
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hook);else hook();
+  (window.ACRACB_afterDraw=window.ACRACB_afterDraw||[]).push(fit)})();

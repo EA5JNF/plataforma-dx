@@ -2904,3 +2904,13 @@ html body .ez .ezab>.ezbd[open]>summary.ezt2>.ezbt{display:none}
 /* 2.11.253: «Tus ajustes en otros aparatos»: dos maneras, separadas */
 .syb .syh{margin:.7em 0 .3em}.syb .syh:first-child{margin-top:.2em}
 .syb .syfile{margin-top:1em;padding-top:.8em;border-top:1px solid var(--line)}
+
+/* 2.11.254: con letra grande (Aa) nada se sale de la pantalla:
+   · Sol › Sol ahora: las imágenes pasan a dos columnas o a una cuando no caben tres, y los textos largos se parten */
+.swim{grid-template-columns:repeat(auto-fit,minmax(min(100%,5.6em),1fr));max-width:924px}
+.swim figcaption{overflow-wrap:anywhere}
+/* · Ahora › Resumen: «3 estaciones / 3 entidades · último…» se parte en vez de salirse por la derecha */
+.ez.eznow .eznq{min-width:0;flex:1 1 auto}.ez.eznow .eznw{flex-wrap:wrap}.ez.eznow .eznn{overflow-wrap:anywhere}
+/* · tira de índices del Sol: si en una fila no caben todos, se reparte en varias en vez de cortar los últimos */
+html body div#sw.sw.swwrap{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr))!important;flex-wrap:wrap!important}
+html body div#sw.sw.swwrap>.chip{min-width:0;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)!important}
