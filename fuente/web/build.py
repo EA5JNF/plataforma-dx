@@ -635,7 +635,7 @@ def webify(c, lang):
     big = max(re.finditer(r'<style>(.*?)</style>', c, re.S), key=lambda m: len(m.group(1)))
     if len(big.group(1)) > 20000:
         css = subprocess.run(["node", os.path.join(W, "cssmin.js")], input=big.group(1), capture_output=True, text=True,
-                             env=dict(os.environ, CSSO="/tmp/claude-0/tools/node_modules/csso"), check=True).stdout
+                             env=dict(os.environ, CSSO=os.environ.get("CSSO") or os.path.join(W, "..", "pub", "node_modules", "csso")), check=True).stdout
         assert len(css) > 20000, "hoja minimizada vacía"
         h = hashlib.sha256(css.encode("utf-8")).hexdigest()[:10]; cfn = "lib/app-%s.css" % h
         if os.environ.get('CSSEXT'): open(os.path.join(OUT, cfn), "w", encoding="utf-8").write(css)  # 2.11.21: la hoja va dentro de la página; solo se escribe aparte si se pide

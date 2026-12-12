@@ -9,16 +9,25 @@
     [TT("Pequeñas y portátiles","Small and portable"),["mob","mloop","mbaby","mmidi"]],
     [TT("De concurso","Contest"),["stk","y40a","y40b","ph2","sq40","sq80","sq160"]]];
   /* 2 m y 70 cm: casillas que se traducen en el ajuste «2 m · 70 cm» (#vant) */
+  /* 2.11.250: también las verticales Diamond, cada una con su ganancia (la del fabricante); solo se marca una vertical */
+  const DIA=[["x30","X30","3,0 / 5,5"],["x50","X50","4,5 / 7,2"],["x200","X200","6,0 / 8,0"],["x300","X300","6,5 / 9,0"],["x510","X510","8,3 / 11,7"],["x700","X700","9,3 / 13,0"]];
+  const dB=t=>EN()?t.replace(/,/g,"."):t;
   const VX=[["v",TT("Vertical: colineal o J-pole","Vertical: collinear or J-pole"),TT("FM y repetidores","FM and repeaters")],
+    ...DIA.map(([m,n,g])=>["v."+m,TT("Vertical Diamond ","Diamond vertical ")+n,dB(g)+" dBi"]),
     ["h",TT("Directiva horizontal (Yagi)","Horizontal beam (Yagi)"),TT("SSB, CW y digitales","SSB, CW and digital")],
     ["dv",TT("Directiva vertical (Yagi)","Vertical beam (Yagi)"),TT("FM a distancia","Long-haul FM")]];
-  const toV=a=>{const v=a.includes("v"),h=a.includes("h"),d=a.includes("dv");return d&&h?"dvh":d?"dv":v&&h?"vh":v?"v":h?"h":"none"};
-  const fromV=x=>({v:["v"],h:["h"],vh:["v","h"],dv:["dv"],dvh:["dv","h"],none:[]})[x]||[];
+  const toV=a=>{const vm=a.find(x=>/^v(\.|$)/.test(x)),m=vm&&vm.includes(".")?"."+vm.split(".")[1]:"",v=!!vm,h=a.includes("h"),d=a.includes("dv");return d&&h?"dvh":d?"dv":v&&h?"vh"+m:v?"v"+m:h?"h":"none"};
+  const fromV=x=>{const[b,m]=String(x||"").split("."),vk=m?"v."+m:"v";return({v:[vk],h:["h"],vh:[vk,"h"],dv:["dv"],dvh:["dv","h"],none:[]})[b]||[]};
+  /* las verticales Diamond también en el desplegable «2 m · 70 cm» de arriba */
+  function vopts(){const v=$a("vant");if(!v||v.querySelector("optgroup[data-dia]"))return;const g=document.createElement("optgroup");g.dataset.dia=1;g.label="Diamond";
+    DIA.forEach(([m,n])=>{[["v."+m,TT("Vertical Diamond ","Diamond vertical ")+n],["vh."+m,TT("Vertical Diamond "+n+" + directiva horizontal","Diamond "+n+" vertical + horizontal beam")]].forEach(([val,t])=>{const o=document.createElement("option");o.value=val;o.textContent=t;g.appendChild(o)})});v.appendChild(g)}
   const has=k=>{try{return !!ANT[k]}catch(_){return false}};
   const rng=k=>{try{const bs=ANT[k].bands.slice().sort((x,y)=>MHZ[x]-MHZ[y]);const a=BANDS[bs[0]],b=BANDS[bs[bs.length-1]];return bs.length===1?a:a.replace(/\s*c?m$/,"")+"–"+b}catch(_){return ""}};
   const nm=k=>{try{return ANT[k].n}catch(_){return k}};
   const cur=()=>String(($a("ant")||{}).value||"").split(",").filter(has);
-  function recalc(){try{MZ.clear()}catch(_){}try{CACHE.clear()}catch(_){}const s=$a("antsel");if(s)s.dispatchEvent(new Event("change",{bubbles:true}))}
+  /* 2.11.250: el aviso de cambio que se lanza al recalcular va marcado como interno: antes, al abrir la plataforma con «Varias
+   antenas», se tomaba por una elección del usuario y abría el panel de la estación con las casillas */
+function recalc(){try{MZ.clear()}catch(_){}try{CACHE.clear()}catch(_){}const s=$a("antsel");if(s){const ev=new Event("change",{bubbles:true});ev.__am=1;s.dispatchEvent(ev)}}
   function label(){const s=$a("antsel"),o=s&&s.querySelector('option[value="mix"]');if(!o)return;const a=cur();
     o.textContent=s.value==="mix"&&a.length?TT("Varias: ","Several: ")+a.map(nm).join(" + "):TT("Varias antenas: marca las tuyas…","Several antennas: tick yours…")}
   function panel(){let p=$a("antmix");if(p)return p;const s=$a("antsel");if(!s)return null;const row=s.closest(".hsel")||s.parentNode;
@@ -29,7 +38,7 @@
         return fs.slice(0,4).join("")+vf+fs.slice(4).join("")})()+`</div>`+
       `<p class="amw" id="amw" hidden>${TT("Marca al menos una antena de HF.","Tick at least one HF antenna.")}</p>`;
     row.parentNode.insertBefore(p,row.nextSibling);
-    p.addEventListener("change",e=>{if(e.target&&e.target.dataset&&e.target.dataset.v){const v=$a("vant");if(v){v.value=toV([...p.querySelectorAll("input[data-v]:checked")].map(x=>x.dataset.v));S.set(KV,v.value);recalc()}return}
+    p.addEventListener("change",e=>{if(e.target&&e.target.dataset&&e.target.dataset.v){const dv=e.target.dataset.v;if(e.target.checked&&/^v(\.|$)/.test(dv))p.querySelectorAll("input[data-v]").forEach(x=>{if(x!==e.target&&/^v(\.|$)/.test(x.dataset.v))x.checked=false});const v=$a("vant");if(v){v.value=toV([...p.querySelectorAll("input[data-v]:checked")].map(x=>x.dataset.v));S.set(KV,v.value);recalc()}return}
       const a=[...p.querySelectorAll("input[value]:checked")].map(x=>x.value);$a("amw").hidden=!!a.length;if(!a.length)return;
       $a("ant").value=a.join(",");S.set(K,a.join(","));label();recalc()});return p}
   function sync(){const s=$a("antsel"),p=panel();if(!s||!p)return;const on=s.value==="mix";p.hidden=!on;
@@ -45,7 +54,7 @@
       else if(s.value!=="mix")prev=s.value;sync();
       /* si se eligió desde el resumen de arriba (con el panel de la estación cerrado), se abre para ver las casillas */
       if(s.value==="mix"&&!e.__am){const sp=$a("stpanel"),sb=$a("stbtn");if(sp&&sp.hidden&&sb)sb.click();setTimeout(()=>{const p=$a("antmix");if(p&&p.offsetParent)try{p.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(_){p.scrollIntoView()}},120)}});
-    const v=$a("vant");if(v){const sv=S.get(KV);if(sv&&v.querySelector(`option[value="${sv}"]`)){v.value=sv;if(sv!=="auto")recalc()}
+    vopts();const v=$a("vant");if(v){const sv=S.get(KV);if(sv&&v.querySelector(`option[value="${sv}"]`)){v.value=sv;if(sv!=="auto")recalc()}
       v.addEventListener("change",()=>{S.set(KV,v.value);recalc();sync()})}
     sync()}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init()})();

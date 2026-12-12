@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.250
+- Antenas de 2 m y 70 cm: se pueden elegir las verticales Diamond X30, X50, X200, X300, X510 y X700, cada una con la ganancia que da el fabricante en cada banda (de 3,0 / 5,5 a 9,3 / 13,0 dBi). Están en «Varias antenas» y en el desplegable «2 m · 70 cm», solas o con una directiva horizontal.
+- Al abrir la plataforma con «Varias antenas» elegidas, el panel de la estación ya no se abre solo con todas las casillas a la vista.
+- 2 m and 70 cm antennas: you can now choose the Diamond X30, X50, X200, X300, X510 and X700 verticals, each with the manufacturer's gain on each band (from 3.0 / 5.5 to 9.3 / 13.0 dBi). They are in "Several antennas" and in the "2 m · 70 cm" menu, on their own or with a horizontal beam.
+- When the platform opens with "Several antennas" selected, the station panel no longer opens by itself with all the boxes showing.
+
 ## 2.11.249
 - Aviso rojo «Los datos son de hace…»: se quita en cuanto llegan datos nuevos. Antes solo se revisaba al dibujar el mapa, cada 30 s o al volver a la app, y fuera de la sección Mapa seguía tras pulsar «Actualizar» aunque los datos ya fueran de ahora. Lo mismo para la cifra «datos de hace…» de Sol y propagación.
 - Red "The data is from … ago" warning: it goes away as soon as new data arrives. Before, it was only checked when the map was drawn, every 30 s or when returning to the app, so outside the Map section it stayed after pressing "Update" even though the data was already current. The same applies to the "data from … ago" figure in Sun and propagation.

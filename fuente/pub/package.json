@@ -1,6 +1,7 @@
 {
   "private": true,
   "dependencies": {
+    "csso": "^5.0.5",
     "d3": "7.8.5",
     "esbuild": "^0.28.2",
     "fflate": "0.8.2",

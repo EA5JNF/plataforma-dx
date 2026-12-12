@@ -1294,9 +1294,12 @@ const CACHE=new Map();{const _c=CACHE.clear.bind(CACHE);CACHE.clear=()=>{_c();MZ
    Polarización cruzada: unos 12 dB menos (en visión directa son 20 dB o más; en caminos troposféricos la señal se
    despolariza en parte). Ganancias típicas: vertical colineal 4,5 dBi en 2 m y 5,5 dBi en 70 cm; Yagi 11 y 13 dBi.
    «No lo sé» mantiene el cálculo anterior (según haya directiva de HF o no) */
-function vhfEIRPgain(b){const v=($("vant")||{}).value||"auto";if(v==="auto"){const a=ANTS();return a.some(x=>["steppir","yb","hex","hexb","quad"].includes(x))?11:4}
-  if(v==="none")return -40;const u=b===12?1:0,want=MOD()==="fm"?"v":"h",X=12;
-  const L={v:[[[4.5,5.5][u],"v"]],h:[[[11,13][u],"h"]],vh:[[[4.5,5.5][u],"v"],[[11,13][u],"h"]],dv:[[[11,13][u],"v"]],dvh:[[[11,13][u],"v"],[[11,13][u],"h"]]}[v]||[[4,"v"]];
+/* 2.11.250: verticales Diamond con su ganancia (la del fabricante, en 2 m y 70 cm): «v.x200» = vertical X200 */
+const VDIA={x30:[3,5.5],x50:[4.5,7.2],x200:[6,8],x300:[6.5,9],x510:[8.3,11.7],x700:[9.3,13]};
+function vhfEIRPgain(b){let v=($("vant")||{}).value||"auto";if(v==="auto"){const a=ANTS();return a.some(x=>["steppir","yb","hex","hexb","quad"].includes(x))?11:4}
+  const dm=VDIA[v.split(".")[1]];v=v.split(".")[0];
+  if(v==="none")return -40;const u=b===12?1:0,want=MOD()==="fm"?"v":"h",X=12,gv=dm?dm[u]:[4.5,5.5][u];
+  const L={v:[[gv,"v"]],h:[[[11,13][u],"h"]],vh:[[gv,"v"],[[11,13][u],"h"]],dv:[[[11,13][u],"v"]],dvh:[[[11,13][u],"v"],[[11,13][u],"h"]]}[v]||[[4,"v"]];
   return Math.max(...L.map(([g,p])=>p===want?g:g-X))}
 function vhfProb(t,b,RXM){return vhfProbD(Math.max(1,distJS(TXP,[t.lon,t.lat])),b,RXM)}
 function vhfProbD(d,b,RXM){const Q=PRM(),f=MHZ[b];
