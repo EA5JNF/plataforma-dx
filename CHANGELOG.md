@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.257
+
+- Actividad por banda y continente: en el ordenador se ve igual que en el móvil (bandas en filas, continentes en columnas, con el nombre entero si cabe). Colores de calor que se entienden solos: amarillo poca actividad, naranja media, rojo mucha. La leyenda dice cuántas estaciones son cada color.
+- Activity by band and continent: on computers it now looks like on phones (bands in rows, continents in columns, with the full name when it fits). Heat colours that explain themselves: yellow little activity, orange medium, red a lot. The key shows how many stations each colour means.
+
 ## 2.11.256
 
 - Actividad por banda y continente, rehecha: ocupa todo el ancho; en pantallas anchas, una fila por continente y una columna por banda (de 160 a 6 m), y en el móvil al revés. Solo cuenta las bandas que tienes elegidas en los filtros del clúster. Un solo color, de suave a intenso según el número de estaciones, con la cifra en cada casilla, totales por banda y por continente, y arriba lo más activo en una frase.

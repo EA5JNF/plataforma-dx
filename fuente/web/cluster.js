@@ -583,8 +583,8 @@ const HB=[0,1,8,2,9,3,4,5,6,7,10],HBALL=[0,1,8,2,9,3,4,5,6,7,10,11,12],HC=["EU",
    que va de suave a intenso según cuántas estaciones hay (antes, colores distintos sin significado), totales por banda y por
    continente, y arriba lo más activo en una frase */
 let HRO=null,HNB=11;
-/* ancho: la fila de nombres (11,5em) + 3,6em por banda + total; si no cabe, las bandas pasan a filas */
-function heatWide(w,nb){if(nb)HNB=nb;let fs=16;try{fs=Math.max(parseFloat(getComputedStyle(w).fontSize)||16,parseFloat(getComputedStyle(document.documentElement).fontSize)||16)}catch(_){}const cw=w.clientWidth||Math.min(innerWidth,1400)-40;return cw>=fs*(13+3.6*(HNB+1))}
+/* ancho: la fila de nombres (11,5em)  + total; si no cabe, las bandas pasan a filas */
+function heatWide(w,nb){let fs=16;try{fs=Math.max(parseFloat(getComputedStyle(w).fontSize)||16,parseFloat(getComputedStyle(document.documentElement).fontSize)||16)}catch(_){}const cw=w.clientWidth||Math.min(innerWidth,1400)-40;return cw>=fs*(5+4+6*8.5)}
 function heatRender(){const sp=$("spots");if(!sp)return;let w=$("clheat");
   if(!w){w=document.createElement("details");w.id="clheat";w.className="clheat";sp.parentNode.insertBefore(w,sp);
     w.addEventListener("toggle",()=>{HOPEN=w.open;try{localStorage.setItem("acracb_heatopen",HOPEN?"1":"0")}catch(_){}if(w.open)heatRender()});
@@ -603,18 +603,16 @@ function heatRender(){const sp=$("spots");if(!sp)return;let w=$("clheat");
   const mx=Math.max(1,...bands.flatMap(b=>HC.map(c=>n(b,c)))),lv=v=>!v?0:Math.min(5,1+Math.floor(4.999*Math.sqrt((v-1)/Math.max(1,mx-1))));
   const cn=c=>T({EU:"Europa",NA:"Norteamérica",SA:"Sudamérica",AS:"Asia",AF:"África",OC:"Oceanía"}[c],{EU:"Europe",NA:"North America",SA:"South America",AS:"Asia",AF:"Africa",OC:"Oceania"}[c]);
   const bn=b=>e2(BANDS[b]);let best=null;for(const b of bands)for(const c of HC){const v=n(b,c);if(v&&(!best||v>best[2]))best=[b,c,v]}
+  const hlegend=()=>{const r={};for(let v=1;v<=mx;v++){const q=lv(v);(r[q]=r[q]||[v,v])[1]=v}const qs=[1,2,3,4,5].filter(q=>r[q]),nm=q=>q===qs[0]?T("poca","low"):q===qs[qs.length-1]&&qs.length>1?T("mucha","high"):"";return qs.map(q=>`<span class="hli"><i class="hq q${q}">${r[q][0]===r[q][1]?r[q][0]:r[q][0]+"–"+r[q][1]}</i><em>${nm(q)||"&nbsp;"}</em></span>`).join("")};
   const cell=(b,c)=>{const v=n(b,c);return v?`<td><button type="button" class="hq q${lv(v)}" data-hb="${b}" data-hc="${c}" data-hm="${me}" title="${e2(T(`${v} ${v>1?"estaciones":"estación"} de ${cn(c)} en ${BANDS[b]}. Toca para verlas.`,`${v} station${v>1?"s":""} in ${cn(c)} on ${BANDS[b]}. Tap to see them.`))}">${v}</button></td>`:`<td><span class="hq q0" aria-label="0"></span></td>`};
   const wide=heatWide(w,bands.length);
-  const tb=wide
-    ?`<table class="heat hw"><colgroup><col class="hcn">${bands.map(()=>"<col>").join("")}<col class="htc"></colgroup><thead><tr><th scope="col"><span class="hcap">${T("Continente","Continent")}</span></th>${bands.map(b=>`<th scope="col" class="hbh"><span>${bn(b)}</span><small>${bt(b)||""}</small></th>`).join("")}<th scope="col" class="htot">${T("Total","Total")}</th></tr></thead>
-<tbody>${HC.map(c=>`<tr><th scope="row"><span class="hcl">${c}</span> ${e2(cn(c))}</th>${bands.map(b=>cell(b,c)).join("")}<td class="htot">${ct(c)||""}</td></tr>`).join("")}</tbody></table>`
-    :`<table class="heat ht"><colgroup><col class="hbn">${HC.map(()=>"<col>").join("")}<col class="htc"></colgroup><thead><tr><th scope="col"><span class="hcap">${T("Banda","Band")}</span></th>${HC.map(c=>`<th scope="col" title="${e2(cn(c))}">${c}<small>${ct(c)||""}</small></th>`).join("")}<th scope="col" class="htot">${T("Total","Total")}</th></tr></thead>
+  const tb=`<table class="heat ht${wide?" hfull":""}"><colgroup><col class="hbn">${HC.map(()=>"<col>").join("")}<col class="htc"></colgroup><thead><tr><th scope="col"><span class="hcap">${T("Banda","Band")}</span></th>${HC.map(c=>`<th scope="col" title="${e2(cn(c))}">${wide?e2(cn(c)):c}<small>${ct(c)||""}</small></th>`).join("")}<th scope="col" class="htot">${T("Total","Total")}</th></tr></thead>
 <tbody>${bands.map(b=>`<tr><th scope="row">${bn(b)}</th>${HC.map(c=>cell(b,c)).join("")}<td class="htot">${bt(b)||""}</td></tr>`).join("")}</tbody></table>`;
   const head=best?T(`Lo más activo: <b>${bn(best[0])} · ${e2(cn(best[1]))}</b> (${best[2]} ${best[2]>1?"estaciones":"estación"})`,`Busiest: <b>${bn(best[0])} · ${e2(cn(best[1]))}</b> (${best[2]} station${best[2]>1?"s":""})`):"";
   w.innerHTML=`<summary><span class="htit">${T("Actividad por banda y continente","Activity by band and continent")}</span> <span class="hsum">${tot?T(`${tot} ${tot===1?"estación":"estaciones"} en la última hora`,`${tot} station${tot===1?"":"s"} in the last hour`):T("sin estaciones en la última hora","no stations in the last hour")}</span></summary>
 <div class="hbar"><div class="hsw" role="group" aria-label="${T("Qué spots contar","Which spots to count")}"><button type="button" class="${HALL?"":"on"}" data-hall="0" aria-pressed="${!HALL}">${T("Oído desde ","Heard from ")}${e2(cn(me))}</button><button type="button" class="${HALL?"on":""}" data-hall="1" aria-pressed="${HALL}">${T("Desde todo el mundo","From anywhere")}</button></div>${head?`<p class="hbest">${head}</p>`:""}</div>
 ${!tot?`<div class="empty">${HALL?T("Ninguna estación en la última hora con tu modo y tus bandas.","No stations in the last hour with your mode and bands."):T(`Nada oído desde ${cn(me)} en la última hora con tu modo y tus bandas. Prueba «Desde todo el mundo».`,`Nothing heard from ${cn(me)} in the last hour with your mode and bands. Try “From anywhere”.`)}</div>`:`<div class="hwrap">${tb}</div>
-<div class="hleg" aria-hidden="true"><span>${T("menos","fewer")}</span>${[1,2,3,4,5].map(q=>`<i class="hq q${q}"></i>`).join("")}<span>${T("más","more")}</span></div>`}
+<div class="hleg"><span class="hlt">${T("Estaciones por casilla:","Stations per box:")}</span>${hlegend()}</div>`}
 <p class="note hnote">${T("Estaciones distintas anunciadas en la última hora con tu modo y las bandas de tus filtros. Toca una casilla para verlas.","Different stations spotted in the last hour with your mode and the bands in your filters. Tap a box to see them.")}</p>`}
 window.ACRACB_heat=heatRender;
 function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS!=="function")return;if(LH==null)LH=st.mhour;try{heatRender()}catch(e){console.error(e)}
