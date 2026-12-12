@@ -577,26 +577,45 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
    cuenta estaciones distintas (no spots repetidos), con tu modo y tus bandas, y por defecto solo lo que se oye desde tu
    continente (lo que de verdad está abierto desde aquí). Cada casilla lleva su número, no solo el color, y al tocarla se
    buscan esas estaciones */
-const HB=[10,7,6,5,4,3,9,2,8,1,0],HC=["EU","NA","SA","AS","AF","OC"];let HALL=false,HOPEN=true;try{HALL=localStorage.getItem("acracb_heatall")==="1";{const v=localStorage.getItem("acracb_heatopen");HOPEN=v==null?innerWidth>=900:v!=="0"}}catch(_){}
+const HB=[0,1,8,2,9,3,4,5,6,7,10],HBALL=[0,1,8,2,9,3,4,5,6,7,10,11,12],HC=["EU","NA","SA","AS","AF","OC"];let HALL=false,HOPEN=true;try{HALL=localStorage.getItem("acracb_heatall")==="1";{const v=localStorage.getItem("acracb_heatopen");HOPEN=v==null?innerWidth>=900:v!=="0"}}catch(_){}
+/* 2.11.256: rediseño. Ocupa todo el ancho: en pantallas anchas, una fila por continente y una columna por banda (de 160 a 6 m,
+   como se leen las bandas); en el móvil, al revés. Solo las bandas que tienes elegidas en los filtros del clúster. Un solo color
+   que va de suave a intenso según cuántas estaciones hay (antes, colores distintos sin significado), totales por banda y por
+   continente, y arriba lo más activo en una frase */
+let HRO=null,HNB=11;
+/* ancho: la fila de nombres (11,5em) + 3,6em por banda + total; si no cabe, las bandas pasan a filas */
+function heatWide(w,nb){if(nb)HNB=nb;let fs=16;try{fs=Math.max(parseFloat(getComputedStyle(w).fontSize)||16,parseFloat(getComputedStyle(document.documentElement).fontSize)||16)}catch(_){}const cw=w.clientWidth||Math.min(innerWidth,1400)-40;return cw>=fs*(13+3.6*(HNB+1))}
 function heatRender(){const sp=$("spots");if(!sp)return;let w=$("clheat");
   if(!w){w=document.createElement("details");w.id="clheat";w.className="clheat";sp.parentNode.insertBefore(w,sp);
-    w.addEventListener("toggle",()=>{HOPEN=w.open;try{localStorage.setItem("acracb_heatopen",HOPEN?"1":"0")}catch(_){}});
+    w.addEventListener("toggle",()=>{HOPEN=w.open;try{localStorage.setItem("acracb_heatopen",HOPEN?"1":"0")}catch(_){}if(w.open)heatRender()});
     w.addEventListener("click",ev=>{const t=ev.target.closest&&ev.target.closest("[data-hall],[data-hc]");if(!t)return;ev.preventDefault();
       if(t.dataset.hall!=null){HALL=t.dataset.hall==="1";try{localStorage.setItem("acracb_heatall",HALL?"1":"")}catch(_){}heatRender();return}
       const i=$("srchq");if(!i)return;const set=(id,v)=>{const e=$(id);if(e)e.value=v};set("srdx",t.dataset.hc);set("srcs",HALL?"":(t.dataset.hm||""));set("sra","60");
-      i.value=String(BANDS[+t.dataset.hb]||"").replace(/\s/g,"");try{window.ACRACB_search(i.value)}catch(_){}const f=$("srf");if(f)f.open=true;const s=$("srch");if(s)s.scrollIntoView({behavior:"smooth",block:"start"})})}
-  w.open=HOPEN;const me=contLL(typeof TXP!=="undefined"?TXP:null)||"EU";const N=new Map();let tot=0;
-  for(const s of SPOTS()){const a=spotAge(s);if(a==null||a>60||!HB.includes(s.band))continue;
+      i.value=String(BANDS[+t.dataset.hb]||"").replace(/\s/g,"");try{window.ACRACB_search(i.value)}catch(_){}const f=$("srf");if(f)f.open=true;const s=$("srch");if(s)s.scrollIntoView({behavior:"smooth",block:"start"})});
+    try{let lw=0;HRO=new ResizeObserver(()=>{const nw=heatWide(w);if(nw!==lw){lw=nw;if(w.open)heatRender()}});HRO.observe(w)}catch(_){}}
+  w.open=HOPEN;const me=contLL(typeof TXP!=="undefined"?TXP:null)||"EU";const N=new Map();
+  const bands=BSEL.size?HBALL.filter(b=>BSEL.has(b)):HB;
+  for(const s of SPOTS()){const a=spotAge(s);if(a==null||a>60||!bands.includes(s.band))continue;
     if(!HALL){const fp=Array.isArray(s.from)&&s.from[0]?s.from[0]:null,by0=(Array.isArray(s.by)?s.by:[s.by])[0];if(contLL(fp||(by0&&window.ACRACB_areaPos&&ACRACB_areaPos(by0)))!==me)continue}
     let c=s.cont||contLL(s.dx||(window.ACRACB_areaPos&&ACRACB_areaPos(s.call)));if(!c){try{const e=spotEval(s,LH);c=e&&e.t&&e.t.cont}catch(_){}}if(!HC.includes(c))continue;
-    const k=s.band+"|"+c;let m=N.get(k);if(!m){m=new Set();N.set(k,m)}const before=m.size;m.add(SK(s.call));if(m.size>before)tot++}
-  const mx=Math.max(1,...[...N.values()].map(x=>x.size)),lv=n=>!n?0:Math.min(5,1+Math.floor(4*Math.log(n)/Math.log(Math.max(2,mx))));
+    const k=s.band+"|"+c;let m=N.get(k);if(!m){m=new Set();N.set(k,m)}m.add(SK(s.call))}
+  const n=(b,c)=>(N.get(b+"|"+c)||{size:0}).size,bt=b=>HC.reduce((x,c)=>x+n(b,c),0),ct=c=>bands.reduce((x,b)=>x+n(b,c),0),tot=HC.reduce((x,c)=>x+ct(c),0);
+  const mx=Math.max(1,...bands.flatMap(b=>HC.map(c=>n(b,c)))),lv=v=>!v?0:Math.min(5,1+Math.floor(4.999*Math.sqrt((v-1)/Math.max(1,mx-1))));
   const cn=c=>T({EU:"Europa",NA:"Norteamérica",SA:"Sudamérica",AS:"Asia",AF:"África",OC:"Oceanía"}[c],{EU:"Europe",NA:"North America",SA:"South America",AS:"Asia",AF:"Africa",OC:"Oceania"}[c]);
-  const rows=HB.map(b=>`<tr><th scope="row">${e2(BANDS[b])}</th>${HC.map(c=>{const n=(N.get(b+"|"+c)||{size:0}).size;return `<td>${n?`<button type="button" class="hcell h${lv(n)}" data-hb="${b}" data-hc="${c}" data-hm="${me}" title="${e2(T(`${n} ${n>1?"estaciones":"estación"} de ${cn(c)} en ${BANDS[b]}`,`${n} station${n>1?"s":""} in ${cn(c)} on ${BANDS[b]}`))}">${n}</button>`:`<span class="hcell h0" aria-hidden="true">·</span>`}</td>`}).join("")}</tr>`).join("");
-  w.innerHTML=`<summary>${T("Actividad por banda y continente","Activity by band and continent")} <span class="hsum">${T(`${tot} ${tot===1?"estación":"estaciones"} en la última hora`,`${tot} station${tot===1?"":"s"} in the last hour`)}</span></summary>
-<div class="hsw" role="group" aria-label="${T("Qué spots contar","Which spots to count")}"><button type="button" class="btn${HALL?"":" on"}" data-hall="0" aria-pressed="${!HALL}">${T("Oído desde ","Heard from ")}${e2(cn(me))}</button><button type="button" class="btn${HALL?" on":""}" data-hall="1" aria-pressed="${HALL}">${T("Desde todo el mundo","From anywhere")}</button></div>
-${!tot?`<div class="empty">${HALL?T("Ninguna estación en la última hora con tu modo y tus bandas.","No stations in the last hour with your mode and bands."):T(`Nada oído desde ${cn(me)} en la última hora con tu modo y tus bandas. Prueba «Desde todo el mundo».`,`Nothing heard from ${cn(me)} in the last hour with your mode and bands. Try “From anywhere”.`)}</div>`:`<div class="hwrap"><table class="heat"><thead><tr><th scope="col" aria-label="${T("Banda","Band")}"></th>${HC.map(c=>`<th scope="col" title="${e2(cn(c))}">${c}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`}
-<p class="note hnote">${T("Estaciones distintas anunciadas en la última hora, con tu modo y tus bandas. Toca una casilla para verlas.","Different stations spotted in the last hour, with your mode and bands. Tap a box to see them.")}</p>`}
+  const bn=b=>e2(BANDS[b]);let best=null;for(const b of bands)for(const c of HC){const v=n(b,c);if(v&&(!best||v>best[2]))best=[b,c,v]}
+  const cell=(b,c)=>{const v=n(b,c);return v?`<td><button type="button" class="hq q${lv(v)}" data-hb="${b}" data-hc="${c}" data-hm="${me}" title="${e2(T(`${v} ${v>1?"estaciones":"estación"} de ${cn(c)} en ${BANDS[b]}. Toca para verlas.`,`${v} station${v>1?"s":""} in ${cn(c)} on ${BANDS[b]}. Tap to see them.`))}">${v}</button></td>`:`<td><span class="hq q0" aria-label="0"></span></td>`};
+  const wide=heatWide(w,bands.length);
+  const tb=wide
+    ?`<table class="heat hw"><colgroup><col class="hcn">${bands.map(()=>"<col>").join("")}<col class="htc"></colgroup><thead><tr><th scope="col"><span class="hcap">${T("Continente","Continent")}</span></th>${bands.map(b=>`<th scope="col" class="hbh"><span>${bn(b)}</span><small>${bt(b)||""}</small></th>`).join("")}<th scope="col" class="htot">${T("Total","Total")}</th></tr></thead>
+<tbody>${HC.map(c=>`<tr><th scope="row"><span class="hcl">${c}</span> ${e2(cn(c))}</th>${bands.map(b=>cell(b,c)).join("")}<td class="htot">${ct(c)||""}</td></tr>`).join("")}</tbody></table>`
+    :`<table class="heat ht"><colgroup><col class="hbn">${HC.map(()=>"<col>").join("")}<col class="htc"></colgroup><thead><tr><th scope="col"><span class="hcap">${T("Banda","Band")}</span></th>${HC.map(c=>`<th scope="col" title="${e2(cn(c))}">${c}<small>${ct(c)||""}</small></th>`).join("")}<th scope="col" class="htot">${T("Total","Total")}</th></tr></thead>
+<tbody>${bands.map(b=>`<tr><th scope="row">${bn(b)}</th>${HC.map(c=>cell(b,c)).join("")}<td class="htot">${bt(b)||""}</td></tr>`).join("")}</tbody></table>`;
+  const head=best?T(`Lo más activo: <b>${bn(best[0])} · ${e2(cn(best[1]))}</b> (${best[2]} ${best[2]>1?"estaciones":"estación"})`,`Busiest: <b>${bn(best[0])} · ${e2(cn(best[1]))}</b> (${best[2]} station${best[2]>1?"s":""})`):"";
+  w.innerHTML=`<summary><span class="htit">${T("Actividad por banda y continente","Activity by band and continent")}</span> <span class="hsum">${tot?T(`${tot} ${tot===1?"estación":"estaciones"} en la última hora`,`${tot} station${tot===1?"":"s"} in the last hour`):T("sin estaciones en la última hora","no stations in the last hour")}</span></summary>
+<div class="hbar"><div class="hsw" role="group" aria-label="${T("Qué spots contar","Which spots to count")}"><button type="button" class="${HALL?"":"on"}" data-hall="0" aria-pressed="${!HALL}">${T("Oído desde ","Heard from ")}${e2(cn(me))}</button><button type="button" class="${HALL?"on":""}" data-hall="1" aria-pressed="${HALL}">${T("Desde todo el mundo","From anywhere")}</button></div>${head?`<p class="hbest">${head}</p>`:""}</div>
+${!tot?`<div class="empty">${HALL?T("Ninguna estación en la última hora con tu modo y tus bandas.","No stations in the last hour with your mode and bands."):T(`Nada oído desde ${cn(me)} en la última hora con tu modo y tus bandas. Prueba «Desde todo el mundo».`,`Nothing heard from ${cn(me)} in the last hour with your mode and bands. Try “From anywhere”.`)}</div>`:`<div class="hwrap">${tb}</div>
+<div class="hleg" aria-hidden="true"><span>${T("menos","fewer")}</span>${[1,2,3,4,5].map(q=>`<i class="hq q${q}"></i>`).join("")}<span>${T("más","more")}</span></div>`}
+<p class="note hnote">${T("Estaciones distintas anunciadas en la última hora con tu modo y las bandas de tus filtros. Toca una casilla para verlas.","Different stations spotted in the last hour with your mode and the bands in your filters. Tap a box to see them.")}</p>`}
 window.ACRACB_heat=heatRender;
 function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS!=="function")return;if(LH==null)LH=st.mhour;try{heatRender()}catch(e){console.error(e)}
   let bx=$("clbar");if(!bx){bx=document.createElement("div");bx.id="clbar";const cf=$("clfilt");if(cf)cf.appendChild(bx);else box.parentNode.insertBefore(bx,box)}

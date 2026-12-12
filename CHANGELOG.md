@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.256
+
+- Actividad por banda y continente, rehecha: ocupa todo el ancho; en pantallas anchas, una fila por continente y una columna por banda (de 160 a 6 m), y en el móvil al revés. Solo cuenta las bandas que tienes elegidas en los filtros del clúster. Un solo color, de suave a intenso según el número de estaciones, con la cifra en cada casilla, totales por banda y por continente, y arriba lo más activo en una frase.
+- Activity by band and continent, redone: it uses the full width; on wide screens one row per continent and one column per band (160 to 6 m), and the other way round on phones. It only counts the bands chosen in the cluster filters. A single colour from light to strong by number of stations, with the figure in every box, totals per band and per continent, and the busiest band and continent in one line at the top.
+
 ## 2.11.255
 - Vista de partida: compacta y con las estaciones en lista en toda la plataforma. Quien ya había elegido otra cosa en «Vista» la conserva; para más detalle, «Vista › Completa» o «Tarjetas».
 - Diplomas de ACRACB: los distintivos de Castillos de España (DCE), Estaciones de Ferrocarril de España (DEFE) y Monumentos y Vestigios de España (DMVE) llevan su logotipo, y DX › Club tiene un apartado «Diplomas del club en el aire» con sus activaciones de la última hora.
