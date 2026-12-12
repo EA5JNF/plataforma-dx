@@ -63,7 +63,7 @@ function EALIST(t,call){t=String(t||"").toUpperCase();const out=[],seen=new Set(
   if(dme)add("DME",dme,EAINE[+dme.slice(0,2)]||"");
   return out}
 const EATAG=x=>{const n=EADIP[x.p]||["Diploma español","Spanish award"],en=window.ACRACB_LANG==="en",cl=EACLUB[x.p];
-  const ti=(en?n[1]:n[0])+(x.pv?" · "+x.pv:"")+(cl?(en?" · an ACRACB award":" · diploma de ACRACB"):"");
+  const ti=(en?n[1]:n[0])+(x.pv?" · "+x.pv:"")+(cl?(en?" · award managed by ACRACB":" · diploma gestionado por ACRACB"):"");
   return `<span class="xtag xr${cl?" xclub":""}" title="${esc2(ti)}">${cl?`<img class="xlogo" src="${cl}" alt="" width="14" height="16" decoding="async">`:""}${esc2(x.p)} ${esc2(x.r)}</span>`};
 function EAREF(t,call){return EALIST(t,call).map(EATAG)}
 window.ACRACB_earefList=EALIST;

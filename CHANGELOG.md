@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.266
+
+- «Diplomas de ACRACB» pasa a llamarse «Diplomas gestionados por ACRACB» en toda la plataforma (franja del clúster, pestaña Club, sección de otros programas y distintivos de la lista).
+- «ACRACB awards» is now «Awards managed by ACRACB» across the platform (cluster strip, Club tab, other programs section and list badges).
+
 ## 2.11.265
 
 - Actividad por banda y continente: manchas algo más grandes, proporcionales a cada casilla, sin desbordarse en pantallas pequeñas. Al tocar una casilla o una de «Lo más activo», sus estaciones salen justo debajo del mapa (antes saltaba al buscador, arriba de la página); se cierran con la ×.
