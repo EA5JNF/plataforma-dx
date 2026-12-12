@@ -5,6 +5,10 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.253
+- Pie de página: «Tus ajustes en otro dispositivo: Exportar · Importar» y «Los mismos ajustes en todos tus aparatos» pasan a ser un solo bloque, «Tus ajustes en otros aparatos», con dos maneras: con un código (recomendado; los cambios llegan solos a todos tus aparatos) o con un archivo (una copia de una vez, sin pasar por el servidor). «Mis escuchas en ADIF» sigue en el pie. El texto de privacidad usa el nombre nuevo.
+- Footer: "Your settings on another device: Export · Import" and "The same settings on all your devices" are now a single block, "Your settings on other devices", with two ways: with a code (recommended; changes reach all your devices by themselves) or with a file (a one-off copy, without going through the server). "My listening reports as ADIF" stays in the footer. The privacy text uses the new name.
+
 ## 2.11.252
 - DX › Clúster, en el móvil: «Mis spots» vuelve a salir en la misma fila que «Anunciar spot», a su derecha. Si la búsqueda se volvía a dibujar, los dos botones podían quedar en filas distintas y en orden cambiado.
 - DX › Cluster, on phones: "My spots" is again on the same row as "Post spot", to its right. When the search box was redrawn, the two buttons could end up on different rows and in the wrong order.

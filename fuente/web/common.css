@@ -2900,3 +2900,7 @@ html body .ez .ezab>.ezbd[open]>summary.ezt2>.ezbt{display:none}
 .clvm.clvm1>.clvmb>.clvmore{display:inline-block;margin-top:6px}
 .clvm.clvm1>.clvmb>.clvmi{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto minmax(3.2em,auto) minmax(2.6em,auto);column-gap:6px;align-items:baseline;break-inside:avoid;margin:0}
 .clvm.clvm1>.clvmb>.clvmi[hidden]{display:none!important}
+
+/* 2.11.253: «Tus ajustes en otros aparatos»: dos maneras, separadas */
+.syb .syh{margin:.7em 0 .3em}.syb .syh:first-child{margin-top:.2em}
+.syb .syfile{margin-top:1em;padding-top:.8em;border-top:1px solid var(--line)}

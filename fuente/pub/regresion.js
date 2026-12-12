@@ -28,6 +28,9 @@ const {chromium}=require("playwright");
       const r=await p.evaluate(async()=>{const r=document.querySelector("#srch .srrow"),o=document.getElementById("spopen"),m=document.getElementById("spmy");if(!o||!m)return "sin botones";r.appendChild(m);r.appendChild(o);await new Promise(z=>setTimeout(z,4600));
         const a=document.getElementById("spopen").getBoundingClientRect(),b=document.getElementById("spmy").getBoundingClientRect();return document.getElementById("spopen").nextElementSibling===document.getElementById("spmy")&&Math.abs(a.top-b.top)<4});
       chk(lang+": «Mis spots» junto a «Anunciar spot» en el móvil",r===true,r);await c.close()}
+    // 4c) un solo bloque «Tus ajustes en otros aparatos» con código y archivo (2.11.253)
+    {const {c,p}=await abre(lang);const r=await p.evaluate(()=>{const w=document.getElementById("syncw");return !!w&&!!w.querySelector("#ajexp")&&!!w.querySelector("#ajimp")&&!document.querySelector("#ajf #ajexp")});
+      chk(lang+": un solo bloque de ajustes en otros aparatos",r===true,r);await c.close()}
     // 5) con «Varias antenas» guardado, el panel de la estación no se abre solo (2.11.250)
     {const {c,p}=await abre(lang,{ls:{c_antsel:"mix",acracb_antmix:"vq",acracb_vant:"none"}});const r=await p.evaluate(()=>[document.getElementById("antsel").value,document.getElementById("stpanel").hidden]);
       chk(lang+": panel de la estación cerrado al abrir con varias antenas",r[1]===true,r);await c.close()}
