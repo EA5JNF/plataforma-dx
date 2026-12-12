@@ -5,6 +5,10 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.251
+- Concursos › En directo: cuando los multiplicadores del clúster están en una sola banda, se reparten en columnas a lo ancho (en orden, de arriba abajo) en vez de ocupar una sola columna estrecha, y se ven hasta 24 antes de «Ver más». En el móvil sigue siendo una columna.
+- Contests › Live: when the cluster multipliers are on a single band, they are spread across columns over the full width (in order, top to bottom) instead of one narrow column, and up to 24 show before "Show more". On phones it is still one column.
+
 ## 2.11.250
 - Antenas de 2 m y 70 cm: se pueden elegir las verticales Diamond X30, X50, X200, X300, X510 y X700, cada una con la ganancia que da el fabricante en cada banda (de 3,0 / 5,5 a 9,3 / 13,0 dBi). Están en «Varias antenas» y en el desplegable «2 m · 70 cm», solas o con una directiva horizontal.
 - Al abrir la plataforma con «Varias antenas» elegidas, el panel de la estación ya no se abre solo con todas las casillas a la vista.

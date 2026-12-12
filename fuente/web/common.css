@@ -2891,3 +2891,12 @@ html body .ez .ezab>.ezbd[open]>summary.ezt2>.ezbt{display:none}
  html.vl body .sc.scl.scl.scl.scl>.l-r2>:is(.r2c,.r2by){display:none}
 }
 @container (max-width:700px){html.vl body .sc.scl.scl.scl.scl>.l-r2>.r2c{row-gap:3em!important}}
+
+/* 2.11.251: concursos en directo con una sola banda en el clúster: sus multiplicadores se reparten en columnas a lo ancho
+   (de arriba abajo, por orden) en vez de una sola columna estrecha; en el móvil sigue siendo una columna */
+.clvm.clvm1{display:block!important}
+.clvm.clvm1>.clvmb{display:block!important;columns:320px;column-gap:26px;column-rule:1px solid var(--line)}
+.clvm.clvm1>.clvmb>.clvmh,.clvm.clvm1>.clvmb>.clvmore{column-span:all}
+.clvm.clvm1>.clvmb>.clvmore{display:inline-block;margin-top:6px}
+.clvm.clvm1>.clvmb>.clvmi{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto minmax(3.2em,auto) minmax(2.6em,auto);column-gap:6px;align-items:baseline;break-inside:avoid;margin:0}
+.clvm.clvm1>.clvmb>.clvmi[hidden]{display:none!important}
