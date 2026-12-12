@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.261
+
+- Actividad por banda y continente: colores de semáforo suave, de verde (poca actividad) a amarillo, naranja y rojo (mucha), en tonos claros y con paso continuo.
+- Activity by band and continent: soft traffic-light colours, from green (little activity) through yellow and orange to red (a lot), in light shades with a continuous gradient.
+
 ## 2.11.260
 
 - Actividad por banda y continente: degradado de color continuo, como un mapa de calor de verdad. Cada casilla toma el tono exacto que le toca, de azul (poca actividad) a celeste, verde, amarillo, naranja y rojo (mucha), con pasos suaves entre colores. La leyenda es una barra de degradado con las cifras.
