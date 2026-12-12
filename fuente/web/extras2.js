@@ -76,10 +76,13 @@ let n=0;(function tick(){const a=news(),b=repBtn();if(a&&b)return;if(++n<60)setT
 /* 2.11.126: las páginas que tardan la primera vez (Mapa: el mapa del mundo proyectado; Sol: el mapa de balizas; DX: la
    lista) se preparan en los ratos libres después de cargar. Así la primera visita a cada página ya es rápida; las
    siguientes ya lo eran, porque se guarda lo calculado. Se hace de una en una y solo si no estás en esa página. */
-(function warm(){const ric=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:4000}):setTimeout(f,300);
+/* 2.11.269: en la primera apertura esto competía con lo que estás mirando: ahora espera a que el aparato esté libre de
+   verdad (sin plazo que lo fuerce) y a que lleves un rato sin tocar ni desplazar la pantalla */
+(function warm(){let lastU=0;["pointerdown","touchstart","wheel","scroll","keydown"].forEach(e=>addEventListener(e,()=>{lastU=performance.now()},{passive:true,capture:true}));
+  const ric=f=>{const g=()=>{if(performance.now()-lastU<2000)return setTimeout(g,1500);f()};return window.requestIdleCallback?requestIdleCallback(g,{timeout:20000}):setTimeout(g,600)};
   const jobs=[()=>{if(typeof st!=="undefined"&&st.page!=="mapa"&&typeof drawMap==="function")drawMap()},
     ()=>{if(typeof bcnLand==="function"&&typeof d3!=="undefined"){const W=720,H=360;bcnLand(W,H,d3.geoEquirectangular().fitSize([W,H],{type:"Sphere"}))}},
     ()=>{try{if(window.ACRACB_grey&&Array.isArray(L.dx))L.dx.forEach(d=>{if(isFinite(d.lon)&&isFinite(d.lat))ACRACB_grey.short([d.lon,d.lat])})}catch(_){}},
     ()=>{if(typeof st!=="undefined"&&st.page!=="dx"&&typeof renderSide==="function")renderSide()}];
   let i=0;const step=()=>{if(i>=jobs.length)return;if(document.hidden)return setTimeout(step,2000);try{jobs[i]()}catch(_){}i++;ric(step)};
-  setTimeout(()=>ric(step),3000)})();
+  setTimeout(()=>ric(step),6000)})();

@@ -5,6 +5,17 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.269
+
+- «¿Con qué señal?»: los números ya no se montan («+10», «+20»…). Con poco ancho, la escala va en dos filas (S0–S9 y +5…+60), y los números se leen mejor.
+- Si tienes los avisos silenciados, ya no aparece el aviso DX unos segundos al abrir la plataforma.
+- La plataforma se abre siempre en Ahora › Resumen (salvo con un enlace directo a otra sección).
+- Primera apertura más ágil: lo que se prepara de fondo (mapa del mundo, balizas, lista DX) espera a que el aparato esté libre y a que no estés tocando la pantalla; las tareas pesadas de los primeros segundos se reducen casi a la mitad.
+- «What signal?»: the numbers no longer overlap («+10», «+20»…). When space is short the scale goes on two rows (S0–S9 and +5…+60), and the numbers are easier to read.
+- If you have alerts muted, the DX alert no longer shows for a few seconds when the platform opens.
+- The platform always opens at Now › Summary (unless a direct link points to another section).
+- Smoother first opening: what is prepared in the background (world map, beacons, DX list) waits until the device is free and you are not touching the screen; the heavy work in the first seconds is almost halved.
+
 ## 2.11.268
 
 - Actividad por banda y continente cuenta ahora exactamente las estaciones de la lista del clúster de debajo, con los mismos filtros (modo, bandas, DX y activaciones) y la misma ventana de tiempo; el título dice cuántas son y cuántas son DX y cuántas activaciones. Antes contaba por su cuenta: solo la última hora y, por defecto, solo las oídas desde tu continente, y perdía las que no dicen desde dónde se oyeron, así que no cuadraba con la lista.
