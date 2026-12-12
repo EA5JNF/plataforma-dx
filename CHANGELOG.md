@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.259
+
+- Actividad por banda y continente: los mismos colores que DX Heat (dxheat.com): azul para poca actividad, celeste, verde, amarillo y rojo para mucha.
+- Activity by band and continent: the same colours as DX Heat (dxheat.com): blue for little activity, light blue, green, yellow and red for a lot.
+
 ## 2.11.258
 
 - Actividad por banda y continente: los colores van de azul (poca actividad) a verde, amarillo, naranja y rojo (mucha).
