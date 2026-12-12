@@ -388,7 +388,11 @@ document.addEventListener("change",ev=>{const m=ev.target;if(!m||m.id!=="modesel
   },true);
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-recm]");if(!b)return;const want=b.dataset.recm==="1";
   /* antes se alternaba: con una mezcla de modos, «Mi modo» encendía todos. Ahora cada botón pone exactamente lo que dice */
-  if(want?!allOn():!mineOn()){try{setAllCM(want)}catch(_){}}syncAll();try{renderSide()}catch(_){}});
+  /* 2.11.267: el botón cambia al instante y el recálculo va justo después, en el siguiente fotograma; y una sola vez
+     (setAllCM ya repinta la columna: antes se repintaba dos veces) */
+  if(b.getAttribute("aria-pressed")==="true")return;
+  const g=b.parentElement;if(g)g.querySelectorAll("[data-recm]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  requestAnimationFrame(()=>setTimeout(()=>{if(want?!allOn():!mineOn()){try{setAllCM(want)}catch(_){}}else{try{renderSide()}catch(_){}}},0))});
 
 setTimeout(syncAll,600);document.addEventListener("click",ev=>{if(ev.target.closest&&ev.target.closest("[data-mmall],[data-mm]"))setTimeout(syncAll,50)},true);window.ACRACB_geo=geoOf;window.ACRACB_split2=s=>splitTags(s);window.ACRACB_ago=ago;
 /* separa las etiquetas de split/QSL (van en su sección) de las de programa (van junto a la frecuencia) */

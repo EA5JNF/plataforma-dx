@@ -5,6 +5,25 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.267
+
+- «Mi modo / Todos los modos» en Ahora cambia al instante. Antes tardaba medio segundo en un ordenador y varios en un móvil, porque también repintaba el clúster entero (otra sección) y el aviso de arriba, y la columna dos veces.
+- Legibilidad:
+  - Títulos y etiquetas sin mayúsculas forzadas ni letras espaciadas («Clúster del planeta», «40 m»), los títulos en letra normal y negrita.
+  - Textos secundarios con contraste de nivel AAA en los dos temas.
+  - En pantallas grandes, los párrafos no pasan de unas 75 letras por línea.
+  - En móviles y tabletas, botones, pestañas y selectores de al menos 44 px de alto.
+  - Nuevo «Contraste: Normal / Alto» en «Vista»: texto negro o blanco puro, sin grises, y bordes marcados. Se pone solo si el aparato tiene activado «Aumentar contraste».
+  - El aviso de bienvenida recuerda el botón Aa para agrandar la letra y el alto contraste.
+- «My mode / All modes» in Now switches instantly. Before it took half a second on a computer and several on a phone, because it also redrew the whole cluster (another section) and the top alert, and the side column twice.
+- Readability:
+  - Headings and labels without forced capitals or letter spacing («Cluster of the planet», «40 m»), headings in regular bold type.
+  - Secondary text with AAA-level contrast in both themes.
+  - On large screens, paragraphs stay under about 75 characters per line.
+  - On phones and tablets, buttons, tabs and selectors are at least 44 px tall.
+  - New «Contrast: Normal / High» in «View»: pure black or white text, no greys, and stronger borders. It turns on by itself if the device has «Increase contrast» enabled.
+  - The welcome box mentions the Aa button for bigger text and the high-contrast mode.
+
 ## 2.11.266
 
 - «Diplomas de ACRACB» pasa a llamarse «Diplomas gestionados por ACRACB» en toda la plataforma (franja del clúster, pestaña Club, sección de otros programas y distintivos de la lista).

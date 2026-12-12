@@ -3040,3 +3040,29 @@ section.page th{font-size:max(.78rem,12.4px)}
 .cdstrip img{width:20px;height:20px;object-fit:contain;object-position:center;flex:none}
 .xtag .xlogo{width:1.25em;height:1.25em;object-fit:contain;object-position:center;vertical-align:-.25em}
 @media (max-width:560px){.cdcard .cdlogo{width:52px;height:52px}}
+
+/* ===== 2.11.267: legibilidad =====
+   1) Títulos y etiquetas sin mayúsculas forzadas ni letras espaciadas: se leen como están escritos («Clúster del planeta»,
+      «40 m»). Los títulos de sección, en letra normal y negrita. Los indicativos se escriben ya en mayúsculas y no cambian. */
+:where(body) *:not(input):not(textarea):not(select){text-transform:none!important;letter-spacing:normal!important}
+h2,.card>summary h2,details.fold>summary h2{font-family:var(--f-b)!important;font-weight:700!important;font-size:1.05rem!important;color:var(--fg)!important}
+:is(.clsec,.esh,.glb h4,.solsum-g h4,.glr h5,.srl,.dxoffh,.stgrid h4,.st3 h4,.qsg,.alxh,.vmh,.cth,.ctgh,.mgh,.legal h4,.cpan h3,.rec h3,.ezt,details.why summary,.cfg summary b){font-family:var(--f-b)!important;font-weight:700!important;font-size:max(.9rem,1em)!important}
+/* etiquetas pequeñas dentro de casillas estrechas: letra normal y negrita, sin agrandar (no deben desbordar) */
+:is(.smt,.ezl,.ldl,.qsfl,.vtn,.sthh,.st3h,.grp .gl){font-family:var(--f-b)!important;font-weight:700!important;overflow-wrap:anywhere}
+#spots>.clsec{color:var(--fg)}
+/* 2) Grises más oscuros (claro) y más claros (oscuro): contraste de nivel AAA (7:1) en textos secundarios */
+:root{--muted:#a9b8c9;--dim:#a4b3c4}
+html[data-theme="dark"],:root[data-theme="dark"]{--muted:#a9b8c9;--dim:#a4b3c4}
+html[data-theme="light"],:root[data-theme="light"]{--muted:#3d4b5b;--dim:#46556a}
+/* 3) En pantallas grandes, los párrafos no pasan de unas 75 letras por línea */
+@media (min-width:900px){.card p.note,.card>p,.fold>p,.note.hnote,.welaa{max-width:75ch}}
+/* 4) Lo que se toca con el dedo mide al menos 44 px de alto (móviles y tabletas) */
+@media (pointer:coarse){.nav button,.ptabs button,.seg button,.recm button,.vmseg button,.btn,select,.hsw button,#viewbtn,#zoombtn,.thbtn{min-height:44px}}
+.welaa{margin:8px 0 0;font-size:.95rem}
+/* 5) Alto contraste: blanco o negro puros, sin grises, bordes marcados. Lo elige la persona en «Vista» o lo pide el aparato */
+html.hicon[data-theme="dark"],html.hicon:not([data-theme="light"]){--fg:#ffffff;--muted:#ffffff;--dim:#e6edf5;--line:#7d8ea3;--border:#9fb0c4;--bg:#000000;--panel:#05080c;--panel2:#0d1219}
+html.hicon[data-theme="light"]{--fg:#000000;--muted:#000000;--dim:#1c2733;--line:#5b6b7d;--border:#3d4b5b;--bg:#ffffff;--panel:#ffffff;--panel2:#f1f4f7}
+html.hicon .card,html.hicon details.fold,html.hicon .sc,html.hicon .clheat{border-color:var(--border)!important}
+html.hicon .note,html.hicon small{opacity:1!important;color:var(--fg)!important}
+html.hicon .sc.old{opacity:1}
+html.hicon a{text-decoration:underline}

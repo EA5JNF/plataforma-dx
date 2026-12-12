@@ -18,8 +18,11 @@
   /* CMS() solo recalcula si cmsBase no coincide: así siempre lee lo de arriba */
   Object.defineProperty(st,"cmsBase",{configurable:true,get(){try{return MOD()}catch(_){return ""}},set(){}});
   try{localStorage.removeItem("cmsall")}catch(_){}
-  const after=()=>{try{CACHE.clear()}catch(_){}try{renderAlBar()}catch(_){}try{renderBandSeg()}catch(_){}try{renderSide()}catch(_){}
-    try{if(window.ACRACB_clrender)ACRACB_clrender()}catch(_){}try{if(st.page==="mapa")drawMap()}catch(_){}};
+  /* 2.11.267: solo se repinta lo de la sección donde se ha tocado. Antes, «Mi modo / Todos» en Ahora repintaba también
+     el clúster entero (otra sección, con su propia elección) y el aviso de arriba (que va siempre con el modo de arriba):
+     medio segundo en un ordenador y varios en un móvil */
+  const after=()=>{const s=scope();try{CACHE.clear()}catch(_){}if(s==="g"){try{renderAlBar()}catch(_){}}try{renderBandSeg()}catch(_){}try{renderSide()}catch(_){}
+    try{if(window.ACRACB_clrender&&(s==="g"||st.page==="dx"))ACRACB_clrender()}catch(_){}try{if(st.page==="mapa")drawMap()}catch(_){}};
   /* tocar un modo en el mapa o en DX ya no cambia el modo de arriba */
   window.toggleCM=toggleCM=function(k){const AL=Object.keys(MODES);let s=CMS().slice();
     if(s.length===AL.length)s=[k];else if(s.includes(k)){s=s.filter(x=>x!==k);if(!s.length)s=all()}else s.push(k);
