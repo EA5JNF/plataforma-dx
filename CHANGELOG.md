@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.274
+
+- Ahora › V-UHF · estaciones: las estaciones de 6 m, 2 m y 70 cm salen con las mismas filas que el clúster y que las de HF (bandera, indicativo, frecuencia, modo, probabilidad, quién la publica, hace y anunciar), en vez del formato antiguo en dos líneas.
+- Now › V-UHF · stations: 6 m, 2 m and 70 cm stations use the same rows as the cluster and as HF (flag, callsign, frequency, mode, probability, who posted it, age and spot it), instead of the old two-line format.
+
 ## 2.11.273
 
 - Los spots de VHF en modos digitales ya no salen como «SSB». Muchos clústeres publican como «SSB», por su plan de bandas, lo que en realidad es MSK144 (dispersión meteórica), Q65, FSK441, JT65… Ahora se reconoce por el comentario y por las frecuencias propias (144,360 y 50,260/50,280 de MSK144; 144,174 y 432,174 de FT8). Pasan a «otros modos», fuera de la lista de SSB, en Ahora, en el clúster, en los avisos y en el mapa.
