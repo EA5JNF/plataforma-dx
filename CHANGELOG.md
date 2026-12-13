@@ -5,6 +5,18 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.276
+
+- «¿Lo oyes?» también en 6 m, 2 m y 70 cm: la escucha se apunta y sale en tu ADIF de escuchas (con MSK144, Q65, FSK441 y demás modos), pero no cambia la previsión de HF.
+- «¿Lo oyes?» y «Anunciar» salen en todas las filas de V-UHF de la lista (hasta 2 horas), no solo en las de la última hora.
+- 2 m y 70 cm: se descartan los spots anunciados desde más de 4.000 km sin rebote lunar (por ejemplo, una frecuencia de 20 m mal tecleada como 144.390).
+- Mi log › Objetivos: las DXpediciones salen con la misma tarjeta que en DX › DXpediciones (probabilidad, mejor hora, rumbo, distancia y señal).
+
+- «Do you hear it?» also on 6 m, 2 m and 70 cm: the report is logged and goes into your listening ADIF (with MSK144, Q65, FSK441 and other modes), but it does not change the HF forecast.
+- «Do you hear it?» and «Spot it» show on every V-UHF row in the list (up to 2 hours), not only in the last hour.
+- 2 m and 70 cm: spots posted from more than 4,000 km without moonbounce are dropped (for example, a mistyped 20 m frequency such as 144.390).
+- My log › Goals: DXpeditions use the same card as in DX › DXpeditions (chance, best time, bearing, distance and signal).
+
 ## 2.11.275
 
 - Revisión legal de fuentes y destinos. Créditos: se explica que lo que llega por Spothole (NG3K, POTA, SOTA, WWFF, RBN y otros) se usa en las condiciones que publica Spothole, y que se retira si una fuente lo pide.

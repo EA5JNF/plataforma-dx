@@ -4,7 +4,7 @@
    2.11.31: las tarjetas de estación, todas iguales en todo el grupo. En una sola columna (móvil) cada una mide lo que necesita. */
 (function(){
 "use strict";
-const LISTS="#spots,#near,.goal,.alc,.satl,.reccards,#dxl";
+const LISTS="#spots,#near,.goal,.alc,.satl,.reccards,#dxl,.dxlg";
 const CARD=":scope>.sp,:scope>.dx,:scope>.sc";
 function cols(el){const t=getComputedStyle(el).gridTemplateColumns;return t&&t!=="none"?t.trim().split(/\s+/).length:1}
 /* cada apartado (DX, POTA…) se iguala por separado: un título o una nota entre tarjetas empieza un grupo nuevo */

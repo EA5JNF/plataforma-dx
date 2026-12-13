@@ -175,7 +175,7 @@ function card(o){
   const ohd=o.oh&&o.oh.b!=null&&o.oh.b<10?` data-ohc="1" data-t="${e2(o.oh.t)}" data-b="${o.oh.b}" data-call="${e2(o.oh.call)}" data-mode="${e2(o.oh.mode||"")}" data-f="${e2(o.f||"")}"`:"";
   const acc=o.call?`${ohd?"":` data-mode="${e2(o.mode||"")}" data-f="${e2(o.f||"")}"`}`:"";
   const sck=o.call?SK(o.call)+"|"+(o.band!=null?o.band:""):"";
-  return `<div class="sc${o.old||(o.call&&(o.a!=null?!isAct(o.a):!o.t))?" old":""}${o.call?" ohc":""}${sck&&SCMORE.has(sck)?" scopen":""}"${sck?` data-sck="${e2(sck)}"`:""}${ohd}${acc}>${h}${f}<dl class="sc-d">${D.map(([l,v,x])=>sec(l,v,l===T("Probabilidad","Chance")||l===T("Señal","Signal"),x)).join("")}</dl>${D.some(r=>r[2])?`<button type="button" class="scmore scmx" data-scmore aria-expanded="${sck&&SCMORE.has(sck)?"true":"false"}"><span class="o">${T("Ver más datos","Show more data")}</span><span class="c">${T("Ver menos","Show less")}</span></button>`:""}${window.ACRACB_ohBox&&o.call&&(o.a!=null?isAct(o.a):!!o.t)?ACRACB_ohBox(o.oh||{call:SK(o.call),b:o.band!=null&&o.band<10?o.band:null,mode:o.mode||""}):""}</div>`}
+  return `<div class="sc${o.old||(o.call&&(o.a!=null?!isAct(o.a):!o.t))?" old":""}${o.call?" ohc":""}${sck&&SCMORE.has(sck)?" scopen":""}"${sck?` data-sck="${e2(sck)}"`:""}${ohd}${acc}>${h}${f}<dl class="sc-d">${D.map(([l,v,x])=>sec(l,v,l===T("Probabilidad","Chance")||l===T("Señal","Signal"),x)).join("")}</dl>${D.some(r=>r[2])?`<button type="button" class="scmore scmx" data-scmore aria-expanded="${sck&&SCMORE.has(sck)?"true":"false"}"><span class="o">${T("Ver más datos","Show more data")}</span><span class="c">${T("Ver menos","Show less")}</span></button>`:""}${window.ACRACB_ohBox&&o.call&&(o.a!=null?o.a<=(o.band!=null&&o.band>=10?120:ACTIVE):!!o.t)?ACRACB_ohBox(o.oh||{call:SK(o.call),b:o.band!=null&&o.band<=12?o.band:null,mode:o.mode||""}):""}</div>`}
 window.ACRACB_card=o=>card(o);
 /* 2.11.108: en el teléfono, las tarjetas de «Qué hacer ahora» muestran solo lo esencial (fiabilidad y señal); el resto, al tocar «Ver detalles» */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-scmore]");if(!b)return;e.preventDefault();e.stopPropagation();const c=b.closest(".sc");if(c){const on=c.classList.toggle("scopen");b.setAttribute("aria-expanded",String(on));const k=c.dataset.sck;if(k){if(on)SCMORE.add(k);else SCMORE.delete(k)}}},true);
@@ -187,7 +187,7 @@ function listRow(o){const strip0=h=>String(h||"").replace(/<[^>]+>/g," ").replac
      con «…» y se ve entero al desplegar la fila (y al pasar el ratón por encima) */
   const ohd=o.oh&&o.oh.b!=null&&o.oh.b<10?` data-ohc="1" data-t="${e2(o.oh.t)}" data-b="${o.oh.b}" data-call="${e2(o.oh.call)}" data-mode="${e2(o.oh.mode||"")}" data-f="${e2(o.f||"")}"`:` data-mode="${e2(o.mode||"")}" data-f="${e2(o.f||"")}"`;
   let rumbo="",dist="";if(g){rumbo=`<span class="nw">${T("corto","short")} ${g.az}° ${cab(g.az)}<span class="sc-sep">·</span></span> <span class="nw">${T("largo","long")} ${g.laz}° ${cab(g.laz)}</span>`;dist=`<span class="nw">${T("corto","short")} ${fk(g.km)} km<span class="sc-sep">·</span></span> <span class="nw">${T("largo","long")} ${fk(g.lkm!=null?g.lkm:Math.max(0,40030-g.km))} km</span>`}
-  const oh=window.ACRACB_ohBox&&(o.a!=null?isAct(o.a):!!o.t)?ACRACB_ohBox(o.oh||{call:SK(o.call),b:o.band!=null&&o.band<10?o.band:null,mode:o.mode||""}):"";
+  const oh=window.ACRACB_ohBox&&(o.a!=null?o.a<=(o.band!=null&&o.band>=10?120:ACTIVE):!!o.t)?ACRACB_ohBox(o.oh||{call:SK(o.call),b:o.band!=null&&o.band<=12?o.band:null,mode:o.mode||""}):"";
   let en=null;try{en=callEnt(o.call)}catch(_){}
   const cty=en?(en.mm?T("móvil marítimo","maritime mobile"):en.name):"",fu=en&&!en.mm&&en.cc?flagURL(en.cc):"";
   const sa=String(ago(o.a)||"").replace(/^hace\s+/,"").replace(/\s+ago$/,"").replace(/^más de un día$/,T("+1 día","1 d+")).replace(/^over a day$/,"1 d+");
@@ -274,8 +274,8 @@ window.ACRACB_recCards=recCards;
 
 const ohKey=o=>o.call+"|"+o.b;
 function lastOwn(call,b,dir){dir=dir||"rx";try{for(let i=OBS.length-1;i>=0;i--){const o=OBS[i];if(o.call===call&&(b==null||o.b===b)&&(o.dir||"rx")===dir)return o}}catch(_){}return null}
-/* 2.11.233: en 6 m, 2 m y 70 cm no hay «¿Lo oyes?» (solo calibra la previsión de HF), pero sí se puede anunciar el spot */
-window.ACRACB_ohBox=oh=>{if(oh.b!=null&&oh.b>=10)return `<div class="ohbox"><div class="ohr"><button type="button" class="ohsp" data-spot="${e2(oh.call)}" title="${T("Anunciar este spot en los clústeres","Post this spot to the clusters")}">${window.ACRACB_spotIcon||""}<span>${T("Anunciar","Spot it")}</span></button></div></div>`;if(oh.b===""||oh.b===undefined)oh=Object.assign({},oh,{b:null});const last=lastOwn(oh.call,oh.b),tx=lastOwn(oh.call,oh.b,"tx");
+/* 2.11.276: también en 6 m, 2 m y 70 cm: ahí la escucha solo se apunta (sale en tu ADIF de escuchas) y no toca la previsión de HF */
+window.ACRACB_ohBox=oh=>{if(oh.b===""||oh.b===undefined)oh=Object.assign({},oh,{b:null});const last=lastOwn(oh.call,oh.b),tx=lastOwn(oh.call,oh.b,"tx");
   const bb=o=>oh.b==null&&o&&BANDS[o.b]?" · "+BANDS[o.b]:"";
   const st=last?(last.h?`<span class="ohs y">${T("Lo oyes","You hear it")}${bb(last)}${last.r!=null?" · R"+last.r:""}${last.s!=null?" · "+sTxt(last.s):""}${last.db!=null?" · "+(last.db>0?"+":"")+last.db+" dB":""}</span>`:`<span class="ohs n">${T("No lo oyes","You don't hear it")}${bb(last)}</span>`):"";
   return `<div class="ohbox"><div class="ohr"><button type="button" class="ohq" data-ohq data-t="${e2(oh.t||"")}" data-b="${oh.b==null?"":oh.b}" data-call="${e2(oh.call)}" data-mode="${e2(oh.mode||"")}">${T("¿Lo oyes?","Do you hear it?")}</button>${st}${tx?(tx.h?`<span class="ohs y">${T("Te oyen","They hear you")}${bb(tx)}${tx.r!=null?" · R"+tx.r:""}${tx.s!=null?" · "+sTxt(tx.s):""}${tx.db!=null?" · "+(tx.db>0?"+":"")+tx.db+" dB":""}</span>`:`<span class="ohs n">${T("No te oyen","They don't hear you")}${bb(tx)}</span>`):""}<button type="button" class="ohsp" data-spot="${e2(oh.call)}" title="${T("Anunciar este spot en los clústeres","Post this spot to the clusters")}">${window.ACRACB_spotIcon||""}<span>${T("Anunciar","Spot it")}</span></button></div></div>`};
@@ -294,6 +294,7 @@ function dlgHTML(d,inl){const last=lastOwn(d.call,d.b),tx=lastOwn(d.call,d.b,"tx
   const h=last&&last.h,n=last&&!last.h,th=tx&&tx.h,tn=tx&&!tx.h,dxp=isDxp(d.call);
   let x=(inl?"":`<div class="ohd-h"><div><div class="ohd-t">${T("¿Oyes a","Do you hear")} <b>${e2(d.call)}</b>?</div><div class="ohd-s">${[d.f,d.mode,BANDS[d.b]].filter(Boolean).map(e2).join(" · ")}</div></div><button type="button" class="ohd-x" data-ohx aria-label="${T("Cerrar","Close")}">×</button></div>`)+`   <div class="ohd-b"><button type="button" class="ohbig y" data-oh="1" aria-pressed="${!!h}">${ico.y}<span>${T("Lo oigo","I hear it")}</span></button><button type="button" class="ohbig n" data-oh="0" aria-pressed="${!!n}">${ico.n}<span>${T("No lo oigo","I don't hear it")}</span></button></div>`;
   if(h)x+=repHTML(last,voice,cw);
+  if(d.b!=null&&d.b>=10)x+=`<p class="note ohd-n">${T("En 6 m, 2 m y 70 cm tu escucha se apunta y sale en tu archivo ADIF de escuchas, pero no cambia la previsión.","On 6 m, 2 m and 70 cm your report is logged and goes into your ADIF listening file, but it does not change the forecast.")}</p>`;
   /* 2.6.7: «¿Te ha oído?», el otro sentido del camino (tu transmisión) */
   x+=`<div class="ohd-sec"><div class="ohd-st">${T("¿Te ha oído?","Did it hear you?")}</div>
    <div class="ohd-b"><button type="button" class="ohbig y sm" data-tx="1" aria-pressed="${!!th}">${ico.y}<span>${T("Me oyen","They hear me")}</span></button><button type="button" class="ohbig n sm" data-tx="0" aria-pressed="${!!tn}">${ico.n}<span>${T("No me oyen","They don't hear me")}</span></button></div>`;
@@ -312,12 +313,17 @@ function redraw(){if(DLG){const w=document.getElementById("ohdlg");if(w&&!w.hidd
 window.ACRACB_dlgRedraw=redraw;
 /* 2.11.110: tus escuchas «Lo oigo» en ADIF como informes de escucha (SWL=Y), para importarlas en tu programa de log.
    No son QSO: solo las estaciones que marcaste como oídas, con banda, fecha y hora UTC, modo y RS si los anotaste. */
-window.ACRACB_obsAdif=()=>{const F=(k,v)=>{v=String(v);return v?`<${k}:${v.length}>${v} `:""},MM={SSB:["SSB"],USB:["SSB"],LSB:["SSB"],CW:["CW"],FT8:["FT8"],FT4:["MFSK","FT4"],RTTY:["RTTY"],PSK31:["PSK","PSK31"],JS8:["MFSK","JS8"],FM:["FM"],AM:["AM"]};
+window.ACRACB_obsAdif=()=>{const F=(k,v)=>{v=String(v);return v?`<${k}:${v.length}>${v} `:""},MM={SSB:["SSB"],USB:["SSB"],LSB:["SSB"],CW:["CW"],FT8:["FT8"],FT4:["MFSK","FT4"],RTTY:["RTTY"],PSK31:["PSK","PSK31"],JS8:["MFSK","JS8"],FM:["FM"],AM:["AM"],MSK144:["MSK144"],Q65:["MFSK","Q65"],FST4:["MFSK","FST4"],FST4W:["MFSK","FST4W"],JT65:["JT65"],JT9:["JT9"],JT4:["JT4"],FSK441:["FSK441"],ISCAT:["ISCAT"],JT6M:["JT6M"]};
   const rows=(OBS||[]).filter(o=>o&&o.call&&o.h&&(o.dir||"rx")==="rx"&&o.at&&o.b!=null&&BANDS[o.b]).map(o=>{const d=new Date(o.at),z=n=>String(n).padStart(2,"0");const m=MM[o.md]||null;
     return F("CALL",String(o.call).toUpperCase())+F("QSO_DATE",d.getUTCFullYear()+z(d.getUTCMonth()+1)+z(d.getUTCDate()))+F("TIME_ON",z(d.getUTCHours())+z(d.getUTCMinutes()))+F("BAND",String(BANDS[o.b]).replace(/\s+/g,"").toLowerCase())+(m?F("MODE",m[0])+(m[1]?F("SUBMODE",m[1]):""):"")+(o.r!=null&&o.s!=null?F("RST_RCVD",""+o.r+o.s):"")+F("SWL","Y")+(o.se&&o.se.loc?F("MY_GRIDSQUARE",o.se.loc):"")+F("COMMENT","ACRACB DX")+"<EOR>"});
   return {n:rows.length,txt:`ACRACB DX: escuchas (SWL) / listening reports\n${"<ADIF_VER:5>3.1.4 <PROGRAMID:9>ACRACB DX "}<EOH>\n`+rows.join("\n")+"\n"}};
 function seNow(){const o={};try{o.loc=String($("loc").value||"").slice(0,6).toUpperCase()}catch(_){}try{const w=+$("eq").value;if(w)o.w=w}catch(_){}try{const a=$("antsel"),op=a&&a.selectedOptions&&a.selectedOptions[0];if(op)o.a=op.textContent.trim()}catch(_){}return o}
-function addOwn(tid,b,call,mode,heard,dir){dir=dir||"rx";const RX=dir==="rx";const t=T0(tid);if(!t)return;const lh=localNow();let ex=0;try{const k=spotMode({mode});ex=((MODES[k]&&MODES[k].adj)||0)-MD().adj}catch(_){}
+function addOwn(tid,b,call,mode,heard,dir){dir=dir||"rx";const RX=dir==="rx";
+  /* 2.11.276: en V-UHF solo se apunta: sin margen ni calibración */
+  if(b!=null&&b>=10){const prev=lastOwn(call,b,dir);if(prev&&Date.now()-Date.parse(prev.at)<15*6e4){const i=OBS.indexOf(prev);if(i>=0)OBS.splice(i,1)}
+    OBS.push({k:calKey(),t:tid||"",b,lh:localNow(),h:heard?1:0,at:new Date().toISOString(),call,src:"tarjeta",dir,vu:1,...(mode?{md:String(mode).toUpperCase()}:{}),se:seNow()});if(OBS.length>600)OBS=OBS.slice(-600);
+    dbSave("owner/cal",OBS);fitCal();CACHE.clear();refresh();rebox();redraw();try{renderPop()}catch(_){}return}
+const t=T0(tid);if(!t)return;const lh=localNow();let ex=0;try{const k=spotMode({mode});ex=((MODES[k]&&MODES[k].adj)||0)-MD().adj}catch(_){}
   const lp=RX?t.l&&prob(t,lh,b,true,"rx").p>prob(t,lh,b,false,"rx").p:t.l&&prob(t,lh,b,true).p>prob(t,lh,b,false).p;const M=marg(t,lh,b,lp,RX);if(!M)return;
   const prev=b==null?null:lastOwn(call,b,dir);if(prev&&Date.now()-Date.parse(prev.at)<15*6e4){const i=OBS.indexOf(prev);if(i>=0)OBS.splice(i,1)}
   OBS.push({k:calKey(),t:tid,b,lh,h:heard?1:0,m:Math.round(M.m*10)/10,dl:M.DL,du:M.DU,thr:M.thr-ex,at:new Date().toISOString(),call,src:"tarjeta",dir,...(mode?{md:String(mode).toUpperCase()}:{}),se:seNow(),...(!RX&&!heard?{w:.35}:{}),...(!RX&&isDxp(call)?{dxp:1}:{})});if(OBS.length>600)OBS=OBS.slice(-600);
@@ -344,13 +350,13 @@ const ohClick=ev=>{const tg=ev.target;if(!tg.closest)return;
   const tx=tg.closest("#ohdlg [data-tx],.ohin [data-tx]");if(tx){const D=ctxD(tx);if(D)try{addOwn(D.t,D.b,D.call,D.mode,tx.dataset.tx==="1","tx")}catch(e){console.error(e)}return}
   const dbb=tg.closest("[data-db]");if(dbb){try{const o=OBS.slice().reverse().find(x=>x.at===dbb.dataset.o);if(o){const v=+dbb.dataset.db;if(o.db===v)delete o.db;else o.db=v;const s=obsSnr(o);if(s!=null)o.snr=Math.round(s*10)/10;else delete o.snr;dbSave("owner/cal",OBS);fitCal();CACHE.clear();refresh();rebox();redraw();try{renderPop()}catch(_){}}}catch(e){console.error(e)}return}
   const rr=tg.closest("[data-rr]");if(rr){try{const o=OBS.slice().reverse().find(x=>x.at===rr.dataset.o);if(o){const v=+rr.dataset.rr;if(o.r===v)delete o.r;else o.r=v;const s=obsSnr(o);if(s!=null)o.snr=Math.round(s*10)/10;else delete o.snr;dbSave("owner/cal",OBS);fitCal();CACHE.clear();refresh();rebox();redraw();try{renderPop()}catch(_){}}}catch(e){console.error(e)}return}
-  const q=tg.closest("[data-ohq]");if(q){let d=null;if(q.dataset.t&&q.dataset.b!==""){d=dOf(q)}else{const c=q.closest(".sc");if(c)d=dCard(c)}if(d)openDlg(d);return}};
+  const q=tg.closest("[data-ohq]");if(q){let d=null;if(q.dataset.b!==""&&(q.dataset.t||+q.dataset.b>=10)){d=dOf(q)}else{const c=q.closest(".sc");if(c)d=dCard(c)}if(d)openDlg(d);return}};
 /* 2.7.6: la ventana del mapa no deja pasar los clics: lo de dentro de «.ohin» se atiende antes, en captura */
 document.addEventListener("click",ev=>{if(ev.target.closest&&ev.target.closest(".ohin"))return;ohClick(ev)});
 document.addEventListener("click",ev=>{if(ev.target.closest&&ev.target.closest(".ohin")&&!ev.target.closest("[data-smt]")){ohClick(ev);ev.stopPropagation()}},true);
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&DLG){closeDlg();return}});
 /* tus escuchas recientes de una zona y banda: la prueba más fuerte (45 minutos) */
-window.ACRACB_own=(tid,dx,b,dir)=>{dir=dir||"rx";try{const lim=Date.now()-45*6e4;let best=null;for(let i=OBS.length-1;i>=0;i--){const o=OBS[i];if(!o.call||o.b!==b||(o.dir||"rx")!==dir)continue;const at=Date.parse(o.at);if(at<lim)break;
+window.ACRACB_own=(tid,dx,b,dir)=>{dir=dir||"rx";try{const lim=Date.now()-45*6e4;let best=null;for(let i=OBS.length-1;i>=0;i--){const o=OBS[i];if(!o.call||o.vu||o.b!==b||(o.dir||"rx")!==dir)continue;const at=Date.parse(o.at);if(at<lim)break;
     let same=o.t===tid;if(!same&&dx){const t=T0(o.t);same=t&&distJS([t.lon,t.lat],dx)<1200}if(same){best=o;break}}
   if(!best)return null;const w=Math.exp(-(Date.now()-Date.parse(best.at))/(45*6e4));const fs=best.s===0?(best.r!=null?.2+.12*best.r:.3):best.s!=null?Math.max(.2,Math.min(1,(best.s<=9?best.s:9+(best.s-9)/10)/10.5)):.6;return {h:!!best.h,w,fs}}catch(_){return null}};
 /* 2.6.0: lectura del S-metro al pulsar «Lo oigo». S9 = −73 dBm y 6 dB por punto S; por encima, S9 + dB.
@@ -963,8 +969,8 @@ let DXOPEN=false;
 function dxHaveRow(call){const k=SK(call),H=alHave();return H["C:"+k]?`<div class="dxhv"><span class="dxgot">${HAVEIC}${T("La tienes: no te avisará más","You have it: no more alerts")}</span><button type="button" class="lnk" data-alunhave="${e2(k)}">${T("Quitar","Remove")}</button></div>`:`<div class="dxhv">${alHaveBtn({call})}</div>`}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-alunhave]");if(!b)return;ev.preventDefault();ev.stopPropagation();const H=alHave();delete H["C:"+b.dataset.alunhave];
   try{localStorage.setItem(ALHK,JSON.stringify(H))}catch(_){}try{dxCards()}catch(_){}try{alertCards()}catch(_){}try{alBar()}catch(_){}try{foldSums()}catch(_){}},true);
-function dxCards(){const box=$("dxl");if(!box||!Array.isArray(L.dx)||typeof tFor!=="function")return;const lh=st.mhour;
-  const html=[];L.dx.forEach((d,i)=>{let t=null;try{t=tFor(d)}catch(e){}if(!t||!isFinite(d.lon)||!isFinite(d.lat))return;const p=[d.lon,d.lat];
+/* 2.11.276: la tarjeta de cada DXpedición sale de aquí, también en «Mi log › Objetivos», para que se vea igual en todas partes */
+function dxCardOf(d,i,lh){let t=null;try{t=tFor(d)}catch(e){}if(!t||!isFinite(d.lon)||!isFinite(d.lat))return null;const p=[d.lon,d.lat];
     const gk=geoKm(TXP,p),az=Math.round(gk.az)%360,km=Math.round(gk.km),lkm=Math.round(gk.lkm),laz=(az+180)%360;
     let bh={p:0,h:0,b:0,lp:false};for(let x=0;x<24;x++){const r=bestAny(t,x);if(r.p>bh.p)bh={...r,h:x}}const n=bestAny(t,lh);
     let nw=false;try{nw=dxNew(d)}catch(e){}const e=callEnt(d.call);/* 2.11.96: sin repetir el país («Madagascar · Madagascar (Ste. Marie)» → «Madagascar · Ste. Marie») */
@@ -975,13 +981,16 @@ function dxCards(){const box=$("dxl");if(!box||!Array.isArray(L.dx)||typeof tFor
     let air="";try{air=(window.ACRACB_dxon?ACRACB_dxon(d):"").replace(/<br>$/,"")}catch(x){}
     let gl="";try{gl=window.ACRACB_grey?ACRACB_grey.short(p).replace(/^(Línea gris común|Shared greyline):?\s*/,""):""}catch(x){}
     const sec=(l,v)=>v?`<dt>${l}</dt><dd>${v}</dd>`:"";
-    const c0=dxTok(d.call)[0]||String(d.call||"");const la=lastAge(c0),act=isAct(la);html.push({act,la,h:`<div class="sc dxc ohc${act?"":" old"}" data-dxi="${i}"><div class="sc-h"><span class="sc-call">${stBtn(c0,n.p>0?n.b:null,nw?"★ ":"✔ ",d.call)}${cty}</span><span class="dxh-r">${ageTag(lastAge(c0),"")}<span class="pill ${cls(n.p)}" title="${T("Probabilidad de contacto para ti ahora en","Chance of a contact for you now on")} ${BANDS[n.b]||""}">${Math.round(n.p*100)} %${n.p>0&&BANDS[n.b]?" · "+BANDS[n.b]:""}</span></span></div>
+    const c0=dxTok(d.call)[0]||String(d.call||"");const la=lastAge(c0),act=isAct(la);return {act,la,h:`<div class="sc dxc ohc${act?"":" old"}" data-dxi="${i}"><div class="sc-h"><span class="sc-call">${stBtn(c0,n.p>0?n.b:null,nw?"★ ":"✔ ",d.call)}${cty}</span><span class="dxh-r">${ageTag(lastAge(c0),"")}<span class="pill ${cls(n.p)}" title="${T("Probabilidad de contacto para ti ahora en","Chance of a contact for you now on")} ${BANDS[n.b]||""}">${Math.round(n.p*100)} %${n.p>0&&BANDS[n.b]?" · "+BANDS[n.b]:""}</span></span></div>
       ${tags.length?`<div class="sc-f">${tags.join("")}</div>`:""}<dl class="sc-d">${sec(T("Actividad","Activity"),air)}
       ${sec(T("Mejor hora","Best time"),`<span class="nw">${hh(bh.h)}:00 ${T("en","on")} <b style="color:${BC[bh.b]}">${BANDS[bh.b]}</b></span> <span class="nw">(${Math.round(bh.p*100)} %${bh.lp?T(", paso largo",", long path"):""})</span>`)}
       ${sec(T("Rumbo","Bearing"),`<span class="nw">${T("corto","short")} ${az}° ${cab(az)}<span class="sc-sep">·</span></span> <span class="nw">${T("largo","long")} ${laz}° ${cab(laz)}</span>`)}
       ${sec(T("Distancia","Distance"),`<span class="nw">${T("corto","short")} ${fk(km)} km<span class="sc-sep">·</span></span> <span class="nw">${T("largo","long")} ${fk(lkm)} km</span>`)}
       ${(()=>{/* 2.11.60: como el resto de tarjetas, la señal de ahora (le oirás / te oirá) en su mejor banda */let v="";try{v=n.p>0?sigRow({call:c0,band:n.b,mode:MOD(),dx:[t.lon,t.lat]},{t},{p:n.p,p0:n.p,lp:!!n.lp}):`<span class="sgnone">${T("Ahora ninguna banda llega con tu estación.","No band gets through from your station now.")}</span>`}catch(_){}return sec(T("Señal","Signal")+(n.p>0&&BANDS[n.b]?` <small>${BANDS[n.b]}</small>`:""),v)})()}
-      ${sec(T("Línea gris","Greyline"),gl||`<span class="sgnone">${T("sin coincidencia en las próximas 24 h","no shared window in the next 24 h")}</span>`)}${sec("QSX",d.qsx?e2(String(d.qsx).replace(/\s*,\s*/g,", ")):"")}</dl>${!act?"":ACRACB_ohBox({t:t.id,b:n.p>0?n.b:bh.b,call:SK(c0),mode:(()=>{try{return MD().s}catch(_){return ""}})()})}${dxHaveRow(c0)}</div>`})});
+      ${sec(T("Línea gris","Greyline"),gl||`<span class="sgnone">${T("sin coincidencia en las próximas 24 h","no shared window in the next 24 h")}</span>`)}${sec("QSX",d.qsx?e2(String(d.qsx).replace(/\s*,\s*/g,", ")):"")}</dl>${!act?"":ACRACB_ohBox({t:t.id,b:n.p>0?n.b:bh.b,call:SK(c0),mode:(()=>{try{return MD().s}catch(_){return ""}})()})}${dxHaveRow(c0)}</div>`}}
+window.ACRACB_dxCardOf=d=>{try{return dxCardOf(d,(L.dx||[]).indexOf(d),st.mhour)}catch(e){console.error(e);return null}};
+function dxCards(){const box=$("dxl");if(!box||!Array.isArray(L.dx)||typeof tFor!=="function")return;const lh=st.mhour;
+  const html=[];L.dx.forEach((d,i)=>{const o=dxCardOf(d,i,lh);if(o)html.push(o)});
   {const on=html.filter(x=>x.act).sort((a,b)=>a.la-b.la),off=html.filter(x=>!x.act);html.length=0;on.forEach(x=>html.push(x.h));if(off.length){html.push(`<p class="dxoffh">${T("Anunciadas, sin spots en la última hora","Announced, no spots in the last hour")}</p>`);off.forEach(x=>html.push(x.h))}}
   const N=8,more=html.length>N+2&&!DXOPEN,nMore=html.slice(N).filter(x=>x.startsWith("<div")).length;
   box.innerHTML=(more?html.slice(0,N):html).join("")+(more?`<button type="button" class="btn llmore" id="dxmore">${T(`Ver ${nMore} DXpediciones más`,`Show ${nMore} more DXpeditions`)}</button>`:"")+

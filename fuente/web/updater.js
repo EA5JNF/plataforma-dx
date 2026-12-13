@@ -212,6 +212,9 @@ SRC["NOAA regiones"]=async()=>{const j=await J("https://services.swpc.noaa.gov/j
 /* protones de más de 10 MeV medidos por el satélite GOES (cierran los caminos polares desde 10 pfu) */
 SRC["NOAA protones"]=async()=>{const j=await J("https://services.swpc.noaa.gov/json/goes/primary/integral-protons-6-hour.json");if(!Array.isArray(j))return null;
   const r=j.filter(x=>/^>=\s*10 MeV$/i.test(String(x.energy||"").trim())&&num(x.flux)!=null).sort((a,b)=>String(a.time_tag).localeCompare(String(b.time_tag)));return r.length?Math.round(num(r[r.length-1].flux)*100)/100:null};
+/* 2.11.276: distancia entre quien anuncia y la estación en 2 m y 70 cm; más de 4.000 km sin EME no es posible por tropo ni por esporádica */
+const vuFar=(b,fr,dx,txt)=>{try{if(b==null||b<11||!Array.isArray(dx)||!Array.isArray(fr)||!fr.length||/EME|JT65|Q65|MOON/i.test(String(txt||"")))return false;const R=Math.PI/180;
+  return fr.every(q=>{if(!Array.isArray(q))return false;const [lo1,la1]=q,[lo2,la2]=dx;const h=Math.sin((la2-la1)*R/2)**2+Math.cos(la1*R)*Math.cos(la2*R)*Math.sin((lo2-lo1)*R/2)**2;return 2*6371*Math.asin(Math.min(1,Math.sqrt(h)))>4000})}catch(_){return false}};
 /* --- DXpediciones --- */
 SRC["Spothole avisos"]=async()=>{/* 2.11.272: API v3; solo las DXpediciones de NG3K, que es lo que se usa (antes se bajaban los 370 avisos de todo) */let j;try{j=await J("https://spothole.app/api/v3/alerts?source=NG3K")}catch(e){j=await J("https://spothole.app/api/v1/alerts")}if(!Array.isArray(j))j=j.alerts||j.data||[];const today=Date.now(),out=[];
   for(const a of j){const sig=String((Array.isArray(a.activities)&&a.activities[0])||pick(a,"sig","type","source")||"");/* 2.11.67: «dx_calls» puede ser una lista: cada indicativo por separado (antes se pegaban en uno) y se prefiere uno completo */
@@ -339,13 +342,15 @@ function buildCluster(prev,res,dxcalls){const t0=Date.now(),raw=[],ok=[];for(con
     /* 2.11.114: si lo ha oído el Reverse Beacon, no es fonía: sus skimmers solo decodifican CW, RTTY y FT8/FT4 */
     let md=modeFrom(g.f,g.c.join(" "),g.mode);if(g.srcs.has("RBN")&&(!md||/^(SSB|USB|LSB|PHONE|AM|FM)$/i.test(md))){const cc=g.c.join(" ");md=/RTTY/i.test(cc)?"RTTY":/FT4/i.test(cc)?"FT4":/FT8/i.test(cc)?"FT8":"CW"}
     try{if(md&&window.ACRACB_modeFix){const m2=ACRACB_modeFix({mode:md,f:fmtF(g.f),c:g.c.join(" ")});if(m2)md=m2}}catch(_){}
+    /* 2.11.276: en 2 m y 70 cm, un spot desde más de 4.000 km sin rebote lunar (EME, JT65, Q65) es casi seguro una frecuencia mal tecleada (144.390 por 14.390): fuera */
+    if(vuFar(g.band,g.from,dx,g.c.join(" ")+" "+(md||"")))continue;
     spots.push({call:g.call,f:fmtF(g.f),band:g.band,mode:md,t:new Date(g.t).toISOString().slice(11,16),by:g.by,from:g.from,dx,dxcc,kind,cont,c:note.join(" · "),nw,ns,src:[...new Set([...g.srcs].concat(old&&old.src||[]))].slice(0,4),utc:iso(g.t),dxp:!!g.dxpos,eu:!!g.eu,_t:+g.t,q:QF.get(g.call)||(old&&old.q)||""});
     if(nw)nn++;if(ns>1)cf++}
   /* 2.8.33: los spots aún vigentes de la actualización anterior se conservan aunque esta vez no los traiga ninguna fuente
      (una fuente que no responde ya no hace desaparecer estaciones del mapa), y el tope se aplica por antigüedad: antes se
      daba prioridad a los «nuevos» y los demás salían y volvían a entrar en cada actualización */
   const got=new Set(spots.map(x=>x.call+"|"+Math.round(parseFloat(x.f)*500)));
-  for(const [k,p] of pm){if(got.has(k)||!p.utc)continue;const tt=ptime(p.utc);if(!tt)continue;const age=(t0-tt)/6e4;if(age<0||age>(p.band>=10?120:60))continue;const q=Object.assign({},p,{nw:false,_t:+tt});const pe=ent(p.call);if(pe&&!posOK(q.dx,pe)){q.dx=areaPos(p.call,pe)||q.dx;q.dxp=false}spots.push(q)}
+  for(const [k,p] of pm){if(got.has(k)||!p.utc)continue;const tt=ptime(p.utc);if(!tt)continue;const age=(t0-tt)/6e4;if(age<0||age>(p.band>=10?120:60))continue;if(vuFar(p.band,p.from,p.dx,(p.c||"")+" "+(p.mode||"")))continue;const q=Object.assign({},p,{nw:false,_t:+tt});const pe=ent(p.call);if(pe&&!posOK(q.dx,pe)){q.dx=areaPos(p.call,pe)||q.dx;q.dxp=false}spots.push(q)}
   spots.sort((a,b)=>b._t-a._t);
   /* 2.10.27: tope por tipo de modo (fonía, CW y digitales, 150 cada uno) en vez de 150 en total: los skimmers de CW y FT8
      llenaban el tope y dejaban fuera casi toda la fonía */

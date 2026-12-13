@@ -313,7 +313,7 @@ html.bigz .wrap{max-width:96%!important}
 .sc-d dd .cs .cty{white-space:normal}
 /* 2.1.15: en el listado vertical (móvil y tableta) un poco más de aire entre tarjetas */
 @media (max-width:1099px){#spots>.sc+.sc,#near>.sc+.sc{margin-top:10px}#spots>.sc,#near>.sc{margin-bottom:0}}
-@media (max-width:700px){.alc,.goal,#dxl{row-gap:10px!important}}
+@media (max-width:700px){.alc,.goal,:is(#dxl,.dxlg){row-gap:10px!important}}
 /* el modo de la predicción ya no lleva raya inferior: todos los botones marcados son iguales (se indica en el texto y al pasar el ratón) */
 .seg button.pm,.seg button.pm[aria-pressed="true"]{box-shadow:none!important}
 /* 2.1.16: colores de banda iguales en toda la plataforma y fáciles de distinguir.
@@ -479,11 +479,11 @@ html[data-theme="light"] #map text.glc{fill:#2e3d52!important;opacity:.9}
 .sc.dxc .sc-h .pill{flex:none}
 .sc.dxc .dxon{display:block}
 .sc.dxc .sc-d dd .dxon b{font-weight:600}
-#dxl>.llmore{grid-column:1/-1;justify-self:center;margin-top:10px}
+:is(#dxl,.dxlg)>.llmore{grid-column:1/-1;justify-self:center;margin-top:10px}
 /* DXpediciones en mural: cada columna se llena de arriba abajo, sin huecos */
-#dxl{display:block!important;column-width:290px;column-gap:12px}
-#dxl>.sc{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 12px!important;min-height:0!important;width:100%;box-sizing:border-box}
-#dxl>.llmore,#dxl>.note{column-span:all;display:block;margin:4px auto 0}
+:is(#dxl,.dxlg){display:block!important;column-width:290px;column-gap:12px}
+:is(#dxl,.dxlg)>.sc{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 12px!important;min-height:0!important;width:100%;box-sizing:border-box}
+:is(#dxl,.dxlg)>.llmore,:is(#dxl,.dxlg)>.note{column-span:all;display:block;margin:4px auto 0}
 .sc.dxc .dxof{display:flex;flex-wrap:wrap;white-space:normal;margin-right:0}
 .sc.dxc .dxon{margin:0}
 /* 2.4.1: el Sol en el resumen */
@@ -925,8 +925,8 @@ html.vc .sc .sc-fq{font-size:.98rem}
 html.vc .sc .ohbox{margin-top:0!important}
 html.vc .sc .ohq{min-height:36px;margin:-6px -4px -6px 0!important}
 html.vc .alc,html.vc .goal,html.vc .reccards{gap:5px;margin:6px 0}
-html.vc .alc,html.vc .goal,html.vc #dxl{row-gap:5px!important}
-html.vc #dxl>.sc{margin-bottom:5px}
+html.vc .alc,html.vc .goal,html.vc :is(#dxl,.dxlg){row-gap:5px!important}
+html.vc :is(#dxl,.dxlg)>.sc{margin-bottom:5px}
 html.vc details.why:not(.glosw),html.vc .ezhint,html.vc .srsrc,html.vc .goal-more>summary~.note{display:none!important}
 html.vc .card{padding-top:10px;padding-bottom:10px}
 .ohq::after{content:"\00a0›"!important}
@@ -937,7 +937,7 @@ html.vc .sc.ohc>.ohbox{grid-column:2;grid-row:2/span 2;align-self:end}
 html.vc .sc.ohc>.ohbox .ohs{display:none}
 @media (max-width:560px){html.vc .sc.ohc>.sc-f{grid-column:1/-1}html.vc .sc.ohc>.ohbox{grid-column:1/-1;grid-row:auto;justify-self:end}html.vc .sc .ohq{min-height:32px;margin:-4px -4px -6px 0!important}}
 html.bigt.vc .sc.ohc>.sc-f{grid-column:1/-1}html.bigt.vc .sc.ohc>.ohbox{grid-column:1/-1;grid-row:auto;justify-self:end}
-#dxl>.dxoffh{column-span:all;margin:14px 0 8px}
+:is(#dxl,.dxlg)>.dxoffh{column-span:all;margin:14px 0 8px}
 @media (max-width:440px){.clock{flex-wrap:wrap!important;row-gap:8px}.clock::before{content:"";flex-basis:100%;order:1;height:0}.clock .thbtn,.clock .langbtn{order:2}.clock .langbtn{margin-left:0!important}}
 /* 2.8.17: buscador en una sola línea en la vista compacta */
 html.vc .srch{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;padding:8px 10px}
@@ -966,7 +966,7 @@ html.vc .sc.ohc .ohq{order:9;margin-left:auto!important;min-height:30px;margin-t
 html.vc .sc.ohc .ohs{display:none}
 html.vc .sc.ohc .xtag,html.vc .sc.ohc .nwb,html.vc .sc.ohc .nsb,html.vc .sc.ohc .agr{font-size:.66rem;padding:1px 6px}
 
-html.vc .alc,html.vc .goal,html.vc .reccards,html.vc #dxl{row-gap:4px!important;gap:4px}
+html.vc .alc,html.vc .goal,html.vc .reccards,html.vc :is(#dxl,.dxlg){row-gap:4px!important;gap:4px}
 html.vc .sc.ohc .sc-f>.xtag,html.vc .sc.ohc .sc-f>.dxpt,html.vc .sc.ohc .sc-f>.nwb,html.vc .sc.ohc .sc-f>.nsb,html.vc .sc.ohc .sc-f>.agr,html.vc .sc.ohc .sc-f>.tag{font-size:.6rem!important;padding:1px 6px!important;box-shadow:none!important;letter-spacing:.02em}
 html.vc .seg.clseg button,html.vc .seg.mseg button{min-height:32px!important;padding-top:3px!important;padding-bottom:3px!important;font-size:.82rem}
 html.vc .seg.clseg,html.vc .seg.mseg{margin-top:4px!important;margin-bottom:4px!important;gap:4px}
@@ -1069,9 +1069,9 @@ details.footmore>summary::before{content:"▸ ";color:var(--accent)}details.foot
 details.footmore[open]{text-align:left}details.footmore p{margin:6px 0}
 /* 2.10.0: tarjetas de estación con el mismo formato: en cada fila, todas igual de altas y el «¿Lo oyes?» y sus resultados
    siempre abajo, a la misma altura; las DXpediciones pasan de mural a rejilla */
-#dxl{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;column-width:auto;align-items:stretch}
-#dxl>.sc{margin:0!important;height:100%}
-#dxl>.llmore,#dxl>.note,#dxl>.dxoffh{grid-column:1/-1;column-span:none}
+:is(#dxl,.dxlg){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;column-width:auto;align-items:stretch}
+:is(#dxl,.dxlg)>.sc{margin:0!important;height:100%}
+:is(#dxl,.dxlg)>.llmore,:is(#dxl,.dxlg)>.note,:is(#dxl,.dxlg)>.dxoffh{grid-column:1/-1;column-span:none}
 .sc>.ohbox{margin-top:auto!important}
 .alc{align-items:stretch}
 @media (min-width:1100px){#spots,#near{align-items:stretch!important}}
@@ -1209,7 +1209,7 @@ details.qrpd{margin:8px 0;border:1px solid var(--line);border-radius:8px;padding
 .clvmh{margin-bottom:4px}.clvmh span{color:var(--muted);font-size:.8rem}.clvmi{font-size:.84rem;margin:2px 0}.clvmi .f{font:700 .9rem var(--f-m,monospace)}.clvmi small{color:var(--muted)}
 .cpxc{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:6px 0}.cpxc input[type=range]{vertical-align:middle;width:160px}
 /* 2.10.5: en la rejilla del clúster (normal y compacta), todo lo que no es tarjeta ocupa su propia fila */
-#spots>:not(.sc),#near>:not(.sc),#dxl>:not(.sc),.alc>:not(.sc){grid-column:1/-1!important}
+#spots>:not(.sc),#near>:not(.sc),:is(#dxl,.dxlg)>:not(.sc),.alc>:not(.sc){grid-column:1/-1!important}
 /* 2.10.6: modo DX / concursos siempre a la vista, en la barra de tu estación */
 .sline{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .sline>.modes{flex:none;margin:0}
@@ -2184,7 +2184,7 @@ details.sterr .sthvu i{max-width:200px;overflow:hidden;text-overflow:ellipsis}de
 /* 2.11.95: las tarjetas no se estiran con la fila: la misma altura la pone eqcards con los desplegables cerrados, y al abrir uno solo crece esa tarjeta */
 html body :is(#spots,#near,.alc,.reccards,.satl,.goal){align-items:start!important}
 html body .satl>.sc.sat{height:auto!important}
-html body #dxl{align-items:start!important}html body #dxl>.sc{height:auto!important}
+html body :is(#dxl,.dxlg){align-items:start!important}html body :is(#dxl,.dxlg)>.sc{height:auto!important}
 /* 2.11.95: la tira de índices sin cortes: en pantallas medianas, dos filas ordenadas de cuatro; en anchas, una sola fila más compacta */
 @media (min-width:601px) and (max-width:1199px){html body div#sw.sw{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}html body div#sw.sw>.chip{min-width:0;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)!important}html body div#sw.sw>.chip:nth-child(n+5){border-bottom:0!important}}
 @media (min-width:1200px) and (max-width:1599px){html body div#sw.sw{flex-wrap:nowrap!important}html body div#sw.sw>.chip{flex:1 1 auto!important;min-width:0;padding:4px 8px!important;gap:5px!important}html body div#sw.sw>.chip .v{font-size:1.05rem!important;white-space:nowrap}html body div#sw.sw>.chip .k{font-size:.62rem!important}}
@@ -2293,16 +2293,16 @@ html.vc .sc-f>.sc-br,html.vl .sc-f>.sc-br{display:none}
    A) misma estructura: el país siempre en su línea bajo el indicativo y la fila «Línea gris» siempre presente.
    B) misma altura por fila: cuadrícula en vez de columnas sueltas, y «Ya la tengo» (y «¿Lo oyes?») abajo del todo,
    alineados entre tarjetas de la misma fila. */
-#dxl{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;align-items:stretch!important;column-width:auto}
-#dxl>.dxc{align-self:stretch!important}
-#dxl>.sc{margin:0!important;break-inside:auto}
-#dxl>.dxoffh,#dxl>.llmore,#dxl>.note{grid-column:1/-1}
-#dxl>.dxc{display:flex;flex-direction:column}
-#dxl>.dxc>.sc-d+*{margin-top:auto}
-#dxl .dxc .sc-call .cs>.cty::before{content:"";display:block;height:2px}
-html.vc #dxl{gap:6px}
-html.vl #dxl{display:block!important}
-html.vl #dxl>.sc{margin:0 0 5px!important}
+:is(#dxl,.dxlg){display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;align-items:stretch!important;column-width:auto}
+:is(#dxl,.dxlg)>.dxc{align-self:stretch!important}
+:is(#dxl,.dxlg)>.sc{margin:0!important;break-inside:auto}
+:is(#dxl,.dxlg)>.dxoffh,:is(#dxl,.dxlg)>.llmore,:is(#dxl,.dxlg)>.note{grid-column:1/-1}
+:is(#dxl,.dxlg)>.dxc{display:flex;flex-direction:column}
+:is(#dxl,.dxlg)>.dxc>.sc-d+*{margin-top:auto}
+:is(#dxl,.dxlg) .dxc .sc-call .cs>.cty::before{content:"";display:block;height:2px}
+html.vc :is(#dxl,.dxlg){gap:6px}
+html.vl :is(#dxl,.dxlg){display:block!important}
+html.vl :is(#dxl,.dxlg)>.sc{margin:0 0 5px!important}
 
 /* 2.11.126: «Frecuencias y cómo trabajarlo» del mismo tamaño que el resto de la tarjeta y que «Ver detalles» */
 details.satx>summary{font-size:.82rem!important;font-family:inherit!important;letter-spacing:0!important;text-transform:none!important;line-height:1.4!important;padding:6px 0 2px!important}
