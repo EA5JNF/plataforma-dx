@@ -3121,3 +3121,17 @@ html.hicon a{text-decoration:underline}
 /* 2.11.272: listas de ancho medio (tableta apaisada): «Anunciar» queda en su icono (con su texto al pasar el ratón y para
    lectores de pantalla), porque el texto no cabía y se cortaba */
 @container (max-width:75em){html.vl .sc.scl .l-oh .ohsp>span{display:none!important}}
+/* 2.11.278: vista de lista en pantallas anchas: cada DXpedición en una sola fila, como el clúster
+   (indicativo y país · fechas y etiquetas · actividad · probabilidad · ¿Lo oyes?); al abrirla, el detalle debajo */
+@media (min-width:60em){
+  html.vl :is(#dxl,.dxlg)>.dxc:not(#zz1):not(#zz2):not(#zz3){display:grid!important;grid-template-columns:minmax(0,1.4fr) minmax(0,1.1fr) minmax(0,.75fr) minmax(0,.5fr) minmax(0,.25fr)!important;align-items:center!important;column-gap:1rem!important;row-gap:.35rem!important;grid-template-areas:none!important;grid-auto-flow:row!important}
+  html.vl :is(#dxl,.dxlg)>.dxc>.sc-h,html.vl :is(#dxl,.dxlg)>.dxc>.sc-h>.dxh-r{display:contents!important}
+  html.vl :is(#dxl,.dxlg)>.dxc>.sc-h>.sc-call{grid-area:auto!important;grid-column:1!important;grid-row:1!important;justify-self:start!important;text-align:left!important;order:0!important;min-width:0}
+  html.vl :is(#dxl,.dxlg)>.dxc>.sc-f{grid-area:auto!important;grid-column:2!important;grid-row:1!important;justify-self:start!important;order:0!important;margin:0!important;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem;min-width:0}
+  html.vl :is(#dxl,.dxlg)>.dxc .dxh-r>.sc-age{grid-area:auto!important;grid-column:3!important;grid-row:1!important;justify-self:end!important;order:0!important;white-space:nowrap}
+  html.vl :is(#dxl,.dxlg)>.dxc .dxh-r>.pill{grid-area:auto!important;grid-column:4!important;grid-row:1!important;justify-self:end!important;order:0!important;white-space:nowrap}
+  html.vl :is(#dxl,.dxlg)>.dxc>.ohbox{grid-area:auto!important;grid-column:5!important;grid-row:1!important;justify-self:end!important;order:0!important;margin:0!important}
+  html.vl :is(#dxl,.dxlg)>.dxc>:not(.sc-h):not(.sc-f):not(.ohbox){grid-area:auto!important;grid-column:1/-1!important;order:0!important}
+  html.vl :is(#dxl,.dxlg)>.dxc .sc-call .cs>.cty{display:inline!important}
+  html.vl :is(#dxl,.dxlg)>.dxc .sc-call .cs>.cty::before{display:none!important}
+}

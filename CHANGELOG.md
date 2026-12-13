@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.278
+
+- DXpediciones en vista de lista (DX › DXpediciones y Mi log › Objetivos): en pantallas anchas cada una ocupa una sola fila alineada, como el clúster (indicativo y país, fechas y etiquetas, actividad, probabilidad y «¿Lo oyes?»). Al tocarla, el detalle sale debajo.
+
+- DXpeditions in list view (DX › DXpeditions and My log › Goals): on wide screens each one takes a single aligned row, like the cluster (callsign and country, dates and tags, activity, chance and «Do you hear it?»). Tap it for the details below.
+
 ## 2.11.277
 
 - Spots de socios: tus spots salen en DX › Club aunque los clústeres externos los devuelvan antes (antes la sección quedaba vacía).
