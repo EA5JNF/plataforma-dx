@@ -1,4 +1,4 @@
-// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 10.5
+// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 10.6
 import { connect } from "cloudflare:sockets";
 // Dos funciones, separadas:
 //  1) Recepción: lee las webs públicas de la lista PERMITIDAS y se las pasa a la plataforma (solo GET, ver abajo).
@@ -484,8 +484,14 @@ async function avisos(env) {
   const guarda = async () => { try { await db.prepare("INSERT INTO cfg (k, v) VALUES ('diag', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v").bind(JSON.stringify(D)).run(); } catch (e) {} };
   let spots = [];
   try {
-    const r = await fetch("https://spothole.app/api/v1/spots?max_age=180&limit=400", { headers: { "User-Agent": "ACRACB-PlataformaDX/2.0 (club de radioaficionados)" }, cf: { cacheTtl: 60, cacheEverything: true } });
-    D.sh = r.status; if (!r.ok) { D.err = "Spothole " + r.status; await guarda(); return; } let j = await r.json(); if (!Array.isArray(j)) j = j.spots || j.data || [];
+    // 10.6: API v3 de Spothole y RBN aparte. Antes, en una sola petición con tope de 400, los skimmers de RBN se comían
+    // casi todo el tope y apenas llegaban spots de clústeres humanos; ahora van en dos peticiones, cada una con su tope.
+    const SH = "https://spothole.app/api/v3/spots?", HUM = "Cluster,POTA,SOTA,WWFF,WWBOTA,GMA,HEMA,ParksNPeaks,ZLOTA,WOTA,LLOTA,Towers,Tiles,PARC,HOTA,PPOTA,UKCOTA,APRSOTA,WHOTA,API", RBN = "RBN CW/RTTY,RBN FT8";
+    const pide = u => fetch(u, { headers: { "User-Agent": "ACRACB-PlataformaDX/2.0 (club de radioaficionados)" }, cf: { cacheTtl: 60, cacheEverything: true } });
+    const [rh, rr] = await Promise.all([pide(SH + "source=" + encodeURIComponent(HUM) + "&max_age=300&limit=400"), pide(SH + "source=" + encodeURIComponent(RBN) + "&max_age=180&limit=300")]);
+    D.sh = rh.status; if (!rh.ok && !rr.ok) { D.err = "Spothole " + rh.status; await guarda(); return; }
+    const lee = async r => { if (!r.ok) return []; const x = await r.json(); return Array.isArray(x) ? x : (x.spots || x.data || []); };
+    let j = (await lee(rh)).concat(await lee(rr));
     const ahora = Date.now();
     for (const s of j) {
       if (/PSK/i.test(String(s.source || ""))) continue;
@@ -495,9 +501,10 @@ async function avisos(env) {
       if (t && ahora - t > 5 * 60000) continue;
       const banda = bandaDe(f); if (!banda) continue;
       const la = +(s.dx_latitude ?? s.dx_lat), lo = +(s.dx_longitude ?? s.dx_lon);
-      const refs = s.sig_refs ? [].concat(s.sig_refs).map(x => typeof x === "string" ? x : (x && x.id) || "").filter(Boolean).join(" ") : "";
+      const RR = s.activity_refs || s.sig_refs, SG = (Array.isArray(s.activities) && s.activities[0]) || s.sig || "";
+      const refs = RR ? [].concat(RR).map(x => typeof x === "string" ? x : (x && x.id) || "").filter(Boolean).join(" ") : "";
       spots.push({ call, f: Math.round(f * 10) / 10, banda, mg: grupoModo(s.mode, f), modo: String(s.mode || ""), de: String(s.de_call || s.spotter || ""),
-        pos: isFinite(la) && isFinite(lo) && (la || lo) ? [la, lo] : null, act: refs ? ((s.sig ? s.sig + " " : "") + refs).trim() : "", soc: false });
+        pos: isFinite(la) && isFinite(lo) && (la || lo) ? [la, lo] : null, act: refs ? ((SG ? SG + " " : "") + refs).trim() : "", soc: false });
     }
   } catch (e) { console.warn("avisos: Spothole", String(e)); D.err = "Spothole: " + String(e && e.message || e).slice(0, 80); await guarda(); return; }
   // 10.5: también los spots que comunican los socios desde la plataforma (clúster interno, últimos 5 minutos)

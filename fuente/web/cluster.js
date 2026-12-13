@@ -553,7 +553,7 @@ function clubDip(){const lg=window.ACRACB_eaclub||{},LS=window.ACRACB_earefList;
 
 /* ---------- clúster ---------- */
 let LH=null;let CLALL=false,CLOPEN=false;try{CLALL=localStorage.getItem("acracb_clall")==="1"}catch(_){}
-document.addEventListener("click",ev=>{const f=ev.target.closest&&ev.target.closest("[data-clfor]");if(f){CLALL=f.dataset.clfor==="all";CLOPEN=false;try{localStorage.setItem("acracb_clall",CLALL?"1":"")}catch(_){}render();return}
+document.addEventListener("click",ev=>{const f=ev.target.closest&&ev.target.closest("[data-clfor]");if(f){const nw=f.dataset.clfor==="all";if(nw===CLALL)return;CLALL=nw;CLOPEN=false;try{localStorage.setItem("acracb_clall",CLALL?"1":"")}catch(_){}/* 2.11.272: el botón cambia al instante y la lista en el fotograma siguiente */f.parentElement.querySelectorAll("[data-clfor]").forEach(x=>x.setAttribute("aria-pressed",String(x===f)));requestAnimationFrame(()=>setTimeout(render,0));return}
   const m=ev.target.closest&&ev.target.closest("[data-clmore]");if(m){CLOPEN=true;render()}});
 /* un spot con referencia de programa es una activación: va en su categoría, no en DX */
 function actKeys(){const k=L.acts||[];if(actKeys.c&&actKeys.c[0]===k&&actKeys.c[1]===k.length)return actKeys.c[2];const m=new Set(k.map(o=>SK(o.call)+"|"+o.band));actKeys.c=[k,k.length,m];return m}

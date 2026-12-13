@@ -5,6 +5,21 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.272
+
+- Spothole pasa a su API v3. Además, los spots de RBN (skimmers) van aparte: antes, en una sola petición con tope, se comían casi todo el cupo (de 400 spots, unos 385 eran de RBN y solo una docena de clústeres humanos). Ahora llegan unos 200–250 spots humanos de la última media hora, más los de RBN de los últimos minutos.
+- La búsqueda de una estación en Spothole usa el filtro correcto y ya no descarga la hora entera de todo el mundo.
+- Las DXpediciones de Spothole se piden solas (antes se bajaban los 370 avisos de todo).
+- «Para ti / Todos» cambia al instante: el modo de cada spot se calculaba muchas veces y la comprobación de concursos de CW se repetía para cada spot (de ~1 s a ~0,1 s en un móvil medio).
+- La plataforma se abre siempre en Ahora › Resumen: la dirección guardaba la sección (#dx) y al recargar o volver a abrir la app se abría ahí.
+- Con letra muy grande, las listas pasan a dos líneas para no salirse; en tableta apaisada, «Anunciar» queda en su icono.
+- Spothole moves to its v3 API. RBN (skimmer) spots now come separately: before, in a single capped request, they took almost the whole quota (out of 400 spots, about 385 were RBN and only a dozen from human clusters). Now about 200–250 human spots from the last half hour arrive, plus RBN spots from the last few minutes.
+- Looking up a station on Spothole uses the right filter and no longer downloads the whole world's last hour.
+- DXpeditions are requested from Spothole on their own (before, all 370 alerts were downloaded).
+- «For you / All» switches instantly: each spot's mode was worked out many times and the CW-contest check repeated for every spot (from ~1 s to ~0.1 s on an average phone).
+- The platform always opens at Now › Summary: the address kept the section (#dx) and reloading or reopening the app went there.
+- With very large text, lists switch to two lines so nothing spills out; on landscape tablets, «Spot it» shows as its icon.
+
 ## 2.11.271
 
 - Ahora › Resumen: una línea con la combinación de banda y continente con más actividad en el clúster (por ejemplo «20 m · Europa, 15 estaciones»), con las mismas cuentas que el mapa de actividad; al tocarla, abre ese mapa en DX › Clúster.

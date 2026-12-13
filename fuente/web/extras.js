@@ -146,7 +146,7 @@ let HR=null,HBUSY=false,HLAST=0;window.ACRACB_heardList=()=>HR?{at:HR.at,band:nu
 const MEMO={};
 async function memo(k,min,fn){const m=MEMO[k];if(m&&Date.now()-m.t<min*6e4)return m.v;const v=await fn();MEMO[k]={t:Date.now(),v};return v}
 function rxPos(call,loc){try{if(loc&&typeof normLoc==="function"&&normLoc(loc))return locToLL(loc)}catch(e){}try{const ap=window.ACRACB_areaPos&&ACRACB_areaPos(call);if(ap)return ap}catch(e){}try{const e=callEnt(call);if(e&&e.lon!=null)return [e.lon,e.lat];if(e&&e.dxcc){const m=(V.meta||[]).find(x=>x[2]===e.dxcc);if(m)return [m[5],m[4]]}}catch(e){}return null}
-async function fromSpothole(call){let j;try{j=await get("https://spothole.app/api/v1/spots?max_age=3600&dx_call="+encodeURIComponent(call),"json")}catch(e){j=await get("https://spothole.app/api/v1/spots?max_age=3600","json")}const a=Array.isArray(j)?j:(j.spots||j.data||[]);
+async function fromSpothole(call){let j;try{/* 2.11.272: «dx_call_includes» es el filtro que Spothole entiende; con «dx_call» lo ignoraba y bajaba la hora entera de todo el mundo (varios MB) */j=await get("https://spothole.app/api/v3/spots?max_age=3600&dx_call_includes="+encodeURIComponent(call),"json")}catch(e){j=await get("https://spothole.app/api/v1/spots?max_age=3600&dx_call_includes="+encodeURIComponent(call),"json")}const a=Array.isArray(j)?j:(j.spots||j.data||[]);
   return a.filter(s=>base(s.dx_call||s.dx||s.callsign)===call&&!/PSK/i.test(String(s.source||""))).map(s=>{const c=String(s.comment||s.info||"");const db=c.match(/(-?\d+)\s*dB/i);const f=+(s.freq||s.frequency||0);const fm=f>1e6?f/1e6:f>1000?f/1000:f;
     const src=/RBN/i.test(String(s.source||""))?"Reverse Beacon":"Clúster";
     const la=+(s.de_latitude||s.de_lat),lo=+(s.de_longitude||s.de_lon);

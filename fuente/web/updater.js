@@ -213,8 +213,8 @@ SRC["NOAA regiones"]=async()=>{const j=await J("https://services.swpc.noaa.gov/j
 SRC["NOAA protones"]=async()=>{const j=await J("https://services.swpc.noaa.gov/json/goes/primary/integral-protons-6-hour.json");if(!Array.isArray(j))return null;
   const r=j.filter(x=>/^>=\s*10 MeV$/i.test(String(x.energy||"").trim())&&num(x.flux)!=null).sort((a,b)=>String(a.time_tag).localeCompare(String(b.time_tag)));return r.length?Math.round(num(r[r.length-1].flux)*100)/100:null};
 /* --- DXpediciones --- */
-SRC["Spothole avisos"]=async()=>{let j=await J("https://spothole.app/api/v1/alerts");if(!Array.isArray(j))j=j.alerts||j.data||[];const today=Date.now(),out=[];
-  for(const a of j){const sig=String(pick(a,"sig","type","source")||"");/* 2.11.67: «dx_calls» puede ser una lista: cada indicativo por separado (antes se pegaban en uno) y se prefiere uno completo */
+SRC["Spothole avisos"]=async()=>{/* 2.11.272: API v3; solo las DXpediciones de NG3K, que es lo que se usa (antes se bajaban los 370 avisos de todo) */let j;try{j=await J("https://spothole.app/api/v3/alerts?source=NG3K")}catch(e){j=await J("https://spothole.app/api/v1/alerts")}if(!Array.isArray(j))j=j.alerts||j.data||[];const today=Date.now(),out=[];
+  for(const a of j){const sig=String((Array.isArray(a.activities)&&a.activities[0])||pick(a,"sig","type","source")||"");/* 2.11.67: «dx_calls» puede ser una lista: cada indicativo por separado (antes se pegaban en uno) y se prefiere uno completo */
     const raw=pick(a,"dx_calls","dx_call","call","callsign");const arr=(Array.isArray(raw)?raw:String(raw||"").split(/[ ,;]+/)).map(x=>clean(x)).filter(Boolean);
     const call=arr.find(x=>/\d[A-Z]{1,4}(\/[A-Z0-9]+)?$/.test(x))||arr[0]||"";if(!call)continue;
     if(sig&&!/dx|ng3k/i.test(sig))continue;const s=ptime(pick(a,"start_time","start")),e=ptime(pick(a,"end_time","end"));if(!e||!s||s>today||e<today)continue;
@@ -241,16 +241,22 @@ const SP={};
    por el intermediario volvía a descargar lo mismo. Ahora se piden ventanas cortas (10, 5 y 2 min) con tope de spots, y el
    intermediario solo se usa si falla la red, no si la respuesta es demasiado grande o la fuente da error */
 let SHNL=false;
-SP["Spothole"]=async()=>{let j=null,le=null;for(const ma of [600,300,120]){const u="https://spothole.app/api/v1/spots?max_age="+ma;
-    try{j=await req(u+(SHNL?"":"&limit=600"),"json",9000);break}
-    catch(e){le=e;if(e&&e.name==="AbortError")break;
-      /* si Spothole no acepta el tope de spots, se repite sin él y se recuerda */
-      if(!SHNL&&/^HTTP 4\d\d/.test(String(e.message||""))){SHNL=true;try{j=await req(u,"json",9000);break}catch(e2){le=e2;if(e2&&e2.name==="AbortError")break}}}}if(j==null)throw le||new Error("sin datos");if(!Array.isArray(j))j=j.spots||j.data||j.items||[];if(!Array.isArray(j))j=[];
-  /* 2.10.44: solo spots de clústeres, RBN y programas de activación; los de PSK Reporter no (sus condiciones de uso no están claras) */
+SP["Spothole"]=async()=>{
+  /* 2.11.272: API v3 de Spothole y, sobre todo, RBN aparte. Antes se pedían los últimos 10 min de todo junto con tope de 600
+     spots, y los skimmers de RBN (FT8 y CW) se comían el tope: de 400 spots, unos 385 eran de RBN y solo una docena de
+     clústeres humanos. Ahora van en dos peticiones: los de clústeres y programas (30 min, hasta 600) y los de RBN (solo los
+     últimos minutos, hasta 200), que bastan para saber qué se oye */
+  const B="https://spothole.app/api/v3/spots?",HUM="Cluster,POTA,SOTA,WWFF,WWBOTA,GMA,HEMA,ParksNPeaks,ZLOTA,WOTA,LLOTA,Towers,Tiles,PARC,HOTA,PPOTA,UKCOTA,APRSOTA,WHOTA,API",RBN="RBN CW/RTTY,RBN FT8";
+  const one=async(src,ages,lim)=>{let le=null;for(const ma of ages){const u=B+"source="+encodeURIComponent(src)+"&max_age="+ma+(SHNL?"":"&limit="+lim);
+      try{const r=await req(u,"json",9000);return Array.isArray(r)?r:(r&&(r.spots||r.data||r.items))||[]}
+      catch(e){le=e;if(e&&e.name==="AbortError")break;if(!SHNL&&/^HTTP 4\d\d/.test(String(e.message||""))){SHNL=true;try{const r=await req(B+"source="+encodeURIComponent(src)+"&max_age="+ma,"json",9000);return Array.isArray(r)?r:[]}catch(e2){le=e2}}}}throw le||new Error("sin datos")};
+  const [h,r]=await Promise.allSettled([one(HUM,[1800,600,300],600),one(RBN,[300,120],200)]);
+  if(h.status!=="fulfilled"&&r.status!=="fulfilled")throw h.reason||r.reason||new Error("sin datos");
+  let j=[].concat(h.status==="fulfilled"?h.value:[],r.status==="fulfilled"?r.value:[]);
   j=j.filter(s=>!/PSK/i.test(String(s&&s.source||"")));
-  return j.map(s=>{const src=String(s.source||"");const refs=s.sig_refs?[].concat(s.sig_refs).map(x=>typeof x==="string"?x:(x&&x.id)||"").join(" "):"";
+  return j.map(s=>{const src=String(s.source||"");const RR=s.activity_refs||s.sig_refs,refs=RR?[].concat(RR).map(x=>typeof x==="string"?x:(x&&x.id)||"").join(" "):"",SG=(Array.isArray(s.activities)&&s.activities[0])||s.sig||"";
     return {call:pick(s,"dx_call","dx","callsign"),f:toMHz(pick(s,"freq","frequency")),mode:/band/i.test(String(s.mode_source||""))?"":s.mode,t:ptime(pick(s,"time","time_iso","spot_time")),by:pick(s,"de_call","spotter","de"),c:pick(s,"comment","info")||"",
-      ref:refs?((s.sig?s.sig+" ":"")+refs):"",src:/RBN/i.test(src)?"RBN":/POTA/i.test(src)?"POTA":/SOTA/i.test(src)?"SOTA":"Spothole",
+      ref:refs?((SG?SG+" ":"")+refs):"",src:/RBN/i.test(src)?"RBN":/POTA/i.test(src)?"POTA":/SOTA/i.test(src)?"SOTA":"Spothole",
       dxpos:shPos(s),depos:[num(pick(s,"de_longitude","de_lon")),num(pick(s,"de_latitude","de_lat"))]}})};
 SP["HamQTH"]=async()=>{const t=await T("https://www.hamqth.com/dxc_csv.php?limit=200");return t.split("\n").map(l=>l.split("^")).filter(p=>p.length>=5).map(p=>({call:p[2],f:toMHz(p[1]),t:ptime(p[4]),by:p[0],c:p[3],src:"HamQTH",q:(String(p[5]||"").trim()==="L"?"L":"")+(String(p[6]||"").trim()==="E"?"E":"")}))};
 /* ================= TEXTOS (expresiones fijas para cada situación) ================= */

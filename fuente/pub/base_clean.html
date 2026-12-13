@@ -1060,6 +1060,10 @@ const MD=()=>MODES[MOD()];
 const segTxt=b=>MD().seg[b]||("fuera de los usos de "+MD().s+" en esta banda");
 /* 2.11.101: un spot sin modo ya no se da por SSB: se deduce del comentario y, si no lo dice, de la frecuencia según el plan
    de bandas de la IARU Región 1 (segmentos de CW, frecuencias de FT8 y FT4). Antes salían como SSB estaciones que estaban en CW */
+/* 2.11.272: «¿hay un concurso solo de CW en marcha?» se calculaba otra vez para cada spot, y con 700 spots era lo que más
+   tardaba al cambiar «Para ti / Todos». Ahora se calcula una vez por minuto; y el modo de cada spot se recuerda */
+let CTCW={t:0,v:false};function ctCW(){const n=Date.now();if(n-CTCW.t>6e4){let v=false;try{v=(window.ACRACB_ctNow?ACRACB_ctNow():[]).some(x=>x&&x.c&&String(x.c[1]).toUpperCase()==="CW")}catch(e){}CTCW={t:n,v}}return CTCW.v}
+const SMC=new WeakMap();
 function guessMode(s){const c=String((s&&s.c)||"").toUpperCase(),src=String((s&&s.src)||"").toUpperCase();
   if(/\bFT8\b/.test(c))return "FT8";if(/\bFT4\b/.test(c))return "FT4";if(/\bRTTY\b/.test(c))return "RTTY";if(/\b(CW|WPM)\b|\d+\s*WPM/.test(c)||src==="RBN"||/SKIMMER|\(RBN\)/.test(c))return "CW";
   if(/\b(SSB|USB|LSB|PHONE|FONÍA)\b/.test(c))return "SSB";
@@ -1070,7 +1074,7 @@ function guessMode(s){const c=String((s&&s.c)||"").toUpperCase(),src=String((s&&
   const CWR=[[1.810,1.838],[3.500,3.570],[5.351,5.354],[7.000,7.040],[10.100,10.150],[14.000,14.070],[18.068,18.095],[21.000,21.070],[24.890,24.915],[28.000,28.070],[50.000,50.100]];
   if(CWR.some(([a,b])=>k>=a&&k<b))return "CW";
   /* durante un concurso solo de CW (CQ WW CW, ARRL DX CW…) la CW ocupa también la parte baja del segmento de fonía */
-  try{const cw=(window.ACRACB_ctNow?ACRACB_ctNow():[]).some(x=>x&&x.c&&String(x.c[1]).toUpperCase()==="CW");
+  try{const cw=ctCW();
     if(cw&&[[1.838,1.870],[3.570,3.620],[7.040,7.080],[14.070,14.120],[21.070,21.150],[28.070,28.200]].some(([a,b])=>k>=a&&k<b))return "CW"}catch(e){}
   const PH=[[1.840,2.000],[3.600,3.800],[7.050,7.200],[14.100,14.350],[18.110,18.168],[21.150,21.450],[24.930,24.990],[28.300,29.700],[50.100,52.000]];
   if(PH.some(([a,b])=>k>=a&&k<=b))return "SSB";return ""}
@@ -1082,7 +1086,8 @@ function modeFix(s){const m=String((s&&s.mode)||"").toUpperCase().trim();
   if(/^(SSB|USB|LSB|PHONE|AM|FM)$/.test(m)&&!/\b(SSB|USB|LSB|PHONE|FONÍA|AM|FM)\b/.test(String((s&&s.c)||"").toUpperCase())){const g=guessMode(Object.assign({},s,{mode:""}));if(g==="CW"||g==="FT8"||g==="FT4")return g}
   return m}
 window.ACRACB_modeFix=modeFix;
-function spotMode(s){const m=String(modeFix(s)||"").toUpperCase().trim();if(!m)return "otro";if(m==="SSB"||m==="USB"||m==="LSB"||m==="PHONE")return "ssb";if(m==="AM")return "am";if(m==="FM")return "fm";if(m.includes("SSTV"))return "sstv";if(m.includes("JT65"))return "jt65";if(m.includes("JS8"))return "js8";if(m==="CW")return "cw";if(m.includes("RTTY"))return "rtty";if(m.includes("PSK"))return "psk";if(m==="FT8")return "ft8";if(m==="FT4")return "ft4";return "otro"}
+function spotMode(s){if(s&&typeof s==="object"){const k=(s.mode||"")+"|"+(s.c||"")+"|"+(s.f||"")+"|"+(s.src||"")+"|"+ctCW(),o=SMC.get(s);if(o&&o.k===k)return o.v;const v=spotMode0(s);SMC.set(s,{k,v});return v}return spotMode0(s)}
+function spotMode0(s){const m=String(modeFix(s)||"").toUpperCase().trim();if(!m)return "otro";if(m==="SSB"||m==="USB"||m==="LSB"||m==="PHONE")return "ssb";if(m==="AM")return "am";if(m==="FM")return "fm";if(m.includes("SSTV"))return "sstv";if(m.includes("JT65"))return "jt65";if(m.includes("JS8"))return "js8";if(m==="CW")return "cw";if(m.includes("RTTY"))return "rtty";if(m.includes("PSK"))return "psk";if(m==="FT8")return "ft8";if(m==="FT4")return "ft4";return "otro"}
 const BANDS=["160 m","80 m","40 m","20 m","17 m","15 m","12 m","10 m","60 m","30 m","6 m","2 m","70 cm"],MHZ=[1.84,3.7,7.1,14.2,18.13,21.3,24.95,28.5,5.36,10.12,50.15,145,435],BKEY=["160M","80M","40M","20M","17M","15M","12M","10M","60M","30M","6M","2M","70CM"];
 const VUHF=b=>b>=11;
 const P60=10*Math.log10(15/100);
@@ -2761,7 +2766,7 @@ $("eq").value="100";$("site").value="0";$("ant").value="steppir,hex,invv,d80,d16
 st.mhour=localNow();$("mh").value=st.mhour;st.zone=store.get("pz")||"py";if(!T(st.zone))st.zone="py";
 loadLocal();
 /* 2.11.269: al abrir, siempre en Ahora › Resumen (salvo un enlace directo a otra sección). Las demás secciones recuerdan su pestaña */
-try{localStorage.setItem("tab:ahora","f_easy")}catch(e){}initStart();const hpg=(location.hash||"").slice(1);go(PAGES.includes(hpg)?hpg:"ahora",true);try{selTab("ahora","f_easy")}catch(e){}
+try{localStorage.setItem("tab:ahora","f_easy")}catch(e){}initStart();/* 2.11.272: la dirección guarda la sección (#dx) al moverse, y al recargar o volver a abrir la app se abría ahí. Ahora la #sección solo vale si vienes de un enlace de otra web; si no, siempre Ahora › Resumen */let hpg="";try{const rf=document.referrer;if(rf&&new URL(rf).origin!==location.origin)hpg=(location.hash||"").slice(1)}catch(e){}go(PAGES.includes(hpg)?hpg:"ahora",true);try{selTab("ahora","f_easy")}catch(e){}
 renderBandSeg();syncHdr();setMode(store.get("mode")||"dx",false);tick();
 /* ---------- datos en vivo y botón Actualizar ---------- */
 const fmtT=iso=>{const d=new Date(iso);return isNaN(d)?"":d.toLocaleTimeString("es-ES",{timeZone:"Europe/Madrid",hour:"2-digit",minute:"2-digit"})};
