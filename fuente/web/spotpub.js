@@ -69,8 +69,11 @@ async function pullRec(){if(recOff||document.hidden)return;try{let r;try{r=await
 function putMine(){if(document.hidden)return;try{if(typeof L==="undefined"||!L||!Array.isArray(L.spots))return;const k=x=>String(x.call).toUpperCase()+"|"+Math.round(parseFloat(x.f)*500);
   const mine=mineAll(),ids=new Set(REC.map(x=>x.id).concat(mine.map(x=>x.id)).filter(Boolean));let ch=0;
   /* los spots de socios que ya no están (retirados o caducados) salen también del clúster de la plataforma */
-  if(recOK){const n0=L.spots.length;L.spots=L.spots.filter(x=>!(x.src&&x.src.includes("ACRACB")&&x.sid&&!ids.has(x.sid)));ch+=n0-L.spots.length}
-  const have=new Set(L.spots.map(k));for(const m of REC.concat(mine.filter(x=>!REC.some(r=>r.id===x.id)))){const sp=mkSpot(m);if(sp&&!have.has(k(sp))){L.spots.unshift(sp);have.add(k(sp));ch++}}
+  if(recOK){L.spots.forEach(x=>{if(x.soc2&&x.sid&&!ids.has(x.sid)){x.src=(x.src||[]).filter(z=>z!=="ACRACB");delete x.sid;delete x.mine;delete x.soc2;ch++}});const n0=L.spots.length;L.spots=L.spots.filter(x=>!(x.src&&x.src.includes("ACRACB")&&x.sid&&!ids.has(x.sid)));ch+=n0-L.spots.length}
+  /* 2.11.277: si la misma estación ya llegó de otro clúster (los nodos externos devuelven el spot del socio), se marca como de socio en vez de quedarse fuera: antes «Spots de socios» salía vacío */
+  const have=new Map(L.spots.map(x=>[k(x),x]));for(const m of REC.concat(mine.filter(x=>!REC.some(r=>r.id===x.id)))){const sp=mkSpot(m);if(!sp)continue;const ex=have.get(k(sp));
+    if(!ex){L.spots.unshift(sp);have.set(k(sp),sp);ch++;continue}
+    if(!(Array.isArray(ex.src)&&ex.src.includes("ACRACB"))){ex.src=["ACRACB"].concat(Array.isArray(ex.src)?ex.src:ex.src?[ex.src]:[]).slice(0,4);ex.sid=sp.sid;ex.mine=sp.mine;ex.soc2=1;const by=new Set([].concat(sp.by,ex.by||[]).filter(Boolean));ex.by=[...by].slice(0,6);if(!ex.mode&&sp.mode)ex.mode=sp.mode;ch++}}
   if(ch){try{CACHE.clear()}catch(_){}try{refresh()}catch(_){}}}catch(_){}}
 /* 2.11.44: cada 15 s mientras se usa la plataforma; si pasan 5 minutos sin tocar nada, cada 2 minutos; con la página oculta,
    nada. Así el intermediario no pasa del límite diario del plan gratuito de Cloudflare aunque muchos socios la dejen abierta */

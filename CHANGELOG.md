@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.277
+
+- Spots de socios: tus spots salen en DX › Club aunque los clústeres externos los devuelvan antes (antes la sección quedaba vacía).
+
+- Member spots: your spots show in DX › Club even when the external clusters echo them back first (the section used to stay empty).
+
 ## 2.11.276
 
 - «¿Lo oyes?» también en 6 m, 2 m y 70 cm: la escucha se apunta y sale en tu ADIF de escuchas (con MSK144, Q65, FSK441 y demás modos), pero no cambia la previsión de HF.
