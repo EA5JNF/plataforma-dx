@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.275
+
+- Revisión legal de fuentes y destinos. Créditos: se explica que lo que llega por Spothole (NG3K, POTA, SOTA, WWFF, RBN y otros) se usa en las condiciones que publica Spothole, y que se retira si una fuente lo pide.
+- Privacidad: se informa del reenviador de reserva en Google (Apps Script) que se usa si la red bloquea Cloudflare.
+- Anunciar: el aviso pide usar solo tu propio indicativo.
+
+- Legal review of sources and destinations. Credits: explains that what arrives through Spothole (NG3K, POTA, SOTA, WWFF, RBN and others) is used on the terms Spothole publishes, and is removed if a source asks.
+- Privacy: discloses the Google (Apps Script) backup relay used when the network blocks Cloudflare.
+- Spot: the notice asks you to use only your own callsign.
+
 ## 2.11.274
 
 - Ahora › V-UHF · estaciones: las estaciones de 6 m, 2 m y 70 cm salen con las mismas filas que el clúster y que las de HF (bandera, indicativo, frecuencia, modo, probabilidad, quién la publica, hace y anunciar), en vez del formato antiguo en dos líneas.

@@ -161,7 +161,7 @@ function dlg(){let d=$("spdlg");if(d)return d;d=document.createElement("dialog")
     <div id="spconf" class="spconf" hidden></div>
     <div class="spbtn"><button type="button" class="btn primary" id="sprev">${T("Revisar","Review")}</button></div>
     <p id="spmsg" class="spmsg" hidden aria-live="polite"></p>
-    <p class="note">${T("El spot es público y lleva tu indicativo: anuncia solo estaciones que hayas oído tú.","The spot is public and carries your callsign: only spot stations you have heard yourself.")}</p>`;
+    <p class="note">${T("El spot es público y lleva tu indicativo: usa solo el tuyo y anuncia solo estaciones que hayas oído tú.","The spot is public and carries your callsign: use only your own, and only spot stations you have heard yourself.")}</p>`;
   document.body.appendChild(d);
   d.querySelector(".spfrm").addEventListener("input",()=>{$("spconf").hidden=true;$("sprev").hidden=false});
   d.addEventListener("click",e=>{if(e.target===d)d.close()});

@@ -832,5 +832,6 @@
 "se cierran aunque el Kp esté bajo. Busca esos destinos por el paso largo o espera a que pase.": "close even if Kp is low. Look for those destinations via the long path or wait for it to pass.",
 "se cierran aunque el Kp esté bajo. Busca esas zonas por el paso largo o espera a que pase.": "close even if Kp is low. Look for those zones via the long path or wait for it to pass.",
 "Aciertos": "Accuracy",
-"¿Acierta el cálculo?": "Is the calculation right?"
+"¿Acierta el cálculo?": "Is the calculation right?",
+"Lo que llega a través de Spothole, como los avisos de DXpediciones de NG3K, los spots de POTA, SOTA, WWFF y otros programas y las escuchas del Reverse Beacon Network, se usa en las condiciones que publica Spothole: cada fuente lo permite por su licencia, por su API abierta o por permiso expreso, para webs sin ánimo de lucro como esta. Si alguna fuente prefiere que no se muestre, se retira.": "What arrives through Spothole, such as NG3K DXpedition announcements, spots from POTA, SOTA, WWFF and other programs and Reverse Beacon Network listenings, is used on the terms Spothole publishes: each source allows it through its licence, its open API or express permission, for non-profit sites like this one. If any source prefers not to be shown, it is removed."
 }
