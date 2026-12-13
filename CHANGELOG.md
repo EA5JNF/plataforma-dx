@@ -5,6 +5,11 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.273
+
+- Los spots de VHF en modos digitales ya no salen como «SSB». Muchos clústeres publican como «SSB», por su plan de bandas, lo que en realidad es MSK144 (dispersión meteórica), Q65, FSK441, JT65… Ahora se reconoce por el comentario y por las frecuencias propias (144,360 y 50,260/50,280 de MSK144; 144,174 y 432,174 de FT8). Pasan a «otros modos», fuera de la lista de SSB, en Ahora, en el clúster, en los avisos y en el mapa.
+- VHF spots in digital modes no longer show as «SSB». Many clusters publish as «SSB», following their band plan, what is really MSK144 (meteor scatter), Q65, FSK441, JT65… They are now recognised from the comment and their own frequencies (144.360 and 50.260/50.280 for MSK144; 144.174 and 432.174 for FT8). They move to «other modes», out of the SSB list, in Now, the cluster, alerts and the map.
+
 ## 2.11.272
 
 - Spothole pasa a su API v3. Además, los spots de RBN (skimmers) van aparte: antes, en una sola petición con tope, se comían casi todo el cupo (de 400 spots, unos 385 eran de RBN y solo una docena de clústeres humanos). Ahora llegan unos 200–250 spots humanos de la última media hora, más los de RBN de los últimos minutos.
