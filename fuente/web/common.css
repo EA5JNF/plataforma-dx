@@ -3215,3 +3215,19 @@ details.clfold>summary:focus-visible,.clheat>summary:focus-visible,details.clfil
 .cdfold .cdmore{margin:8px 0 0;text-align:right}
 .clheat[open]>summary{margin-bottom:8px}
 details.clfilt>summary{font-weight:600}
+/* 2.11.290: en el móvil, «Filtros», «Diplomas ACRACB» y «Actividad por banda y continente» ocupan una línea cada uno
+   (el resumen se corta con puntos suspensivos) y los botones del listado van en una sola fila que se desliza:
+   el listado del clúster empieza mucho antes */
+@media (max-width:600px){
+  details.clfold,.clheat,details.clfilt{margin:4px 0!important;padding:0 10px!important}
+  details.clfold>summary,.clheat>summary,details.clfilt>summary{display:block!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:44px;line-height:44px;font-size:.84rem}
+  details.clfold>summary::before,.clheat>summary::before,details.clfilt>summary::before{display:inline;margin-right:6px}
+  details.clfold>summary>*,.clheat>summary>*,details.clfilt>summary>*{display:inline!important;white-space:nowrap!important;margin:0 .35em 0 0!important}
+  .cdfold .cdlg img{width:16px;height:16px;vertical-align:-3px}
+  details.clfold[open],.clheat[open],details.clfilt[open]{padding-bottom:10px!important}
+  details.clfold[open]>summary,.clheat[open]>summary,details.clfilt[open]>summary{white-space:normal;line-height:1.4;padding:12px 0 8px!important;min-height:0}
+  #spots .clview{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;margin-right:-4px;padding-bottom:2px}
+  #spots .clview::-webkit-scrollbar{display:none}
+  #spots .clview>button{flex:0 0 auto!important;white-space:nowrap;scroll-snap-align:start;padding:.45rem .75rem!important;min-height:44px;font-size:.82rem}
+}
+@media (max-width:600px){#spots .clview.more{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}}

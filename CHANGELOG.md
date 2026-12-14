@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.290
+
+- Clúster en el móvil: «Filtros», «Diplomas ACRACB» y «Actividad por banda y continente» ocupan una sola línea cada uno, con el resumen cortado con puntos suspensivos. Al abrirlos se ven enteros.
+- Los botones Para ti, Todos, Activaciones y Diplomas ACRACB van en una sola fila que se desliza de lado, difuminada por la derecha mientras quedan botones por ver.
+- El listado empieza mucho antes. En tableta y ordenador no cambia nada.
+
+- Cluster on phones: «Filters», «ACRACB awards» and «Activity by band and continent» take a single line each, with the summary cut off with an ellipsis. They show in full when opened.
+- The For you, All, Activations and ACRACB awards buttons sit in a single row that slides sideways, faded on the right while there are more buttons to see.
+- The list starts much higher up. Nothing changes on tablets and computers.
+
 ## 2.11.289
 
 - Clúster: «Diplomas ACRACB» y «Actividad por banda y continente» son ahora desplegables con el mismo aspecto que «Filtros»: una línea con su resumen y el contenido al abrirla.

@@ -1212,3 +1212,9 @@ document.addEventListener("click",ev=>{const a=ev.target.closest&&ev.target.clos
   setTimeout(()=>{try{const f=document.getElementById("f_ccal");if(f)f.open=true;const rows=[...(f||document).querySelectorAll("tr,li,.ccr,.calr,div")].filter(r=>r.children.length&&r.textContent.includes(n)&&r.textContent.length<400);
     const r=rows.sort((x,y)=>x.textContent.length-y.textContent.length)[0];if(r){document.querySelectorAll(".ctcalhl").forEach(z=>z.classList.remove("ctcalhl"));r.classList.add("ctcalhl");r.scrollIntoView({block:"center",behavior:"smooth"})}}catch(_){}},400)});
 document.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target&&ev.target.dataset&&ev.target.dataset.ctcal)ev.target.click()});
+/* 2.11.290: en el móvil, la fila de botones del clúster se difumina por la derecha mientras quedan botones por ver */
+(()=>{const upd=v=>{if(v)v.classList.toggle("more",v.scrollWidth>v.clientWidth+2&&v.scrollLeft+v.clientWidth<v.scrollWidth-4)};
+  document.addEventListener("scroll",e=>{const v=e.target&&e.target.classList&&e.target.classList.contains("clview")?e.target:null;if(v)upd(v)},true);
+  (window.ACRACB_afterDraw=window.ACRACB_afterDraw||[]).push(()=>document.querySelectorAll("#spots .clview").forEach(upd));
+  const sp=document.getElementById("spots");if(sp)new MutationObserver(()=>sp.querySelectorAll(".clview").forEach(upd)).observe(sp,{childList:true});
+  addEventListener("resize",()=>document.querySelectorAll("#spots .clview").forEach(upd))})();
