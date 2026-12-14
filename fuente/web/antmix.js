@@ -35,7 +35,8 @@ function recalc(){try{MZ.clear()}catch(_){}try{CACHE.clear()}catch(_){}const s=$
     p.innerHTML=`<p class="amh">${TT("Marca las antenas que tienes. En cada banda se usa la mejor de las marcadas.","Tick the antennas you have. On each band the best of them is used.")}</p><div class="amgrid">`+
       (()=>{const fs=G.map(([t,ks])=>{const k2=ks.filter(has);return k2.length?`<fieldset class="amf"><legend>${t}</legend>${k2.map(k=>`<label class="amc"><input type="checkbox" value="${k}"><span>${nm(k)}</span><small>${rng(k)}</small></label>`).join("")}</fieldset>`:""});
         const vf=`<fieldset class="amf amv"><legend>${TT("2 m y 70 cm","2 m and 70 cm")}</legend>${VX.map(([k,n,u])=>`<label class="amc"><input type="checkbox" data-v="${k}"><span>${n}</span><small>${u}</small></label>`).join("")}</fieldset>`;
-        return fs.slice(0,4).join("")+vf+fs.slice(4).join("")})()+`</div>`+
+        /* 2.11.284: en columnas equilibradas: directivas y de concurso juntas, hilos con verticales, portátiles con 2 m y 70 cm */
+        return [fs[0],fs[4],fs[1],fs[2],fs[3]].join("")+vf})()+`</div>`+
       `<p class="amw" id="amw" hidden>${TT("Marca al menos una antena de HF.","Tick at least one HF antenna.")}</p>`;
     row.parentNode.insertBefore(p,row.nextSibling);
     p.addEventListener("change",e=>{if(e.target&&e.target.dataset&&e.target.dataset.v){const dv=e.target.dataset.v;if(e.target.checked&&/^v(\.|$)/.test(dv))p.querySelectorAll("input[data-v]").forEach(x=>{if(x!==e.target&&/^v(\.|$)/.test(x.dataset.v))x.checked=false});const v=$a("vant");if(v){v.value=toV([...p.querySelectorAll("input[data-v]:checked")].map(x=>x.dataset.v));S.set(KV,v.value);recalc()}return}

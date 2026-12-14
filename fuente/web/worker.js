@@ -1,4 +1,4 @@
-// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 10.6
+// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 10.7
 import { connect } from "cloudflare:sockets";
 // Dos funciones, separadas:
 //  1) Recepción: lee las webs públicas de la lista PERMITIDAS y se las pasa a la plataforma (solo GET, ver abajo).
@@ -452,8 +452,12 @@ function criterio(R, s, dxp, base) {
   const en = R.lang === "en", t = (es, e) => en ? e : es, X = R.X || {}, H = new Set(R.h || []);
   if (H.has("C:" + s.call) || H.has("C:" + base)) return ["", 0];
   const dx = entDe(R, s.call);
+  // 10.7: 2 m y 70 cm solo avisan si está encendido «V-UHF a tu alcance» y la estación cae dentro del alcance que calculó
+  // el aparato (R.vu, en km); la distancia se mide desde el centro de tu cuadro de 1°
+  const VU = s.banda === "2m" || s.banda === "70cm";
+  if (VU && !(X.vu && R.vu && R.vu[s.banda] && R.loc && s.pos && km(R.loc, s.pos) <= +R.vu[s.banda])) return ["", 0];
   // como en la plataforma: las estaciones de España solo avisan si son de un socio o una activación (con su interruptor)
-  const cerca = dx === 281;
+  const cerca = dx === 281 && !VU;
   if (dx != null && H.has("E:" + dx + "|" + s.banda + "|" + s.mg)) return ["", 0];
   const bl = s.banda.replace("m", " m").replace("c m", " cm"), mgn = { CW: ["CW", "CW"], PH: ["fonía", "phone"], DG: ["digital", "digital"] }[s.mg];
   if (!cerca) {
@@ -470,6 +474,7 @@ function criterio(R, s, dxp, base) {
       if (/\d{3,}/.test(core) || /^[A-Z]{2}\d{2,}[A-Z]/.test(core) || (core.length >= 7 && /^[A-Z0-9]+$/.test(core) && /\d/.test(core))) return [t("Indicativo especial", "Special event call"), 1]; }
     if (X.far && R.loc && s.pos) { const d = km(R.loc, s.pos); if (d >= 15000) return [t("DX lejano · ", "Far DX · ") + Math.round(d).toLocaleString(en ? "en-US" : "es-ES") + " km", 1]; }
   }
+  if (VU) return [t("V-UHF a tu alcance · ", "V-UHF in reach · ") + bl, 1];
   if (X.soc && s.soc) return [t("Spot de un socio", "Member's spot"), 1];
   if (X.act && s.act) return [t("Activación · ", "Activation · ") + s.act.split(/\s+/).slice(0, 2).join(" "), 1];
   return ["", 0];

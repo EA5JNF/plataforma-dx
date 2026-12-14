@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.284
+
+- «V-UHF a tu alcance» también con la plataforma cerrada (requiere el Worker 10.7). El aparato calcula hasta dónde llega tu estación en 2 m y 70 cm, y el servicio de avisos compara esa distancia con la de cada spot desde el centro de tu cuadro de 1°.
+- Privacidad: el aviso legal indica que, con ese interruptor encendido, también se envía el alcance estimado de tu estación en 2 m y 70 cm.
+- Selector de antenas: los grupos se reparten en columnas equilibradas, sin huecos grandes. Directivas van con las de concurso, dipolos con verticales, y portátiles con 2 m y 70 cm.
+
+- «V-UHF in reach» also with the platform closed (requires Worker 10.7). The device works out how far your station reaches on 2 m and 70 cm, and the alert service compares that distance with each spot's, measured from the centre of your 1° square.
+- Privacy: the legal notice says that, with that switch on, your station's estimated reach on 2 m and 70 cm is also sent.
+- Antenna picker: groups are spread across balanced columns, with no big gaps. Beams sit with contest antennas, dipoles with verticals, and portables with 2 m and 70 cm.
+
 ## 2.11.283
 
 - Anunciar: antes de enviar, el formulario dice si SpottedHam, WA9PIE y EA7JXH funcionan, según la última respuesta de cada nodo a un spot de la plataforma.

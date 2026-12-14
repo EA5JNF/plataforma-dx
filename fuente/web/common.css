@@ -3169,3 +3169,8 @@ html.vc .sc.scx .alhave:not(.alhi)>span{display:inline!important}
 @media (max-width:40em){.actr>span{padding:.4rem .3rem}.acth>span{font-size:.8em}}
 /* 2.11.283: en «Mi log», lo que pertenece a otra parte se oculta siempre (las listas con display propio, como la de DXpediciones, se veían en Resumen) */
 html body #logbox>[hidden]:not(#zz1):not(#zz2):not(#zz3){display:none!important}
+/* 2.11.284: selector de antenas en columnas equilibradas (sin huecos grandes), cada grupo entero en su columna */
+.antmix .amgrid{display:block!important;columns:3 19em;column-gap:2.6rem;max-width:96rem}
+.antmix .amf{display:block;break-inside:avoid;page-break-inside:avoid;margin:0 0 1.4rem!important}
+.antmix .amf legend{display:block;width:100%;padding:0 0 .35rem;margin:0 0 .2rem;font-weight:700;font-size:.85rem;border-bottom:2px solid color-mix(in srgb,var(--accent) 35%,var(--line))}
+.antmix .amc:last-child{border-bottom:0}
