@@ -3135,3 +3135,15 @@ html.hicon a{text-decoration:underline}
   html.vl :is(#dxl,.dxlg)>.dxc .sc-call .cs>.cty{display:inline!important}
   html.vl :is(#dxl,.dxlg)>.dxc .sc-call .cs>.cty::before{display:none!important}
 }
+/* 2.11.281: vista de lista en móvil y pantallas medianas: cada DXpedición en dos líneas ordenadas, como el clúster
+   (1.ª: indicativo y bandera · probabilidad; 2.ª: fechas y etiqueta · actividad · ¿Lo oyes?) */
+@media (max-width:59.99em){
+  html.vl :is(#dxl,.dxlg)>.dxc:not(#zz1):not(#zz2):not(#zz3){display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;grid-template-areas:none!important;grid-auto-flow:row!important;align-items:center!important;column-gap:.6rem!important;row-gap:.3rem!important}
+  html.vl :is(#dxl,.dxlg)>.dxc>.sc-h,html.vl :is(#dxl,.dxlg)>.dxc>.sc-h>.dxh-r{display:contents!important}
+  html.vl :is(#dxl,.dxlg)>.dxc>.sc-h>.sc-call{grid-area:auto!important;grid-column:1/3!important;grid-row:1!important;justify-self:start!important;text-align:left!important;order:0!important;min-width:0}
+  html.vl :is(#dxl,.dxlg)>.dxc .dxh-r>.pill{grid-area:auto!important;grid-column:3!important;grid-row:1!important;justify-self:end!important;order:0!important;white-space:nowrap;margin:0!important}
+  html.vl :is(#dxl,.dxlg)>.dxc>.sc-f{grid-area:auto!important;grid-column:1!important;grid-row:2!important;justify-self:start!important;order:0!important;margin:0!important;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem;min-width:0}
+  html.vl :is(#dxl,.dxlg)>.dxc .dxh-r>.sc-age{grid-area:auto!important;grid-column:2!important;grid-row:2!important;justify-self:end!important;order:0!important;white-space:nowrap;margin:0!important}
+  html.vl :is(#dxl,.dxlg)>.dxc>.ohbox{grid-area:auto!important;grid-column:3!important;grid-row:2!important;justify-self:end!important;order:0!important;margin:0!important}
+  html.vl :is(#dxl,.dxlg)>.dxc>:not(.sc-h):not(.sc-f):not(.ohbox){grid-area:auto!important;grid-column:1/-1!important;order:0!important}
+}

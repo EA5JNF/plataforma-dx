@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.281
+
+- DXpediciones en vista de lista en el móvil y la tableta: cada una en dos líneas ordenadas, como el clúster. Arriba van el indicativo, la bandera y la probabilidad. Abajo van las fechas y la etiqueta, la actividad y «¿Lo oyes?».
+
+- DXpeditions in list view on phones and tablets: each one in two tidy lines, like the cluster. The top line has the callsign, flag and chance. The bottom line has the dates and tag, the activity and «Do you hear it?».
+
 ## 2.11.280
 
 - Nuevo modo «MSK144/Q65 · V-UHF» en el selector de modo, dentro de Digitales. Agrupa MSK144, Q65, FSK441, JT4, JT6M e ISCAT, los modos de meteor scatter, tropo débil y rebote lunar. Con «Mi modo», el clúster muestra esos spots. Frecuencias de referencia: 50.280 y 144.360 MHz.
