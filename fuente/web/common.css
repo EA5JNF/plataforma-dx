@@ -3174,3 +3174,15 @@ html body #logbox>[hidden]:not(#zz1):not(#zz2):not(#zz3){display:none!important}
 .antmix .amf{display:block;break-inside:avoid;page-break-inside:avoid;margin:0 0 1.4rem!important}
 .antmix .amf legend{display:block;width:100%;padding:0 0 .35rem;margin:0 0 .2rem;font-weight:700;font-size:.85rem;border-bottom:2px solid color-mix(in srgb,var(--accent) 35%,var(--line))}
 .antmix .amc:last-child{border-bottom:0}
+/* 2.11.285: panel de antenas plegado: una línea con tus antenas y «Cambiar» */
+.antmix .amtog{display:flex;width:100%;align-items:center;justify-content:space-between;gap:.8rem;margin:0;padding:.2rem 0;border:0;background:none;color:var(--fg);font:inherit;text-align:left;cursor:pointer;min-height:44px}
+.antmix .amsum{min-width:0;overflow-wrap:anywhere;line-height:1.4}
+.antmix .amsv{color:var(--muted)}
+.antmix .amact{flex:none;padding:.35rem .9rem;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:.9em;color:var(--accent)}
+.antmix .amtog:hover .amact,.antmix .amtog:focus-visible .amact{border-color:var(--accent)}
+.antmix .amtog:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.antmix .ambody{margin-top:.8rem;padding-top:.8rem;border-top:1px solid var(--line)}
+.antmix .amdone{margin:.4rem 0 0;text-align:right}
+/* 2.11.285: la franja que tapa la barra de estado del móvil termina en un degradado suave: antes cortaba en seco
+   lo que pasaba por debajo al desplazar (por ejemplo, «Modo DX» se veía partido por la mitad) */
+html.pwa:root body::before{background:linear-gradient(var(--bg) calc(100% - 10px),color-mix(in srgb,var(--bg) 0%,transparent))!important;height:calc(env(safe-area-inset-top,0px) + 14px)!important}

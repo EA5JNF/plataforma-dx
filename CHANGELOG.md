@@ -5,6 +5,18 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.285
+
+- Sol ahora: las imágenes del Sol se renuevan solas cada 10 minutos mientras las tienes a la vista, al volver a la plataforma y al momento cuando llega un aviso nuevo de NOAA.
+- Sol ahora: el aviso de electrones de 2 MeV por encima de 1000 pfu sale traducido aunque NOAA escriba la cifra con coma.
+- Antenas: con «Varias antenas», el panel queda plegado en una sola línea con tus antenas y el botón «Cambiar». Las casillas solo aparecen al pedirlas o al elegir «Varias» en el desplegable; antes repetían lo que ya está en el desplegable.
+- Móvil instalado como app: la franja bajo la barra de estado termina en un degradado suave y ya no corta en seco lo que pasa por debajo, como «Modo DX».
+
+- Sun now: the Sun images refresh by themselves every 10 minutes while they are on screen, when you come back to the platform, and straight away when a new NOAA alert arrives.
+- Sun now: the 2 MeV electrons above 1000 pfu alert is translated even when NOAA writes the figure with a comma.
+- Antennas: with «Several antennas», the panel stays folded into one line with your antennas and a «Change» button. The checkboxes only show when you ask for them or pick «Several» in the drop-down; before, they repeated what the drop-down already lists.
+- Phone app installed on the home screen: the strip under the status bar ends in a soft fade and no longer cuts sharply through what scrolls underneath, such as «DX mode».
+
 ## 2.11.284
 
 - «V-UHF a tu alcance» también con la plataforma cerrada (requiere el Worker 10.7). El aparato calcula hasta dónde llega tu estación en 2 m y 70 cm, y el servicio de avisos compara esa distancia con la de cada spot desde el centro de tu cuadro de 1°.

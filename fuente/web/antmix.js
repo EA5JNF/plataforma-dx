@@ -32,18 +32,23 @@ function recalc(){try{MZ.clear()}catch(_){}try{CACHE.clear()}catch(_){}const s=$
     o.textContent=s.value==="mix"&&a.length?TT("Varias: ","Several: ")+a.map(nm).join(" + "):TT("Varias antenas: marca las tuyas…","Several antennas: tick yours…")}
   function panel(){let p=$a("antmix");if(p)return p;const s=$a("antsel");if(!s)return null;const row=s.closest(".hsel")||s.parentNode;
     p=document.createElement("div");p.id="antmix";p.className="antmix";p.hidden=true;
-    p.innerHTML=`<p class="amh">${TT("Marca las antenas que tienes. En cada banda se usa la mejor de las marcadas.","Tick the antennas you have. On each band the best of them is used.")}</p><div class="amgrid">`+
+    /* 2.11.285: plegado: una línea con lo marcado y «Cambiar»; las casillas solo al pedirlas (antes repetían lo que ya está en el desplegable) */
+    p.innerHTML=`<button type="button" class="amtog" aria-expanded="false" aria-controls="ambody"><span class="amsum"></span><span class="amact">${TT("Cambiar","Change")}</span></button><div id="ambody" class="ambody" hidden><p class="amh">${TT("Marca las antenas que tienes. En cada banda se usa la mejor de las marcadas.","Tick the antennas you have. On each band the best of them is used.")}</p><div class="amgrid">`+
       (()=>{const fs=G.map(([t,ks])=>{const k2=ks.filter(has);return k2.length?`<fieldset class="amf"><legend>${t}</legend>${k2.map(k=>`<label class="amc"><input type="checkbox" value="${k}"><span>${nm(k)}</span><small>${rng(k)}</small></label>`).join("")}</fieldset>`:""});
         const vf=`<fieldset class="amf amv"><legend>${TT("2 m y 70 cm","2 m and 70 cm")}</legend>${VX.map(([k,n,u])=>`<label class="amc"><input type="checkbox" data-v="${k}"><span>${n}</span><small>${u}</small></label>`).join("")}</fieldset>`;
         /* 2.11.284: en columnas equilibradas: directivas y de concurso juntas, hilos con verticales, portátiles con 2 m y 70 cm */
         return [fs[0],fs[4],fs[1],fs[2],fs[3]].join("")+vf})()+`</div>`+
-      `<p class="amw" id="amw" hidden>${TT("Marca al menos una antena de HF.","Tick at least one HF antenna.")}</p>`;
+      `<p class="amw" id="amw" hidden>${TT("Marca al menos una antena de HF.","Tick at least one HF antenna.")}</p><p class="amdone"><button type="button" class="btn amok">${TT("Listo","Done")}</button></p></div>`;
     row.parentNode.insertBefore(p,row.nextSibling);
-    p.addEventListener("change",e=>{if(e.target&&e.target.dataset&&e.target.dataset.v){const dv=e.target.dataset.v;if(e.target.checked&&/^v(\.|$)/.test(dv))p.querySelectorAll("input[data-v]").forEach(x=>{if(x!==e.target&&/^v(\.|$)/.test(x.dataset.v))x.checked=false});const v=$a("vant");if(v){v.value=toV([...p.querySelectorAll("input[data-v]:checked")].map(x=>x.dataset.v));S.set(KV,v.value);recalc()}return}
+    p.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest(".amtog,.amok");if(!t)return;e.preventDefault();openP(t.classList.contains("amtog")?$a("ambody").hidden:false);if(t.classList.contains("amok"))try{p.querySelector(".amtog").focus()}catch(_){}});
+    p.addEventListener("change",e=>{if(e.target&&e.target.dataset&&e.target.dataset.v){const dv=e.target.dataset.v;if(e.target.checked&&/^v(\.|$)/.test(dv))p.querySelectorAll("input[data-v]").forEach(x=>{if(x!==e.target&&/^v(\.|$)/.test(x.dataset.v))x.checked=false});const v=$a("vant");if(v){v.value=toV([...p.querySelectorAll("input[data-v]:checked")].map(x=>x.dataset.v));S.set(KV,v.value);summ();recalc()}return}
       const a=[...p.querySelectorAll("input[value]:checked")].map(x=>x.value);$a("amw").hidden=!!a.length;if(!a.length)return;
-      $a("ant").value=a.join(",");S.set(K,a.join(","));label();recalc()});return p}
-  function sync(){const s=$a("antsel"),p=panel();if(!s||!p)return;const on=s.value==="mix";p.hidden=!on;
-    if(on){const a=cur();p.querySelectorAll("input[value]").forEach(x=>{x.checked=a.includes(x.value)});const vv=fromV(($a("vant")||{}).value);p.querySelectorAll("input[data-v]").forEach(x=>{x.checked=vv.includes(x.dataset.v)})}label()}
+      $a("ant").value=a.join(",");S.set(K,a.join(","));label();summ();recalc()});return p}
+  function openP(o){const b=$a("ambody"),t=document.querySelector("#antmix .amtog");if(!b||!t)return;b.hidden=!o;t.setAttribute("aria-expanded",String(!!o));t.querySelector(".amact").textContent=o?TT("Cerrar","Close"):TT("Cambiar","Change")}
+  function summ(){const t=document.querySelector("#antmix .amsum");if(!t)return;const a=cur();let v="";try{const vs=$a("vant");if(vs&&vs.value&&vs.value!=="auto"&&vs.value!=="none"){const o=vs.options[vs.selectedIndex];v=o?o.textContent.trim():""}}catch(_){}
+    t.innerHTML=`<b>${TT("Tus antenas:","Your antennas:")}</b> ${a.length?a.map(nm).join(" + "):TT("ninguna marcada","none ticked")}${v?` <span class="amsv">· ${TT("2 m y 70 cm","2 m and 70 cm")}: ${v}</span>`:""}`}
+  function sync(){const s=$a("antsel"),p=panel();if(!s||!p)return;const on=s.value==="mix";p.hidden=!on;if(!on)openP(false);
+    if(on){const a=cur();p.querySelectorAll("input[value]").forEach(x=>{x.checked=a.includes(x.value)});const vv=fromV(($a("vant")||{}).value);p.querySelectorAll("input[data-v]").forEach(x=>{x.checked=vv.includes(x.dataset.v)})}label();summ()}
   function init(){const s=$a("antsel"),an=$a("ant");if(!s||!an)return;
     let prev=s.value==="mix"?"club":s.value;
     const saved=(S.get(K)||"").split(",").filter(has);
@@ -54,7 +59,7 @@ function recalc(){try{MZ.clear()}catch(_){}try{CACHE.clear()}catch(_){}const s=$
         if(!base.length)base=["steppir","vq"];if(an.value!==base.join(",")){an.value=base.join(",");S.set(K,base.join(","));try{MZ.clear()}catch(_){}try{CACHE.clear()}catch(_){}const ev=new Event("change",{bubbles:true});ev.__am=1;setTimeout(()=>s.dispatchEvent(ev),0)}}
       else if(s.value!=="mix")prev=s.value;sync();
       /* si se eligió desde el resumen de arriba (con el panel de la estación cerrado), se abre para ver las casillas */
-      if(s.value==="mix"&&!e.__am){const sp=$a("stpanel"),sb=$a("stbtn");if(sp&&sp.hidden&&sb)sb.click();setTimeout(()=>{const p=$a("antmix");if(p&&p.offsetParent)try{p.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(_){p.scrollIntoView()}},120)}});
+      if(s.value==="mix"&&!e.__am){openP(true);const sp=$a("stpanel"),sb=$a("stbtn");if(sp&&sp.hidden&&sb)sb.click();setTimeout(()=>{const p=$a("antmix");if(p&&p.offsetParent)try{p.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(_){p.scrollIntoView()}},120)}});
     vopts();const v=$a("vant");if(v){const sv=S.get(KV);if(sv&&v.querySelector(`option[value="${sv}"]`)){v.value=sv;if(sv!=="auto")recalc()}
       v.addEventListener("change",()=>{S.set(KV,v.value);recalc();sync()})}
     sync()}
