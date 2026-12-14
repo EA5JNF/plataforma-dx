@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.295
+
+- Clúster en tableta, vista compacta y lista: vuelve la tabla con cabecera, como en el ordenador. La primera línea tiene frecuencia, modo, banda, indicativo, país y probabilidad. La segunda tiene el comentario completo, sin cortar, quién lo publica y la antigüedad. Nada queda cortado y el país sale entero. El móvil y el ordenador no cambian.
+
+- Cluster on tablets, compact and list view: the table with its header is back, as on a computer. The first line has frequency, mode, band, call, country and chance. The second line has the full comment, uncut, who posted it and its age. Nothing is cut off and the country shows in full. Phones and computers do not change.
+
 ## 2.11.294
 
 - Clúster en tableta, vista compacta y lista: cabecera de columnas igual que en el ordenador (Hace, Frec., Modo, Banda, DX, País, Comentario, Prob.) y cada estación en una línea que ocupa todo el ancho. Las filas quedan alineadas unas con otras. La columna «Publica» se deja para el ordenador y el móvil; en tableta, quién lo publica se ve al desplegar la fila. El móvil y el ordenador no cambian.
