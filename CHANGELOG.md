@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.280
+
+- Nuevo modo «MSK144/Q65 · V-UHF» en el selector de modo, dentro de Digitales. Agrupa MSK144, Q65, FSK441, JT4, JT6M e ISCAT, los modos de meteor scatter, tropo débil y rebote lunar. Con «Mi modo», el clúster muestra esos spots. Frecuencias de referencia: 50.280 y 144.360 MHz.
+
+- New «MSK144/Q65 · V-UHF» mode in the mode selector, under Digital. It groups MSK144, Q65, FSK441, JT4, JT6M and ISCAT, the modes for meteor scatter, weak tropo and moonbounce. With «My mode», the cluster shows those spots. Reference frequencies: 50.280 and 144.360 MHz.
+
 ## 2.11.279
 
 - Clúster: con «Todos los modos» salen también los spots de modos sin previsión propia (MSK144, Q65, FSK441, FST4…). Antes se reconocían pero no se mostraban nunca.

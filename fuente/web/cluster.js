@@ -497,7 +497,7 @@ function sigRow(s,e,sp){if(!e||!e.t||!window.ACRACB_sigEst)return sigWhy(s,e,sp)
   /* 2.11.22: la señal se juzga con lo que necesita el modo del spot, con el mismo modelo que da la probabilidad (antes, con
      un umbral fijo de SSB: una señal suficiente para CW o FT8 salía «bajo el ruido» junto a una probabilidad alta) */
   let ex=0;try{ex=(MODES[k]?MODES[k].adj:0)-MD().adj}catch(_){}const need=g.req-ex;
-  const mn=k==="cw"?"CW":["ft8","ft4","jt65","js8","psk","rtty"].includes(k)?k.toUpperCase():T("la fonía","phone");
+  const mn=k==="cw"?"CW":k==="msk"?"MSK144":["ft8","ft4","jt65","js8","psk","rtty"].includes(k)?k.toUpperCase():T("la fonía","phone");
   const rep=x=>{const m=x.snr-need,v=Math.min(x.s,9+40),pc=Math.round(Math.min(1,v/13)*100),c=m>=6?"sg-g":m>=0?"sg-y":"sg-r";
     const w=m>=6?T("de sobra","plenty"):m>=0?T("justa","just enough"):T("no basta","not enough");
     /* 2.11.148: «de sobra / justa / no basta» lo dice el color; el texto queda al pasar el dedo */return `<span class="sgm ${c}" title="${x.dbm} dBm · ${w}"><i style="width:${pc}%"></i></span><b class="sgv ${c}" title="${w} ${T("para ","for ")}${mn}${x.low?T(` · ruido ${sTxt(x.ns)}`,` · noise ${sTxt(x.ns)}`):""}">${sTxt(x.s)}</b>`};

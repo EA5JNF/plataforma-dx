@@ -834,5 +834,9 @@
 "Aciertos": "Accuracy",
 "¿Acierta el cálculo?": "Is the calculation right?",
 "Lo que llega a través de Spothole, como los avisos de DXpediciones de NG3K, los spots de POTA, SOTA, WWFF y otros programas y las escuchas del Reverse Beacon Network, se usa en las condiciones que publica Spothole: cada fuente lo permite por su licencia, por su API abierta o por permiso expreso, para webs sin ánimo de lucro como esta. Si alguna fuente prefiere que no se muestre, se retira.": "What arrives through Spothole, such as NG3K DXpedition announcements, spots from POTA, SOTA, WWFF and other programs and Reverse Beacon Network listenings, is used on the terms Spothole publishes: each source allows it through its licence, its open API or express permission, for non-profit sites like this one. If any source prefers not to be shown, it is removed.",
-"Anunciadas, sin spots en la última hora": "Announced, no spots in the last hour"
+"Anunciadas, sin spots en la última hora": "Announced, no spots in the last hour",
+"Digitales V-UHF": "V-UHF digital",
+"en 50.280 kHz": "on 50.280 kHz",
+"en 144.360 kHz": "on 144.360 kHz",
+"el MSK144 decodifica las rachas de los meteoros desde unos −8 dB en 2,5 kHz: unos 13 dB menos que la fonía. En este grupo van también Q65, FSK441, JT4, JT6M e ISCAT, los modos de meteor scatter, tropo débil y rebote lunar": "MSK144 decodes meteor pings from about −8 dB in 2.5 kHz: about 13 dB less than phone. This group also covers Q65, FSK441, JT4, JT6M and ISCAT, the modes for meteor scatter, weak tropo and moonbounce"
 }
