@@ -938,7 +938,7 @@ html.vc .sc.ohc>.ohbox .ohs{display:none}
 @media (max-width:560px){html.vc .sc.ohc>.sc-f{grid-column:1/-1}html.vc .sc.ohc>.ohbox{grid-column:1/-1;grid-row:auto;justify-self:end}html.vc .sc .ohq{min-height:32px;margin:-4px -4px -6px 0!important}}
 html.bigt.vc .sc.ohc>.sc-f{grid-column:1/-1}html.bigt.vc .sc.ohc>.ohbox{grid-column:1/-1;grid-row:auto;justify-self:end}
 :is(#dxl,.dxlg)>.dxoffh{column-span:all;margin:14px 0 8px}
-@media (max-width:440px){.clock{flex-wrap:wrap!important;row-gap:8px}.clock::before{content:"";flex-basis:100%;order:1;height:0}.clock .thbtn,.clock .langbtn{order:2}.clock .langbtn{margin-left:0!important}}
+@media (max-width:640px){.clock{flex-wrap:wrap!important;row-gap:8px}.clock::before{content:"";flex-basis:100%;order:1;height:0}.clock .thbtn,.clock .langbtn{order:2}.clock .langbtn{margin-left:0!important}}
 /* 2.8.17: buscador en una sola línea en la vista compacta */
 html.vc .srch{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;padding:8px 10px}
 html.vc .srch .srl{display:none}
@@ -2656,7 +2656,7 @@ html.vl .sc.scl>.l-r2>.r2c>* *{display:inline!important}
 html.vl .sc.scl>.l-r2>.r2c>.xtag.dxpt::before{display:inline-block!important;margin-right:5px}
 /* 2.11.210: «Ahora» más moderno y compacto: las bandas en fichas (banda, estaciones y una barra fina con la misma
    escala para HF y V-UHF); al abrir una ficha, su listado ocupa todo el ancho */
-html body .ez .ezab{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:6px;margin:10px 0 2px}
+html body .ez .ezab{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,8rem),1fr));gap:6px;margin:10px 0 2px}
 html body .ez .ezab>.ezl{grid-column:1/-1;margin:0 0 1px}
 html body .ez .ezab>.ezbd{min-width:0;margin:0}
 html body .ez .ezab>.ezbd[open]{grid-column:1/-1}
@@ -2734,7 +2734,7 @@ html body .ez .ezsp.ezspc .sc.scl{column-gap:8px!important}html body .ez .ezsp.e
 html body .ez .ezab{grid-auto-flow:row dense}
 html body .ez details[open]:has(>.ezlist){container-type:inline-size}
 @container (min-width:640px){
- html body .ez .ezlist{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:8px;align-items:start}
+ html body .ez .ezlist{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,20.5rem),1fr));gap:8px;align-items:start}
  html body .ez .ezlist>.ezdst{margin:0!important}
  html body .ez .ezlist>:not(.ezdst){grid-column:1/-1}
 }
@@ -2785,11 +2785,11 @@ html body .ez .ezab .ezt2>.ezbs::after{content:""!important;display:block;width:
 html body .ez .ezab .ezbd[open]>.ezt2>.ezbs::after{transform:rotate(45deg)}
 html body .ez .ezab>.ezbd>summary.ezt2:hover>.ezbs{color:var(--accent)}
 html.redn body .ez .ezab .ezt2 .ezsw{background:rgb(170,0,0)!important}
-html body .ez .ezab{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))!important}
+html body .ez .ezab{grid-template-columns:repeat(auto-fill,minmax(min(100%,8.75rem),1fr))!important}
 @media (min-width:900px){
  html body .ezg.ez2c>.ezcol2:empty{display:none}
  html body .ezg.ez2c>.ezcol1:has(+.ezcol2:empty){grid-column:1/-1}
- html body .ez .ezab{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))!important}
+ html body .ez .ezab{grid-template-columns:repeat(auto-fill,minmax(min(100%,10rem),1fr))!important}
 }
 html body .ez .ezab{align-content:start;align-items:start}
 /* 2.11.232: la casilla abierta se convierte en una cabecera de una sola línea sobre su listado */
@@ -3183,9 +3183,12 @@ html body #logbox>[hidden]:not(#zz1):not(#zz2):not(#zz3){display:none!important}
 .antmix .amtog:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 .antmix .ambody{margin-top:.8rem;padding-top:.8rem;border-top:1px solid var(--line)}
 .antmix .amdone{margin:.4rem 0 0;text-align:right}
-/* 2.11.285: la franja que tapa la barra de estado del móvil termina en un degradado suave: antes cortaba en seco
-   lo que pasaba por debajo al desplazar (por ejemplo, «Modo DX» se veía partido por la mitad) */
-html.pwa:root body::before{background:linear-gradient(var(--bg) calc(100% - 10px),color-mix(in srgb,var(--bg) 0%,transparent))!important;height:calc(env(safe-area-inset-top,0px) + 14px)!important}
+/* 2.11.287: la franja opaca llega justo hasta donde se pega la barra de pestañas: sin hueco por el que se vea lo de debajo */
+html.pwa:root body::before{background:var(--bg)!important;height:calc(env(safe-area-inset-top,0px) + 1px)!important}
+html.pwa:root .nav{top:env(safe-area-inset-top,0px)!important;background:var(--bg)!important}
 /* 2.11.286: un solo selector de antenas, el de casillas: el desplegable antiguo se oculta (salvo con un diagrama propio cargado, que se elige ahí) */
 html.amonly .amgrp{display:none!important}
 html.amonly #antmix{display:block}
+/* 2.11.287: red de seguridad: nada puede ensanchar la página y obligar a desplazarla de lado (en Safari/WebKit, con letra grande,
+   el clúster sobresalía unos píxeles); «clip» no rompe las barras pegadas arriba */
+.wrap{overflow-x:clip}

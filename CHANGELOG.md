@@ -5,6 +5,26 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.287
+
+- Clúster en un solo listado. DX y activaciones van juntos, con botones arriba: Para ti, Todos, Activaciones y Diplomas ACRACB, cada uno con su número.
+- Cada estación sale una sola vez, la más reciente arriba.
+- Se ven 20 entradas y debajo «Ver las N restantes».
+- Antes había dos listados seguidos y en el móvil había que desplazarse sin parar.
+- App instalada en el móvil: ya no queda un hueco entre la barra de estado y las pestañas por el que se viera lo de debajo.
+- Safari y otros navegadores WebKit con letra grande: las bandas y los países de «Ahora» se reparten según el tamaño de letra y ya no se salen de la pantalla.
+- La cabecera pasa a dos líneas antes en pantallas estrechas.
+- Ninguna página se desplaza de lado.
+
+- Cluster in a single list. DX and activations go together, with buttons at the top: For you, All, Activations and ACRACB awards, each with its count.
+- Each station shows only once, newest first.
+- 20 entries show, with «Show the other N» below.
+- Before, there were two lists one after the other and on phones you had to scroll endlessly.
+- Phone app installed on the home screen: there is no longer a gap between the status bar and the tabs where content showed through.
+- Safari and other WebKit browsers with large text: the bands and countries in «Now» are laid out according to the text size and no longer run off the screen.
+- The header wraps onto two lines sooner on narrow screens.
+- No page scrolls sideways.
+
 ## 2.11.286
 
 - Antenas: queda un solo selector, el de casillas. El desplegable antiguo y su menú de combinaciones desaparecen.

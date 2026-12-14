@@ -559,7 +559,10 @@ function clubDip(){const lg=window.ACRACB_eaclub||{},LS=window.ACRACB_earefList;
 
 /* ---------- clúster ---------- */
 let LH=null;let CLALL=false,CLOPEN=false;try{CLALL=localStorage.getItem("acracb_clall")==="1"}catch(_){}
-document.addEventListener("click",ev=>{const f=ev.target.closest&&ev.target.closest("[data-clfor]");if(f){const nw=f.dataset.clfor==="all";if(nw===CLALL)return;CLALL=nw;CLOPEN=false;try{localStorage.setItem("acracb_clall",CLALL?"1":"")}catch(_){}/* 2.11.272: el botón cambia al instante y la lista en el fotograma siguiente */f.parentElement.querySelectorAll("[data-clfor]").forEach(x=>x.setAttribute("aria-pressed",String(x===f)));requestAnimationFrame(()=>setTimeout(render,0));return}
+/* 2.11.287: un solo listado con botones arriba: Para ti, Todos, Activaciones y Diplomas ACRACB (antes, DX y activaciones
+   iban en dos listados seguidos y en el móvil había que desplazarse sin parar) */
+let CLVIEW="you";try{const v=localStorage.getItem("acracb_clview");CLVIEW=["you","all","act","acr"].includes(v)?v:(CLALL?"all":"you")}catch(_){}
+document.addEventListener("click",ev=>{const f=ev.target.closest&&ev.target.closest("[data-clfor]");if(f){const nv=f.dataset.clfor;if(nv===CLVIEW)return;CLVIEW=nv;CLALL=nv!=="you";CLOPEN=false;try{localStorage.setItem("acracb_clview",nv);localStorage.setItem("acracb_clall",CLALL?"1":"")}catch(_){}/* 2.11.272: el botón cambia al instante y la lista en el fotograma siguiente */f.parentElement.querySelectorAll("[data-clfor]").forEach(x=>x.setAttribute("aria-pressed",String(x===f)));requestAnimationFrame(()=>setTimeout(render,0));return}
   const m=ev.target.closest&&ev.target.closest("[data-clmore]");if(m){CLOPEN=true;render()}});
 /* un spot con referencia de programa es una activación: va en su categoría, no en DX */
 function actKeys(){const k=L.acts||[];if(actKeys.c&&actKeys.c[0]===k&&actKeys.c[1]===k.length)return actKeys.c[2];const m=new Set(k.map(o=>SK(o.call)+"|"+o.band));actKeys.c=[k,k.length,m];return m}
@@ -721,7 +724,9 @@ function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS
     fs.textContent=[CMSTXT(),bsl2.length?bsl2.join(", "):T("todas las bandas","all bands"),ty.length&&ty.length<1+PROGS.length?ty.join(", "):T("DX y actividades","DX and activations")].join(" · ")}}
   const inB=b=>!BSEL.size||BSEL.has(b),bsl=ORD.filter(b=>BSEL.has(b)).map(b=>BANDS[b]);
   const bl=bsl.length?" "+T("en","on")+" "+(bsl.length>1?bsl.slice(0,-1).join(", ")+T(" y "," and ")+bsl[bsl.length-1]:bsl[0]):"";
-  let h="";const srcs=[];
+  let h="";const srcs=[];const VL=document.documentElement.classList.contains("vl");
+  /* DX: una fila por estación (sus otras frecuencias al lado) */
+  let grp=[];
   if(TYPES.has("dx")){const rows=dxs.filter(x=>inB(x.s.band));
     /* 2.10.24: de dónde salen (y por qué faltan) los DX: el recuento de todos los spots del clúster */
     try{const all=L.spots||[];let oM=0,oB=0,ac=0,nr=0,dx0=0;const bsx=CMBANDS(),ms=CMS();
@@ -729,32 +734,43 @@ function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS
       /* 2.11.12: título y recuento en una sola línea: «DX 185 con tu modo y tus bandas», y el resto, en pequeño */
       const bits=[];if(oM)bits.push(T(`otros modos ${oM}`,`other modes ${oM}`));if(oB)bits.push(T(`otras bandas ${oB}`,`other bands ${oB}`));if(ac)bits.push(T(`activaciones ${ac}`,`activations ${ac}`));if(nr)bits.push(T(`España ${nr}`,`Spain ${nr}`));
       h+=`<p class="clsum"><b class="clsk">DX</b> <b class="clsn" title="${T("Con tu modo y tus bandas","In your mode and bands")}">${dx0}</b><span class="clsx">/${all.length}${bits.length?" · "+bits.join(" · "):""}</span></p>${st.mode==="contest"?`<p class="note clwhy">`+T("En modo concursos «Para ti» pide más señal, porque tienen que copiarte a la primera.","In contest mode «For you» asks for a stronger signal, because they must copy you first time.")+`</p>`:""}`}catch(_){}
-    /* 2.8.20: una fila por estación (sus otras frecuencias al lado), por defecto solo lo que puedes trabajar
-       (oída en la última media hora y con al menos un 10 %), lo nuevo arriba y pocas filas con «Ver N más» */
     const G=new Map();rows.forEach(x=>{let pp=0;try{pp=spotProb(x.s,x.e,x.a).p}catch(_){pp=x.e.p||0}x.pp=pp;const k=SK(x.s.call);if(!G.has(k))G.set(k,[]);G.get(k).push(x)});
-    const grp=[...G.values()].map(a=>{a.sort((u,v)=>v.pp-u.pp);const best=a[0];return {a,best,nw:a.some(x=>x.s.nw),pp:best.pp,age:Math.min(...a.map(x=>x.a??1e9))}});
-    const useful=g=>g.age<=30&&g.pp>=.1;const yours=grp.filter(useful);
-    const sel=CLALL?grp:yours;/* 2.11.195: de más reciente a menos (antes, nuevos y probabilidad primero) */sel.sort((u,v)=>(u.age-v.age)||(v.pp-u.pp));
-    const N=document.documentElement.classList.contains("vc")?6:8;
-    h+=`<div class="seg clfor" role="group" aria-label="${T("Qué estaciones ver","Which stations to show")}"><button type="button" data-clfor="you" aria-pressed="${!CLALL}">${T("Para ti","For you")} <small>${yours.length}</small></button><button type="button" data-clfor="all" aria-pressed="${CLALL}">${T("Todos","All")} <small>${grp.length}</small></button></div>`;
-    h+=`<p class="note clfn">${CLALL?T("<b>Todos:</b> todas las estaciones del clúster con tus filtros de modo y banda, aunque ahora no te lleguen.","<b>All:</b> every station on the cluster with your mode and band filters, even if it does not reach you now."):T("<b>Para ti:</b> solo las que puedes trabajar ahora: oídas en la última media hora y con al menos un 10 % de fiabilidad desde tu estación.","<b>For you:</b> only those you can work now: heard in the last half hour and with at least 10 % reliability from your station.")}</p>`;
+    grp=[...G.values()].map(a=>{a.sort((u,v)=>v.pp-u.pp);const best=a[0];return {a,best,nw:a.some(x=>x.s.nw),pp:best.pp,age:Math.min(...a.map(x=>x.a??1e9))}});
+    srcs.push(e2(L.spotsSrc||"—"))}
     /* 2.10.0: las otras frecuencias de la misma estación, en una fila propia «También en», con el mismo aspecto que la
        frecuencia principal (cifra en grande y color de su banda, modo y banda al lado) */
     const alt=g=>g.a.slice(1).map(x=>`<span class="xalt2"><b style="color:${BC[x.s.band]}">${e2(x.s.f)}</b>${x.s.mode?` <span class="xam">${e2(x.s.mode)}</span>`:""} <span class="xab">${BANDS[x.s.band]}</span></span>`);
     /* 2.11.207: «hace» = el spot más reciente de la estación (es por lo que se ordena); antes salía el del spot más probable y el orden parecía mal */
     const one=g=>{const x=g.best;const sv=x.s;const ag=Math.min(x.a??1e9,g.age);const tg=alt(g);if(!tg.length)return dxRow(sv,x.e,ag);const o=Object.assign({},sv);const r=dxRow(o,x.e,ag);
       const row=`<dt>${T("También en","Also on")}</dt><dd class="xalts">${tg.join("")}</dd>`;return r.includes('class="sc-d">')?r.replace('class="sc-d">','class="sc-d">'+row):r.replace(/(<div class="sc-f">[\s\S]*?)(<\/div>)/,(m,a1,a2)=>a1+tg.join("")+a2)};
-    const cards=sel.map(one);const open=CLOPEN||cards.length<=N+2;
-    h+=cards.length?(document.documentElement.classList.contains("vl")?ACRACB_listHead():"")+(open?cards:cards.slice(0,N)).join("")+(open?"":`<button type="button" class="btn llmore" data-clmore>${T(`Ver ${cards.length-N} estaciones más`,`Show ${cards.length-N} more stations`)}</button>`)
-      :`<div class="empty">${CLALL||!grp.length?T(`Sin spots DX de ${CMSTXT()} útiles${bl} ahora.`,`No useful ${CMSTXT()} DX spots${bl} right now.`):T(`Ninguna estación que puedas trabajar ahora${bl}. Pulsa «Todos» para ver las ${grp.length} del clúster.`,`No stations you can work right now${bl}. Tap «All» to see the ${grp.length} on the cluster.`)}</div>`;
-    srcs.push(e2(L.spotsSrc||"—"))}
-  const ps=PROGS.filter(p=>TYPES.has(p));
-  if(ps.length){const rows=pa.filter(o=>ps.includes(catOf(o))&&inB(o.band)).sort((a,b)=>(a.a??1e9)-(b.a??1e9));const N=80;
-    const psn=ps.map(p=>p==="OTROS"?T("otros programas (diplomas gestionados por ACRACB: DCE, DEFE y DMVE; GMA, faros…)","other programs (awards managed by ACRACB: DCE, DEFE and DMVE; GMA, lighthouses…)"):p);const pl=psn.length>1?psn.slice(0,-1).join(", ")+T(" y "," and ")+psn[psn.length-1]:psn[0];
-    bx.insertAdjacentHTML("beforeend",`<p class="note clnote">${T(`Activadores de ${pl} de todo el mundo en la última hora, en ${CMSTXT()}${bl}. Los más recientes, arriba.`,`${pl} activators worldwide in the last hour, in ${CMSTXT()}${bl}. Newest first.`)}</p>`);
-    if(TYPES.has("dx"))h+=`<p class="note clsec">${pl}</p>`;
-    h+=rows.length?rows.slice(0,N).map(progRow).join("")+(rows.length>N?`<p class="note">${T(`Y ${rows.length-N} más.`,`And ${rows.length-N} more.`)}</p>`:""):`<div class="empty">${T(`Ningún activador de ${pl} en ${CMSTXT()}${bl} en la última hora.`,`No ${pl} activators in ${CMSTXT()}${bl} in the last hour.`)}</div>`;
-    srcs.push((Array.isArray(L.acts)?T("Spothole","Spothole"):T("Spothole y los comentarios de los spots del clúster","Spothole and cluster spot comments"))+(L.actsUTC?T(` · revisado a las ${String(L.actsUTC).slice(11,16)} UTC`,` · checked at ${String(L.actsUTC).slice(11,16)} UTC`):""))}
+  /* activaciones (POTA, SOTA, WWFF, IOTA, LLOTA y otros programas) con su probabilidad, para «Para ti» */
+  const ps=PROGS.filter(p=>TYPES.has(p)),lg=window.ACRACB_eaclub||{},LS=window.ACRACB_earefList;
+  const acts=ps.length?pa.filter(o=>ps.includes(catOf(o))&&inB(o.band)).map(o=>{let pp=0;try{const r=PC(o,o.a);pp=r.p!=null?r.p/100:0}catch(_){}
+    let club=false;try{club=!!(LS&&LS([o.prog,o.ref,o.c||"",o.cm||""].join(" "),o.call).some(x=>lg[x.p]))}catch(_){}return {o,pp,age:o.a??1e9,club}}):[];
+  if(ps.length)srcs.push((Array.isArray(L.acts)?T("Spothole","Spothole"):T("Spothole y los comentarios de los spots del clúster","Spothole and cluster spot comments"))+(L.actsUTC?T(` · revisado a las ${String(L.actsUTC).slice(11,16)} UTC`,` · checked at ${String(L.actsUTC).slice(11,16)} UTC`):""));
+  const useful=x=>x.age<=30&&x.pp>=.1;
+  const IT0=grp.map(g=>({k:"dx",age:g.age,pp:g.pp,g,c:SK(g.best.s.call)})).concat(acts.map(x=>({k:"act",age:x.age,pp:x.pp,x,club:x.club,c:SK(x.o.call)})));
+  /* una fila por estación: si sale como DX y como activación, o en dos programas (POTA y PARC…), queda la más reciente
+     (a igual hora, la activación, que lleva su referencia) */
+  IT0.sort((u,v)=>(u.age-v.age)||((v.k==="act")-(u.k==="act")));const seenC=new Set(),IT=IT0.filter(x=>{if(seenC.has(x.c))return false;seenC.add(x.c);return true});
+  const V={you:IT.filter(useful),all:IT,act:IT.filter(x=>x.k==="act"),acr:IT.filter(x=>x.k==="act"&&x.club)};
+  if(!V[CLVIEW])CLVIEW="you";
+  const vb=(k,es,en)=>`<button type="button" data-clfor="${k}" aria-pressed="${CLVIEW===k}">${T(es,en)} <small>${V[k].length}</small></button>`;
+  h+=`<div class="seg clfor clview" role="group" aria-label="${T("Qué estaciones ver","Which stations to show")}">${vb("you","Para ti","For you")}${vb("all","Todos","All")}${ps.length?vb("act","Activaciones","Activations")+vb("acr","Diplomas ACRACB","ACRACB awards"):""}</div>`;
+  const VN={you:T("<b>Para ti:</b> lo que puedes trabajar ahora, DX y activaciones juntos: oídas en la última media hora y con al menos un 10 % de fiabilidad desde tu estación.","<b>For you:</b> what you can work now, DX and activations together: heard in the last half hour and with at least 10 % reliability from your station."),
+    all:T("<b>Todos:</b> todas las estaciones del clúster con tus filtros de modo y banda, DX y activaciones juntos, aunque ahora no te lleguen.","<b>All:</b> every station on the cluster with your mode and band filters, DX and activations together, even if it does not reach you now."),
+    act:T("<b>Activaciones:</b> POTA, SOTA, WWFF, IOTA, LLOTA y otros programas de todo el mundo en la última hora.","<b>Activations:</b> POTA, SOTA, WWFF, IOTA, LLOTA and other programs worldwide in the last hour."),
+    acr:T("<b>Diplomas ACRACB:</b> activaciones de DCE, DEFE y DMVE en la última hora.","<b>ACRACB awards:</b> DCE, DEFE and DMVE activations in the last hour.")};
+  h+=`<p class="note clfn">${VN[CLVIEW]}${st.mode==="contest"&&CLVIEW==="you"?" "+T("En modo concursos pide más señal, porque tienen que copiarte a la primera.","In contest mode it asks for more signal, because they must copy you first time."):""} <span class="clnew">${T("Lo más reciente, arriba.","Newest first.")}</span></p>`;
+  /* lo más reciente arriba; a igual hora, lo más probable */
+  const sel=V[CLVIEW].slice().sort((u,v)=>(u.age-v.age)||(v.pp-u.pp));
+  const N=20,open=CLOPEN||sel.length<=N+3,shown=open?sel:sel.slice(0,N);
+  const cards=shown.map(it=>it.k==="dx"?one(it.g):progRow(it.x.o));
+  h+=sel.length?(VL?ACRACB_listHead():"")+cards.join("")+(open?"":`<button type="button" class="btn llmore" data-clmore>${T(`Ver las ${sel.length-N} restantes`,`Show the other ${sel.length-N}`)}</button>`)
+    :`<div class="empty">${CLVIEW==="you"&&V.all.length?T(`Ninguna estación que puedas trabajar ahora${bl}. Pulsa «Todos» para ver las ${V.all.length} del clúster.`,`No stations you can work right now${bl}. Tap «All» to see the ${V.all.length} on the cluster.`)
+      :CLVIEW==="acr"?T(`Ninguna activación de DCE, DEFE ni DMVE en ${CMSTXT()}${bl} en la última hora.`,`No DCE, DEFE or DMVE activations in ${CMSTXT()}${bl} in the last hour.`)
+      :CLVIEW==="act"?T(`Ningún activador en ${CMSTXT()}${bl} en la última hora.`,`No activators in ${CMSTXT()}${bl} in the last hour.`)
+      :T(`Sin spots de ${CMSTXT()} útiles${bl} ahora.`,`No useful ${CMSTXT()} spots${bl} right now.`)}</div>`;
   h+=`<details class="srcd"><summary>${T("Fuentes","Sources")}</summary>${srcs.map(x=>`<p class="note">${x}</p>`).join("")}</details>`;
   box.innerHTML=h;try{srchInit();if($("srchq")&&$("srchq").value)srchRun()}catch(_){}}
 window.ACRACB_clrender=render;
