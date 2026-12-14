@@ -5,6 +5,18 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.286
+
+- Antenas: queda un solo selector, el de casillas. El desplegable antiguo y su menú de combinaciones desaparecen.
+- Al tocar la antena en la barra de arriba se abre el panel de la estación con las casillas a la vista.
+- Si tenías elegida una antena suelta o una combinación, pasa a sus casillas automáticamente, sin cambiar el cálculo.
+- Con un diagrama de antena propio cargado, el desplegable sigue a la vista, porque ese diagrama se elige ahí.
+
+- Antennas: only one selector is left, the checkbox one. The old drop-down and its menu of combinations are gone.
+- Tapping the antenna in the top bar opens the station panel with the checkboxes on screen.
+- If you had a single antenna or a combination chosen, it turns into its checkboxes automatically, without changing the calculation.
+- With your own antenna pattern loaded, the drop-down stays on screen, because that pattern is chosen there.
+
 ## 2.11.285
 
 - Sol ahora: las imágenes del Sol se renuevan solas cada 10 minutos mientras las tienes a la vista, al volver a la plataforma y al momento cuando llega un aviso nuevo de NOAA.

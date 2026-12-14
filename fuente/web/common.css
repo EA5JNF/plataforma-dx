@@ -3186,3 +3186,6 @@ html body #logbox>[hidden]:not(#zz1):not(#zz2):not(#zz3){display:none!important}
 /* 2.11.285: la franja que tapa la barra de estado del móvil termina en un degradado suave: antes cortaba en seco
    lo que pasaba por debajo al desplazar (por ejemplo, «Modo DX» se veía partido por la mitad) */
 html.pwa:root body::before{background:linear-gradient(var(--bg) calc(100% - 10px),color-mix(in srgb,var(--bg) 0%,transparent))!important;height:calc(env(safe-area-inset-top,0px) + 14px)!important}
+/* 2.11.286: un solo selector de antenas, el de casillas: el desplegable antiguo se oculta (salvo con un diagrama propio cargado, que se elige ahí) */
+html.amonly .amgrp{display:none!important}
+html.amonly #antmix{display:block}

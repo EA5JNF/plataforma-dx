@@ -29,7 +29,7 @@
    antenas», se tomaba por una elección del usuario y abría el panel de la estación con las casillas */
 function recalc(){try{MZ.clear()}catch(_){}try{CACHE.clear()}catch(_){}const s=$a("antsel");if(s){const ev=new Event("change",{bubbles:true});ev.__am=1;s.dispatchEvent(ev)}}
   function label(){const s=$a("antsel"),o=s&&s.querySelector('option[value="mix"]');if(!o)return;const a=cur();
-    o.textContent=s.value==="mix"&&a.length?TT("Varias: ","Several: ")+a.map(nm).join(" + "):TT("Varias antenas: marca las tuyas…","Several antennas: tick yours…")}
+    o.textContent=s.value==="mix"&&a.length?a.map(nm).join(" + "):TT("Marca tus antenas…","Tick your antennas…")}
   function panel(){let p=$a("antmix");if(p)return p;const s=$a("antsel");if(!s)return null;const row=s.closest(".hsel")||s.parentNode;
     p=document.createElement("div");p.id="antmix";p.className="antmix";p.hidden=true;
     /* 2.11.285: plegado: una línea con lo marcado y «Cambiar»; las casillas solo al pedirlas (antes repetían lo que ya está en el desplegable) */
@@ -45,6 +45,9 @@ function recalc(){try{MZ.clear()}catch(_){}try{CACHE.clear()}catch(_){}const s=$
       const a=[...p.querySelectorAll("input[value]:checked")].map(x=>x.value);$a("amw").hidden=!!a.length;if(!a.length)return;
       $a("ant").value=a.join(",");S.set(K,a.join(","));label();summ();recalc()});return p}
   function openP(o){const b=$a("ambody"),t=document.querySelector("#antmix .amtog");if(!b||!t)return;b.hidden=!o;t.setAttribute("aria-expanded",String(!!o));t.querySelector(".amact").textContent=o?TT("Cerrar","Close"):TT("Cambiar","Change")}
+  /* abre el panel de la estación con las casillas a la vista (lo usa la pieza «antena» de la barra resumen) */
+  window.ACRACB_antOpen=()=>{const s=$a("antsel");if(!s)return;if(s.value!=="mix"&&s.value!=="pat"){s.value="mix";s.dispatchEvent(new Event("change",{bubbles:true}))}
+    const sp=$a("stpanel"),sb=$a("stbtn");if(sp&&sp.hidden&&sb)sb.click();sync();openP(true);setTimeout(()=>{const p=$a("antmix");if(p&&p.offsetParent){try{p.scrollIntoView({block:"start",behavior:"smooth"})}catch(_){p.scrollIntoView()}try{p.querySelector(".amtog").focus({preventScroll:true})}catch(_){}}},150)};
   function summ(){const t=document.querySelector("#antmix .amsum");if(!t)return;const a=cur();let v="";try{const vs=$a("vant");if(vs&&vs.value&&vs.value!=="auto"&&vs.value!=="none"){const o=vs.options[vs.selectedIndex];v=o?o.textContent.trim():""}}catch(_){}
     t.innerHTML=`<b>${TT("Tus antenas:","Your antennas:")}</b> ${a.length?a.map(nm).join(" + "):TT("ninguna marcada","none ticked")}${v?` <span class="amsv">· ${TT("2 m y 70 cm","2 m and 70 cm")}: ${v}</span>`:""}`}
   function sync(){const s=$a("antsel"),p=panel();if(!s||!p)return;const on=s.value==="mix";p.hidden=!on;if(!on)openP(false);
@@ -53,10 +56,16 @@ function recalc(){try{MZ.clear()}catch(_){}try{CACHE.clear()}catch(_){}const s=$
     let prev=s.value==="mix"?"club":s.value;
     const saved=(S.get(K)||"").split(",").filter(has);
     if(s.value==="mix"){an.value=(saved.length?saved:["steppir","vq"]).join(",");recalc()}
+    else if(s.value!=="pat"){let base=[];try{MZ.clear();base=ANTS().filter(has)}catch(_){}if(!base.length)base=saved.length?saved:["steppir","vq"];s.value="mix";an.value=base.join(",");S.set(K,base.join(","));try{S.set("c_antsel","mix")}catch(_){}recalc()}
+    document.documentElement.classList.toggle("amonly",s.value!=="pat");try{const g=s.closest(".grp");if(g)g.classList.add("amgrp")}catch(_){}
+    s.addEventListener("change",()=>document.documentElement.classList.toggle("amonly",s.value!=="pat"));
     s.addEventListener("focus",()=>{if(s.value!=="mix")prev=s.value});s.addEventListener("pointerdown",()=>{if(s.value!=="mix")prev=s.value});
     s.addEventListener("change",e=>{if(s.value==="mix"&&!e.__am){const sv=(S.get(K)||"").split(",").filter(has);
         let base=sv;if(!base.length){try{const keep=s.value;s.value=prev;MZ.clear();base=ANTS().filter(has);s.value=keep;MZ.clear()}catch(_){base=[]}}
         if(!base.length)base=["steppir","vq"];if(an.value!==base.join(",")){an.value=base.join(",");S.set(K,base.join(","));try{MZ.clear()}catch(_){}try{CACHE.clear()}catch(_){}const ev=new Event("change",{bubbles:true});ev.__am=1;setTimeout(()=>s.dispatchEvent(ev),0)}}
+      else if(s.value!=="mix"&&s.value!=="pat"&&!e.__am){/* 2.11.286: un solo selector de antenas, el de casillas: lo elegido por otra vía (restablecer, ajustes importados) pasa a casillas */
+        prev=s.value;let base=[];try{MZ.clear();base=ANTS().filter(has)}catch(_){}if(!base.length)base=["steppir","vq"];s.value="mix";an.value=base.join(",");S.set(K,base.join(","));try{MZ.clear()}catch(_){}try{CACHE.clear()}catch(_){}
+        const ev=new Event("change",{bubbles:true});ev.__am=1;setTimeout(()=>s.dispatchEvent(ev),0)}
       else if(s.value!=="mix")prev=s.value;sync();
       /* si se eligió desde el resumen de arriba (con el panel de la estación cerrado), se abre para ver las casillas */
       if(s.value==="mix"&&!e.__am){openP(true);const sp=$a("stpanel"),sb=$a("stbtn");if(sp&&sp.hidden&&sb)sb.click();setTimeout(()=>{const p=$a("antmix");if(p&&p.offsetParent)try{p.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(_){p.scrollIntoView()}},120)}});
