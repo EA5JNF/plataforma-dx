@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.282
+
+- Al abrir una DXpedición o un aviso en la vista compacta, el botón «Ya la tengo» sale con su texto. Antes solo se veía el icono, y en el móvil no había forma de saber para qué servía.
+
+- When you open a DXpedition or an alert in compact view, the «Got it» button shows its text. Before, only the icon showed, and on phones there was no way to tell what it did.
+
 ## 2.11.281
 
 - DXpediciones en vista de lista en el móvil y la tableta: cada una en dos líneas ordenadas, como el clúster. Arriba van el indicativo, la bandera y la probabilidad. Abajo van las fechas y la etiqueta, la actividad y «¿Lo oyes?».

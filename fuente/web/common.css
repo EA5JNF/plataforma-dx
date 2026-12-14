@@ -3147,3 +3147,6 @@ html.hicon a{text-decoration:underline}
   html.vl :is(#dxl,.dxlg)>.dxc>.ohbox{grid-area:auto!important;grid-column:3!important;grid-row:2!important;justify-self:end!important;order:0!important;margin:0!important}
   html.vl :is(#dxl,.dxlg)>.dxc>:not(.sc-h):not(.sc-f):not(.ohbox){grid-area:auto!important;grid-column:1/-1!important;order:0!important}
 }
+/* 2.11.282: en una tarjeta abierta hay sitio: «Ya la tengo» con su texto, no solo el icono (en el móvil no hay rótulo flotante que lo explique) */
+html.vc .sc.scx .alhave:not(.alhi){width:auto!important;height:auto!important;padding:.38em .8em .38em .55em!important;border-color:color-mix(in srgb,var(--ok) 45%,var(--line))!important;white-space:nowrap}
+html.vc .sc.scx .alhave:not(.alhi)>span{display:inline!important}
