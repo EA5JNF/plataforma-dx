@@ -3288,4 +3288,7 @@ details.clfilt>summary{font-weight:600}
  html.vc.vl .sc.scl.scl.scl.scl>.l-tags .l-ct{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
  html.vc.vl .sc.scl.scl.scl.scl>.l-r2{display:none!important}
  html.vc.vl .sc.scl.scl.scl.scl>.l-age{display:block!important;text-align:right;white-space:nowrap;color:var(--muted);font-size:.9em}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-oh .ohr{flex-wrap:nowrap!important;justify-content:flex-end;gap:6px}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-oh .ohq{display:inline-flex!important;align-items:center;height:30px;min-height:30px!important;padding:0 6px!important;font-size:.74rem!important;white-space:nowrap;margin:0!important}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-oh .ohsp{display:inline-flex!important;width:32px;height:30px;min-height:30px!important;padding:0!important;margin:0!important}
 }
