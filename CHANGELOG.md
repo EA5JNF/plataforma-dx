@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.298
+
+- Clúster en tableta, vista compacta y lista: «Hace» ya no se corta en las estaciones antiguas, y el comentario tiene un poco más de sitio. Ajuste de anchos de columna; el resto no cambia. El móvil y el ordenador no cambian.
+
+- Cluster on tablets, compact and list view: «Ago» no longer gets cut off on older stations, and the comment has a little more room. Column widths adjusted; nothing else changes. Phones and computers do not change.
+
 ## 2.11.297
 
 - Clúster en tableta, vista compacta y lista: las mismas columnas que en el ordenador, en el mismo orden (Hace, Frec., Modo, Banda, DX, País, Publica, Prob., botón de escuchar y Comentario a la derecha), en una sola línea a lo ancho. Quedan fuera Antena y km, que no caben en la tablet. Sin hueco en medio. El móvil y el ordenador no cambian.

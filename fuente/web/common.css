@@ -3246,7 +3246,7 @@ details.clfilt>summary{font-weight:600}
    ¿Lo oyes? y Anunciar), sin Antena ni km, que en la tablet no caben. El comentario, completo, va en la segunda línea. Lo que
    sobra queda a la derecha de «Anunciar», como en el ordenador. Solo entre 561 y 1060 px de ancho de lista. */
 @container (min-width:561px) and (max-width:1060px){
- html.vc.vl .sclh,html.vc.vl .sc.scl.scl.scl.scl{grid-template-columns:5ch 8ch 6ch 5ch 10ch 15ch 9ch 5ch auto minmax(0,1fr) 1.1em!important;grid-template-areas:none!important;column-gap:8px;row-gap:3px;align-items:center}
+ html.vc.vl .sclh,html.vc.vl .sc.scl.scl.scl.scl{grid-template-columns:9ch 8ch 6ch 5ch 9ch 14ch 7ch 5ch auto minmax(0,1fr) 1.1em!important;grid-template-areas:none!important;column-gap:6px;row-gap:3px;align-items:center}
  html.vc.vl .sclh{display:grid!important;padding:6px 10px}
  html.vc.vl .sclh>*{font-size:.7em!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
  html.vc.vl .sclh>.l-az,html.vc.vl .sclh>.l-km,html.vc.vl .sclh>.l-ohx{display:none!important}
