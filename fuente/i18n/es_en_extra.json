@@ -838,5 +838,9 @@
 "Digitales V-UHF": "V-UHF digital",
 "en 50.280 kHz": "on 50.280 kHz",
 "en 144.360 kHz": "on 144.360 kHz",
-"el MSK144 decodifica las rachas de los meteoros desde unos −8 dB en 2,5 kHz: unos 13 dB menos que la fonía. En este grupo van también Q65, FSK441, JT4, JT6M e ISCAT, los modos de meteor scatter, tropo débil y rebote lunar": "MSK144 decodes meteor pings from about −8 dB in 2.5 kHz: about 13 dB less than phone. This group also covers Q65, FSK441, JT4, JT6M and ISCAT, the modes for meteor scatter, weak tropo and moonbounce"
+"el MSK144 decodifica las rachas de los meteoros desde unos −8 dB en 2,5 kHz: unos 13 dB menos que la fonía. En este grupo van también Q65, FSK441, JT4, JT6M e ISCAT, los modos de meteor scatter, tropo débil y rebote lunar": "MSK144 decodes meteor pings from about −8 dB in 2.5 kHz: about 13 dB less than phone. This group also covers Q65, FSK441, JT4, JT6M and ISCAT, the modes for meteor scatter, weak tropo and moonbounce",
+"En el clúster": "On the cluster",
+"Qué objetivos ver": "Which goals to show",
+"Entidades o bandas que te faltan: DXpediciones activas y estaciones del clúster, lo más reciente arriba.": "Entities or bands you need: active DXpeditions and cluster stations, newest first.",
+"Ninguna DXpedición activa es de una entidad que te falte, y ahora mismo no hay en el clúster nada que te falte.": "No active DXpedition is from an entity you need, and right now there is nothing on the cluster that you need."
 }

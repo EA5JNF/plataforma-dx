@@ -106,14 +106,24 @@ window.ACRACB_goals=function(){if(typeof LOG==="undefined"||!LOG)return "";const
   const dn=dxs.filter(x=>x.n),db=dxs.filter(x=>!x.n);
   let h=`<h3>Tus objetivos ahora</h3>`;
   const card=x=>{const md=[].concat(x.d.modes||[]).filter(Boolean).join(", ");if(window.ACRACB_card)return ACRACB_card({call:x.d.call,tags:[],secs:[["Hasta",x.d.until?esc(x.d.until):""],["Modos",md?esc(md):""]]});return `<div class="sp"><span class="f">★</span><span><b>${CS(x.d.call)}</b></span><span class="w">${x.d.until?"Hasta "+esc(x.d.until):""}${md?" · "+esc(md):""}${x.d.mw?" · Most Wanted nº "+esc(x.d.mw):""}</span></div>`};
-  /* 2.11.276: las mismas tarjetas que en DX › DXpediciones (probabilidad, mejor hora, rumbo…), primero las que están en el aire */
+  /* 2.11.288: un solo listado (DXpediciones de entidades que te faltan y estaciones del clúster que te faltan) con botones arriba,
+     como el clúster; lo que está en el aire, de más reciente a menos, y al final las DXpediciones anunciadas sin spots */
   const dxo=window.ACRACB_dxCardOf?dn.map(x=>ACRACB_dxCardOf(x.d)).filter(Boolean):[];
-  if(dxo.length){const on=dxo.filter(o=>o.act).sort((a,b)=>a.la-b.la),off=dxo.filter(o=>!o.act);
-    h+=`<p class="note">DXpediciones activas de entidades que no tienes confirmadas (${dxo.length}):</p><div class="dxl dxlw dxlg">${on.map(o=>o.h).join("")}${off.length?`<p class="dxoffh">Anunciadas, sin spots en la última hora</p>`+off.map(o=>o.h).join(""):""}</div>`}
-  else h+=dn.length?`<p class="note">DXpediciones activas de entidades que no tienes confirmadas (${dn.length}):</p><div class="goal">${dn.slice(0,6).map(card).join("")}</div>${dn.length>6?`<details class="goal-more"><summary>Ver las otras ${dn.length-6}</summary><div class="goal">${dn.slice(6).map(card).join("")}</div></details>`:""}`:`<p class="note">Ninguna DXpedición activa es de una entidad que te falte.</p>`;
-  if(false)h+=dn.length?`<p class="note">DXpediciones activas de entidades que no tienes confirmadas:</p><div class="goal">${dn.map(x=>`<div class="sp"><span class="f">★</span><span><b>${CS(x.d.call)}</b></span><span class="w">Hasta ${esc(x.d.until||"")}${x.d.modes?" · "+esc([].concat(x.d.modes).join(", ")):""}${x.d.mw?" · Most Wanted nº "+esc(x.d.mw):""}</span></div>`).join("")}</div>`:`<p class="note">Ninguna DXpedición activa es de una entidad que te falte.</p>`;
+  const clh=({s,e})=>window.ACRACB_card?ACRACB_card({call:s.call,a:(()=>{try{return spotAge(s)}catch(x){return null}})(),t:s.t,f:s.f,band:s.band,mode:s.mode||"",tags:[`<span class="xtag xs">${need(e.dxcc)?"Entidad que te falta":"Te falta en "+BANDS[s.band]}</span>`],by:CSL(s.by,", "),geo:window.ACRACB_geo?ACRACB_geo(s.dx):null}):`<div class="sp"><span class="f" style="color:${BC[s.band]}">${esc(s.f)}</span><span><b>${CS(s.call)}</b> · ${esc(s.mode||"")}</span><span class="w">${need(e.dxcc)?"Entidad que te falta":"Te falta en "+BANDS[s.band]} · ${esc(s.t)} UTC</span></div>`;
+  const I=[];dxo.forEach(o=>I.push({k:"dxp",on:!!o.act,age:o.act?(o.la??999):1e9,h:o.h}));
+  if(!dxo.length)dn.forEach(x=>I.push({k:"dxp",on:false,age:1e9,h:card(x)}));
+  sp2.forEach(x=>{let a=null;try{a=spotAge(x.s)}catch(_){}I.push({k:"cl",on:true,age:a??999,h:clh(x)})});
+  I.sort((u,v)=>(v.on-u.on)||(u.age-v.age));
+  let GV="all";try{const v=localStorage.getItem("acracb_goalview");if(v==="dxp"||v==="cl")GV=v}catch(_){}
+  const nD=I.filter(x=>x.k==="dxp").length,nC=I.filter(x=>x.k==="cl").length;
+  const gb=(k,t,n)=>`<button type="button" data-gview="${k}" aria-pressed="${GV===k}">${t} <small>${n}</small></button>`;
+  const hid=k=>GV!=="all"&&GV!==k?" ghid":"";
+  if(I.length){const off=I.findIndex(x=>!x.on);
+    h+=`<div class="seg clfor clview gview" role="group" aria-label="Qué objetivos ver">${gb("all","Todos",I.length)}${gb("dxp","DXpediciones",nD)}${gb("cl","En el clúster",nC)}</div>
+    <p class="note gnote">Entidades o bandas que te faltan: DXpediciones activas y estaciones del clúster, lo más reciente arriba.</p>
+    <div class="dxl dxlw dxlg glist">${I.map((x,n)=>(n===off&&off>0?`<p class="dxoffh${hid("dxp")}" data-gk="dxp">Anunciadas, sin spots en la última hora</p>`:"")+x.h.replace(/^(\s*<[a-z]+)/i,`$1 data-gk="${x.k}"`).replace(/^(\s*<[a-z]+[^>]*?class=")/i,`$1${hid(x.k).trim()} `)).join("")}</div>`}
+  else h+=`<p class="note">Ninguna DXpedición activa es de una entidad que te falte, y ahora mismo no hay en el clúster nada que te falte.</p>`;
   if(db.length)h+=`<p class="note">Ya confirmadas, pero quizá te falte alguna banda: ${db.slice(0,8).map(x=>CS(x.d.call)).join(", ")}.</p>`;
-  h+=sp2.length?`<p class="note">En el clúster ahora, entidades o bandas que te faltan:</p><div class="goal">${sp2.map(({s,e})=>window.ACRACB_card?ACRACB_card({call:s.call,a:(()=>{try{return spotAge(s)}catch(x){return null}})(),t:s.t,f:s.f,band:s.band,mode:s.mode||"",tags:[`<span class="xtag xs">${need(e.dxcc)?"Entidad que te falta":"Te falta en "+BANDS[s.band]}</span>`],by:CSL(s.by,", "),geo:window.ACRACB_geo?ACRACB_geo(s.dx):null}):`<div class="sp"><span class="f" style="color:${BC[s.band]}">${esc(s.f)}</span><span><b>${CS(s.call)}</b> · ${esc(s.mode||"")}</span><span class="w">${need(e.dxcc)?"Entidad que te falta":"Te falta en "+BANDS[s.band]} · ${esc(s.t)} UTC</span></div>`).join("")}</div>`:`<p class="note">Ahora mismo no hay en el clúster nada que te falte.</p>`;
   return h};
 /* ---------- acceso directo a «Mi log» junto a «Cambiar» ---------- */
 window.ACRACB_openLog=function(){try{go("fichas");selTab("fichas","f_log",true);const d=$("f_log");if(d){d.open=true;setTimeout(()=>d.scrollIntoView({behavior:"smooth",block:"start"}),80)}}catch(e){}};
@@ -462,3 +472,8 @@ document.addEventListener("click",ev=>{if(ev.target.closest&&ev.target.closest("
   const hook=()=>{const s=document.getElementById("sw");if(!s){setTimeout(hook,500);return}fit();try{ro=new ResizeObserver(()=>requestAnimationFrame(fit));ro.observe(s)}catch(_){addEventListener("resize",fit)}};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hook);else hook();
   (window.ACRACB_afterDraw=window.ACRACB_afterDraw||[]).push(fit)})();
+
+/* 2.11.288: botones de «Mi log › Objetivos»: se cambia lo visible al momento, sin rehacer la página */
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-gview]");if(!b)return;const v=b.dataset.gview;try{localStorage.setItem("acracb_goalview",v)}catch(_){}
+  const g=b.closest(".gview");if(g)g.querySelectorAll("[data-gview]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  const box=b.closest("#logbox")||document;box.querySelectorAll(".glist [data-gk]").forEach(x=>x.classList.toggle("ghid",v!=="all"&&x.dataset.gk!==v))});

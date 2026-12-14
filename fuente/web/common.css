@@ -3192,3 +3192,8 @@ html.amonly #antmix{display:block}
 /* 2.11.287: red de seguridad: nada puede ensanchar la página y obligar a desplazarla de lado (en Safari/WebKit, con letra grande,
    el clúster sobresalía unos píxeles); «clip» no rompe las barras pegadas arriba */
 .wrap{overflow-x:clip}
+/* 2.11.288: «Mi log › Objetivos» en un solo listado con botones */
+html body #logbox .glist [data-gk].ghid:not(#zz1):not(#zz2):not(#zz3){display:none!important}
+#logbox .gnote{margin:.4rem 0 .6rem}
+html body #club .cblist>.ghid:not(#zz1):not(#zz2):not(#zz3){display:none!important}
+#club .cbnote{margin:.4rem 0 .6rem}

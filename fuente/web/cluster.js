@@ -540,7 +540,20 @@ function renderClub(){const box=$("club");if(!box||typeof SPOTS!=="function")ret
   let ct="";try{const n=(window.ACRACB_ctNow?ACRACB_ctNow():[]).length;if(n&&cl.length)ct=T(` · ${n} concurso${n>1?"s":""} en marcha`,` · ${n} contest${n>1?"s":""} running`)}catch(_){}
   const cd=clubDip();
   try{setSum("club",(cl.length?T(`${cl.length} spot${cl.length>1?"s":""} de ${who.size} socio${who.size>1?"s":""}`,`${cl.length} spot${cl.length>1?"s":""} from ${who.size} member${who.size>1?"s":""}`)+ct:T("Ningún spot de socios ahora","No member spots right now"))+(cd.n?T(` · ${cd.n} activaci${cd.n>1?"ones":"ón"} de diplomas gestionados por ACRACB`,` · ${cd.n} activation${cd.n>1?"s":""} of awards managed by ACRACB`):""))}catch(_){}
-  box.innerHTML=cd.h+`<h3 class="cdiph cdsoc">${T("Spots de socios","Member spots")}</h3>`+(cl.length?cl.map(({s,a})=>nearRow(s,a)).join(""):`<div class="empty">${T("Ahora no hay spots de socios en el clúster. Cuando un socio anuncia una estación con «Anunciar», sale aquí para todos.","No member spots on the cluster right now. When a member posts a station with «Spot it», it shows here for everyone.")}</div>`)}
+  /* 2.11.288: un solo listado con botones arriba (Todos, Diplomas ACRACB, Spots de socios), como el clúster; cada estación una vez */
+  const I=new Map();(cd.dl||[]).forEach(({s,a})=>{const k=SK(s.call)+"|"+s.band;I.set(k,{s,a,d:true,m:String(s.src||"").includes("ACRACB")})});
+  cl.forEach(({s,a})=>{const k=SK(s.call)+"|"+s.band,o=I.get(k);if(o){o.m=true;if((a??1e9)<(o.a??1e9)){o.s=s;o.a=a}}else I.set(k,{s,a,d:false,m:true})});
+  const it=[...I.values()].sort((x,y)=>(x.a??1e9)-(y.a??1e9)),nD=it.filter(x=>x.d).length,nM=it.filter(x=>x.m).length;
+  let V="all";try{const v=localStorage.getItem("acracb_clubview");if(v==="dip"||v==="soc")V=v}catch(_){}
+  const b=(k,t,n)=>`<button type="button" data-cbview="${k}" aria-pressed="${V===k}">${t} <small>${n}</small></button>`;
+  const hid=x=>V==="dip"&&!x.d||V==="soc"&&!x.m;
+  box.innerHTML=`<div class="cdip">${String(cd.hd||"").replace(/<p class="note cdipn">[\s\S]*?<\/p>/,"")}</div><div class="seg clfor clview cbview" role="group" aria-label="${T("Qué ver","What to show")}">${b("all",T("Todos","All"),it.length)}${b("dip",T("Diplomas ACRACB","ACRACB awards"),nD)}${b("soc",T("Spots de socios","Member spots"),nM)}</div>`+
+    `<p class="note cbnote">${T("Activaciones de DCE, DEFE y DMVE y spots que comunican los socios con «Anunciar», en la última hora. Lo más reciente, arriba.","DCE, DEFE and DMVE activations and spots members post with «Spot it», in the last hour. Newest first.")}</p>`+
+    (it.length?`<div class="cblist">${it.map(x=>nearRow(x.s,x.a).replace(/^(\s*<[a-z]+)/i,`$1 data-cbd="${x.d?1:0}" data-cbm="${x.m?1:0}"`).replace(/^(\s*<[a-z]+[^>]*?class=")/i,`$1${hid(x)?"ghid ":""}`)).join("")}</div>`
+      :`<div class="empty">${T("Ahora no hay activaciones de DCE, DEFE ni DMVE ni spots de socios en el clúster. Cuando un socio anuncia una estación con «Anunciar», sale aquí para todos.","No DCE, DEFE or DMVE activations or member spots on the cluster right now. When a member posts a station with «Spot it», it shows here for everyone.")}</div>`)}
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-cbview]");if(!b)return;const v=b.dataset.cbview;try{localStorage.setItem("acracb_clubview",v)}catch(_){}
+  b.parentElement.querySelectorAll("[data-cbview]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  document.querySelectorAll("#club .cblist>[data-cbd]").forEach(x=>x.classList.toggle("ghid",v==="dip"&&x.dataset.cbd!=="1"||v==="soc"&&x.dataset.cbm!=="1"))});
 /* 2.11.255: activaciones de los tres diplomas de ACRACB (DCE, DEFE y DMVE) que hay ahora en el clúster */
 /* 2.11.262: franja con los tres diplomas de ACRACB en «Clúster», para que se vean sin buscarlos; lleva a «Club» */
 function clubStrip(){const sp=$("spots"),lg=window.ACRACB_eaclub;if(!sp||!lg)return;let w=$("cdstrip");
@@ -555,7 +568,7 @@ function clubDip(){const lg=window.ACRACB_eaclub||{},LS=window.ACRACB_earefList;
   const hd=`<h3 class="cdiph">${T("Diplomas gestionados por ACRACB","Awards managed by ACRACB")}</h3>
 <div class="cdcards">${["DCE","DEFE","DMVE"].map(k=>`<div class="cdcard">${lg[k]?`<img class="cdlogo" src="${lg[k]}" alt="" width="56" height="64" decoding="async">`:""}<div><b>${k}</b><span>${NM[k][0]}</span><small class="${cnt(k)?"on":""}">${cnt(k)?T(`${cnt(k)} en el aire ahora`,`${cnt(k)} on the air now`):T("nadie en el aire ahora","none on the air now")}</small></div></div>`).join("")}</div>
 <p class="note cdipn">${T("Activaciones de la última hora en el clúster. En la lista de estaciones llevan el distintivo del diploma.","Activations in the last hour on the cluster. In the station list they carry the award badge.")}</p>`;
-  return {n:dl.length,h:`<div class="cdip">${hd}${dl.length?dl.map(({s,a})=>nearRow(s,a)).join(""):`<div class="empty">${T("Ahora no hay activaciones de DCE, DEFE ni DMVE en el clúster.","No DCE, DEFE or DMVE activations on the cluster right now.")}</div>`}</div>`}}
+  return {n:dl.length,dl,hd,h:`<div class="cdip">${hd}${dl.length?dl.map(({s,a})=>nearRow(s,a)).join(""):`<div class="empty">${T("Ahora no hay activaciones de DCE, DEFE ni DMVE en el clúster.","No DCE, DEFE or DMVE activations on the cluster right now.")}</div>`}</div>`}}
 
 /* ---------- clúster ---------- */
 let LH=null;let CLALL=false,CLOPEN=false;try{CLALL=localStorage.getItem("acracb_clall")==="1"}catch(_){}

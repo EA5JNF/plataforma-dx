@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.288
+
+- Mi log › Objetivos en un solo listado, con botones arriba: Todos, DXpediciones y En el clúster. Juntos van las DXpediciones de entidades que te faltan y las estaciones del clúster que te faltan. Lo que está en el aire, de más reciente a menos, y al final las DXpediciones anunciadas sin spots.
+- DX › Club en un solo listado, con botones arriba: Todos, Diplomas ACRACB y Spots de socios. Las tarjetas de los tres diplomas siguen encima, y cada estación sale una sola vez.
+
+- My log › Goals in a single list, with buttons at the top: All, DXpeditions and On the cluster. The DXpeditions of entities you need and the cluster stations you need go together. What is on the air comes first, newest first, and announced DXpeditions with no spots come last.
+- DX › Club in a single list, with buttons at the top: All, ACRACB awards and Member spots. The cards for the three awards stay on top, and each station shows only once.
+
 ## 2.11.287
 
 - Clúster en un solo listado. DX y activaciones van juntos, con botones arriba: Para ti, Todos, Activaciones y Diplomas ACRACB, cada uno con su número.
