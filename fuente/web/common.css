@@ -3242,38 +3242,38 @@ details.clfilt>summary{font-weight:600}
   details.clfold[open],.clheat[open],details.clfilt[open]{border-left-width:1px!important;padding-left:10px!important;background:var(--panel)!important}
 }
 @media (max-width:600px){details.clfold[open]>summary>*,.clheat[open]>summary>*,details.clfilt[open]>summary>*{white-space:normal!important}}
-/* 2.11.295: tableta en vista compacta y lista: como en el ordenador, con cabecera de columnas. La primera línea tiene
-   hora, frecuencia, modo, banda, indicativo, país, probabilidad y «Anunciar»; la segunda, el comentario completo (sin cortar),
-   quién lo publica y la hora. Solo entre 561 y 1060 px de ancho de lista: el móvil y el ordenador no cambian. */
+/* 2.11.296: tableta en vista compacta y lista: tabla con cabecera, como en el ordenador, en la que no queda hueco.
+   La probabilidad es una barra que ocupa el espacio libre entre el país y los botones, y su relleno sigue el porcentaje.
+   La segunda línea lleva el comentario completo, quién lo publica y la antigüedad. Solo entre 561 y 1060 px de ancho de lista. */
 @container (min-width:561px) and (max-width:1060px){
- html.vc.vl .sclh,html.vc.vl .sc.scl{grid-template-columns:6ch 8ch 6ch 6ch 11ch minmax(8em,1fr) 6ch auto 1.1em;grid-template-areas:none;column-gap:10px;row-gap:4px;align-items:center}
+ html.vc.vl .sclh,html.vc.vl .sc.scl{grid-template-columns:7ch 6ch 5ch 11ch 15ch minmax(6em,1fr) auto 1.1em;grid-template-areas:none;column-gap:10px;row-gap:4px;align-items:center}
  html.vc.vl .sclh{display:grid!important;padding:6px 10px}
  html.vc.vl .sclh>*{font-size:.66em!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
- html.vc.vl .sclh>.l-tags,html.vc.vl .sclh>.l-by,html.vc.vl .sclh>.l-az,html.vc.vl .sclh>.l-km,html.vc.vl .sclh>.l-ohx{display:none!important}
- html.vc.vl .sc.scl>.l-tags,html.vc.vl .sc.scl>.l-by,html.vc.vl .sc.scl>.l-az,html.vc.vl .sc.scl>.l-km,html.vc.vl .sc.scl>.l-ohx,html.vc.vl .sc.scl>.l-age{display:none!important}
- html.vc.vl .sc.scl.scl.scl.scl>.l-f{grid-column:2;grid-row:1}
- html.vc.vl .sc.scl.scl.scl.scl>.l-m{grid-column:3;grid-row:1}
- html.vc.vl .sc.scl.scl.scl.scl>.l-b{grid-column:4;grid-row:1}
- html.vc.vl .sc.scl.scl.scl.scl>.l-call{grid-column:5;grid-row:1;min-width:0;overflow:hidden}
- html.vc.vl .sc.scl.scl.scl.scl>.l-cty{grid-column:6;grid-row:1;justify-self:stretch;text-align:left;font-size:.92em!important;width:auto!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;display:flex!important;align-items:center;gap:6px;color:var(--muted)}
+ html.vc.vl .sclh>.l-age,html.vc.vl .sclh>.l-tags,html.vc.vl .sclh>.l-by,html.vc.vl .sclh>.l-az,html.vc.vl .sclh>.l-km,html.vc.vl .sclh>.l-ohx{display:none!important}
+ html.vc.vl .sc.scl>.l-age,html.vc.vl .sc.scl>.l-tags,html.vc.vl .sc.scl>.l-by,html.vc.vl .sc.scl>.l-az,html.vc.vl .sc.scl>.l-km,html.vc.vl .sc.scl>.l-ohx{display:none!important}
+ html.vc.vl .sclh>.l-f{grid-column:1;grid-row:1}
+ html.vc.vl .sclh>.l-m{grid-column:2;grid-row:1}
+ html.vc.vl .sclh>.l-b{grid-column:3;grid-row:1}
+ html.vc.vl .sclh>.l-call{grid-column:4;grid-row:1}
+ html.vc.vl .sclh>.l-cty{grid-column:5;grid-row:1}
+ html.vc.vl .sclh>.l-p{grid-column:6;grid-row:1}
+ html.vc.vl .sclh>.l-oh{grid-column:7;grid-row:1}
+ html.vc.vl .sclh>.l-x{grid-column:8;grid-row:1}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-f{grid-column:1;grid-row:1}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-m{grid-column:2;grid-row:1}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-b{grid-column:3;grid-row:1}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-call{grid-column:4;grid-row:1;min-width:0;overflow:hidden}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-cty{grid-column:5;grid-row:1;min-width:0!important;width:auto!important;font-size:.92em!important;display:flex!important;align-items:center;gap:6px;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;color:var(--muted)}
  html.vc.vl .sc.scl.scl.scl.scl>.l-cty .fl{margin:0!important;flex:0 0 auto}
- html.vc.vl .sc.scl.scl.scl.scl>.l-p{grid-column:7;grid-row:1;justify-self:end}
- html.vc.vl .sc.scl.scl.scl.scl>.l-oh{grid-column:8;grid-row:1;display:flex!important;justify-self:end}
- html.vc.vl .sc.scl.scl.scl.scl>.l-x{grid-column:9;grid-row:1}
- html.vc.vl .sclh>.l-age{grid-column:1;grid-row:1;text-align:right}
- html.vc.vl .sclh>.l-f{grid-column:2;grid-row:1}
- html.vc.vl .sclh>.l-m{grid-column:3;grid-row:1}
- html.vc.vl .sclh>.l-b{grid-column:4;grid-row:1}
- html.vc.vl .sclh>.l-call{grid-column:5;grid-row:1}
- html.vc.vl .sclh>.l-cty{grid-column:6;grid-row:1}
- html.vc.vl .sclh>.l-p{grid-column:7;grid-row:1;justify-self:end}
- html.vc.vl .sclh>.l-oh{grid-column:8;grid-row:1}
- html.vc.vl .sclh>.l-x{grid-column:9;grid-row:1}
- html.vc.vl .sc.scl.scl.scl.scl>.l-age{display:none!important}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-p{grid-column:6;grid-row:1;justify-self:stretch;width:auto!important;min-width:0;position:relative;display:flex!important;align-items:center;justify-content:flex-end;height:1.9em;padding:0 8px;border-radius:6px;background:linear-gradient(to right,color-mix(in srgb,var(--accent) 30%,transparent) var(--p,0%),color-mix(in srgb,var(--fg) 6%,transparent) var(--p,0%))!important;font-size:.9em!important}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-p b{font-size:1.08em;color:var(--fg)}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-oh{grid-column:7;grid-row:1;display:flex!important;justify-self:end}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-x{grid-column:8;grid-row:1}
  html.vc.vl .sc.scl.scl.scl.scl>.l-r2{display:flex!important;grid-column:1/-1;grid-row:2;height:auto!important;min-height:0;overflow:visible!important;align-items:center;gap:6px 10px;flex-wrap:wrap;font-size:.82em;color:var(--muted)}
  html.vc.vl .sc.scl.scl.scl.scl>.l-r2>.r2c{display:flex!important;flex-wrap:wrap;gap:4px 6px;flex:1 1 auto;min-width:0;height:auto!important;overflow:visible!important;white-space:normal!important;-webkit-mask-image:none!important;mask-image:none!important}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-r2>.r2c:empty{display:none!important}
  html.vc.vl .sc.scl.scl.scl.scl>.l-r2>.r2c>*{height:auto!important;max-width:none!important;white-space:normal!important;overflow:visible!important;display:inline-flex!important}
- html.vc.vl .sc.scl.scl.scl.scl>.l-r2>.r2by{max-width:none!important;white-space:nowrap}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-r2>.r2by{max-width:none!important;white-space:nowrap;margin-left:auto}
  html.vc.vl .sc.scl.scl.scl.scl>.l-r2>.r2a{min-width:0}
- html.vc.vl .sc.scl.scl.scl.scl>.l-r2>.r2sp{display:none!important}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-r2>.r2sp,html.vc.vl .sc.scl.scl.scl.scl>.l-r2>.r2p{display:none!important}
 }

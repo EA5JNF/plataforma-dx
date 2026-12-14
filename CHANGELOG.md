@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.296
+
+- Clúster en tableta, vista compacta y lista: el hueco que quedaba entre el país y el porcentaje ya no existe. Ese espacio lo ocupa una barra de probabilidad, que se rellena según el porcentaje de cada estación. El porcentaje va escrito dentro de la barra. La cabecera y las columnas siguen igual que en el ordenador. El móvil y el ordenador no cambian.
+
+- Cluster on tablets, compact and list view: the gap between the country and the percentage is gone. A probability bar fills that space, filled according to each station's percentage, with the percentage written inside it. The header and columns stay as on a computer. Phones and computers do not change.
+
 ## 2.11.295
 
 - Clúster en tableta, vista compacta y lista: vuelve la tabla con cabecera, como en el ordenador. La primera línea tiene frecuencia, modo, banda, indicativo, país y probabilidad. La segunda tiene el comentario completo, sin cortar, quién lo publica y la antigüedad. Nada queda cortado y el país sale entero. El móvil y el ordenador no cambian.

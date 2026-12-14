@@ -210,7 +210,7 @@ function listRow(o){const strip0=h=>String(h||"").replace(/<[^>]+>/g," ").replac
     `<span class="l-by" title="${e2(byc.join(", "))}">${e2(byTx)}</span>`+
     `<span class="l-az">${g?`${g.az}° ${cab(g.az)}`:""}</span>`+
     `<span class="l-km">${g?fk(g.km):""}</span>`+
-    `<span class="l-p">${o.p!=null?`<b>${o.p}</b>%`:""}</span>`+
+    `<span class="l-p" style="--p:${o.p!=null?Math.max(0,Math.min(100,+o.p||0)):0}%">${o.p!=null?`<b>${o.p}</b>%`:""}</span>`+
     `<span class="l-oh">${oh}</span>`+
     `<span class="l-x" aria-hidden="true"></span>`+
     /* 2.11.194: segunda línea de la lista estrecha (comentario, quién lo publica, antigüedad y «Anunciar»); fuera de ese caso no se ve */
