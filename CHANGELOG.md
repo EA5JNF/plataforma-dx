@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.279
+
+- Clúster: con «Todos los modos» salen también los spots de modos sin previsión propia (MSK144, Q65, FSK441, FST4…). Antes se reconocían pero no se mostraban nunca.
+
+- Cluster: with «All modes», spots in modes without their own forecast (MSK144, Q65, FSK441, FST4…) now show too. They were recognised before but never shown.
+
 ## 2.11.278
 
 - DXpediciones en vista de lista (DX › DXpediciones y Mi log › Objetivos): en pantallas anchas cada una ocupa una sola fila alineada, como el clúster (indicativo y país, fechas y etiquetas, actividad, probabilidad y «¿Lo oyes?»). Al tocarla, el detalle sale debajo.

@@ -1627,7 +1627,8 @@ const CMSTXT=()=>CMS().map(k=>MODES[k].s).join(", ");
 const CMBANDS=()=>{const h=HB();if(h!=null)return new Set([h]);const s=new Set(st.mode==="contest"?CT().bands:[]);CMS().forEach(k=>(MODES[k].bands||[]).forEach(b=>s.add(b)));return s};
 /* 2.10.18: el mapa dibuja lo mismo que el clúster (DX y activaciones POTA, SOTA, WWFF y otras, con el mismo filtro) */
 const MSPOTS=()=>{try{return window.ACRACB_mapSpots?ACRACB_mapSpots():SPOTS()}catch(e){return SPOTS()}};
-const SPOTS=()=>{const ms=CMS(),bs=CMBANDS();return (L.spots||[]).filter(s=>bs.has(s.band)&&ms.includes(spotMode(s)))};
+/* 2.11.279: con «Todos los modos», también los modos que no tienen previsión propia (MSK144, Q65, FSK441, FST4…); antes no salían nunca */
+const SPOTS=()=>{const ms=CMS(),bs=CMBANDS(),all=ms.length>=Object.keys(MODES).length;return (L.spots||[]).filter(s=>{if(!bs.has(s.band))return false;const m=spotMode(s);return ms.includes(m)||(all&&m==="otro")})};
 
 /* ---------- balizas NCDXF/IARU ---------- */
 const BCN=[["4U1UN","Nueva York (ONU)",-73.97,40.75],["VE8AT","Eureka, Canadá",-85.9,79.99],["W6WX","California",-121.9,37.15],["KH6RS","Maui, Hawái",-156.0,20.77],["ZL6B","Masterton, N. Zelanda",175.6,-41.06],["VK6RBP","Perth, Australia",116.0,-32.1],["JA2IGY","Mie, Japón",136.8,34.45],["RR9O","Novosibirsk",82.9,54.98],["VR2B","Hong Kong",114.17,22.28],["4S7B","Colombo, Sri Lanka",79.9,6.9],["ZS6DN","Pretoria, Sudáfrica",28.3,-25.9],["5Z4B","Kikuyu, Kenia",36.67,-1.25],["4X6TU","Tel Aviv, Israel",34.8,32.1],["OH2B","Lohja, Finlandia",24.4,60.3],["CS3B","Madeira",-17.0,32.8],["LU4AA","Buenos Aires",-58.4,-34.6],["OA4B","Lima, Perú",-76.9,-12.1],["YV5B","Caracas, Venezuela",-67.8,9.1]];
