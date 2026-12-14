@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.292
+
+- Clúster en tableta, vista compacta y lista: la fila ya no deja un hueco vacío en el centro. La línea de arriba lleva el nombre del país junto a la banda y el porcentaje, y la de abajo, las etiquetas, quién lo publica y «Anunciar». Sin cabecera de columnas en esta vista. El móvil, la vista completa y los ordenadores no cambian.
+- Menú «Vista» de la cabecera: comprobado en WebKit (el motor de Safari) a 820, 1024 y 1180 px, en el navegador y como app instalada. Los tres ajustes (Detalle, Estaciones, Contraste) se ven y se pulsan. No se ha cambiado nada en él.
+
+- Clúster on tablets, compact and list view: the row no longer leaves an empty gap in the middle. The top line carries the country name next to the band and the percentage, and the bottom line carries the tags, who posted it and «Spot it». No column header in this view. Phones, full view and computers do not change.
+- «View» menu (header): checked in WebKit (Safari's engine) at 820, 1024 and 1180 px, in the browser and as an installed app. The three settings (Detail, Stations, Contrast) show and can be tapped. Nothing in it was changed.
+
 ## 2.11.291
 
 - Clúster en el móvil: «Filtros», «Diplomas ACRACB» y «Actividad por banda y continente» forman un solo bloque con separadores finos y líneas algo más bajas. El listado empieza aún antes.

@@ -3242,3 +3242,21 @@ details.clfilt>summary{font-weight:600}
   details.clfold[open],.clheat[open],details.clfilt[open]{border-left-width:1px!important;padding-left:10px!important;background:var(--panel)!important}
 }
 @media (max-width:600px){details.clfold[open]>summary>*,.clheat[open]>summary>*,details.clfilt[open]>summary>*{white-space:normal!important}}
+/* 2.11.292: tableta en vista compacta y lista. La primera línea reparte el ancho (el país llena el hueco entre la frecuencia
+   y el porcentaje) y la segunda lleva comentario, quién lo publica, antigüedad y «Anunciar». Sin cabecera de columnas,
+   porque en esta vista no hay columnas que alinear. Solo entre 561 y 1060 px de ancho de lista; el móvil y la vista completa no cambian. */
+@container (min-width:561px) and (max-width:1060px){
+ html.vc.vl .sclh{display:none!important}
+ html.vc.vl .sc.scl>.l-tags,html.vc.vl .sc.scl>.l-by,html.vc.vl .sc.scl>.l-az,html.vc.vl .sc.scl>.l-km,html.vc.vl .sc.scl>.l-age,html.vc.vl .sc.scl>.l-oh,html.vc.vl .sc.scl>.l-ohx{display:none!important}
+ html.vc.vl .sc.scl.scl.scl.scl{grid-template-columns:10ch 8ch 6ch 6ch minmax(0,1fr) auto var(--lx,1.1em);grid-template-areas:none;column-gap:10px;row-gap:4px}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-call{grid-column:1;grid-row:1}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-f{grid-column:2;grid-row:1}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-m{grid-column:3;grid-row:1}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-b{grid-column:4;grid-row:1}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-cty{grid-column:5;grid-row:1;justify-self:stretch;text-align:left}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-p{grid-column:6;grid-row:1;justify-self:end}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-x{grid-column:7;grid-row:1}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-r2{grid-column:1/-1;grid-row:2}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-cty{font-size:.92em!important;width:auto!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;display:flex!important;align-items:center;gap:6px;color:var(--muted)}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-cty .fl{margin:0!important;flex:0 0 auto}
+}
