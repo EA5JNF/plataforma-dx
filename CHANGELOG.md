@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.293
+
+- Clúster en tableta, vista compacta y lista: cada estación va en una sola línea a lo ancho, como en el ordenador. El país y las etiquetas llenan el espacio, y a la derecha quedan quién lo publica, la antigüedad, el porcentaje, «Anunciar» y la flecha. Ya no hay hueco en medio. El móvil y el ordenador no cambian.
+
+- Clúster on tablets, compact and list view: each station sits on one full-width line, as on a computer. The country and tags fill the space, and on the right are who posted it, its age, the percentage, «Spot it» and the arrow. No gap in the middle any more. Phones and computers do not change.
+
 ## 2.11.292
 
 - Clúster en tableta, vista compacta y lista: la fila ya no deja un hueco vacío en el centro. La línea de arriba lleva el nombre del país junto a la banda y el porcentaje, y la de abajo, las etiquetas, quién lo publica y «Anunciar». Sin cabecera de columnas en esta vista. El móvil, la vista completa y los ordenadores no cambian.
