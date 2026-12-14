@@ -154,6 +154,7 @@ function dlg(){let d=$("spdlg");if(d)return d;d=document.createElement("dialog")
     document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.hasAttribute("open"))d.close()})}
   d.innerHTML=`<form method="dialog" class="spdh"><h3 id="spdlgt">${ICON} ${T("Anunciar un spot","Post a spot")}</h3><button class="spx" value="x" aria-label="${T("Cerrar","Close")}">×</button></form>
     <p class="spsub">${T("Al clúster de la plataforma: lo ven todos los socios en unos segundos. Gratis y sin registro.","To the platform cluster: every member sees it within seconds. Free, no sign-up.")}</p>
+    <p id="spnodes" class="note spnodes" aria-live="polite"></p>
     <details id="spmine" class="spmine" hidden><summary id="spmines"></summary><div id="spminel"></div></details>
     <div class="spfrm">
       <label><span>${T("Tu indicativo","Your call")}</span><input id="spde" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" value="${esc(get(KCALL))}"></label>
@@ -172,9 +173,20 @@ function dlg(){let d=$("spdlg");if(d)return d;d=document.createElement("dialog")
     cf.innerHTML=`<p>${T("Se publicará así:","It will be posted as:")}</p><p class="spline">DX de ${esc(c.de)}: <b>${c.f.toFixed(1)}</b> <b>${esc(c.dx)}</b> ${esc(c.info)}</p><div class="spbtn"><button type="button" class="btn primary" id="spgo">${T("Publicar","Post")}</button><button type="button" class="btn" id="spno">${T("Corregir","Edit")}</button></div>`;
     cf.hidden=false;$("sprev").hidden=true;$("spgo").onclick=()=>send(c);$("spno").onclick=()=>{cf.hidden=true;$("sprev").hidden=false;$("spdx").focus()};$("spgo").focus()});
   return d}
-function open(call,f,lista){const d=dlg();$("spconf").hidden=true;$("sprev").hidden=false;msg("");if(call!=null){$("spdx").value=String(call||"").toUpperCase();const k=khz(f);$("spf").value=k?k.toFixed(1):""}
+/* 2.11.283: estado de los clústeres externos antes de enviar, según el último spot de la plataforma (de cualquier socio) que cada nodo contestó */
+const NODES=["SpottedHam","WA9PIE","EA7JXH"];
+function nodesHTML(){const el=$("spnodes");if(!el)return;const now=Date.now(),lim=6*3600e3;
+  const rec=REC.concat(mineAll()).filter(r=>r&&r.estado&&now-(+r.ts||0)<lim).sort((a,b)=>(+b.ts||0)-(+a.ts||0));
+  const part=NODES.map(n=>{const r=rec.find(x=>{const v=String(x.estado[n]||"");return v&&v!=="pendiente"&&v!=="deshabilitado"});
+    if(!r)return `${esc(n)}: <span class="spn0">${T("sin datos recientes","no recent data")}</span>`;
+    const v=String(r.estado[n]),m=Math.max(1,Math.round((now-r.ts)/6e4)),ago=m<60?T(`hace ${m} min`,`${m} min ago`):T(`hace ${Math.round(m/60)} h`,`${Math.round(m/60)} h ago`);
+    const ok=/^(aceptado|enviado)/.test(v);return `${esc(n)}: <span class="${ok?"spnok":"spnko"}">${ok?T("funciona","working"):estTxt(v)}</span> <small>(${ago})</small>`});
+  el.innerHTML=`<b>${T("Clústeres externos:","External clusters:")}</b> `+part.join(" · ")}
+function open(call,f,lista){const d=dlg();try{nodesHTML();pullRec().then(()=>{try{nodesHTML()}catch(_){}})}catch(_){}$("spconf").hidden=true;$("sprev").hidden=false;msg("");if(call!=null){$("spdx").value=String(call||"").toUpperCase();const k=khz(f);$("spf").value=k?k.toFixed(1):""}
   showMine();try{if(!d.hasAttribute("open"))d.showModal()}catch(_){d.setAttribute("open","")}if(lista){$("spmine").open=true;$("spmines").focus();return}($("spde").value?(call?$("spi"):$("spdx")):$("spde")).focus()}
 window.ACRACB_spotFill=open;
+/* 2.11.283: para el resumen de actividad de «Mi log» */
+window.ACRACB_spotHist=()=>histAll().map(h=>({ts:+h.ts||0,b:(BRK.find(r=>+h.f>=r[1]&&+h.f<=r[2])||[])[0],ret:!!h.ret}));
 /* botón visible junto al buscador de la pestaña DX */
 function btn(){const r=document.querySelector("#srch .srrow");if(!r)return false;if($("spopen"))return true;
   const b=document.createElement("button");b.type="button";b.id="spopen";b.className="btn spopen";b.innerHTML=`${ICON}<span>${T("Anunciar spot","Post spot")}</span>`;b.setAttribute("aria-label",T("Anunciar un spot","Post a spot"));b.title=T("Anunciar un spot en el clúster de la plataforma","Post a spot to the platform cluster");b.onclick=()=>open();r.appendChild(b);return true}

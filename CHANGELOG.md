@@ -5,6 +5,20 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.283
+
+- Anunciar: antes de enviar, el formulario dice si SpottedHam, WA9PIE y EA7JXH funcionan, según la última respuesta de cada nodo a un spot de la plataforma.
+- Mi log › Resumen: nuevo apartado «Tu actividad en la plataforma», con los spots anunciados y las escuchas por banda («Los oíste» y «Te oyeron») y por mes. Todo se guarda solo en el dispositivo.
+- Avisos: nuevo interruptor «V-UHF a tu alcance». Avisa cuando aparece en el clúster una estación de 2 m o 70 cm que tu estación puede trabajar ahora, solo con la plataforma abierta.
+- Mi log: arreglado que, en Resumen, se vieran también las DXpediciones y los spots de Objetivos.
+- DXpediciones en el móvil con letra grande: el texto de actividad se parte en dos líneas en vez de salirse de la pantalla.
+
+- Spot it: before sending, the form says whether SpottedHam, WA9PIE and EA7JXH are working, based on each node's last answer to a platform spot.
+- My log › Summary: new «Your activity on the platform» section, with spots posted and listening reports by band («You heard them» and «They heard you») and by month. Everything stays on the device.
+- Alerts: new «V-UHF in reach» switch. It alerts you when a 2 m or 70 cm station your station can work now shows up in the cluster, only with the platform open.
+- My log: fixed DXpeditions and Goals spots also showing in Summary.
+- DXpeditions on phones with large text: the activity text wraps onto two lines instead of running off the screen.
+
 ## 2.11.282
 
 - Al abrir una DXpedición o un aviso en la vista compacta, el botón «Ya la tengo» sale con su texto. Antes solo se veía el icono, y en el móvil no había forma de saber para qué servía.

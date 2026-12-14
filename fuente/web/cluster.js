@@ -829,7 +829,7 @@ function dxpInfo(call){const k=SK(call);for(const d of (L.dx||[])){if(dxTok(d.ca
 const ALXK="acracb_alx",FARKM=15000;
 /* 2.11.61: dos interruptores más: spots comunicados por socios de ACRACB (encendido) y activaciones de programas
    como POTA, SOTA, WWFF, IOTA o DME (apagado: son muchas). Los dos valen también para estaciones cercanas */
-function alX(){let o={};try{o=JSON.parse(localStorage.getItem(ALXK)||"{}")||{}}catch(_){}return {rare:false,cur:o.cur!==0,far:o.far!==0,soc:o.soc!==0,act:o.act===1,ct:o.ct!==0}}
+function alX(){let o={};try{o=JSON.parse(localStorage.getItem(ALXK)||"{}")||{}}catch(_){}return {rare:false,cur:o.cur!==0,far:o.far!==0,soc:o.soc!==0,act:o.act===1,ct:o.ct!==0,vu:o.vu!==0}}
 /* 2.11.99: significados según el uso habitual de los sufijos (licencias CEPT/T-R 61-01 y administraciones como Ofcom):
    /P portátil, /M móvil (vehículo, también en aguas interiores), /MM móvil marítimo (barco en el mar), /MA barco fondeado,
    /AM móvil aeronáutico, /A dirección alternativa. /QRP, /QRPP, /LH y /B no son oficiales, pero se usan mucho */
@@ -856,11 +856,11 @@ function curOf(call,dxcc){const c=String(call||"").toUpperCase(),p=c.split("/"),
 /* 2.11.5: interruptores claros (encendido o apagado), cada uno con su explicación a la vista */
 function alXRow(){const X=alX(),b=(k,es,en,tl,tle)=>`<button type="button" class="alxb" role="switch" data-alx="${k}" aria-checked="${X[k]}"><span class="alxt"><b>${T(es,en)}</b><small>${e2(T(tl,tle))}</small></span><span class="alxs" aria-hidden="true"></span></button>`;
   /* 2.11.75: los interruptores van en un desplegable, cerrado de entrada; el resumen dice cuántos hay encendidos */
-  const ks=["cur","far","soc","act","ct"],on=ks.filter(k=>X[k]).length;
-  return `<details class="alxr alxd"${ALXOPEN?" open":""}><summary class="alxh">${T("Avisar también de","Also alert me to")} <span class="alxn">${T(`${on} de ${ks.length} encendidos`,`${on} of ${ks.length} on`)}</span></summary><div class="alxg">${b("cur","Indicativos curiosos","Unusual calls","Móvil marítimo o aeronáutico, bases en la Antártida e indicativos especiales","Maritime or aeronautical mobile, Antarctic bases and special event calls")}${b("far","DX lejano","Far DX","A 15.000 km o más de tu estación","15,000 km or more from your station")}${b("soc","Socios de ACRACB","ACRACB members","Spots que comunican los socios desde la plataforma","Spots members post from the platform")}${b("act","Activaciones","Activations","POTA, SOTA, WWFF, IOTA, DME y otros programas","POTA, SOTA, WWFF, IOTA, DME and other programs")}${b("ct","Concursos en marcha","Contests running","Los que están en el aire ahora y cuándo terminan","Those on the air now and when they end")}</div></details>`}
+  const ks=["cur","far","vu","soc","act","ct"],on=ks.filter(k=>X[k]).length;
+  return `<details class="alxr alxd"${ALXOPEN?" open":""}><summary class="alxh">${T("Avisar también de","Also alert me to")} <span class="alxn">${T(`${on} de ${ks.length} encendidos`,`${on} of ${ks.length} on`)}</span></summary><div class="alxg">${b("cur","Indicativos curiosos","Unusual calls","Móvil marítimo o aeronáutico, bases en la Antártida e indicativos especiales","Maritime or aeronautical mobile, Antarctic bases and special event calls")}${b("far","DX lejano","Far DX","A 15.000 km o más de tu estación","15,000 km or more from your station")}${b("vu","V-UHF a tu alcance","V-UHF in reach","Estaciones de 2 m y 70 cm que tu estación puede trabajar ahora. Solo con la plataforma abierta","2 m and 70 cm stations your station can work now. Only with the platform open")}${b("soc","Socios de ACRACB","ACRACB members","Spots que comunican los socios desde la plataforma","Spots members post from the platform")}${b("act","Activaciones","Activations","POTA, SOTA, WWFF, IOTA, DME y otros programas","POTA, SOTA, WWFF, IOTA, DME and other programs")}${b("ct","Concursos en marcha","Contests running","Los que están en el aire ahora y cuándo terminan","Those on the air now and when they end")}</div></details>`}
 let ALXOPEN=false;document.addEventListener("toggle",ev=>{const d=ev.target;if(d&&d.classList&&d.classList.contains("alxd"))ALXOPEN=d.open},true);
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-alx]");if(!b)return;const X=alX(),k=b.dataset.alx;X[k]=!X[k];document.querySelectorAll(`[data-alx="${k}"]`).forEach(e=>e.setAttribute("aria-checked",X[k]));
-  try{localStorage.setItem(ALXK,JSON.stringify({cur:X.cur?1:0,far:X.far?1:0,soc:X.soc?1:0,act:X.act?1:0,ct:X.ct?1:0}))}catch(_){}
+  try{localStorage.setItem(ALXK,JSON.stringify({cur:X.cur?1:0,far:X.far?1:0,soc:X.soc?1:0,act:X.act?1:0,ct:X.ct?1:0,vu:X.vu?1:0}))}catch(_){}
   /* 2.11.69: la lista se rehace, pero el interruptor que has tocado se queda en el mismo sitio de la pantalla */
   const y0=b.getBoundingClientRect().top;
   try{alertCards()}catch(_){}try{alBar()}catch(_){}try{foldSums()}catch(_){}
@@ -869,11 +869,12 @@ function buildAlerts(){let lh=null;try{lh=localNow()}catch(_){}if(lh==null)lh=st
   const H=alHave();
   const best=new Map();
   for(const s of (typeof SPOTS==="function"?SPOTS():(L.spots||[]))){
-    if(s.band==null||s.band>10||(BSEL.size&&!BSEL.has(s.band)))continue;let K="";try{K=spotKind(s)}catch(_){}
+    /* 2.11.283: 2 m y 70 cm también avisan, si está encendido «V-UHF a tu alcance» */
+    const VU=s.band===11||s.band===12;if(s.band==null||(s.band>10&&!(VU&&alX().vu))||(BSEL.size&&!BSEL.has(s.band)))continue;let K="";try{K=spotKind(s)}catch(_){}
     /* 2.11.65: un indicativo extranjero con una referencia DME española en el comentario está mal copiado: no avisa */
     try{if(window.ACRACB_dmeDx&&ACRACB_dmeDx(s)!=null){const ce=callEnt(s.call);if(ce&&ce.dxcc!=null&&![281,21,29,32].includes(+ce.dxcc))continue}}catch(_){}
     const X0=alX(),isSoc=!!(s.src&&String(s.src).includes("ACRACB")),hasRef=!!String(s.ref||"").trim();
-    if(K!=="dx"&&K!=="ind"&&!((X0.soc&&isSoc)||(X0.act&&hasRef)))continue;
+    if(K!=="dx"&&K!=="ind"&&!VU&&!((X0.soc&&isSoc)||(X0.act&&hasRef)))continue;
     let e=null,a=null,pp=0;try{e=spotEval(s,lh);a=spotAge(s);pp=e?spotProb(s,e,a).p:0}catch(_){}
     if(!e||a==null||a>30||pp<.1)continue;
     let t=null;try{t=tFor(s)}catch(_){}const dxcc=(t&&t.dxcc)||(+s.dxcc||null);const mg=mgOf(s.mode,s.f),bk=typeof BKEY!=="undefined"?BKEY[s.band]:s.band;
@@ -894,6 +895,7 @@ function buildAlerts(){let lh=null;try{lh=localNow()}catch(_){}if(lh==null)lh=st
     if(!rk){const X=alX(),km=e.km||0,cu=X.cur?curOf(s.call,dxcc):null;
       if(cu){rk=1;why=cu[0];whyEn=cu[1];sub="cur"}
       else if(X.far&&km>=FARKM){rk=1;why="DX lejano · "+km.toLocaleString("es-ES")+" km";whyEn="Far DX · "+km.toLocaleString("en-US")+" km";sub="far"}
+      else if(VU&&X.vu){rk=1;why="V-UHF a tu alcance · "+BANDS[s.band];whyEn="V-UHF in reach · "+BANDS[s.band];sub="vu"}
       else if(X.soc&&isSoc){rk=1;why="Spot de un socio";whyEn="Member's spot";sub="soc"}
       else if(X.act&&hasRef){const r=String(s.ref).trim().split(/\s+/).slice(0,2).join(" ");rk=1;why="Activación · "+r;whyEn="Activation · "+r;sub="act"}}
     if(!rk)continue;
@@ -902,7 +904,7 @@ function buildAlerts(){let lh=null;try{lh=localNow()}catch(_){}if(lh==null)lh=st
   return [...best.values()].sort((a,b)=>b.rk-a.rk||(b.dxp-a.dxp)||b.pp-a.pp).slice(0,20)}
 window.ACRACB_buildAlerts=()=>{try{return buildAlerts()}catch(e){console.error(e);return null}};
 function alRefresh(){if(!L.alert)L.alert={at:L.spotsUTC||L.updatedUTC||new Date().toISOString(),items:[]};const it=window.ACRACB_buildAlerts();if(it)L.alert.items=it}
-function alTag(x){const sub=x.sub||(/DXped/i.test(String(x.need||""))?"dxp":"rare");const cls=sub==="dxp"?"xs dxpt":sub==="ent"?"xs alnew":sub==="soc"?"xsoc":(sub==="rare"||sub==="cur"||sub==="far"||sub==="act")?"xr":"xr allog";
+function alTag(x){const sub=x.sub||(/DXped/i.test(String(x.need||""))?"dxp":"rare");const cls=sub==="dxp"?"xs dxpt":sub==="ent"?"xs alnew":sub==="soc"?"xsoc":(sub==="rare"||sub==="cur"||sub==="far"||sub==="act"||sub==="vu")?"xr":"xr allog";
   const tx=x.why?T(x.why,x.whyEn||x.why):(sub==="dxp"?T("DXpedición","DXpedition"):T("entidad rara","rare entity"));
   return `<span class="xtag ${cls}">${e2(tx)}</span>`+(x.dxp&&sub!=="dxp"?`<span class="xtag xs dxpt">${T("DXpedición","DXpedition")}</span>`:"")}
 /* 2.10.36: «Ya la tengo» con icono, discreto, y deshacer durante unos segundos */

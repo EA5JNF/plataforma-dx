@@ -396,12 +396,31 @@ window.ACRACB_afterDraw=window.ACRACB_afterDraw||[];
   function show(box){box.querySelectorAll(":scope>[data-lp]").forEach(el=>{el.hidden=el.dataset.lp!==CUR});
     box.querySelectorAll(".lgtabs button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lgp===CUR)))}
   function apply(){const box=document.getElementById("logbox");if(!box)return;const has=!!box.querySelector(".lvaw");let bar=box.querySelector(":scope>.lgtabs");
-    if(!has){if(bar)bar.remove();box.querySelectorAll(":scope>[data-lp]").forEach(el=>{el.hidden=false;delete el.dataset.lp});return}
+    if(!has){if(bar)bar.remove();box.querySelectorAll(":scope>[data-lp]").forEach(el=>{el.hidden=false;delete el.dataset.lp});actBlock(box,false);return}
     if(!bar){bar=document.createElement("div");bar.className="seg lgtabs";bar.setAttribute("role","group");bar.setAttribute("aria-label",T("Partes de tu log","Parts of your log"));
       bar.innerHTML=P.map(([k,n])=>`<button type="button" data-lgp="${k}">${n}</button>`).join("");
       bar.addEventListener("click",ev=>{const b=ev.target.closest("[data-lgp]");if(!b)return;CUR=b.dataset.lgp;try{localStorage.setItem("acracb_logpart",CUR)}catch(e){}show(box)});
       box.insertBefore(bar,box.firstChild)}else if(bar!==box.firstElementChild)box.insertBefore(bar,box.firstChild);
-    tag(box);show(box)}
+    actBlock(box,true);tag(box);show(box)}
+  /* 2.11.283: tu actividad en la plataforma (solo en este dispositivo): spots anunciados y escuchas apuntadas, por banda y por mes */
+  function actBlock(box,has){let el=box.querySelector(":scope>#myact");const h=actHTML();if(!h){if(el)el.remove();return}
+    if(!el){el=document.createElement("div");el.id="myact";el.className="myact"}
+    if(el.innerHTML!==h)el.innerHTML=h;
+    const pai=[...box.children].find(x=>x.tagName==="H3"&&/^(Países|Countries)$/.test(x.textContent.trim()));
+    if(has&&pai){if(el.nextElementSibling!==pai)box.insertBefore(el,pai)}else if(el.parentNode!==box||el!==box.lastElementChild)box.appendChild(el)}
+  function actHTML(){let sp=[],ob=[];try{sp=window.ACRACB_spotHist?ACRACB_spotHist().filter(x=>!x.ret&&x.b!=null):[]}catch(e){}
+    try{ob=(typeof OBS!=="undefined"&&Array.isArray(OBS)?OBS:[]).filter(o=>o&&o.b!=null&&o.at)}catch(e){}
+    if(!sp.length&&!ob.length)return "";
+    const BN=["160 m","80 m","40 m","20 m","17 m","15 m","12 m","10 m","60 m","30 m","6 m","2 m","70 cm"],ORD=[0,1,8,2,9,3,4,5,6,7,10,11,12];
+    const rows=ORD.map(b=>{const s=sp.filter(x=>x.b===b).length,rx=ob.filter(o=>o.b===b&&(o.dir||"rx")==="rx"),tx=ob.filter(o=>o.b===b&&o.dir==="tx");
+      if(!s&&!rx.length&&!tx.length)return "";return `<div class="actr" role="row"><span role="rowheader">${BN[b]}</span><span role="cell">${s||"–"}</span><span role="cell">${rx.length?rx.filter(o=>o.h).length+" / "+rx.length:"–"}</span><span role="cell">${tx.length?tx.filter(o=>o.h).length+" / "+tx.length:"–"}</span></div>`}).join("");
+    const loc=window.ACRACB_LANG==="en"?"en-GB":"es-ES",now=new Date(),mk=d=>d.getUTCFullYear()*12+d.getUTCMonth(),m0=mk(now);
+    const mon=[];for(let i=5;i>=0;i--){const k=m0-i,s=sp.filter(x=>mk(new Date(x.ts))===k).length,o=ob.filter(x=>mk(new Date(x.at))===k).length;
+      const nm=new Date(Date.UTC(Math.floor(k/12),k%12,1)).toLocaleDateString(loc,{month:"short",timeZone:"UTC"}).replace(".","");if(s||o)mon.push(`<span><b>${nm}</b> ${s} ${T("spots","spots")} · ${o} ${T(o===1?"escucha":"escuchas",o===1?"report":"reports")}</span>`)}
+    return `<h3>${T("Tu actividad en la plataforma","Your activity on the platform")}</h3>
+      <div class="actg" role="table" aria-label="${T("Tu actividad por banda","Your activity by band")}"><div class="actr acth" role="row"><span role="columnheader">${T("Banda","Band")}</span><span role="columnheader">${T("Spots anunciados","Spots posted")}</span><span role="columnheader">${T("Los oíste","You heard them")}</span><span role="columnheader">${T("Te oyeron","They heard you")}</span></div>${rows}</div>
+      ${mon.length?`<p class="actmon">${mon.join("")}</p>`:""}
+      <p class="note">${T("«Los oíste» y «Te oyeron»: veces que dijiste sí, del total que apuntaste con «¿Lo oyes?». Los spots, de los últimos 30 días. Todo se guarda solo en este dispositivo.","«You heard them» and «They heard you»: times you said yes, out of all you logged with «Do you hear it?». Spots cover the last 30 days. Everything stays on this device.")}</p>`}
   let mo={disconnect(){},observe(){}};
   function boot2(){const box=document.getElementById("logbox");if(!box)return setTimeout(boot2,400);apply();try{mo=new MutationObserver(()=>{mo.disconnect();try{apply()}finally{mo.observe(box,{childList:true})}});mo.observe(box,{childList:true})}catch(e){}}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot2);else boot2();
