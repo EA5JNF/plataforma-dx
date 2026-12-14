@@ -5,6 +5,22 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.289
+
+- Clúster: «Diplomas ACRACB» y «Actividad por banda y continente» son ahora desplegables con el mismo aspecto que «Filtros»: una línea con su resumen y el contenido al abrirla.
+- El desplegable de diplomas muestra las tres tarjetas, las activaciones del momento y un enlace a DX › Club.
+- Sol › Eyecciones de masa coronal:
+  - El Kp sale de la previsión de NASA (modelo WSA-Enlil), dado como intervalo y con lo que supone para la HF. Antes era una cifra fija deducida de la velocidad.
+  - La llegada a la Tierra dice si falta poco o si ya debería haber llegado, y avisa cuando es un roce lateral.
+  - Todo sale traducido al inglés.
+
+- Cluster: «ACRACB awards» and «Activity by band and continent» are now fold-outs that look like «Filters»: one line with their summary and the content when opened.
+- The awards fold-out shows the three cards, the current activations and a link to DX › Club.
+- Sun › Coronal mass ejections:
+  - Kp comes from NASA's forecast (WSA-Enlil model), given as a range with what it means for HF. Before, it was a fixed figure inferred from the speed.
+  - The Earth arrival says whether it is soon or should already have arrived, and flags glancing blows.
+  - Everything is translated into English.
+
 ## 2.11.288
 
 - Mi log › Objetivos en un solo listado, con botones arriba: Todos, DXpediciones y En el clúster. Juntos van las DXpediciones de entidades que te faltan y las estaciones del clúster que te faltan. Lo que está en el aire, de más reciente a menos, y al final las DXpediciones anunciadas sin spots.

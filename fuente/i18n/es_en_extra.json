@@ -842,5 +842,6 @@
 "En el clúster": "On the cluster",
 "Qué objetivos ver": "Which goals to show",
 "Entidades o bandas que te faltan: DXpediciones activas y estaciones del clúster, lo más reciente arriba.": "Entities or bands you need: active DXpeditions and cluster stations, newest first.",
-"Ninguna DXpedición activa es de una entidad que te falte, y ahora mismo no hay en el clúster nada que te falte.": "No active DXpedition is from an entity you need, and right now there is nothing on the cluster that you need."
+"Ninguna DXpedición activa es de una entidad que te falte, y ahora mismo no hay en el clúster nada que te falte.": "No active DXpedition is from an entity you need, and right now there is nothing on the cluster that you need.",
+"Llegada y Kp: previsión de NASA con el modelo WSA-Enlil. El Kp depende de cómo venga orientado el campo magnético de la eyección, por eso se da un intervalo.": "Arrival and Kp: NASA forecast with the WSA-Enlil model. Kp depends on how the ejection's magnetic field is oriented, which is why a range is given."
 }

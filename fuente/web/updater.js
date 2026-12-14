@@ -184,8 +184,11 @@ SRC["NASA DONKI"]=async()=>{const d=new Date(),f=x=>x.toISOString().slice(0,10);
   const out=[],seen=new Set();for(const s of j){const earth=s.isEarthGB||(s.impactList||[]).some(i=>String(i.location).toLowerCase()==="earth");if(!earth)continue;
     let arr=s.estimatedShockArrivalTime;if(!arr)(s.impactList||[]).forEach(i=>{if(String(i.location).toLowerCase()==="earth")arr=i.arrivalTime});
     const ci=(s.cmeInputs||[{}])[0],st=ci.cmeStartTime;if(seen.has(st))continue;seen.add(st);const at=ptime(arr);if(at&&at<Date.now()-864e5)continue;
-    const sp=num(ci.speed),kp=num(s.kp_90)||num(s.kp_135)||num(s.kp_180);
-    out.push({time:st,arrival:at?iso(at):null,speed:r0(sp),note:(sp||0)>=800||(kp||0)>=6?"puede dar tormenta G1–G2":(sp||0)>=500||(kp||0)>=4?"puede agitar el campo (Kp 4–5)":"efecto débil esperado"})}
+    /* 2.11.289: el Kp, el que calcula NASA (modelo WSA-Enlil: Kp máximo según la orientación del campo de la eyección, kp_18 a kp_180),
+       no una cifra inventada por la velocidad; y si es un roce lateral (isEarthGB) */
+    const sp=num(ci.speed),ks=[s.kp_18,s.kp_90,s.kp_135,s.kp_180].map(num).filter(v=>v!=null&&isFinite(v));
+    const kmin=ks.length?Math.min(...ks):null,kmax=ks.length?Math.max(...ks):null;
+    out.push({time:st,arrival:at?iso(at):null,speed:r0(sp),kmin,kmax,gb:!!s.isEarthGB})}
   return out};
 SRC["NOAA ciclo previsto"]=async()=>{const j=await J("https://services.swpc.noaa.gov/json/solar-cycle/predicted-solar-cycle.json");const now=new Date().toISOString().slice(0,7),o={};
   for(const r of j){const tg=r["time-tag"]||r.time_tag,v=num(r.predicted_ssn);if(tg&&v!=null&&tg.slice(0,7)>=now&&Object.keys(o).length<13)o[tg.slice(0,7)]=r1(v)}return Object.keys(o).length?o:null};

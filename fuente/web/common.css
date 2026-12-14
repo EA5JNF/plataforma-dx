@@ -3197,3 +3197,21 @@ html body #logbox .glist [data-gk].ghid:not(#zz1):not(#zz2):not(#zz3){display:no
 #logbox .gnote{margin:.4rem 0 .6rem}
 html body #club .cblist>.ghid:not(#zz1):not(#zz2):not(#zz3){display:none!important}
 #club .cbnote{margin:.4rem 0 .6rem}
+/* 2.11.289: «Diplomas ACRACB» y «Actividad por banda y continente», desplegables con el mismo aspecto que «Filtros» */
+details.clfold,.clheat{margin:6px 0 10px!important;border:1px solid var(--line)!important;border-radius:8px!important;padding:8px 12px!important;background:var(--panel2)!important}
+details.clfold>summary,.clheat>summary,details.clfilt>summary{list-style:none;cursor:pointer;font-size:.86rem;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;padding:0!important;min-height:28px}
+details.clfold>summary::-webkit-details-marker,.clheat>summary::-webkit-details-marker{display:none}
+details.clfold>summary::before,.clheat>summary::before,details.clfilt>summary::before{content:"▸";color:var(--accent);flex:none}
+details.clfold[open]>summary::before,.clheat[open]>summary::before,details.clfilt[open]>summary::before{content:"▾"}
+details.clfold .clft,.clheat .htit{font-weight:700;color:var(--accent);font-size:inherit!important;font-family:inherit}
+.clheat .hsum{font-size:inherit!important;color:var(--muted);font-weight:600}
+details.clfold[open],.clheat[open]{border-left:3px solid var(--accent)!important;padding-left:10px!important}
+details.clfold>summary:focus-visible,.clheat>summary:focus-visible,details.clfilt>summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.cdfold .cdlg{display:inline-flex;gap:3px;align-items:center}
+.cdfold .cdlg img{width:18px;height:18px;object-fit:contain;flex:none}
+.cdfold .cdsm{font-weight:600;min-width:0}
+.cdfold.on .cdsm b{color:var(--ok,#2e7d32)}
+.cdfold .cdbody{margin-top:10px}
+.cdfold .cdmore{margin:8px 0 0;text-align:right}
+.clheat[open]>summary{margin-bottom:8px}
+details.clfilt>summary{font-weight:600}

@@ -421,10 +421,10 @@ def src_cme():
             at = None
         if at and at < t - dt.timedelta(hours=24): continue
         sp = num(cin.get("speed"))
-        kpmax = num(s.get("kp_90")) or num(s.get("kp_135")) or num(s.get("kp_180"))
-        note = ("puede dar tormenta G1–G2" if (sp or 0) >= 800 or (kpmax or 0) >= 6 else
-                "puede agitar el campo (Kp 4–5)" if (sp or 0) >= 500 or (kpmax or 0) >= 4 else "efecto débil esperado")
-        out.append({"time": st, "arrival": iso(at) if at else None, "speed": r0(sp), "note": note})
+        # 2.11.289: el Kp que calcula NASA (WSA-Enlil, kp_18 a kp_180) y si es un roce lateral; nada inventado por la velocidad
+        ks = [v for v in (num(s.get(k)) for k in ("kp_18", "kp_90", "kp_135", "kp_180")) if v is not None]
+        out.append({"time": st, "arrival": iso(at) if at else None, "speed": r0(sp),
+                    "kmin": min(ks) if ks else None, "kmax": max(ks) if ks else None, "gb": bool(s.get("isEarthGB"))})
     return out
 
 def src_kc2g():

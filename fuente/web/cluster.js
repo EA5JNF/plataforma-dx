@@ -557,11 +557,17 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
 /* 2.11.255: activaciones de los tres diplomas de ACRACB (DCE, DEFE y DMVE) que hay ahora en el clúster */
 /* 2.11.262: franja con los tres diplomas de ACRACB en «Clúster», para que se vean sin buscarlos; lleva a «Club» */
 function clubStrip(){const sp=$("spots"),lg=window.ACRACB_eaclub;if(!sp||!lg)return;let w=$("cdstrip");
-  if(!w){w=document.createElement("button");w.type="button";w.id="cdstrip";w.className="cdstrip";const h=$("clheat");sp.parentNode.insertBefore(w,h||sp);
-    w.addEventListener("click",()=>{try{selTab("dx","f_club",true);const c=$("f_club");if(c){c.open=true;c.scrollIntoView({behavior:"smooth",block:"start"})}}catch(_){}})}
-  const n=clubDip().n;w.classList.toggle("on",!!n);
-  /* 2.11.264: más discreta: una línea fina con logos pequeños, como la del estado del clúster; resalta solo si hay activaciones */
-  w.innerHTML=`${["DCE","DEFE","DMVE"].map(k=>lg[k]?`<img src="${lg[k]}" alt="" width="20" height="20" decoding="async">`:"").join("")}<span>${T("Diplomas gestionados por ACRACB","Awards managed by ACRACB")}: ${n?`<b>${T(`${n} en el aire`,`${n} on the air`)}</b>`:T("ninguno en el aire","none on the air")}</span><span class="cdgo" aria-hidden="true">›</span>`}
+  /* 2.11.289: desplegable con el mismo aspecto que «Filtros»: la línea dice cuántos hay en el aire y, al abrirla,
+     salen las tres tarjetas y las activaciones (lo mismo que en DX › Club) */
+  if(w&&w.tagName!=="DETAILS"){w.remove();w=null}
+  if(!w){w=document.createElement("details");w.id="cdstrip";w.className="clfold cdfold";const h=$("clheat");sp.parentNode.insertBefore(w,h||sp);
+    let o=false;try{o=localStorage.getItem("acracb_cdopen")==="1"}catch(_){}w.open=o;
+    w.addEventListener("toggle",()=>{try{localStorage.setItem("acracb_cdopen",w.open?"1":"0")}catch(_){}})}
+  const cd=clubDip(),n=cd.n;w.classList.toggle("on",!!n);
+  const sm=`<summary><span class="clft">${T("Diplomas ACRACB","ACRACB awards")}</span> <span class="cdlg">${["DCE","DEFE","DMVE"].map(k=>lg[k]?`<img src="${lg[k]}" alt="" width="20" height="20" decoding="async">`:"").join("")}</span><span class="cdsm">${n?`<b>${T(`${n} en el aire`,`${n} on the air`)}</b>`:T("ninguno en el aire","none on the air")}</span></summary>`;
+  const body=`<div class="cdbody">${String(cd.h||"").replace(/<h3 class="cdiph">[\s\S]*?<\/h3>/,"")}<p class="cdmore"><button type="button" class="lnk" data-cdgo>${T("Ver en DX › Club","See in DX › Club")}</button></p></div>`;
+  const html=sm+body;if(w.dataset.h!==html){w.innerHTML=html;w.dataset.h=html}}
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-cdgo]");if(!b)return;ev.preventDefault();try{selTab("dx","f_club",true);const c=$("f_club");if(c){c.open=true;c.scrollIntoView({behavior:"smooth",block:"start"})}}catch(_){}});
 function clubDip(){const lg=window.ACRACB_eaclub||{},LS=window.ACRACB_earefList;if(!LS)return {h:"",n:0};
   const dl=SPOTS().map(s=>({s,a:spotAge(s),r:LS(String(s.c||"")+" "+String(s.ref||""),s.call).filter(x=>lg[x.p])})).filter(o=>o.r.length&&(o.a==null||o.a<=60)).sort((x,y)=>(x.a??1e9)-(y.a??1e9));
   const cnt=k=>dl.filter(o=>o.r.some(x=>x.p===k)).length,NM={DCE:[T("Castillos de España","Castles of Spain"),"DCE"],DEFE:[T("Estaciones de Ferrocarril de España","Railway Stations of Spain"),"DEFE"],DMVE:[T("Monumentos y Vestigios de España","Monuments and Remains of Spain"),"DMVE"]};
