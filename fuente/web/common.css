@@ -3231,3 +3231,14 @@ details.clfilt>summary{font-weight:600}
   #spots .clview>button{flex:0 0 auto!important;white-space:nowrap;scroll-snap-align:start;padding:.45rem .75rem!important;min-height:44px;font-size:.82rem}
 }
 @media (max-width:600px){#spots .clview.more{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}}
+/* 2.11.291: en el móvil, las tres líneas forman un solo bloque con separadores finos (sin huecos ni bordes dobles) y algo más bajas */
+@media (max-width:600px){
+  details.clfilt,details.clfold,.clheat{margin:0!important;border-radius:0!important}
+  details.clfilt{margin-top:4px!important;border-radius:8px 8px 0 0!important}
+  details.clfilt+details.clfold,details.clfilt+.clheat,details.clfold+.clheat{border-top:0!important}
+  details.clfilt:last-of-type,.clheat{border-radius:0 0 8px 8px!important;margin-bottom:8px!important}
+  details.clfilt+details.clfold:not(:has(+.clheat)){border-radius:0 0 8px 8px!important;margin-bottom:8px!important}
+  details.clfold>summary,.clheat>summary,details.clfilt>summary{min-height:40px;line-height:40px;font-size:.8rem}
+  details.clfold[open],.clheat[open],details.clfilt[open]{border-left-width:1px!important;padding-left:10px!important;background:var(--panel)!important}
+}
+@media (max-width:600px){details.clfold[open]>summary>*,.clheat[open]>summary>*,details.clfilt[open]>summary>*{white-space:normal!important}}

@@ -621,7 +621,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
    por la batería). Encima, una rejilla de casillas invisibles: al pasar o enfocar sale la cifra, y al tocar se buscan esas
    estaciones. A la derecha (debajo en el móvil): de dónde se oye, lo más activo y la leyenda */
 const HBALL=[12,11,10,7,6,5,4,3,9,2,8,1,0],HBDEF=[10,7,6,5,4,3,9,2,8,1,0],HC=["EU","NA","SA","AS","AF","OC"];
-let HFROM="",HOPEN=true,HRO=null,HLAST=null,HSEL="",HPOP=null;
+let HFROM="",HOPEN=true,HRO=null,HLAST=null,HSEL="",HPOP=null,HVIEW="all";
 function heatRes(scroll){const w=$("clheat"),r=w&&w.querySelector(".hres"),d=HLAST;if(!r||!d)return;
   w.querySelectorAll(".hcell.sel,.htop button.sel").forEach(e=>e.classList.remove("sel"));
   const m=HSEL&&d.N.get(HSEL);if(!m||!m.size){r.hidden=true;r.innerHTML="";return}
@@ -666,7 +666,11 @@ function heatRender(){const sp=$("spots");if(!sp)return;let w=$("clheat");
   const POP=HPOP||[];const NOC=new Set(),NOF=new Set(),ALLK=new Set();
   const bset=new Set(BSEL.size?HBALL.filter(b=>BSEL.has(b)):HBDEF);POP.forEach(x=>{if(HBALL.includes(x.band))bset.add(x.band)});const bands=HBALL.filter(b=>bset.has(b));
   for(const x of POP){const sk=SK(x.call);ALLK.add(sk);
-    if(from!=="ALL"){const fc=contLL(x.from||(x.by&&window.ACRACB_areaPos&&ACRACB_areaPos(x.by)));if(!fc){NOF.add(sk);continue}if(fc!==from)continue}
+    if(from!=="ALL"){/* 2.11.291: cuenta si la oyó alguien de ese continente, no solo el primero de los que la anunciaron
+      (un spot que llega de varios clústeres trae a todos los que la oyeron; antes solo contaba el primero) */
+      const fs=new Set();const ps=Array.isArray(x.s&&x.s.from)&&x.s.from.length?x.s.from:x.from?[x.from]:[];ps.forEach(q=>{const c=contLL(q);if(c)fs.add(c)});
+      if(!fs.size){const bys=Array.isArray(x.s&&x.s.by)?x.s.by:[x.by];bys.forEach(y=>{try{const c=y&&window.ACRACB_areaPos&&contLL(ACRACB_areaPos(y));if(c)fs.add(c)}catch(_){}})}
+      if(!fs.size){NOF.add(sk);continue}if(!fs.has(from))continue}
     const c=x.cont;if(!HC.includes(c)){NOC.add(sk);continue}
     const k=x.band+"|"+c;let m=N.get(k);if(!m){m=new Map();N.set(k,m)}const o2=m.get(sk);if(!o2||(x.a??1e9)<(o2.a??1e9))m.set(sk,x)}
   const n=(b,c)=>(N.get(b+"|"+c)||{size:0}).size,tot=bands.reduce((x,b)=>x+HC.reduce((y,c)=>y+n(b,c),0),0);
@@ -680,7 +684,8 @@ function heatRender(){const sp=$("spots");if(!sp)return;let w=$("clheat");
   const opts=HC.map(c=>`<option value="${c}"${from===c?" selected":""}>${e2(cn(c))}${c===me?T(" (el tuyo)"," (yours)"):""}</option>`).join("")+`<option value="ALL"${from==="ALL"?" selected":""}>${T("Todo el mundo (como el clúster)","Anywhere (as in the cluster)")}</option>`;
   const shown=new Set();N.forEach(m=>m.forEach((_,k)=>shown.add(k)));const NA0=ALLK.size,ND=new Set(POP.filter(x=>x.k==="dx").map(x=>SK(x.call))).size,NAC=new Set(POP.filter(x=>x.k==="act").map(x=>SK(x.call)+"|"+x.band)).size;
   const brk=ND&&NAC?T(` (${ND} DX y ${NAC} ${NAC>1?"activaciones":"activación"})`,` (${ND} DX and ${NAC} activation${NAC>1?"s":""})`):"";
-  const hsum=!NA0?T("el clúster no tiene estaciones ahora con tus filtros","the cluster has no stations now with your filters"):from==="ALL"?T(`${NA0} ${NA0===1?"estación":"estaciones"}, las del clúster${brk}`,`${NA0} station${NA0===1?"":"s"}, those in the cluster${brk}`):T(`${shown.size} de las ${NA0} del clúster, oídas desde ${cn(from)}`,`${shown.size} of the ${NA0} in the cluster, heard from ${cn(from)}`);
+  const HVL={you:T("Para ti","For you"),act:T("Activaciones","Activations"),acr:T("Diplomas ACRACB","ACRACB awards")}[HVIEW],hvs=HVL?T(` · solo «${HVL}»`,` · «${HVL}» only`):"";
+  const hsum0=!NA0?T("el clúster no tiene estaciones ahora con tus filtros","the cluster has no stations now with your filters"):from==="ALL"?T(`${NA0} ${NA0===1?"estación":"estaciones"}, las del clúster${brk}`,`${NA0} station${NA0===1?"":"s"}, those in the cluster${brk}`):T(`${shown.size} de las ${NA0} del clúster, oídas desde ${cn(from)}`,`${shown.size} of the ${NA0} in the cluster, heard from ${cn(from)}`);const hsum=hsum0+(NA0?hvs:"");
   const hmiss=(NOC.size?" "+T(`${NOC.size} sin continente conocido no salen en el mapa.`,`${NOC.size} with no known continent are not on the map.`):"")+(NOF.size?" "+T(`${NOF.size} no dicen desde dónde se oyeron.`,`${NOF.size} do not say where they were heard from.`):"");
   w.style.setProperty("--hnr",bands.length);
   w.innerHTML=`<summary><span class="htit">${T("Actividad por banda y continente","Activity by band and continent")}</span> <span class="hsum">${hsum}</span></summary>
@@ -705,6 +710,8 @@ try{new MutationObserver(()=>heatDraw()).observe(document.documentElement,{attri
 window.ACRACB_heat=heatRender;
 /* 2.11.271: las estaciones del clúster tal como las enseña la lista (DX y activaciones con tus filtros), para el mapa de calor
    y para la línea de Ahora › Resumen */
+/* para comprobar que el mapa cuadra con la lista */
+window.ACRACB_heatPop=()=>({P:HPOP||[],H:HLAST});
 function buildHPOP(dxs,pa){let HPOP=[];
   try{const inB0=b=>!BSEL.size||BSEL.has(b),cOf=(dx,call,s0,e0)=>{let c=(s0&&s0.cont)||contLL(dx||(window.ACRACB_areaPos&&ACRACB_areaPos(call)));if(!c&&e0&&e0.t)c=e0.t.cont;return c},sps=L.spots||[];
     HPOP=(TYPES.has("dx")?dxs.filter(x=>inB0(x.s.band)).map(x=>({call:x.s.call,band:x.s.band,cont:cOf(x.s.dx,x.s.call,x.s,x.e),from:Array.isArray(x.s.from)&&x.s.from[0]?x.s.from[0]:null,by:(Array.isArray(x.s.by)?x.s.by:[x.s.by])[0],a:x.a,s:x.s,k:"dx"})):[])
@@ -774,6 +781,8 @@ function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS
   IT0.sort((u,v)=>(u.age-v.age)||((v.k==="act")-(u.k==="act")));const seenC=new Set(),IT=IT0.filter(x=>{if(seenC.has(x.c))return false;seenC.add(x.c);return true});
   const V={you:IT.filter(useful),all:IT,act:IT.filter(x=>x.k==="act"),acr:IT.filter(x=>x.k==="act"&&x.club)};
   if(!V[CLVIEW])CLVIEW="you";
+  /* 2.11.291: el mapa de actividad cuenta exactamente las estaciones del botón elegido (Para ti, Todos, Activaciones…), las mismas que la lista */
+  {const ok=new Set(V[CLVIEW].map(x=>x.c));HPOP=HPOP.filter(x=>ok.has(SK(x.call)));HVIEW=CLVIEW;try{heatRender()}catch(e){console.error(e)}}
   const vb=(k,es,en)=>`<button type="button" data-clfor="${k}" aria-pressed="${CLVIEW===k}">${T(es,en)} <small>${V[k].length}</small></button>`;
   h+=`<div class="seg clfor clview" role="group" aria-label="${T("Qué estaciones ver","Which stations to show")}">${vb("you","Para ti","For you")}${vb("all","Todos","All")}${ps.length?vb("act","Activaciones","Activations")+vb("acr","Diplomas ACRACB","ACRACB awards"):""}</div>`;
   const VN={you:T("<b>Para ti:</b> lo que puedes trabajar ahora, DX y activaciones juntos: oídas en la última media hora y con al menos un 10 % de fiabilidad desde tu estación.","<b>For you:</b> what you can work now, DX and activations together: heard in the last half hour and with at least 10 % reliability from your station."),

@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.291
+
+- Clúster en el móvil: «Filtros», «Diplomas ACRACB» y «Actividad por banda y continente» forman un solo bloque con separadores finos y líneas algo más bajas. El listado empieza aún antes.
+- Mapa de actividad: cuenta exactamente las estaciones del botón elegido (Para ti, Todos, Activaciones o Diplomas ACRACB), las mismas que la lista. Lo dice en su resumen, por ejemplo «· solo Para ti».
+- Mapa de actividad: con «Oído desde» un continente, una estación cuenta si la oyó cualquiera de los que la anunciaron desde ese continente. Antes solo se miraba al primero.
+
+- Cluster on phones: «Filters», «ACRACB awards» and «Activity by band and continent» form a single block with thin dividers and slightly shorter lines. The list starts even higher up.
+- Activity map: it counts exactly the stations of the chosen button (For you, All, Activations or ACRACB awards), the same as the list. Its summary says so, for example «· For you only».
+- Activity map: with «Heard from» set to a continent, a station counts if any of the people who spotted it was on that continent. Before, only the first one was checked.
+
 ## 2.11.290
 
 - Clúster en el móvil: «Filtros», «Diplomas ACRACB» y «Actividad por banda y continente» ocupan una sola línea cada uno, con el resumen cortado con puntos suspensivos. Al abrirlos se ven enteros.
