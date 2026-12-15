@@ -3304,3 +3304,8 @@ details.clfilt>summary{font-weight:600}
  html.vc.vl .sc.scl.scl.scl.scl>.sc-d.ld{grid-row:3!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px 16px;margin:10px 0 12px!important}
  html.vc.vl .sc.scl.scl.scl.scl.scx{box-shadow:inset 3px 0 0 var(--accent)}
 }
+/* 2.11.304: imagen del Sol sin fuente que responda: aviso en lugar del cuadro negro (todos los temas y tamaños) */
+.swim figure>a{position:relative;display:block}
+.swim figure.swna img{visibility:hidden}
+.swim figure.swna>a::after{content:attr(data-na);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;border-radius:10px;border:1px dashed var(--line);background:var(--card,transparent);color:var(--muted);font-size:.86rem;line-height:1.4}
+@media (max-width:640px){.swim figure.swna>a::after{font-size:.76rem;padding:8px}}

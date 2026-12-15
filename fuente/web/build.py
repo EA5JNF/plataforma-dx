@@ -662,7 +662,7 @@ def webify(c, lang):
     for m in re.finditer(r'<script>(.*?)</script>', c, re.S):
         hs.append("'sha256-%s'" % base64.b64encode(hashlib.sha256(m.group(1).encode("utf-8")).digest()).decode())
     csp = ("default-src 'self'; script-src 'self' %s; style-src 'self' 'unsafe-inline'; "
-           "font-src 'self' data:; img-src 'self' data: blob: https://sdo.gsfc.nasa.gov https://soho.nascom.nasa.gov; connect-src 'self' https:; "
+           "font-src 'self' data:; img-src 'self' data: blob: https://sdo.gsfc.nasa.gov https://soho.nascom.nasa.gov https://cdn.star.nesdis.noaa.gov https://jsoc1.stanford.edu; connect-src 'self' https:; "
            "worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'") % " ".join(dict.fromkeys(hs))
     c = c.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="%s">\n<meta name="referrer" content="strict-origin-when-cross-origin">' % csp, 1)
     assert "Content-Security-Policy" in c

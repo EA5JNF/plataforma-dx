@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.304
+
+- Sol: si NASA SDO no responde, «Corona UV» pasa sola a la imagen de NOAA GOES-19/SUVI 195 Å y «Manchas» a la de HMI que publica el JSOC de la Universidad de Stanford, cada una con su crédito. Si tampoco responde el respaldo (o el coronógrafo de SOHO), se ve un aviso en lugar de un cuadro negro, y la imagen se reintenta sola cada 10 minutos empezando por la fuente principal.
+
+- Sun: if NASA SDO is not responding, «Corona UV» switches on its own to the NOAA GOES-19/SUVI 195 Å image and «Sunspots» to the HMI image published by the JSOC at Stanford University, each with its credit. If the backup (or the SOHO coronagraph) does not respond either, a notice replaces the black square, and the image retries on its own every 10 minutes starting with the main source.
+
 ## 2.11.303
 
 - Clúster: el comentario libre vuelve a verse en la fila del ordenador y del móvil, como antes. En tableta sigue fuera de la primera línea y aparece en el desplegable de cada estación. Las etiquetas (POTA, LoTW…) siguen en la primera línea en tableta.
