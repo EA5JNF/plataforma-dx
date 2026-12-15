@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.303
+
+- Clúster: el comentario libre vuelve a verse en la fila del ordenador y del móvil, como antes. En tableta sigue fuera de la primera línea y aparece en el desplegable de cada estación. Las etiquetas (POTA, LoTW…) siguen en la primera línea en tableta.
+
+- Cluster: the free comment shows again in the row on computers and phones, as before. On tablets it stays off the first line and appears in each station's opened details. Tags (POTA, LoTW…) stay on the first line on tablets.
+
 ## 2.11.302
 
 - Clúster en tableta, vista compacta y lista: las etiquetas (POTA, LoTW, IOTA…) vuelven a la primera línea como chips. El comentario libre pasa al desplegable de cada estación, con su nombre, y los signos como «<» y «>» se ven bien. El móvil y el ordenador no cambian.

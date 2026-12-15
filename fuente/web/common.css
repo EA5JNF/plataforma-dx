@@ -3299,6 +3299,7 @@ details.clfilt>summary{font-weight:600}
  html.vc.vl .sc.scl.scl.scl.scl>.l-tags{display:flex!important;grid-column:10;grid-row:1;align-items:center;gap:4px;min-width:0;overflow:hidden;white-space:nowrap;font-size:.9em;padding-left:0}
  html.vc.vl .sc.scl.scl.scl.scl>.l-tags:not(:has(*)){display:none!important}
  html.vc.vl .sc.scl.scl.scl.scl>.l-tags .xtag{flex:0 0 auto;font-size:.8em!important;padding:1px 5px!important}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-tags .l-ct{display:none!important}
  html.vc.vl .sc.scl.scl.scl.scl>.l-r2{display:none!important}
  html.vc.vl .sc.scl.scl.scl.scl>.sc-d.ld{grid-row:3!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px 16px;margin:10px 0 12px!important}
  html.vc.vl .sc.scl.scl.scl.scl.scx{box-shadow:inset 3px 0 0 var(--accent)}
