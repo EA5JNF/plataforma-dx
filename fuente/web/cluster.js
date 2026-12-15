@@ -199,6 +199,11 @@ function listRow(o){const strip0=h=>String(h||"").replace(/<[^>]+>/g," ").replac
   const ctyL=String(cty||"").toLowerCase();o=Object.assign({},o,{tags:(o.tags||[]).filter(t=>!ctyL||strip0(t).toLowerCase()!==ctyL)});
   const com=(o.tags||[]).join("")+(o.xs?`<span class="l-ct">${o.xs}</span>`:"")+(o.note?`<span class="l-ct">${e2(o.note)}</span>`:"");
   const comT=[strip((o.tags||[]).join(" · ")),strip(o.xs),o.note||""].filter(Boolean).join(" · ");
+  /* 2.11.302: las etiquetas (chips) van en la primera línea; el texto libre del comentario va al desplegable, con entidades decodificadas una sola vez */
+  const tagsH=(o.tags||[]).join("");
+  const decE=h=>{const t=document.createElement("textarea");t.innerHTML=h;return t.value};
+  const txtL=decE(strip(o.xs)+" "+(o.note||"")).replace(/\s+/g," ").trim();
+  const detL=[...detOf(o),...(txtL?[[T("Comentario","Comment"),e2(txtL)]]:[])];
   return `<div class="sc scl ohc${old?" old":""}"${ohd}>`+
     `<span class="l-age" title="${o.t?e2(o.t)+" UTC":""}">${e2(sa)}</span>`+
     `<span class="l-f">${o.f?`<b style="color:${BC[o.band]||"inherit"}">${e2(o.f)}</b>`:""}</span>`+
@@ -206,7 +211,7 @@ function listRow(o){const strip0=h=>String(h||"").replace(/<[^>]+>/g," ").replac
     `<span class="l-b" style="color:${BC[o.band]||"inherit"}">${o.band!=null&&BANDS[o.band]?BANDS[o.band].replace(" ",""):""}</span>`+
     `<span class="l-call" data-n="${Math.min(14,String(o.call||"").length)}"><span class="stc sc-call" data-stc="${e2(SK(o.call))}" data-stb="${o.band!=null&&o.band<10?o.band:""}"><span class="cs" data-call="${e2(o.call)}">${e2(o.call)}</span></span></span>`+
     `<span class="l-cty" title="${e2(cty)}">${fu?`<img class="fl" src="${fu}" alt="" width="18" height="12">`:""}${e2(cty)}</span>`+
-    `<span class="l-tags" title="${e2(comT)}">${com}</span>`+
+    `<span class="l-tags" title="${e2(comT)}">${tagsH}</span>`+
     `<span class="l-by" title="${e2(byc.join(", "))}">${e2(byTx)}</span>`+
     `<span class="l-az">${g?`${g.az}° ${cab(g.az)}`:""}</span>`+
     `<span class="l-km">${g?fk(g.km):""}</span>`+
@@ -214,10 +219,10 @@ function listRow(o){const strip0=h=>String(h||"").replace(/<[^>]+>/g," ").replac
     `<span class="l-oh">${oh}</span>`+
     `<span class="l-x" aria-hidden="true"></span>`+
     /* 2.11.194: segunda línea de la lista estrecha (comentario, quién lo publica, antigüedad y «Anunciar»); fuera de ese caso no se ve */
-    `<div class="l-r2"><span class="r2c">${com}</span>${byTx?`<span class="r2by">${T("por","by")} ${e2(byTx)}</span>`:""}${o.p!=null?`<span class="r2p"><b>${o.p}</b>%</span>`:""}<span class="r2a">${e2(sa)}</span>${oh?`<button type="button" class="r2sp" data-spot="${e2(SK(o.call))}" title="${T("Anunciar este spot en los clústeres","Post this spot to the clusters")}" aria-label="${T("Anunciar","Spot it")} ${e2(SK(o.call))}">${window.ACRACB_spotIcon||""}</button>`:""}</div>`+
+    `<div class="l-r2"><span class="r2c">${tagsH}</span>${byTx?`<span class="r2by">${T("por","by")} ${e2(byTx)}</span>`:""}${o.p!=null?`<span class="r2p"><b>${o.p}</b>%</span>`:""}<span class="r2a">${e2(sa)}</span>${oh?`<button type="button" class="r2sp" data-spot="${e2(SK(o.call))}" title="${T("Anunciar este spot en los clústeres","Post this spot to the clusters")}" aria-label="${T("Anunciar","Spot it")} ${e2(SK(o.call))}">${window.ACRACB_spotIcon||""}</button>`:""}</div>`+
     /* 2.10.39: lo desplegado, en fichas que llenan el ancho (antes una columna estrecha); el comentario solo si hay texto
        libre, porque las etiquetas ya se ven en la fila */
-    `<div class="sc-d ld">${detOf(o).map(([l,v])=>`<div class="ldi"><span class="ldl">${l}</span><div class="ldv">${v}</div></div>`).join("")}</div>`+
+    `<div class="sc-d ld">${detL.map(([l,v])=>`<div class="ldi"><span class="ldl">${l}</span><div class="ldv">${v}</div></div>`).join("")}</div>`+
     (oh?`<div class="l-ohx">${oh}</div>`:"")+`</div>`}
 /* 2.11.2: quién publicó el spot (los indicativos que lo anunciaron) y en qué red: clúster DX (Spothole o HamQTH) o Reverse Beacon */
 function pubBy(s){const b=CSL(s.by,", ");const V={RBN:"Reverse Beacon",Spothole:"Spothole",HamQTH:"HamQTH",POTA:"POTA",SOTA:"SOTA"};
