@@ -3295,4 +3295,9 @@ details.clfilt>summary{font-weight:600}
  html.vc.vl .sc.scl.scl.scl.scl>.sc-d.ld .ldi{min-width:0;display:block}
  html.vc.vl .sc.scl.scl.scl.scl>.sc-d.ld .ldv{white-space:normal;overflow-wrap:anywhere;min-width:0}
  html.vc.vl .sc.scl.scl.scl.scl:not(.scx)>.sc-d.ld{display:none!important}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-tags{display:flex!important;grid-column:1/-1;grid-row:2;align-items:center;gap:6px;min-width:0;overflow:hidden;white-space:nowrap;font-size:.84em;color:var(--muted);padding-left:0}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-tags:not(:has(*)){display:none!important}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-tags .xtag{flex:0 0 auto;font-size:.9em!important}
+ html.vc.vl .sc.scl.scl.scl.scl>.sc-d.ld{grid-row:3!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px 16px;margin:10px 0 12px!important}
+ html.vc.vl .sc.scl.scl.scl.scl.scx{box-shadow:inset 3px 0 0 var(--accent)}
 }

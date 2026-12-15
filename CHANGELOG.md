@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.301
+
+- Clúster en tableta, vista compacta y lista: el comentario va en su propia línea, completo y sin cortar, solo cuando lo hay. «¿Lo oyes?» se queda en su sitio. El desplegable de cada estación reparte sus datos en cuatro columnas a lo ancho, y la estación abierta se separa de él. El móvil y el ordenador no cambian.
+
+- Cluster on tablets, compact and list view: the comment sits on its own line, in full and uncut, only when there is one. «Can you hear me?» stays where it is. Each station's opened details spread across four full-width columns, and the opened station is set apart from them. Phones and computers do not change.
+
 ## 2.11.300
 
 - Clúster en tableta, vista compacta y lista: «Hace» va pegado a la izquierda, sin el hueco que quedaba al principio de la fila. Al desplegar una fila, sus datos ocupan el ancho completo en un bloque ordenado, en lugar de repartirse entre las columnas. El móvil y el ordenador no cambian.
