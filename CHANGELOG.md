@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.305
+
+- DXpediciones: «¿Lo oyes?» y «Anunciar» salen en todas las expediciones, también en las que no tienen spots en la última hora y en la vista compacta, como en el resto de secciones.
+- DXpediciones: si la expedición está activa, se ve la frecuencia, el modo y la banda de su último spot, como en las demás tarjetas.
+- DXpediciones en el móvil: la tarjeta va en tres filas (indicativo y probabilidad; fechas y etiquetas; hora del último spot, «¿Lo oyes?» y «Anunciar»), así la hora ya no se monta sobre la etiqueta con letra grande. En ordenador y tableta, los dos botones van juntos en la misma fila.
+
+- DXpeditions: «Do you hear it?» and «Spot it» show on every expedition, also those with no spots in the last hour and in compact view, as in the other sections.
+- DXpeditions: when an expedition is active, the frequency, mode and band of its last spot are shown, as on the other cards.
+- DXpeditions on phones: the card is laid out in three rows (callsign and chance; dates and tags; time of the last spot, «Do you hear it?» and «Spot it»), so the time no longer overlaps the tag with large text. On computers and tablets both buttons sit together on the same row.
+
 ## 2.11.304
 
 - Sol: si NASA SDO no responde, «Corona UV» pasa sola a la imagen de NOAA GOES-19/SUVI 195 Å y «Manchas» a la de HMI que publica el JSOC de la Universidad de Stanford, cada una con su crédito. Si tampoco responde el respaldo (o el coronógrafo de SOHO), se ve un aviso en lugar de un cuadro negro, y la imagen se reintenta sola cada 10 minutos empezando por la fuente principal.

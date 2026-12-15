@@ -3309,3 +3309,49 @@ details.clfilt>summary{font-weight:600}
 .swim figure.swna img{visibility:hidden}
 .swim figure.swna>a::after{content:attr(data-na);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;border-radius:10px;border:1px dashed var(--line);background:var(--card,transparent);color:var(--muted);font-size:.86rem;line-height:1.4}
 @media (max-width:640px){.swim figure.swna>a::after{font-size:.76rem;padding:8px}}
+/* 2.11.305: DXpediciones: «¿Lo oyes?» y «Anunciar» visibles en todas las tarjetas, también cerradas y en vista compacta */
+html.vc .sc.dxc.ohc:not(.scx)>.ohbox .ohq{display:inline-flex!important;align-items:center}
+html.vc .sc.dxc.ohc:not(.scx)>.ohbox .ohsp>span{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip:auto!important}
+.sc.dxc .dxlf{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+/* 2.11.305: DXpediciones en el móvil (vista compacta, tarjetas): tres filas sin solaparse, también con letra grande */
+@media (max-width:560px){
+ html.vc:not(.vl) .sc.dxc.ohc.ohc{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:none!important;row-gap:6px}
+ html.vc:not(.vl) .sc.dxc.ohc.ohc>.sc-h>.sc-call{grid-column:1!important;grid-row:1!important}
+ html.vc:not(.vl) .sc.dxc.ohc.ohc>.sc-h>.dxh-r>.pill{grid-column:2!important;grid-row:1!important;justify-self:end;align-self:center}
+ html.vc:not(.vl) .sc.dxc.ohc.ohc>.sc-f{grid-column:1/-1!important;grid-row:2!important;flex-wrap:wrap;row-gap:4px;min-width:0}
+ html.vc:not(.vl) .sc.dxc.ohc.ohc>.sc-h>.dxh-r>.sc-age{grid-column:1!important;grid-row:3!important;justify-self:start;align-self:center;margin:0!important;white-space:nowrap}
+ html.vc:not(.vl) .sc.dxc.ohc.ohc>.ohbox{display:flex!important;grid-column:2!important;grid-row:3!important;justify-self:end;align-self:center;margin:0!important;min-width:0}
+ html.vc:not(.vl) .sc.dxc.ohc.ohc>.ohbox>.ohr{display:flex!important;align-items:center;gap:6px;flex-wrap:nowrap}
+ html.vc:not(.vl) .sc.dxc.ohc.ohc:not(.scx)>.ohbox .ohs{display:none!important}
+ html.vc:not(.vl) .sc.dxc.ohc.ohc.scx>.ohbox{grid-row:auto!important;grid-column:1/-1!important;justify-self:stretch}
+ html.vc:not(.vl) .sc.dxc.ohc.ohc.scx>.ohbox>.ohr{flex-wrap:wrap}
+}
+/* 2.11.305: DXpediciones en el móvil, vista de lista: tres filas (indicativo · probabilidad / fechas y etiquetas a todo el ancho /
+   hora del último spot · ¿Lo oyes? · Anunciar), para que las etiquetas no se monten sobre la hora con letra grande */
+@media (max-width:560px){
+ html.vl :is(#dxl,.dxlg)>.dxc:not(#zz1):not(#zz2):not(#zz3){grid-template-columns:minmax(0,1fr) auto!important;row-gap:.4rem!important}
+ html.vl :is(#dxl,.dxlg)>.dxc:not(#zz1)>.sc-h>.sc-call{grid-column:1!important}
+ html.vl :is(#dxl,.dxlg)>.dxc:not(#zz1) .dxh-r>.pill{grid-column:2!important}
+ html.vl :is(#dxl,.dxlg)>.dxc:not(#zz1)>.sc-f{grid-column:1/-1!important;grid-row:2!important}
+ html.vl :is(#dxl,.dxlg)>.dxc:not(#zz1) .dxh-r>.sc-age{grid-column:1!important;grid-row:3!important;justify-self:start!important;text-align:left!important;white-space:nowrap}
+ html.vl :is(#dxl,.dxlg)>.dxc:not(#zz1)>.ohbox{display:flex!important;grid-column:2!important;grid-row:3!important;justify-self:end!important}
+ html.vl :is(#dxl,.dxlg)>.dxc:not(#zz1)>.ohbox>.ohr{display:flex!important;align-items:center;gap:6px;flex-wrap:nowrap}
+ html.vl :is(#dxl,.dxlg)>.dxc:not(#zz1):not(.scx)>.ohbox .ohs{display:none!important}
+ html.vl :is(#dxl,.dxlg)>.dxc.scx:not(#zz1)>.ohbox{grid-column:1/-1!important;grid-row:auto!important;justify-self:stretch!important}
+ html.vl :is(#dxl,.dxlg)>.dxc.scx:not(#zz1)>.ohbox>.ohr{flex-wrap:wrap}
+}
+/* 2.11.305: en DXpediciones, «Anunciar» con su texto necesita su propio ancho; el último spot en el orden del clúster (frecuencia, modo, banda) */
+:is(#dxl,.dxlg)>.dxc .ohbox .ohsp,html.vc .sc.dxc .ohbox .ohsp{width:auto!important;min-width:0!important;padding:0 10px!important;gap:5px;display:inline-flex!important;align-items:center;white-space:nowrap}
+:is(#dxl,.dxlg)>.dxc .ohbox .ohq{white-space:nowrap}
+.sc.dxc .dxlf>*{order:0!important}
+.sc.dxc .dxlf .dxlb{color:var(--muted);font-size:.9em}
+:is(#dxl,.dxlg)>.dxc .ohbox .ohsp,html.vc .sc.dxc.ohc .ohbox .ohsp{position:static!important;right:auto!important;bottom:auto!important;height:32px!important}
+:is(#dxl,.dxlg)>.dxc .ohbox .ohq,html.vc .sc.dxc.ohc .ohbox .ohq{margin:0!important;height:32px}
+/* 2.11.305: «¿Lo oyes?» y «Anunciar» juntos en un bloque en todas las anchuras */
+:is(#dxl,.dxlg)>.dxc:not(#zz1)>.ohbox,html.vc .sc.dxc.ohc.ohc>.ohbox{display:flex!important;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:nowrap}
+:is(#dxl,.dxlg)>.dxc:not(#zz1)>.ohbox>.ohr,html.vc .sc.dxc.ohc.ohc>.ohbox>.ohr{display:flex!important;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:nowrap}
+@media (min-width:60em){html.vl :is(#dxl,.dxlg)>.dxc:not(#zz1):not(#zz2):not(#zz3){grid-template-columns:minmax(0,1.4fr) minmax(0,1.1fr) minmax(0,.75fr) minmax(0,.5fr) max-content!important}}
+:is(#dxl,.dxlg)>.dxc.scx:not(#zz1)>.ohbox,html.vc .sc.dxc.ohc.ohc.scx>.ohbox{justify-content:flex-start!important;justify-self:stretch!important;grid-column:1/-1!important;width:100%}
+:is(#dxl,.dxlg)>.dxc.scx:not(#zz1)>.ohbox>.ohr,html.vc .sc.dxc.ohc.ohc.scx>.ohbox>.ohr{flex-direction:row!important;flex-wrap:wrap!important;justify-content:flex-start!important;width:100%}
+:is(#dxl,.dxlg)>.dxc.scx:not(#zz1)>.ohbox,html.vc .sc.dxc.ohc.ohc.scx>.ohbox{width:auto!important;max-width:none!important;grid-row:auto!important;justify-self:start!important}
+:is(#dxl,.dxlg)>.dxc.scx:not(#zz1)>.ohbox>.ohr,html.vc .sc.dxc.ohc.ohc.scx>.ohbox>.ohr{width:auto!important;max-width:none!important;flex-wrap:nowrap!important}
