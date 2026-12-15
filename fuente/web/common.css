@@ -3355,3 +3355,12 @@ html.vc .sc.dxc.ohc:not(.scx)>.ohbox .ohsp>span{position:static!important;width:
 :is(#dxl,.dxlg)>.dxc.scx:not(#zz1)>.ohbox>.ohr,html.vc .sc.dxc.ohc.ohc.scx>.ohbox>.ohr{flex-direction:row!important;flex-wrap:wrap!important;justify-content:flex-start!important;width:100%}
 :is(#dxl,.dxlg)>.dxc.scx:not(#zz1)>.ohbox,html.vc .sc.dxc.ohc.ohc.scx>.ohbox{width:auto!important;max-width:none!important;grid-row:auto!important;justify-self:start!important}
 :is(#dxl,.dxlg)>.dxc.scx:not(#zz1)>.ohbox>.ohr,html.vc .sc.dxc.ohc.ohc.scx>.ohbox>.ohr{width:auto!important;max-width:none!important;flex-wrap:nowrap!important}
+/* 2.11.306: en el móvil, los resúmenes de «Filtros», «Diplomas ACRACB» y «Actividad por banda y continente» ya no se cortan con «…»:
+   la actividad usa su forma corta («10 de 14») y, si algo no cabe, pasa a la línea siguiente */
+.clheat .hss{display:none}
+@media (max-width:600px){
+  .clheat .hsum .hsf{display:none!important}
+  .clheat .hsum .hss{display:inline!important}
+  details.clfold>summary,.clheat>summary,details.clfilt>summary{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.35!important;padding:12px 0!important;min-height:44px;box-sizing:border-box}
+  details.clfold>summary>*,.clheat>summary>*,details.clfilt>summary>*{white-space:normal!important}
+}

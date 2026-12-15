@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.306
+
+- Clúster en el móvil: «Actividad por banda y continente» ya no se corta con «…». Muestra su forma corta («10 de 14») y, si algún resumen (también «Filtros» o «Diplomas ACRACB») no cabe, pasa a la línea siguiente en vez de cortarse. En ordenador y tableta no cambia.
+
+- Cluster on phones: «Activity by band and continent» is no longer cut off with «…». It shows its short form («10 of 14») and, if a summary (also «Filters» or «ACRACB awards») does not fit, it wraps onto the next line instead of being cut. Computers and tablets do not change.
+
 ## 2.11.305
 
 - DXpediciones: «¿Lo oyes?» y «Anunciar» salen en todas las expediciones, también en las que no tienen spots en la última hora y en la vista compacta, como en el resto de secciones.

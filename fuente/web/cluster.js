@@ -692,7 +692,7 @@ function heatRender(){const sp=$("spots");if(!sp)return;let w=$("clheat");
   const hsum0=!NA0?T("el clúster no tiene estaciones ahora con tus filtros","the cluster has no stations now with your filters"):from==="ALL"?T(`${NA0} ${NA0===1?"estación":"estaciones"}, las del clúster${brk}`,`${NA0} station${NA0===1?"":"s"}, those in the cluster${brk}`):T(`${shown.size} de las ${NA0} del clúster, oídas desde ${cn(from)}`,`${shown.size} of the ${NA0} in the cluster, heard from ${cn(from)}`);const hsum=hsum0+(NA0?hvs:"");
   const hmiss=(NOC.size?" "+T(`${NOC.size} sin continente conocido no salen en el mapa.`,`${NOC.size} with no known continent are not on the map.`):"")+(NOF.size?" "+T(`${NOF.size} no dicen desde dónde se oyeron.`,`${NOF.size} do not say where they were heard from.`):"");
   w.style.setProperty("--hnr",bands.length);
-  w.innerHTML=`<summary><span class="htit">${T("Actividad por banda y continente","Activity by band and continent")}</span> <span class="hsum">${hsum}</span></summary>
+  w.innerHTML=`<summary><span class="htit">${T("Actividad por banda y continente","Activity by band and continent")}</span> <span class="hsum"><span class="hsf">${hsum}</span><span class="hss">${!NA0?T("sin estaciones","no stations"):from==="ALL"?NA0:T(`${shown.size} de ${NA0}`,`${shown.size} of ${NA0}`)}</span></span></summary>
 <div class="hlay"><div class="hplot" role="group" aria-label="${T("Mapa de actividad: bandas en filas, continentes en columnas","Activity map: bands in rows, continents in columns")}">
 <span class="hcor"></span>${HC.map(c=>`<span class="hch" title="${e2(cn(c))}">${c}</span>`).join("")}
 <span class="hrl">${bands.map(b=>`<span>${e2(bn(b))}</span>`).join("")}</span>
