@@ -3364,3 +3364,31 @@ html.vc .sc.dxc.ohc:not(.scx)>.ohbox .ohsp>span{position:static!important;width:
   details.clfold>summary,.clheat>summary,details.clfilt>summary{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.35!important;padding:12px 0!important;min-height:44px;box-sizing:border-box}
   details.clfold>summary>*,.clheat>summary>*,details.clfilt>summary>*{white-space:normal!important}
 }
+/* 2.11.307: «Países y log» en el móvil y la tableta: nada se corta con «…». Nombre y datos; bandas completas; indicativos; rumbo, distancia y «para ti ahora» */
+@container (max-width:700px) or (max-width:64em){
+ html.vl .hlist>.hrow.hrow{display:flex!important;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:5px;padding:9px 10px!important}
+ html.vl .hlist>.hrow.hrow>span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important;min-width:0}
+ html.vl .hlist>.hrow.hrow>.hn{flex:1 1 auto}
+ html.vl .hlist>.hrow.hrow>.ht{flex:0 1 auto;margin-left:auto;text-align:right}
+ html.vl .hlist>.hrow.hrow>.hb{flex:1 1 100%;display:flex!important;flex-wrap:wrap!important;gap:4px 6px;align-items:center}
+ html.vl .hlist>.hrow.hrow>.hb>i{white-space:nowrap;flex:0 0 auto}
+ html.vl .hlist>.hrow.hrow>.hc{flex:1 1 100%;text-align:left!important;overflow-wrap:anywhere}
+ html.vl .hlist>.hrow.hrow>.hp{display:block!important;flex:1 1 100%;text-align:left!important}
+ html.vl .hlist>.hrow.hrow>.hp:empty{display:none!important}
+}
+@container (max-width:700px) or (max-width:64em){html.vl .hlist>.hrow.hrow>.hn{flex:0 1 auto}}
+/* 2.11.307: en el ordenador, bandas e indicativos pasan a otra línea en su columna en vez de cortarse */
+html.vl .hlist>.hrow.hrow>.hb{flex-wrap:wrap!important;white-space:normal!important;overflow:visible!important;row-gap:4px}
+html.vl .hlist>.hrow.hrow>.hb>i{white-space:nowrap}
+html.vl .hlist>.hrow.hrow>.hc{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+@container (max-width:700px) or (max-width:64em){
+ html.vl .hlist>.hrow.hrow{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;grid-template-areas:none!important;align-items:baseline}
+ html.vl .hlist>.hrow.hrow>.hn{grid-column:1;grid-row:1}
+ html.vl .hlist>.hrow.hrow>.ht{grid-column:2;grid-row:1;justify-self:end}
+ html.vl .hlist>.hrow.hrow>:is(.hb,.hc,.hp){grid-column:1/-1}
+}
+@container (max-width:700px) or (max-width:64em){
+ html.vl .hlist>.hrow.hrow>.hb{grid-row:2!important}
+ html.vl .hlist>.hrow.hrow>.hc{grid-row:3!important}
+ html.vl .hlist>.hrow.hrow>.hp{grid-row:4!important}
+}

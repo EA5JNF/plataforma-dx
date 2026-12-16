@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.307
+
+- Países y log, vista de lista: ya no se corta nada con «…». En el móvil y la tableta, cada país muestra el nombre completo con sus datos, todas las bandas y modos, los indicativos y, de nuevo, el rumbo, la distancia y «para ti ahora». En el ordenador, bandas e indicativos pasan a otra línea dentro de su columna en vez de cortarse.
+
+- Countries and log, list view: nothing is cut off with «…» any more. On phones and tablets each country shows its full name with its details, every band and mode, the callsigns and, again, the bearing, distance and «for you now». On computers, bands and callsigns wrap within their column instead of being cut.
+
 ## 2.11.306
 
 - Clúster en el móvil: «Actividad por banda y continente» ya no se corta con «…». Muestra su forma corta («10 de 14») y, si algún resumen (también «Filtros» o «Diplomas ACRACB») no cabe, pasa a la línea siguiente en vez de cortarse. En ordenador y tableta no cambia.
