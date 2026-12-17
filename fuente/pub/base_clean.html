@@ -1762,7 +1762,7 @@ function renderBandSeg(){
   document.querySelectorAll('[data-pa]').forEach(b=>b.setAttribute("aria-pressed",b.dataset.pa===st.path));
   document.querySelectorAll('[data-ly]').forEach(b=>b.setAttribute("aria-pressed",!!(st.ly[b.dataset.ly]&&(b.dataset.ly!=="dxp"||st.mapOn))));document.querySelectorAll('[data-dn]').forEach(b=>b.setAttribute("aria-pressed",b.dataset.dn===st.dens));
   $("mlegend").innerHTML=BI0().map(i=>`<span><i style="background:${BC[i]}"></i>${BANDS[i]}</span>`).join("")+
-   `<span>Toca un punto, ★, ◆, ▲ o ■ para más datos</span><span>◆ DX · ▲ POTA, SOTA, WWFF, IOTA, LLOTA u otros</span><span>— corto · - - largo</span><span>● blancos = saltos</span><span style="color:#b9a3ff">▮ línea gris</span><span>▮ noche</span><span style="color:#ff8a80">▮ óvalo auroral (Kp ≥ 4)</span>`;
+   `<span>Toca un punto, ★, ◆, ▲ o ■ para más datos</span><span>◆ DX · ▲ POTA, SOTA, WWFF, IOTA, LLOTA u otros</span><span>— corto · - - largo</span><span>● blancos = saltos</span><span><i class="lgsw" style="background:#b9a3ff"></i> línea gris</span><span>▮ noche</span><span><i class="lgsw" style="background:#ff8a80"></i> óvalo auroral (Kp ≥ 4)</span>`;
 }
 function renderModeChips(ms,withPred){if(!ms)return;const cur=MOD(),sel=CMS();const grp={};Object.entries(MODES).forEach(([k,o])=>{(grp[o.g]=grp[o.g]||[]).push(k)});
   ms.innerHTML=`<span class="segl">Modos</span>`+Object.entries(grp).map(([g,ks])=>`<span class="mgrp"><span class="mgl">${g==="Fonía"?"Voz":g}</span>${ks.map(k=>`<button data-mm="${k}" aria-pressed="${sel.includes(k)}"${k===cur?' class="pm" title="Modo de la predicción"':""}>${MODES[k].s}</button>`).join("")}</span>`).join("")+
@@ -2810,7 +2810,7 @@ function applyLive(n){if(!n||!n.updatedUTC||(L.updatedUTC&&n.updatedUTC<L.update
     db.doc("live/alert").onSnapshot(s=>{if(!s.exists)return;try{const d=s.data();L.alert={at:d.at,items:d.items||[]};renderAlerts()}catch(e){}},()=>{});
     if(false)db.doc(upath("log")).onSnapshot(s=>{if(!s.exists)return;try{LOG=JSON.parse(s.data().json);CACHE.clear();refresh()}catch(e){}},()=>{});
     if(UID)db.doc(upath("cal")).onSnapshot(s=>{if(!s.exists)return;try{OBS=JSON.parse(s.data().json)||[];fitCal();CACHE.clear();refresh()}catch(e){}},()=>{});
-    if(!OWN)db.doc("live/status").onSnapshot(s=>{if(!s.exists)return;const d=s.data();
+    if(!OWN)db.doc("live/status").onSnapshot(s=>{if(!s.exists)return;let d=s.data();
       const stuck=d.state==="running"&&Date.now()-Date.parse(d.at)>20*60e3;if(stuck)d={...d,state:"stuck"};
       updSt(d.state==="running"?"Actualización en curso: la página cambiará sola en unos minutos.":d.state==="done"?`Última actualización: ${fmtT(d.at)}${d.note?" · "+d.note:""}`:`La última actualización automática no terminó (${fmtT(d.at)}). Se puede pedir otra con Actualizar.`,d.state==="done"?"updst-ok":d.state==="running"?"":"updst-err")},()=>{});
     else db.doc("live/status").onSnapshot(s=>{if(!s.exists)return;const d=s.data();RUNNING=d.state==="running"?Date.parse(d.at):null;

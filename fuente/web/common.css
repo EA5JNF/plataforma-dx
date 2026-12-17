@@ -3242,10 +3242,11 @@ details.clfilt>summary{font-weight:600}
   details.clfold[open],.clheat[open],details.clfilt[open]{border-left-width:1px!important;padding-left:10px!important;background:var(--panel)!important}
 }
 @media (max-width:600px){details.clfold[open]>summary>*,.clheat[open]>summary>*,details.clfilt[open]>summary>*{white-space:normal!important}}
+/* 2.11.309: la tabla de tableta pide además 40 em de ancho (lo que ocupan sus columnas): con letra grande o en columnas estrechas se usa el diseño del móvil, que cabe */
 /* 2.11.297: tableta en vista compacta y lista: las columnas del ordenador (Hace, Frec., Modo, Banda, DX, País, Publica, Prob.,
    ¿Lo oyes? y Anunciar), sin Antena ni km, que en la tablet no caben. El comentario, completo, va en la segunda línea. Lo que
    sobra queda a la derecha de «Anunciar», como en el ordenador. Solo entre 561 y 1060 px de ancho de lista. */
-@container (min-width:561px) and (max-width:1060px){
+@container (min-width:561px) and (max-width:1060px) and (min-width:40em){
  html.vc.vl .sclh,html.vc.vl .sc.scl.scl.scl.scl{grid-template-columns:9ch 8ch 6ch 5ch 9ch 14ch 7ch 5ch auto minmax(0,1fr) 1.1em!important;grid-template-areas:none!important;column-gap:6px;row-gap:3px;align-items:center}
  html.vc.vl .sclh{display:grid!important;padding:6px 10px}
  html.vc.vl .sclh>*{font-size:.7em!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -3409,3 +3410,84 @@ html.vc #updst{white-space:normal!important;overflow:visible!important;text-over
 .bnow .cs .cty{display:block;font-size:.92em}
 /* «Ahora»: la línea de países bajo la banda, entera (pasa a dos líneas con letra grande) */
 .ezwho{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+/* 2.11.309: clúster en el móvil (lista): «¿Lo oyes?» y «Anunciar» con su texto en la segunda línea, como en DXpediciones.
+   Si no cabe, la línea pasa a dos en vez de cortar las etiquetas con «…» */
+html.vl .sc.scl.scl.scl>.l-r2{height:auto!important;overflow:visible!important;flex-wrap:wrap;row-gap:4px}
+html.vl .sc.scl.scl.scl>.l-r2>.r2c{flex:1 1 auto;overflow:visible;text-overflow:clip}
+html.vl .sc.scl.scl.scl>.l-r2>.r2by{max-width:none;overflow:visible;text-overflow:clip}
+.l-r2>.r2oq{flex:0 0 auto;display:inline-flex;align-items:center;height:22px;min-height:0;padding:0 8px;font:600 .95em/1 var(--f-s,inherit);border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--fg);cursor:pointer;white-space:nowrap;margin-left:auto}
+.l-r2>.r2oq:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html.vl .sc.scl.scl.scl>.l-r2>.r2sp{width:auto!important;padding:0 8px!important;gap:4px;white-space:nowrap}
+html.vl .sc.scl.scl.scl>.l-r2>.r2sp>span{font-size:.95em}
+html.vl .sc.scl.scl.scl.scx>.l-r2>.r2oq{visibility:hidden}
+html.vl .sc.scl.scl.scl>.l-r2>.r2a{margin-left:0}
+html.vl .sc.scl.scl.scl>.l-r2>.r2c{white-space:normal!important;overflow-wrap:anywhere;min-width:0;flex:1 1 40%}
+html.vl .sc.scl.scl.scl>.l-r2>.r2c .l-ct{white-space:normal!important}
+/* 2.11.309: franja del Sol: la etiqueta («Llamarada») no se encoge; si falta sitio, es el valor el que pasa a otra línea */
+#sw .chip>.k{flex:0 0 auto!important;max-width:none!important;overflow:visible!important;text-overflow:clip!important}
+#sw .chip>.v{min-width:0}
+
+/* 2.11.309: la misma tabla adaptada (561–1060 px de ancho de lista) también en la vista de lista sin «compacta»: tabletas y las columnas de «Ahora» con letra grande ya no recortan País, Prob., ¿Lo oyes? ni el comentario */
+@container (min-width:561px) and (max-width:1060px) and (min-width:40em){
+ html.vl:not(.vc) .sclh,html.vl:not(.vc) .sc.scl.scl.scl.scl{grid-template-columns:9ch 8ch 6ch 5ch 9ch 14ch 7ch 5ch auto minmax(0,1fr) 1.1em!important;grid-template-areas:none!important;column-gap:6px;row-gap:3px;align-items:center}
+ html.vl:not(.vc) .sclh{display:grid!important;padding:6px 10px}
+ html.vl:not(.vc) .sclh>*{font-size:.7em!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+ html.vl:not(.vc) .sclh>.l-az,html.vl:not(.vc) .sclh>.l-km,html.vl:not(.vc) .sclh>.l-ohx{display:none!important}
+ html.vl:not(.vc) .sc.scl>.l-az,html.vl:not(.vc) .sc.scl>.l-km,html.vl:not(.vc) .sc.scl>.l-ohx{display:none!important}
+ html.vl:not(.vc) .sclh>.l-age{grid-column:1;grid-row:1}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-age{grid-column:1;grid-row:1}
+ html.vl:not(.vc) .sclh>.l-f{grid-column:2;grid-row:1}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-f{grid-column:2;grid-row:1}
+ html.vl:not(.vc) .sclh>.l-m{grid-column:3;grid-row:1}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-m{grid-column:3;grid-row:1}
+ html.vl:not(.vc) .sclh>.l-b{grid-column:4;grid-row:1}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-b{grid-column:4;grid-row:1}
+ html.vl:not(.vc) .sclh>.l-call{grid-column:5;grid-row:1}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-call{grid-column:5;grid-row:1}
+ html.vl:not(.vc) .sclh>.l-cty{grid-column:6;grid-row:1}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-cty{grid-column:6;grid-row:1}
+ html.vl:not(.vc) .sclh>.l-by{grid-column:7;grid-row:1}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-by{grid-column:7;grid-row:1}
+ html.vl:not(.vc) .sclh>.l-p{grid-column:8;grid-row:1}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-p{grid-column:8;grid-row:1}
+ html.vl:not(.vc) .sclh>.l-oh{grid-column:9;grid-row:1}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-oh{grid-column:9;grid-row:1}
+ html.vl:not(.vc) .sclh>.l-x{grid-column:11;grid-row:1}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-x{grid-column:11;grid-row:1}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-cty{min-width:0!important;width:auto!important;font-size:.9em!important;display:flex!important;align-items:center;gap:5px;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important;color:var(--muted)}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-cty .fl{margin:0!important;flex:0 0 auto}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-by{display:block!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:.9em}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-p{justify-self:end}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-oh{display:flex!important;justify-self:start;white-space:nowrap}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl{display:grid!important;flex-wrap:nowrap!important}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-r2{display:flex!important;grid-column:1/-1;grid-row:2;height:auto!important;min-height:0;overflow:visible!important;align-items:center;flex-wrap:wrap;font-size:.82em;color:var(--muted)}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-r2>.r2c{display:flex!important;flex-wrap:wrap;gap:4px 6px;flex:1 1 auto;min-width:0;height:auto!important;overflow:visible!important;white-space:normal!important;-webkit-mask-image:none!important;mask-image:none!important}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-r2>.r2c:empty{display:none!important}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-r2>.r2c>*{height:auto!important;max-width:none!important;white-space:normal!important;overflow:visible!important;display:inline-flex!important}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-r2>:is(.r2by,.r2a,.r2p,.r2sp){display:none!important}
+ html.vl:not(.vc) .sclh>.l-tags{grid-column:10;grid-row:1;display:block!important;min-width:0}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-tags{grid-column:10;grid-row:1;display:flex!important;align-items:center;gap:6px;min-width:0;overflow:hidden;white-space:nowrap;font-size:.9em}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-tags .xtag{font-size:.8em!important;padding:1px 5px!important;flex:0 0 auto}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-tags .l-ct{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-r2{display:none!important}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-age{display:block!important;text-align:left;white-space:nowrap;color:var(--muted);font-size:.9em}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-oh .ohr{flex-wrap:nowrap!important;justify-content:flex-end;gap:6px}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-oh .ohq{display:inline-flex!important;align-items:center;height:30px;min-height:30px!important;padding:0 6px!important;font-size:.74rem!important;white-space:nowrap;margin:0!important}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-oh .ohsp{display:inline-flex!important;width:32px;height:30px;min-height:30px!important;padding:0!important;margin:0!important}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.sc-d.ld{display:grid!important;grid-column:1/-1;grid-row:2;grid-template-columns:repeat(auto-fit,minmax(min(100%,18ch),1fr));gap:6px 16px;margin:6px 0 2px;padding:8px 10px;font-size:.85em;text-align:left;border-left:2px solid var(--accent);background:color-mix(in srgb,var(--fg) 4%,transparent);border-radius:0 6px 6px 0;min-width:0;width:100%;box-sizing:border-box}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.sc-d.ld .ldi{min-width:0;display:block}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.sc-d.ld .ldv{white-space:normal;overflow-wrap:anywhere;min-width:0}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl:not(.scx)>.sc-d.ld{display:none!important}
+ /* 2.11.302: las etiquetas vuelven a la primera línea como chips; el comentario libre va en el desplegable */
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-tags{display:flex!important;grid-column:10;grid-row:1;align-items:center;gap:4px;min-width:0;overflow:hidden;white-space:nowrap;font-size:.9em;padding-left:0}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-tags:not(:has(*)){display:none!important}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-tags .xtag{flex:0 0 auto;font-size:.8em!important;padding:1px 5px!important}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-tags .l-ct{display:none!important}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-r2{display:none!important}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.sc-d.ld{grid-row:3!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px 16px;margin:10px 0 12px!important}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl.scx{box-shadow:inset 3px 0 0 var(--accent)}
+}
+/* 2.11.309: accesibilidad. Leyenda del mapa: el texto en el color normal y el color de la capa en una muestra (contraste suficiente en el tema claro) */
+#mlegend .lgsw{display:inline-block;width:.55em;height:.95em;border-radius:2px;vertical-align:-.1em;margin-right:2px}
+/* Con las secciones en pestañas, el título del desplegable queda oculto a la vista pero no para los lectores de pantalla */
+details.intab>summary h2{display:block!important;position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important}

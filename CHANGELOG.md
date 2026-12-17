@@ -5,6 +5,24 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.309
+
+- Clúster en el móvil: «¿Lo oyes?» y «Anunciar» salen con su texto en cada fila, como en DXpediciones. Si no caben, la segunda línea pasa a dos en vez de cortar etiquetas o comentarios.
+- Franja del Sol: «Llamarada» ya no se corta en pantallas de 1280 px con letra grande.
+- Listas de estaciones (clúster y «Ahora»): la tabla de tableta solo se usa si de verdad cabe. Con letra grande o en columnas estrechas se usa el diseño del móvil, y ya no se recortan País, Prob., «¿Lo oyes?» ni el comentario. En la tableta con letra normal no cambia.
+- Accesibilidad: con las secciones en pestañas, los lectores de pantalla vuelven a leer el nombre de cada sección. La leyenda del mapa («línea gris», «óvalo auroral») tiene contraste suficiente en el tema claro.
+- Inglés: la ayuda de «Tormentas» y el título «¿Acierta el cálculo?» salían en español.
+- Corregido un fallo latente: si la actualización automática se quedaba colgada, el aviso de «no terminó» no llegaba a mostrarse.
+- Pruebas: la revisión completa avisa ahora de cualquier texto cortado con «…» antes de publicar.
+
+- Cluster on phones: «Do you hear it?» and «Spot it» show with their text on every row, as in DXpeditions. If they do not fit, the second line wraps instead of cutting tags or comments.
+- Sun strip: «Flare» is no longer cut on 1280 px screens with large text.
+- Station lists (cluster and «Now»): the tablet table is only used when it really fits. With large text or in narrow columns the phone layout is used, so Country, Chance, «Do you hear it?» and the comment are no longer clipped. Tablets with normal text do not change.
+- Accessibility: with sections shown as tabs, screen readers read each section name again. The map legend («gray line», «auroral oval») has enough contrast in the light theme.
+- English: the «Storms» help and the «Is the calculation right?» heading were shown in Spanish.
+- Fixed a latent bug: if the automatic update got stuck, the «did not finish» notice was never shown.
+- Tests: the full review now flags any text cut off with «…» before publishing.
+
 ## 2.11.308
 
 - Revisión de toda la plataforma en 10 pantallas (móvil, tableta, ordenador y televisores), con letra normal y grande, en español e inglés: ningún error de JavaScript. Se corrigen los textos que se cortaban con «…»:

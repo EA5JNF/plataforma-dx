@@ -16,6 +16,8 @@ for(const [nm,w,h,dpr,mob] of DEV){if(ONLY&&!ONLY.split(",").includes(nm))contin
     const vis=[...document.querySelectorAll("header *, .nav *, section.page:not([hidden]) *")].filter(e=>e.offsetParent!==null&&!e.closest("svg"));
     for(const e of vis){const r=e.getBoundingClientRect();if(r.width&&r.right>W+1&&!scrollAnc(e)){issues.push("OUT "+e.tagName+"."+String(e.className).split(" ")[0]+(e.id?"#"+e.id:"")+" +"+Math.round(r.right-W));if(issues.length>6)break}}
     for(const e of vis){if(!e.childNodes.length)continue;const s=getComputedStyle(e);if((s.overflowX==="hidden"||s.overflow==="hidden")&&s.textOverflow!=="ellipsis"&&e.scrollWidth>e.clientWidth+2&&!e.classList.contains("hscr")&&e.tagName!=="DETAILS"&&!e.querySelector("svg,canvas")){const tx=(e.textContent||"").trim();if(tx)issues.push("CLIP "+e.tagName+"."+String(e.className).split(" ")[0]+(e.id?"#"+e.id:"")+" «"+tx.slice(0,25)+"»")}}
+    /* 2.11.309: textos visibles cortados con «…» */
+    for(const e of vis){const s=getComputedStyle(e);if(s.textOverflow==="ellipsis"&&e.scrollWidth>e.clientWidth+2&&!e.closest("details:not([open]) > :not(summary)")){const tx=(e.textContent||"").trim();if(tx)issues.push("ELL "+e.tagName+"."+String(e.className).split(" ")[0]+" «"+tx.slice(0,30)+"»")}}
     if(issues.length)out.push(pg+(t?"/"+t:"")+": "+[...new Set(issues)].slice(0,6).join(" | "))}}
   return out});
  report.push(`${nm} ${z}: ${r.length?"\n  "+r.join("\n  "):"OK"}${errs.length?" ERR "+errs.slice(0,2).join(";"):""}`);console.log(report[report.length-1]);await c.close()}}

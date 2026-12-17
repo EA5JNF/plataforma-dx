@@ -28,7 +28,7 @@ let n=0;const t=setInterval(()=>{n++;hook();if(n>60)clearInterval(t)},1000);
    y así las filas quedan siempre completas, sin huecos. */
 (function(){
 "use strict";
-function fit(el){const de=document.documentElement,z=parseFloat(getComputedStyle(de).zoom)||1,fs=parseFloat(getComputedStyle(de).fontSize)||16;const w=el.getBoundingClientRect().width/z/fs;if(!w)return;const c=w>=45?8:w>=19?4:2;if(el.dataset.cols!==String(c)){el.dataset.cols=c;el.style.setProperty("--swc",c)}}
+function fit(el){const de=document.documentElement,z=parseFloat(getComputedStyle(de).zoom)||1,fs=parseFloat(getComputedStyle(de).fontSize)||16;const w=el.getBoundingClientRect().width/z/fs;if(!w)return;const c=w>=54?8:w>=19?4:2;/* 2.11.309: 54 em (antes 45) para que «Llamarada» quepa entera en 8 columnas */if(el.dataset.cols!==String(c)){el.dataset.cols=c;el.style.setProperty("--swc",c)}}
 function boot(){const el=document.getElementById("sw");if(!el)return setTimeout(boot,300);fit(el);
   try{new ResizeObserver(()=>fit(el)).observe(el);new MutationObserver(()=>fit(el)).observe(document.documentElement,{attributes:true,attributeFilter:["class","style"]})}catch(e){addEventListener("resize",()=>fit(el),{passive:true})}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
