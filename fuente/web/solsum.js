@@ -84,20 +84,11 @@ let REF="";
 let SOLOPEN=false;
 function render(){const box=document.getElementById("easy");if(!box||typeof L==="undefined")return;let el=document.getElementById("solsum");const it=items();
   if(!it.length){if(el)el.remove();return}
-  const chips=a=>`<div class="solsum-k">${a.map(([k,v,l])=>`<span class="ssk lvk-${l}"><i></i><span class="ssk-k">${k}</span><b>${e2(v)}</b></span>`).join("")}</div>`;
-  const grp=(t,a)=>a.length?`<div class="solsum-g"><h4>${t}</h4>${chips(a)}</div>`:"";
-  const ns=notes();
-  /* 2.4.9: a la vista, lo esencial (los 8 valores que más cuentan y el veredicto); el resto, en un desplegable */
-  const extra=grp(T("Más valores ahora","More live values"),more())+grp(T("Próximas horas y días","Next hours and days"),ahead())+grp(T("Ciclo solar","Solar cycle"),cycle())+
-    (ns.length?`<div class="solsum-g"><h4>${T("Qué significa","What it means")}</h4><dl class="solsum-n">${ns.map(x=>`<dt>${e2(x[0])}</dt><dd>${e2(x[1])}</dd>`).join("")}</dl></div>`:"");
-  const h=`<div class="solsum-h"><b>${T("El Sol ahora","The Sun now")}</b><span class="solsum-v">${verdict(it.concat(more()))}</span><button type="button" class="lnk" id="solgo">${T("Ir a la sección Sol","Go to the Sun section")}</button></div>`+
-    chips(it)+(extra?`<details class="solmore"${SOLOPEN?" open":""}><summary>${T("Más datos: previsión, ciclo solar y explicaciones","More: forecast, solar cycle and explanations")}</summary>${extra}</details>`:"");
+  /* 2.11.310: ya no se construye el resumen del Sol que no se mostraba (desde la 2.10.18 solo es un ancla oculta) */
   if(!el){el=document.createElement("div");el.id="solsum";el.className="solsum";box.insertAdjacentElement("afterend",el)}
   /* 2.10.18: los datos del Sol ya están arriba (casillas y panel «Sol y propagación ahora») y en la sección Sol: aquí no se repiten.
      El elemento queda vacío y oculto solo como punto de anclaje del glosario. */
-  el.hidden=true;if(el.innerHTML){el.innerHTML=""}if(false)
-  if(el.innerHTML!==h){el.innerHTML=h;const b=document.getElementById("solgo");if(b)b.onclick=()=>{try{go("sol");selTab("sol","f_space",true)}catch(e){}};
-    const d=el.querySelector(".solmore");if(d)d.addEventListener("toggle",()=>{SOLOPEN=d.open})}
+  el.hidden=true;if(el.innerHTML){el.innerHTML=""}
   /* 2.4.9: «Palabras y expresiones que conviene saber» va al final del resumen, después del Sol */
   try{const g=document.getElementById("glos"),gd=g&&g.closest("details");if(gd&&!gd.classList.contains("glosw")){document.querySelectorAll("details.glosw").forEach(x=>x.remove());gd.classList.add("glosw");el.insertAdjacentElement("afterend",gd);gd.insertAdjacentHTML("beforeend",`<p class="note glgo">${T("Alfabeto fonético, código Q y Morse:","Phonetic alphabet, Q code and Morse:")} <button type="button" class="lnk" data-goref="1">${T("Cómo funciona › Consulta","How it works › Reference")}</button></p>`)}}catch(e){}
   try{const rb=document.getElementById("refbox");if(rb&&!rb.firstChild){if(!REF)REF=refHTML();rb.innerHTML=REF;rb.querySelectorAll("details.glr").forEach(d=>d.open=true)}}catch(e){}}

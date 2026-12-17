@@ -18,14 +18,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 /* ---- 2.4.1: botones del mapa al instante ----
    Al pulsar un botón, el botón se marca enseguida y el mapa se redibuja en el siguiente fotograma; si se pulsan
    varios seguidos, se redibuja una sola vez. Fuera de los clics, el mapa se dibuja igual que siempre. */
-(function(){
-"use strict";
-function wrap(){return true;const o=window.drawMap;if(typeof o!=="function")return false;if(o.__ok)return true;
-  if(!(window.ACRACB_mapfino&&window.ACRACB_iss)||!(o.__iss||o.__fino))return false;/* espera a que estén puestos los demás añadidos del mapa */
-  let pend=false;const w=function(){const ev=window.event;if(ev&&(ev.type==="click"||ev.type==="change"||ev.type==="input")){if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;try{o()}catch(e){}})}return}return o.apply(this,arguments)};
-  w.__ok=1;w.__iss=1;w.__fino=1;window.drawMap=w;return true}
-let n=0;const t=setInterval(()=>{if(wrap()||++n>100)clearInterval(t)},300);
-})();
+/* 2.11.310: retirado; lo hace common.js (2.10.18) */
 /* ---- 2.8.21: en pantalla completa se ven solo «Mapa» y «Qué ver»; «Más ajustes» despliega el resto ---- */
 (function(){
 "use strict";

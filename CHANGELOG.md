@@ -5,6 +5,18 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.310
+
+- Clúster en el ordenador (lista): el comentario largo pasa a la línea siguiente dentro de su columna, en vez de cortarse.
+- Accesibilidad: la línea de estado de la cabecera ya no se anuncia como un botón con otros botones dentro. Con teclado se usa «Editar», al lado; con ratón o dedo, tocar la línea sigue abriendo la edición. El mapa se anuncia como grupo y no como imagen, porque tiene elementos que se pueden pulsar. La revisión automática de accesibilidad (axe-core, WCAG 2.1 AA) queda sin ningún problema en todas las páginas, en móvil y ordenador, en los dos temas y en los dos idiomas.
+- Iconos de la app: un 10 % más ligeros, con los mismos píxeles. El mapa mundial de alta resolución ya se descargaba solo al hacer zoom en el mapa, así que no hacía falta cambiarlo.
+- Limpieza: se retiran dos envoltorios del mapa que no hacían nada (uno se ejecutaba cada segundo durante el primer minuto y escuchaba todos los clics), un resumen del Sol que se calculaba en cada actualización sin mostrarse, una función vacía y una traducción repetida.
+
+- Cluster on computers (list): a long comment wraps onto the next line within its column instead of being cut.
+- Accessibility: the header status line is no longer announced as a button with other buttons inside. Keyboard users use «Edit» next to it; with a mouse or finger, tapping the line still opens the editor. The map is announced as a group instead of an image, since it has clickable items. The automatic accessibility check (axe-core, WCAG 2.1 AA) now reports no issues on any page, on phones and computers, in both themes and both languages.
+- App icons: 10 % lighter with identical pixels. The high-resolution world map was already downloaded only when zooming into the map, so it did not need changing.
+- Clean-up: removed two map wrappers that did nothing (one ran every second during the first minute and listened to every click), a Sun summary that was computed on every update but never shown, an empty function and a duplicated translation.
+
 ## 2.11.309
 
 - Clúster en el móvil: «¿Lo oyes?» y «Anunciar» salen con su texto en cada fila, como en DXpediciones. Si no caben, la segunda línea pasa a dos en vez de cortar etiquetas o comentarios.

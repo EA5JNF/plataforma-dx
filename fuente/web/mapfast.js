@@ -11,18 +11,7 @@ let n=0;const t=setInterval(()=>{if(hook()||++n>40)clearInterval(t)},50);
 /* ---- ACRACB 2.4.3: botones del mapa sin retardo ----
    Al pulsar un botón del mapa, el botón cambia en el acto y el mapa se redibuja justo después, en el siguiente
    fotograma. Si se pulsan varios seguidos, se redibuja una sola vez con todo. */
-(function(){
-"use strict";
-let inClick=false,pend=0,args=null;
-document.addEventListener("click",e=>{const t=e.target;if(t&&t.closest&&t.closest('section[data-pg="mapa"]')&&!t.closest("#map")){inClick=true;setTimeout(()=>{inClick=false},0)}},true);
-function hook(){return true;const d=window.drawMap;if(typeof d!=="function")return false;if(d.__fast)return true;
-  const w=function(){if(!inClick)return d.apply(this,arguments);args=arguments;if(pend)return;
-    pend=requestAnimationFrame(()=>setTimeout(()=>{pend=0;const a=args;args=null;try{d.apply(null,a||[])}catch(e){console.error(e)}},0))};
-  w.__fast=1;window.drawMap=w;return true}
-/* se engancha el último, por fuera de los demás añadidos del mapa */
-/* si otro añadido envuelve el mapa después, se vuelve a envolver: la capa interior deja pasar el dibujo diferido */
-let n=0;const t=setInterval(()=>{n++;hook();if(n>60)clearInterval(t)},1000);
-})();
+/* 2.11.310: retirado; lo hace common.js (2.10.18) */
 /* ---- ACRACB 2.4.5: franja de valores de la portada en rejilla ----
    8, 4 o 2 columnas según el ancho real (incluido el tamaño de letra elegido): «Llamarada» ocupa dos casillas
    y así las filas quedan siempre completas, sin huecos. */

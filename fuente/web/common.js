@@ -438,8 +438,10 @@ window.ACRACB_afterDraw=window.ACRACB_afterDraw||[];
 
 /* ---- 2.10.14: la línea de la estación también abre «Editar estación» (lápiz junto al texto) ---- */
 (function(){function go(){var s=document.getElementById("ssum"),b=document.getElementById("stbtn");if(!s||!b)return setTimeout(go,300);
- s.setAttribute("role","button");s.tabIndex=0;s.title=window.ACRACB_LANG==="en"?"Edit station":"Editar estación";
- s.addEventListener("click",function(){b.click()});s.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();b.click()}})}go()})();
+ /* 2.11.310: sin role="button" ni tabindex: dentro hay botones propios (accesibilidad: controles anidados). Con teclado se usa «Editar», al lado.
+    Con ratón o dedo, un toque en la línea (fuera de sus botones) sigue abriendo la edición */
+ s.title=window.ACRACB_LANG==="en"?"Edit station":"Editar estación";
+ s.addEventListener("click",function(e){if(e.target&&e.target.closest&&e.target.closest("button,a,select,input,label"))return;b.click()})}go()})();
 
 /* ---- 2.10.19: aviso bien visible cuando los datos no son de ahora ----
    La web se actualiza sola cada 1–3 minutos con la pestaña a la vista. Si los datos tienen más de 30 minutos es que las

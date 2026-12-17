@@ -3491,3 +3491,8 @@ html.vl .sc.scl.scl.scl>.l-r2>.r2c .l-ct{white-space:normal!important}
 #mlegend .lgsw{display:inline-block;width:.55em;height:.95em;border-radius:2px;vertical-align:-.1em;margin-right:2px}
 /* Con las secciones en pestañas, el título del desplegable queda oculto a la vista pero no para los lectores de pantalla */
 details.intab>summary h2{display:block!important;position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+/* 2.11.310: lista del clúster en el ordenador: el comentario largo pasa a la línea siguiente dentro de su columna en vez de cortarse */
+@container (min-width:1061px){
+ html.vl .sc.scl.scl.scl>.l-tags{flex-wrap:wrap!important;overflow:visible!important;align-content:center;row-gap:2px}
+ html.vl .sc.scl.scl.scl>.l-tags .l-ct{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;flex:1 1 12em!important;min-width:0;line-height:1.3}
+}
