@@ -3410,19 +3410,17 @@ html.vc #updst{white-space:normal!important;overflow:visible!important;text-over
 .bnow .cs .cty{display:block;font-size:.92em}
 /* «Ahora»: la línea de países bajo la banda, entera (pasa a dos líneas con letra grande) */
 .ezwho{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
-/* 2.11.309: clúster en el móvil (lista): «¿Lo oyes?» y «Anunciar» con su texto en la segunda línea, como en DXpediciones.
-   Si no cabe, la línea pasa a dos en vez de cortar las etiquetas con «…» */
-html.vl .sc.scl.scl.scl>.l-r2{height:auto!important;overflow:visible!important;flex-wrap:wrap;row-gap:4px}
-html.vl .sc.scl.scl.scl>.l-r2>.r2c{flex:1 1 auto;overflow:visible;text-overflow:clip}
-html.vl .sc.scl.scl.scl>.l-r2>.r2by{max-width:none;overflow:visible;text-overflow:clip}
-.l-r2>.r2oq{flex:0 0 auto;display:inline-flex;align-items:center;height:22px;min-height:0;padding:0 8px;font:600 .95em/1 var(--f-s,inherit);border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--fg);cursor:pointer;white-space:nowrap;margin-left:auto}
+/* 2.11.312: clúster en el móvil (lista). La caja de etiquetas vuelve a ser la de antes (una fila; las que no caben quedan ocultas, sin «…» ni solapes).
+   «¿Lo oyes?» y «Anunciar» van en su propia línea, debajo, alineados a la derecha (sustituye a la 2.11.309, que montaba las etiquetas) */
+html.vl .sc.scl.scl.scl>.l-r2{height:auto!important;overflow:visible!important;flex-wrap:wrap!important;row-gap:6px}
+html.vl .sc.scl.scl.scl>.l-r2::after{content:"";order:50;flex:0 0 100%;height:0}
+html.vl .sc.scl.scl.scl>.l-r2>:is(.r2oq,.r2sp){order:51}
+.l-r2>.r2oq{flex:0 0 auto;display:inline-flex;align-items:center;height:26px;min-height:0;padding:0 10px;font:600 .95em/1 var(--f-s,inherit);border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--fg);cursor:pointer;white-space:nowrap;margin-left:auto}
 .l-r2>.r2oq:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-html.vl .sc.scl.scl.scl>.l-r2>.r2sp{width:auto!important;padding:0 8px!important;gap:4px;white-space:nowrap}
+html.vl .sc.scl.scl.scl>.l-r2>.r2sp{width:auto!important;height:26px!important;padding:0 10px!important;gap:4px;white-space:nowrap;margin-left:0!important}
 html.vl .sc.scl.scl.scl>.l-r2>.r2sp>span{font-size:.95em}
-html.vl .sc.scl.scl.scl.scx>.l-r2>.r2oq{visibility:hidden}
-html.vl .sc.scl.scl.scl>.l-r2>.r2a{margin-left:0}
-html.vl .sc.scl.scl.scl>.l-r2>.r2c{white-space:normal!important;overflow-wrap:anywhere;min-width:0;flex:1 1 40%}
-html.vl .sc.scl.scl.scl>.l-r2>.r2c .l-ct{white-space:normal!important}
+html.vl .sc.scl.scl.scl.scx>.l-r2>:is(.r2oq,.r2sp){display:none!important}
+html.vl .sc.scl.scl.scl.scx>.l-r2::after{display:none}
 /* 2.11.309: franja del Sol: la etiqueta («Llamarada») no se encoge; si falta sitio, es el valor el que pasa a otra línea */
 #sw .chip>.k{flex:0 0 auto!important;max-width:none!important;overflow:visible!important;text-overflow:clip!important}
 #sw .chip>.v{min-width:0}
@@ -3496,3 +3494,6 @@ details.intab>summary h2{display:block!important;position:absolute!important;wid
  html.vl .sc.scl.scl.scl>.l-tags{flex-wrap:wrap!important;overflow:visible!important;align-content:center;row-gap:2px}
  html.vl .sc.scl.scl.scl>.l-tags .l-ct{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;flex:1 1 12em!important;min-width:0;line-height:1.3}
 }
+/* 2.11.312: la caja de etiquetas del móvil nunca es más estrecha que su etiqueta más larga; si falta sitio, «por …» y la hora pasan debajo */
+html.vl .sc.scl.scl.scl>.l-r2>.r2c{min-width:min-content!important;max-width:100%}
+html.vl .sc.scl.scl.scl>.l-r2>.r2c>*{flex-shrink:0!important}

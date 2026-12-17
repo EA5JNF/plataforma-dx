@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.312
+
+- Clúster en el móvil: corregido un fallo de la 2.11.309. En la segunda línea, las etiquetas (NUEVO, en 2 clústeres, POTA, LoTW…) y el comentario se montaban unos sobre otros y salían cortados («POT…», «N…»). La caja de etiquetas vuelve a ser la de antes: una fila de etiquetas enteras, nunca más estrecha que la más larga. «¿Lo oyes?» y «Anunciar» van ahora en su propia línea, debajo y a la derecha. Comprobado en móviles de 360 y 390 px con letra al 100 %, 150 % y 200 %.
+
+- Cluster on phones: fixed a bug from 2.11.309. On the second line, the tags (NEW, on 2 clusters, POTA, LoTW…) and the comment overlapped and were cut («POT…», «N…»). The tag box is back to how it was: one row of whole tags, never narrower than the longest one. «Do you hear it?» and «Spot it» now sit on their own line, below and to the right. Checked on 360 and 390 px phones with text at 100 %, 150 % and 200 %.
+
 ## 2.11.311
 
 - Iconos de la app: la reducción del 10 % anunciada en la 2.11.310 no llegó a publicarse, porque los iconos se regeneran en cada compilación. Ahora se aplica al generarlos (mismos píxeles).
