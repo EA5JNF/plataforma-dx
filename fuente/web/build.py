@@ -326,14 +326,21 @@ R('const cls=p=>p<.05?"c0"', 'const cls=p=>!(p>=0)?"c0":p<.05?"c0"')
 R('const pct=p=>p<.01?"·"', 'const pct=p=>!(p>=0)?"—":p<.01?"·"')
 # meta para app de iPhone/iPad y color del tema
 img = Image.open(ICON).convert("RGBA")
+def _opt(data):
+    # 2.11.310: compresión PNG sin pérdida (mismos píxeles, ~10 % menos). Si oxipng no está instalado, se deja como estaba
+    try:
+        import oxipng
+        return oxipng.optimize_from_memory(data, level=6, strip=oxipng.StripChunks.safe())
+    except Exception:
+        return data
 def pngm(sz):
     # 2.11.173: el icono nuevo ya está hecho a sangre completa y con lo importante dentro de la zona segura (círculo del 80 %): se usa tal cual
     b = io.BytesIO(); img.convert("RGB").resize((sz, sz), Image.LANCZOS).save(b, "PNG", optimize=True)
-    return base64.b64encode(b.getvalue()).decode()
+    return base64.b64encode(_opt(b.getvalue())).decode()
 def png(sz):
     b = io.BytesIO(); im = img.resize((sz, sz), Image.LANCZOS)
     bg = Image.new("RGB", (sz, sz), (10, 14, 19)); bg.paste(im, mask=im.split()[3]); bg.save(b, "PNG", optimize=True)
-    return base64.b64encode(b.getvalue()).decode()
+    return base64.b64encode(_opt(b.getvalue())).decode()
 ic180 = png(180)
 s = re.sub(r'<link rel="apple-touch-icon"[^>]*>', '<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,%s">' % ic180, s, count=1)
 head_meta = ('<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n'

@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.311
+
+- Iconos de la app: la reducción del 10 % anunciada en la 2.11.310 no llegó a publicarse, porque los iconos se regeneran en cada compilación. Ahora se aplica al generarlos (mismos píxeles).
+
+- App icons: the 10 % reduction announced in 2.11.310 was not actually published, because icons are regenerated on every build. It is now applied when they are generated (identical pixels).
+
 ## 2.11.310
 
 - Clúster en el ordenador (lista): el comentario largo pasa a la línea siguiente dentro de su columna, en vez de cortarse.
