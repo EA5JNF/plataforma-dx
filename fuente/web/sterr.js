@@ -63,7 +63,7 @@ function head(){if(typeof L==="undefined"||!L)return `<span class="sth-main"><sp
   const pickL=VS.some(x=>x[1][0]==="g")?"g":VS.some(x=>x[1][0]==="y")?"y":null,sel=pickL?VS.filter(x=>x[1][0]===pickL):[];
   const bn=sel.map(x=>BANDS[x[0]]),bl=bn.length>1?bn.slice(0,-1).join(", ")+T(" y "," and ")+bn[bn.length-1]:bn[0]||"";
   const sub=sel.length===1?String(sel[0][1][1]):pickL==="g"?T(`${sel.length} bandas abiertas`,`${sel.length} bands open`):T(`${sel.length} bandas posibles`,`${sel.length} bands possible`);
-  const sol=`<span class="sthc sthvu${pickL?"":" sthc0"}"><small>V-UHF</small><b${pickL?` class="st-${pickL}"`:""}>${pickL?bl:T("cerrado","closed")}</b><i>${pickL?e2(sub):T("6 m, 2 m y 70 cm sin aperturas","6 m, 2 m and 70 cm: no openings")}</i></span>`;
+  const sol=`<span class="sthc sthvu${pickL?"":" sthc0"}"><small>V-UHF</small><b${pickL?` class="st-${pickL}"`:""}>${pickL?bl:T("cerrado","closed")}</b><i>${pickL?e2(sub):T("sin aperturas","no openings")}</i></span>`;
   const load=!H.length||!H.some(r=>r[4]||r[6]||r[7])||(!now&&window.ACRACB_hubLoading&&ACRACB_hubLoading());
   const chips=load?`<span class="sthc sthc0"><small>HF</small><b>${T("calculando…","calculating…")}</b><i>&nbsp;</i></span>`:chip(T("Ahora","Now"),now,`${String(nowH).padStart(2,"0")}:00`)+momOrder(nowH).map(m=>chip(m.sh,momTop(H,m.i),m.hr)).join("");
   /* 2.11.105: en el teléfono, la barra plegada es una sola línea (ahora, noche, mañana y V-UHF); al tocarla se abre todo */

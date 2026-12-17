@@ -5,6 +5,28 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.308
+
+- Revisión de toda la plataforma en 10 pantallas (móvil, tableta, ordenador y televisores), con letra normal y grande, en español e inglés: ningún error de JavaScript. Se corrigen los textos que se cortaban con «…»:
+- Cabecera: el recuadro V-UHF cerrado dice «sin aperturas» y ya no se corta con letra grande.
+- Línea de estado de «Actualizar» en el móvil: pasa a dos líneas en vez de cortarse.
+- Tablas completas: el nombre de la zona y su rumbo se ven enteros también en el móvil.
+- Ficha de país, «Línea gris común»: el nombre de la zona, entero.
+- Balizas «Ahora mismo»: el país y la ciudad enteros, y el país siempre en su propia línea.
+- Países y log en el ordenador: los datos y «para ti ahora» ya no se cortan.
+- «Ahora»: la línea de países bajo la banda, entera con letra grande.
+- Ficha de país: el texto decía «Recuadro naranja» y el recuadro es del color de acento del tema (azul en el claro). Ahora dice «Recuadro resaltado».
+
+- Whole-platform review on 10 screens (phone, tablet, computer and TVs), normal and large text, Spanish and English: no JavaScript errors. Texts cut off with «…» are fixed:
+- Header: the closed V-UHF box says «no openings» and is no longer cut with large text.
+- «Update» status line on phones: wraps onto two lines instead of being cut.
+- Full tables: the zone name and bearing show in full on phones too.
+- Country sheet, «Common grey line»: the zone name in full.
+- «Right now» beacons: country and city in full, the country always on its own line.
+- Countries and log on computers: details and «for you now» are no longer cut.
+- «Now»: the line of countries under the band shows in full with large text.
+- Country sheet: the text said «Orange box» but the box uses the theme accent colour (blue in light theme). It now says «Highlighted box».
+
 ## 2.11.307
 
 - Países y log, vista de lista: ya no se corta nada con «…». En el móvil y la tableta, cada país muestra el nombre completo con sus datos, todas las bandas y modos, los indicativos y, de nuevo, el rumbo, la distancia y «para ti ahora». En el ordenador, bandas e indicativos pasan a otra línea dentro de su columna en vez de cortarse.

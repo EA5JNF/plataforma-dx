@@ -3392,3 +3392,20 @@ html.vl .hlist>.hrow.hrow>.hc{white-space:normal!important;overflow:visible!impo
  html.vl .hlist>.hrow.hrow>.hc{grid-row:3!important}
  html.vl .hlist>.hrow.hrow>.hp{grid-row:4!important}
 }
+/* 2.11.308: textos que se cortaban con «…» y ahora se ven enteros */
+/* línea de estado de «Actualizar» en el móvil: pasa a dos líneas si hace falta */
+html.vc #updst{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.35}
+/* tablas completas: el nombre de la zona salta de línea y el rumbo va entero, debajo si no cabe */
+.hm th.rh{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25}
+.hm th.rh .rhaz{white-space:nowrap;display:inline-block}
+/* línea gris común: el nombre de la zona entero, en dos líneas si es largo */
+.glrow{grid-template-columns:minmax(52px,128px) minmax(0,1fr)}
+.gll{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15;overflow-wrap:anywhere}
+/* «Países y log» en el ordenador: datos y rumbo pasan a otra línea en su columna en vez de cortarse */
+.hlist>.hrow>:is(.ht,.hp){white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+/* balizas «Ahora mismo»: el país y la ciudad enteros; el país siempre en su propia línea, igual en todas las tarjetas */
+.bnow .cs,.bnow .note{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+.bnow .cs{line-height:1.25}
+.bnow .cs .cty{display:block;font-size:.92em}
+/* «Ahora»: la línea de países bajo la banda, entera (pasa a dos líneas con letra grande) */
+.ezwho{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
