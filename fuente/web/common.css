@@ -3572,3 +3572,6 @@ table.caltab td.cald,table.caltab td:nth-child(3),table.caltab td:last-child{min
 /* «Países y log»: el nombre del país entero en todas las anchuras (en dos líneas si es largo) */
 .hlist>.hrow>.hn{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}
 .hlist>.hrow>.hn *{white-space:normal!important;text-overflow:clip!important}
+/* 2.11.314: menos hueco entre la segunda línea y la de «¿Lo oyes?»: el salto invisible cuenta como una línea más y duplicaba el espacio */
+html.vl .sc.scl.scl.scl>.l-r2{row-gap:2px!important}
+html.vl .sc.scl.scl.scl>.l-r2>:is(.r2oq,.r2sp,.r2cty){margin-top:2px}

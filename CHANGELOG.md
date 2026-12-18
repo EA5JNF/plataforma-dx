@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.314
+
+- Clúster en el móvil: menos hueco entre la segunda línea de cada fila y la de «¿Lo oyes?» y «Anunciar» (de 12 a 6 px).
+
+- Cluster on phones: less space between the second line of each row and the «Do you hear it?» / «Spot it» line (12 to 6 px).
+
 ## 2.11.313
 
 - Pruebas: nueva matriz de pruebas visuales que detecta textos que se pisan, textos cortados con «…», cosas que se salen de la pantalla y errores de JavaScript. Recorre todas las páginas y pestañas con los desplegables abiertos y filas de prueba con muchas etiquetas y comentarios largos. Cubre el motor de Chrome (Chrome, Edge, Brave, Android, Windows, Mac, Linux y televisores) en 10 pantallas, del móvil de 360 px a la tele 8K, con letra al 100, 150 y 200 %, tema oscuro, alto contraste, modo rojo, vista completa, tarjetas e inglés; y el motor de Safari (iPhone, iPad y Mac) con las mismas variantes. `publicar.sh` pasa siempre una versión rápida y no publica si algo falla. Firefox (y Zen) no se puede probar aquí: su descarga está bloqueada en el entorno de pruebas.
