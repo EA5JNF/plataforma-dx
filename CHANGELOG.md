@@ -5,6 +5,22 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.313
+
+- Pruebas: nueva matriz de pruebas visuales que detecta textos que se pisan, textos cortados con «…», cosas que se salen de la pantalla y errores de JavaScript. Recorre todas las páginas y pestañas con los desplegables abiertos y filas de prueba con muchas etiquetas y comentarios largos. Cubre el motor de Chrome (Chrome, Edge, Brave, Android, Windows, Mac, Linux y televisores) en 10 pantallas, del móvil de 360 px a la tele 8K, con letra al 100, 150 y 200 %, tema oscuro, alto contraste, modo rojo, vista completa, tarjetas e inglés; y el motor de Safari (iPhone, iPad y Mac) con las mismas variantes. `publicar.sh` pasa siempre una versión rápida y no publica si algo falla. Firefox (y Zen) no se puede probar aquí: su descarga está bloqueada en el entorno de pruebas.
+- Clúster en el móvil: el nombre del país, escrito, en la tercera línea de cada fila (arriba solo cabe la bandera).
+- Arreglos encontrados por la matriz:
+  - iPad (Safari): en la tabla de estaciones, la columna de etiquetas y comentario se quedaba en unos 10 px y casi no se veía. Ahora tiene sitio, el país y «Publica» pueden ir en dos líneas, «NUEVO» vuelve a verse y la cabecera muestra «Publica».
+  - Con letra grande: la tabla de «Ahora › Contraste» («160 m», «Plataforma»), la fila «Mejor» de la línea de tiempo, las horas del eje de la línea gris, el valor de «Llamarada» en la franja del Sol, la columna de títulos del mapa («5 Predicción»), los encabezados de la tabla de balizas, la etiqueta «oída…» de las balizas, «Informativo» en el Sol y el calendario de concursos ya no se pisan.
+  - Ya no se cortan con «…»: «Abierta por E esporádica» en la cabecera, los países largos en «Países y log» y el país en la tabla de estaciones del ordenador con letra grande.
+
+- Tests: new visual test matrix that detects overlapping texts, texts cut with «…», things running off the screen and JavaScript errors. It goes through every page and tab with details open and test rows with many tags and long comments. It covers the Chrome engine (Chrome, Edge, Brave, Android, Windows, Mac, Linux and TVs) on 10 screens, from a 360 px phone to an 8K TV, with text at 100, 150 and 200 %, dark theme, high contrast, red mode, full view, cards and English; and the Safari engine (iPhone, iPad and Mac) with the same variants. `publicar.sh` always runs a quick version and does not publish if anything fails. Firefox (and Zen) cannot be tested here: its download is blocked in the test environment.
+- Cluster on phones: the country name, written out, on the third line of each row (only the flag fits above).
+- Fixes found by the matrix:
+  - iPad (Safari): in the station table, the tags and comment column was about 10 px wide and barely visible. It now has room, country and «Spotter» can take two lines, «NEW» shows again and the header shows «Spotter».
+  - With large text: the «Now › Contrast» table («160 m», «Platform»), the timeline «Best» row, the grey line axis hours, the «Flare» value in the Sun strip, the map titles column («5 Prediction»), the beacon table headers, the beacon «heard…» tag, «Informative» in Sun and the contest calendar no longer overlap.
+  - No longer cut with «…»: «Open by sporadic E» in the header, long countries in «Countries and log» and the country in the computer station table with large text.
+
 ## 2.11.312
 
 - Clúster en el móvil: corregido un fallo de la 2.11.309. En la segunda línea, las etiquetas (NUEVO, en 2 clústeres, POTA, LoTW…) y el comentario se montaban unos sobre otros y salían cortados («POT…», «N…»). La caja de etiquetas vuelve a ser la de antes: una fila de etiquetas enteras, nunca más estrecha que la más larga. «¿Lo oyes?» y «Anunciar» van ahora en su propia línea, debajo y a la derecha. Comprobado en móviles de 360 y 390 px con letra al 100 %, 150 % y 200 %.
