@@ -23,7 +23,7 @@ if [ "${SIN_PRUEBAS:-0}" != "1" ]; then
   else echo "(Sin Firefox en este equipo: se omite la prueba con el motor de Firefox)"; fi
   [ -n "$SRV" ] && pkill -f "gzs.py web/out 8768" 2>/dev/null || true
 fi
-cp "$O"/index.html "$O"/en.html "$O"/sw.js "$O"/icon-*.png "$O"/manifest*.webmanifest "$R"/
+cp "$O"/index.html "$O"/en.html "$O"/sw.js "$O"/version.json "$O"/icon-*.png "$O"/manifest*.webmanifest "$R"/
 mkdir -p "$R/lib" "$R/fonts"; cp "$O"/lib/* "$R/lib/"; cp "$O"/fonts/* "$R/fonts/"
 cd "$R"; keep=$(grep -oh 'lib/[a-z0-9.-]*\.js' index.html en.html; ls "$O/lib" | sed 's|^|lib/|')
 for f in lib/*-??????????.js; do [ -e "$f" ] || continue; echo "$keep" | grep -qx "$f" || rm -f "$f"; done
