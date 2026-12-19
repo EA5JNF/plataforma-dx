@@ -5,6 +5,22 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.12.2
+
+- Ahora › Resumen: «De un vistazo» sustituye a la tarjeta «Ahora» anterior y a la franja «Más actividad en el clúster». No se pierde nada:
+  - Cada banda de «Bandas ahora» se despliega con sus estaciones, por país, igual que antes.
+  - Arriba van la hora y, abajo, el último spot.
+  - «Ver el mapa de actividad» pasa a la rosa.
+  - «Qué hacer ahora» y «Términos» siguen igual, y el botón «Ahora» del índice lleva al bloque nuevo.
+- El Sol: las tres casillas (flujo solar, Kp ahora y Kp previsto) en una sola fila y con textos más cortos. Con letra muy grande, una debajo de otra.
+
+- Now › Summary: «At a glance» replaces the previous «Now» card and the «Busiest on the cluster» strip. Nothing is lost:
+  - Each band in «Bands now» expands to its stations, by country, as before.
+  - The time is at the top and the last spot at the bottom.
+  - «See the activity map» moves to the rose.
+  - «What to do now» and «Terms» are unchanged, and the «Now» button in the index goes to the new block.
+- The Sun: the three tiles (solar flux, current Kp and forecast Kp) in a single row with shorter text. With very large text, one below the other.
+
 ## 2.12.1
 
 - Ahora › De un vistazo, más coherente con el resto de «Ahora»:

@@ -3641,7 +3641,7 @@ table.btab .note .agr.agr{height:auto!important;min-height:1.6em;white-space:nor
 .ezviz .evsun>b{font-size:1.25rem;font-family:var(--f-m,monospace)}
 .ezviz .evsun>span{font-size:.78rem;color:var(--muted);overflow-wrap:anywhere}.ezviz .evsun>.evst{white-space:normal}
 .ezviz .evsun>.evst-ok{color:var(--ok)}.ezviz .evsun>.evst-warn{color:var(--warn)}.ezviz .evsun>.evst-bad{color:var(--bad)}
-@container (max-width:20rem){.ezviz .evwd{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@container (max-width:15rem){.ezviz .evwd{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 .ezviz .evdot{display:inline-block;width:.62em;height:.62em;border-radius:50%;border:2px solid currentColor;box-sizing:border-box;margin-right:.35em;vertical-align:-.02em;flex:none}
 .ezviz .evst-ok .evdot{background:currentColor}.ezviz .evst-warn .evdot{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}.ezviz .evst-bad .evdot{background:transparent}
 /* el contorno blanco de los textos del mapa (tema claro) no va en estos dibujos: borraba las etiquetas */
@@ -3661,3 +3661,24 @@ table.btab .note .agr.agr{height:auto!important;min-height:1.6em;white-space:nor
 .ezviz .evtn{grid-area:n;font-variant-numeric:tabular-nums}
 .ezviz .evtb{font-family:var(--f-m,monospace);font-weight:600;white-space:nowrap}
 .ezviz .evte{color:var(--muted);overflow-wrap:anywhere;min-width:0}
+/* 2.12.2: «De un vistazo» sustituye a la tarjeta «Ahora» anterior y a «Más actividad en el clúster» (siguen en la página, ocultas, para el mapa de actividad) */
+#f_easy.evon .ezg>.ezcol,#f_easy.evon #ezheat{display:none!important}
+#f_easy.evon .ezg.ez2c{display:block}
+/* filas de bandas: cada una se despliega con sus estaciones */
+.ezviz.ezviz .evbands{display:block}
+.ezviz.ezviz .evrow{display:grid;grid-template-columns:3.6em minmax(1.5rem,1fr) 2.2em minmax(0,8.5em) .8em;gap:0 8px;align-items:center;padding:4px 0;font-size:.85rem;list-style:none;min-height:1.9em}
+.ezviz summary.evrow{cursor:pointer;border-radius:6px}.ezviz summary.evrow::-webkit-details-marker{display:none}.ezviz summary.evrow::marker{content:""}
+.ezviz summary.evrow:hover{background:color-mix(in srgb,var(--line) 35%,transparent)}
+.ezviz.ezviz .evchv::before{content:"›";display:inline-block;color:var(--muted);transition:transform .15s}
+.ezviz details[open]>summary .evchv::before{transform:rotate(90deg)}
+.ezviz.ezviz .evrow>.evst{white-space:normal;line-height:1.2;display:flex;align-items:center;min-width:0}
+.ezviz.ezviz .evez{margin:2px 0 8px!important;padding:6px 0 0!important;border:0!important;border-top:1px solid var(--line)!important;background:none!important;box-shadow:none!important;border-radius:0!important}
+.ezviz.ezviz .evsub{margin:0 0 4px;font-size:.8rem;color:var(--muted)}
+.ezviz.ezviz .evlast{margin:6px 0 0;font-size:.78rem;color:var(--muted)}
+.ezviz.ezviz .evmap{display:block;margin:8px auto 0;font-weight:600;color:var(--accent)}
+/* el Sol: las tres casillas en una fila; con letra muy grande o pantalla muy estrecha, una debajo de otra */
+.ezviz.ezviz .evsuns{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ezviz.ezviz .evsun{justify-content:flex-start}
+.ezviz.ezviz .evsun>b{white-space:nowrap}
+@container (max-width:14rem){.ezviz.ezviz .evsuns{grid-template-columns:1fr}.ezviz.ezviz .evsun{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"v l" "v s";text-align:left;column-gap:12px;padding:8px 12px}.ezviz.ezviz .evsun>b{grid-area:v;align-self:center}.ezviz.ezviz .evsun>span:not(.evst){grid-area:l}.ezviz.ezviz .evsun>.evst{grid-area:s}}
+.ezviz.ezviz .evcard{container-type:inline-size}
