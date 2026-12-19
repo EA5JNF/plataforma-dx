@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.2
+
+- Raras en el aire: una DXpedición con probabilidad casi nula salía con «0 %». Ahora sale «<1 %», y al pasar el ratón se explica qué es ese porcentaje.
+
+- Rare ones on air: a DXpedition with near-zero chance showed «0 %». It now shows «<1 %», and hovering explains what the percentage means.
+
 ## 2.13.1
 
 - Frecuencias con décima de kHz, ahora sí en todos los spots: una regla antigua de la compilación volvía a redondear al kHz casi todos los spots del clúster, aunque la 2.13.0 ya conservaba la décima. Quitada esa regla, se ve 7.149.6 en todas partes.
