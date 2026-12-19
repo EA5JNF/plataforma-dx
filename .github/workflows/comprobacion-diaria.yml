@@ -1,0 +1,53 @@
+# Comprobación diaria de la web publicada (2.13.0).
+# Abre https://ea5jnf.github.io/plataforma-dx/ (español e inglés, móvil y ordenador) en un navegador de verdad y mira
+# que no haya errores de JavaScript, que la versión sea la publicada, que el clúster tenga spots, que los datos tengan
+# menos de 45 minutos y que lleguen el flujo solar y el Kp (fuente/pub/comprobar_web.js).
+# Si algo falla, abre un aviso («issue») en el repositorio, que GitHub manda por correo; cuando vuelve a ir bien, lo cierra.
+# No guarda ni envía nada más. Se puede lanzar a mano: pestaña Actions > «Comprobación diaria de la web» > Run workflow.
+name: Comprobación diaria de la web
+on:
+  schedule:
+    - cron: "23 6 * * *"   # todos los días a las 06:23 UTC
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  issues: write
+concurrency: comprobacion-diaria
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            fuente/pub
+            version.json
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Preparar el navegador
+        run: |
+          cd fuente/pub
+          npm i --no-save --no-package-lock playwright@1.66.0
+          npx playwright install --with-deps chromium
+      - name: Comprobar la web publicada
+        run: |
+          V=$(python3 -c "import json;print(json.load(open('version.json'))['v'])")
+          echo "Versión esperada: $V"
+          cd fuente/pub
+          if node comprobar_web.js "$V" > ../../informe.txt 2>&1; then echo bien > ../../estado.txt; else echo fallo > ../../estado.txt; fi
+          cat ../../informe.txt
+      - name: Avisar si algo falla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          T="La web publicada tiene problemas"
+          { echo "Comprobación del $(date -u '+%Y-%m-%d %H:%M') UTC:"; echo; echo '```'; cat informe.txt; echo '```'; } > informe.md
+          N=$(gh issue list --state open --search "in:title \"$T\"" --json number -q '.[0].number')
+          if [ "$(cat estado.txt)" = "fallo" ]; then
+            if [ -n "$N" ]; then gh issue comment "$N" --body-file informe.md; else gh issue create --title "$T" --body-file informe.md; fi
+          elif [ -n "$N" ]; then
+            gh issue comment "$N" --body-file informe.md && gh issue close "$N"
+          fi

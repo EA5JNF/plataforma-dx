@@ -23,10 +23,10 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   const k=KEYS.find(x=>x[0].toLowerCase()===String(e.key).toLowerCase());if(!k)return;e.preventDefault();k[1]()});
 /* --- novedades para socios: lo último, en lenguaje llano, solo una vez por versión --- */
 /* 2.11.170: novedades cortas y sin tecnicismos: como mucho cuatro, en una línea cada una */
-const NEWS=[["2.12.0",T("Novedades","What's new"),[
-  T("Ahora › Resumen: nuevo bloque «De un vistazo», más gráfico.","Now › Summary: new, more visual «At a glance» block."),
-  T("Rosa de rumbos con las estaciones del clúster, por banda y con su color.","Heading rose with the cluster stations, by band and in each band's colour."),
-  T("Bandas abiertas, la mejor banda de las próximas 12 horas y el Sol, de un vistazo.","Open bands, the best band for the next 12 hours and the Sun, at a glance.")]]];
+const NEWS=[["2.13.0",T("Novedades","What's new"),[
+  T("Frecuencias con décima de kHz: 7.150.5, también al anunciar un spot.","Frequencies with tenths of a kHz: 7.150.5, also when posting a spot."),
+  T("De un vistazo: toca un rumbo de la rosa para ver sus estaciones; el paso largo se distingue.","At a glance: tap a heading on the rose to see its stations; long path is marked."),
+  T("Nueva casilla «Raras en el aire» y detalle de cada hora en «Próximas 12 horas».","New «Rare ones on air» tile, and details for each hour in «Next 12 hours».")]]];
 function news(){const v=NEWS[0][0];if(S.get("acracb_news")===v)return true;if(document.getElementById("newsbox"))return true;
   const anchor=document.querySelector(".updrow");if(!anchor)return false;const d=document.createElement("div");d.id="newsbox";d.className="card newsbox";
   d.innerHTML=`<div class="nbh"><b>${NEWS[0][1]}</b><button type="button" class="lnk" id="nbx">${T("Entendido","Got it")}</button></div><ul>${NEWS[0][2].map(x=>`<li>${x}</li>`).join("")}</ul>`;

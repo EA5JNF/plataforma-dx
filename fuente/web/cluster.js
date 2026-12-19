@@ -169,7 +169,7 @@ function card(o){
       o=Object.assign({},o,{grey:`<span class="gry">${when}${both?T(" · coincide con la tuya: mejor momento para 160, 80 y 40 m"," · matches yours: best time for 160, 80 and 40 m"):T(": suele abrir las bandas bajas hacia allí",": often opens the low bands towards them")}</span>`})}}catch(_){}}
   if(o.call&&document.documentElement.classList.contains("vl"))return listRow(o);
   const h=`<div class="sc-h"><span class="sc-call">${o.call?stBtn(o.call,o.band):""}</span>${o.call||o.a!=null||o.t?ageTag(o.a,o.t):""}</div>`;
-  const fl=[o.f?`<b class="sc-fq" style="color:${BC[o.band]||"inherit"}">${e2(o.f)}</b>`:"",o.mode?(o.mg?`<span class="mguess" title="${T("Modo deducido de la frecuencia o del comentario: el spot no lo dice","Mode worked out from the frequency or comment: the spot does not say")}">${mb(o.mode)}<i>?</i></span>`:mb(o.mode)):"",o.band!=null&&BANDS[o.band]?`<span class="sc-b"${o.f?"":` style="color:${BC[o.band]};font-weight:600"`}>${BANDS[o.band]}</span>`:""].concat((o.tags||[]).filter(Boolean).length?[`<i class="sc-br" aria-hidden="true"></i>`]:[]).concat(o.tags||[]).concat(o.geo?[`<span class="sc-cp">${o.geo.az}° ${cab(o.geo.az)}</span>`]:[]).concat(o.p!=null?[`<span class="sc-cp"><b>${o.p} %</b></span>`]:[]).filter(Boolean);
+  const fl=[o.f?`<b class="sc-fq" style="color:${BC[o.band]||"inherit"}">${e2((window.ACRACB_fShow||String)(o.f))}</b>`:"",o.mode?(o.mg?`<span class="mguess" title="${T("Modo deducido de la frecuencia o del comentario: el spot no lo dice","Mode worked out from the frequency or comment: the spot does not say")}">${mb(o.mode)}<i>?</i></span>`:mb(o.mode)):"",o.band!=null&&BANDS[o.band]?`<span class="sc-b"${o.f?"":` style="color:${BC[o.band]};font-weight:600"`}>${BANDS[o.band]}</span>`:""].concat((o.tags||[]).filter(Boolean).length?[`<i class="sc-br" aria-hidden="true"></i>`]:[]).concat(o.tags||[]).concat(o.geo?[`<span class="sc-cp">${o.geo.az}° ${cab(o.geo.az)}</span>`]:[]).concat(o.p!=null?[`<span class="sc-cp"><b>${o.p} %</b></span>`]:[]).filter(Boolean);
   const f=fl.length?`<div class="sc-f">${fl.join("")}</div>`:"";
   const D=detOf(o);
   const ohd=o.oh&&o.oh.b!=null&&o.oh.b<10?` data-ohc="1" data-t="${e2(o.oh.t)}" data-b="${o.oh.b}" data-call="${e2(o.oh.call)}" data-mode="${e2(o.oh.mode||"")}" data-f="${e2(o.f||"")}"`:"";
@@ -205,7 +205,7 @@ function listRow(o){const strip0=h=>String(h||"").replace(/<[^>]+>/g," ").replac
   const detL=[...detOf(o),...(txtL?[[T("Comentario","Comment"),e2(txtL)]]:[])];
   return `<div class="sc scl ohc${old?" old":""}"${ohd}>`+
     `<span class="l-age" title="${o.t?e2(o.t)+" UTC":""}">${e2(sa)}</span>`+
-    `<span class="l-f">${o.f?`<b style="color:${BC[o.band]||"inherit"}">${e2(o.f)}</b>`:""}</span>`+
+    `<span class="l-f">${o.f?`<b style="color:${BC[o.band]||"inherit"}">${e2((window.ACRACB_fShow||String)(o.f))}</b>`:""}</span>`+
     `<span class="l-m">${o.mode?(o.mg?`<span class="mguess" title="${T("Modo deducido de la frecuencia o del comentario: el spot no lo dice","Mode worked out from the frequency or comment: the spot does not say")}">${mb(o.mode)}<i>?</i></span>`:mb(o.mode)):""}</span>`+
     `<span class="l-b" style="color:${BC[o.band]||"inherit"}">${o.band!=null&&BANDS[o.band]?BANDS[o.band].replace(" ",""):""}</span>`+
     `<span class="l-call" data-n="${Math.min(14,String(o.call||"").length)}"><span class="stc sc-call" data-stc="${e2(SK(o.call))}" data-stb="${o.band!=null&&o.band<10?o.band:""}"><span class="cs" data-call="${e2(o.call)}">${e2(o.call)}</span></span></span>`+
@@ -821,7 +821,7 @@ window.ACRACB_dxSpots=dxSpots;
 window.ACRACB_spAz=(s,lp)=>{const g=geoOf(s&&s.dx);return g?(lp?g.laz:g.az):null};
 window.ACRACB_dxon=function(d){const a=dxSpots(d);if(!a.length)return !(L.dxon&&typeof L.dxon==="object")?"":`<span class="dxon dxoff">${T("Sin spots en las últimas 6 h","No spots in the last 6 h")}</span><br>`;
   const live=a.filter(o=>o.a!=null&&o.a<=30),rest=a.filter(o=>!(o.a!=null&&o.a<=30));
-  const one=o=>`<span class="dxof"><b style="color:${BC[o.band]}">${e2(o.f)}</b> ${mb(o.mode)} · ${BANDS[o.band]||""} · ${ago(o.a)}${split(cTr(o.c))?" · "+split(cTr(o.c)):""}</span>`;
+  const one=o=>`<span class="dxof"><b style="color:${BC[o.band]}">${e2((window.ACRACB_fShow||String)(o.f))}</b> ${mb(o.mode)} · ${BANDS[o.band]||""} · ${ago(o.a)}${split(cTr(o.c))?" · "+split(cTr(o.c)):""}</span>`;
   let h="";
   if(live.length)h+=`<span class="dxon"><b>◆ ${T("En el aire ahora","On the air now")}:</b> ${live.slice(0,4).map(one).join(" ")}</span><br>`;
   if(rest.length)h+=`<span class="dxon dxlast">${live.length?T("Antes","Earlier"):T("Últimos spots","Latest spots")}: ${rest.slice(0,live.length?2:3).map(one).join(" ")}</span><br>`;
@@ -1087,6 +1087,8 @@ function qParse(q){const raw=String(q||"").trim();const Q={bands:new Set(),modes
     if(PROGS.includes(t)){Q.progs.add(t);Q.chips.push(t);continue}
     if(t==="DX"){Q.progs.add("dx");Q.chips.push("DX");continue}
     if((m=t.match(/^(\d{1,3})(M|CM)$/))&&BANDW[m[2]==="CM"?m[1]+"CM":m[1]]!=null){const b=BANDW[m[2]==="CM"?m[1]+"CM":m[1]];Q.bands.add(b);Q.chips.push(T("banda ","band ")+BANDS[b]);continue}
+    /* 2.12.6: «7.150.5» (MHz.kHz.décima) */
+    if((m=t.match(/^(\d{1,3})\.(\d{3})\.(\d)$/))){const k=+m[1]*1000+ +m[2]+ +m[3]/10;Q.f={k,tol:.6};Q.chips.push((window.ACRACB_fShow||String)((k/1000).toFixed(4))+" MHz");continue}
     if((m=t.match(/^(\d+(?:\.\d+)?)(MHZ|KHZ)?$/))){const v=parseFloat(m[1]);if(!(v>0))continue;let k,tol;
       if(m[2]==="KHZ"||(!m[2]&&!m[1].includes(".")&&v>=1000)){k=v;tol=1.5}
       else if(m[1].includes(".")){const d=m[1].split(".")[1].length;k=v*1000;tol=d>=3?1.5:d===2?6:60}

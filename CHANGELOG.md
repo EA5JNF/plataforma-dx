@@ -5,6 +5,32 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.0
+
+- Frecuencias con décima de kHz:
+  - Las fuentes del clúster traen la frecuencia con décimas de kHz (por ejemplo 7149.6), pero la plataforma la redondeaba al kHz.
+  - Ahora se conserva y se muestra como 7.149.6; sin décima sigue igual (7.150).
+  - Para anunciar un spot o buscar en el clúster vale escribir 7.150.5, 7150.5, 7150,5 o 7.1505.
+- De un vistazo:
+  - Hacia dónde apuntar: al tocar un rumbo de la rosa o de la lista salen sus estaciones (indicativo, banda, frecuencia, modo, país y hace cuánto). También funciona con el teclado.
+  - El paso largo se distingue en la rosa: más claro y con borde discontinuo.
+  - Nueva casilla «Raras en el aire»: las DXpediciones con spots en la última hora, con su banda, su frecuencia, hacia dónde y su probabilidad. Es lo que daba la tarjeta antigua.
+- Código más ligero: se ha borrado la tarjeta «Ahora» antigua, que ya no se usaba.
+- Comprobación diaria automática: cada día a las 06:23 UTC, GitHub abre la web publicada en español y en inglés, en móvil y en ordenador. Si hay errores, la versión no es la publicada, faltan spots, los datos son viejos o no llegan el flujo solar o el Kp, abre un aviso en el repositorio que llega por correo, y lo cierra cuando vuelve a ir bien.
+- Pruebas: las filas de prueba de la revisión automática llevan frecuencias con décima, también en VHF (144.300.5).
+
+- Frequencies with tenths of a kHz:
+  - The cluster sources carry the frequency in tenths of a kHz (for example 7149.6), but the platform rounded it to the kHz.
+  - It is now kept and shown as 7.149.6; without a tenth it stays the same (7.150).
+  - To post a spot or search the cluster you can type 7.150.5, 7150.5, 7150,5 or 7.1505.
+- At a glance:
+  - Where to point: tapping a heading on the rose or in the list shows its stations (callsign, band, frequency, mode, country and how long ago). It also works with the keyboard.
+  - Long path is shown on the rose: lighter, with a dashed outline.
+  - New «Rare ones on air» tile: DXpeditions spotted in the last hour, with band, frequency, heading and probability. This is what the old card used to show.
+- Lighter code: the old «Now» card, no longer used, has been removed.
+- Automatic daily check: every day at 06:23 UTC, GitHub opens the published site in Spanish and English, on phone and computer. If there are errors, the version is not the published one, spots are missing, data is stale or solar flux or Kp do not arrive, it opens an issue in the repository that arrives by email, and closes it when things are fine again.
+- Tests: the automated review's sample rows use frequencies with tenths, including VHF (144.300.5).
+
 ## 2.12.5
 
 - De un vistazo, en pantallas anchas (ordenador y tele): las cuatro casillas iban en fila con alturas muy distintas y dejaban un hueco enorme. Ahora la rosa y las bandas van a lo alto, y «Próximas 12 horas» y «El Sol», apilados a la derecha. En tamaño medio van en dos columnas, y en el móvil, en una.

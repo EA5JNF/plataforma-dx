@@ -45,7 +45,8 @@ const joinEs=a=>{a=a.filter(Boolean);return a.length<2?(a[0]||""):a.slice(0,-1).
 const BN={0:"160\u00a0m",1:"80\u00a0m",2:"40\u00a0m",3:"20\u00a0m",4:"17\u00a0m",5:"15\u00a0m",6:"12\u00a0m",7:"10\u00a0m",8:"60\u00a0m",9:"30\u00a0m",10:"6\u00a0m",11:"2\u00a0m",12:"70\u00a0cm"};
 const BR=[[0,1.8,2],[1,3.5,4],[8,5.25,5.45],[2,7,7.3],[9,10.1,10.15],[3,14,14.35],[4,18.068,18.168],[5,21,21.45],[6,24.89,24.99],[7,28,29.7],[10,50,54],[11,144,146],[12,430,440]];
 const bandOf=f=>{for(const [i,lo,hi] of BR)if(f>=lo&&f<=hi)return i;return null};
-const fmtF=f=>f.toFixed(3);
+/* 2.12.6: se conserva la décima de kHz (100 Hz) que traen las fuentes (7149.6 → "7.1496"); si es 0, tres decimales */
+const fmtF=f=>{const s=f.toFixed(4);return s.endsWith("0")?f.toFixed(3):s};
 const toMHz=v=>{const f=num(v);if(f==null)return null;return f>1e6?f/1e6:f>1000?f/1000:f};
 const madrid=t=>new Date(t).toLocaleString("es-ES",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false});
 const madParts=t=>{const f=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",weekday:"short",hour12:false}).formatToParts(new Date(t));const o={};f.forEach(p=>o[p.type]=p.value);return o};

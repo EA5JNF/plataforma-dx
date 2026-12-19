@@ -22,12 +22,13 @@ const get=k=>{try{return localStorage.getItem(k)||""}catch(_){return ""}},put=(k
 const base=c=>String(c||"").toUpperCase().split("/").sort((a,b)=>b.length-a.length)[0];
 const ICON=`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a3 3 0 0 1 0 6"/><path d="M19 6a7 7 0 0 1 0 12"/></svg>`;
 window.ACRACB_spotIcon=ICON;
-function khz(v){v=String(v||"").trim().replace(",",".");const n=parseFloat(v);if(!isFinite(n)||n<=0)return null;const k=n<1000?n*1000:n;return k>=1800&&k<=450000?Math.round(k*10)/10:null}
+/* 2.12.6: también «7.150.5» (MHz.kHz.décima), además de 7150.5, 7150,5 y 7.1505 */
+function khz(v){const k0=window.ACRACB_fParse?ACRACB_fParse(v):(()=>{const n=parseFloat(String(v||"").trim().replace(",","."));return n<1000?n*1000:n})();if(!isFinite(k0)||k0<=0)return null;const k=k0;return k>=1800&&k<=450000?Math.round(k*10)/10:null}
 function check(){const de=$("spde").value.trim().toUpperCase(),dx=$("spdx").value.trim().toUpperCase(),f=khz($("spf").value),info=$("spi").value.trim();
   if(!CALL.test(de))return {err:T("Revisa tu indicativo.","Check your callsign."),el:"spde"};
   if(!CALL.test(dx))return {err:T("Revisa el indicativo del DX.","Check the DX callsign."),el:"spdx"};
   if(base(dx)===base(de))return {err:T("No se puede anunciar uno mismo.","You cannot spot yourself."),el:"spdx"};
-  if(f==null)return {err:T("Revisa la frecuencia (por ejemplo 14025 o 14.025).","Check the frequency (for example 14025 or 14.025)."),el:"spf"};
+  if(f==null)return {err:T("Revisa la frecuencia (por ejemplo 7150.5, 7.150.5 o 14025).","Check the frequency (for example 7150.5, 7.150.5 or 14025)."),el:"spf"};
   try{const L=JSON.parse(get(KLAST)||"null");if(L&&L.dx===dx&&Math.abs(L.f-f)<1&&Date.now()-L.at<6e5)return {err:T("Ya anunciaste este spot hace menos de 10 minutos.","You posted this spot less than 10 minutes ago."),el:"spdx"}}catch(_){}
   return {de,dx,f,info:info.slice(0,30)}}
 function msg(h,c){const m=$("spmsg");m.className="spmsg"+(c?" "+c:"");m.innerHTML=h;m.hidden=!h}
@@ -159,7 +160,7 @@ function dlg(){let d=$("spdlg");if(d)return d;d=document.createElement("dialog")
     <div class="spfrm">
       <label><span>${T("Tu indicativo","Your call")}</span><input id="spde" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" value="${esc(get(KCALL))}"></label>
       <label><span>DX</span><input id="spdx" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24"></label>
-      <label><span>${T("Frecuencia (kHz)","Frequency (kHz)")}</span><input id="spf" inputmode="decimal" autocomplete="off" maxlength="10" placeholder="14025.0"></label>
+      <label><span>${T("Frecuencia (kHz)","Frequency (kHz)")}</span><input id="spf" inputmode="decimal" autocomplete="off" maxlength="10" placeholder="7150.5"></label>
       <label><span>${T("Comentario","Comment")}</span><input id="spi" autocomplete="off" maxlength="30" placeholder="CQ, 59, up 2…"></label>
     </div>
     <div id="spconf" class="spconf" hidden></div>

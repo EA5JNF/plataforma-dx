@@ -3247,7 +3247,7 @@ details.clfilt>summary{font-weight:600}
    ¿Lo oyes? y Anunciar), sin Antena ni km, que en la tablet no caben. El comentario, completo, va en la segunda línea. Lo que
    sobra queda a la derecha de «Anunciar», como en el ordenador. Solo entre 561 y 1060 px de ancho de lista. */
 @container (min-width:561px) and (max-width:1060px) and (min-width:40em){
- html.vc.vl .sclh,html.vc.vl .sc.scl.scl.scl.scl{grid-template-columns:9ch 8ch 6ch 5ch 9ch 14ch 7ch 5ch auto minmax(0,1fr) 1.1em!important;grid-template-areas:none!important;column-gap:6px;row-gap:3px;align-items:center}
+ html.vc.vl .sclh,html.vc.vl .sc.scl.scl.scl.scl{grid-template-columns:9ch 9.6ch 6ch 5ch 9ch 14ch 7ch 5ch auto minmax(0,1fr) 1.1em!important;grid-template-areas:none!important;column-gap:6px;row-gap:3px;align-items:center}
  html.vc.vl .sclh{display:grid!important;padding:6px 10px}
  html.vc.vl .sclh>*{font-size:.7em!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
  html.vc.vl .sclh>.l-az,html.vc.vl .sclh>.l-km,html.vc.vl .sclh>.l-ohx{display:none!important}
@@ -3427,7 +3427,7 @@ html.vl .sc.scl.scl.scl.scx>.l-r2::after{display:none}
 
 /* 2.11.309: la misma tabla adaptada (561–1060 px de ancho de lista) también en la vista de lista sin «compacta»: tabletas y las columnas de «Ahora» con letra grande ya no recortan País, Prob., ¿Lo oyes? ni el comentario */
 @container (min-width:561px) and (max-width:1060px) and (min-width:40em){
- html.vl:not(.vc) .sclh,html.vl:not(.vc) .sc.scl.scl.scl.scl{grid-template-columns:9ch 8ch 6ch 5ch 9ch 14ch 7ch 5ch auto minmax(0,1fr) 1.1em!important;grid-template-areas:none!important;column-gap:6px;row-gap:3px;align-items:center}
+ html.vl:not(.vc) .sclh,html.vl:not(.vc) .sc.scl.scl.scl.scl{grid-template-columns:9ch 9.6ch 6ch 5ch 9ch 14ch 7ch 5ch auto minmax(0,1fr) 1.1em!important;grid-template-areas:none!important;column-gap:6px;row-gap:3px;align-items:center}
  html.vl:not(.vc) .sclh{display:grid!important;padding:6px 10px}
  html.vl:not(.vc) .sclh>*{font-size:.7em!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
  html.vl:not(.vc) .sclh>.l-az,html.vl:not(.vc) .sclh>.l-km,html.vl:not(.vc) .sclh>.l-ohx{display:none!important}
@@ -3529,7 +3529,7 @@ table.btab th{white-space:normal!important;overflow-wrap:anywhere;letter-spacing
 /* 2.11.313: tabla de tableta en Safari (iPad): con las columnas fijas en caracteres, la de etiquetas y comentario se quedaba en ~10 px.
    País y «Publica» pasan a tener mínimo y máximo (y dos líneas si hace falta) y las etiquetas tienen siempre al menos 11 caracteres */
 @container (min-width:561px) and (max-width:1060px) and (min-width:40em){
- html.vl .sclh.sclh.sclh.sclh.sclh,html.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:8ch 7.5ch 5.5ch 4.5ch 8.5ch minmax(7ch,13ch) minmax(6ch,8ch) 5ch auto minmax(11ch,1fr) 1.1em!important}
+ html.vl .sclh.sclh.sclh.sclh.sclh,html.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:8ch 9.6ch 5.5ch 4.5ch 8.5ch minmax(7ch,13ch) minmax(6ch,8ch) 5ch auto minmax(11ch,1fr) 1.1em!important}
 }
 /* ordenador con letra grande: el país en dos líneas si no cabe, sin «…» */
 @container (min-width:1061px){
@@ -3704,3 +3704,27 @@ table.btab .note .agr.agr{height:auto!important;min-height:1.6em;white-space:nor
 .ezviz.ezviz .evhc.evhs{outline:2px solid var(--accent);outline-offset:1px}
 .ezviz.ezviz .evax{color:var(--muted);font-size:.72rem;white-space:nowrap}.ezviz.ezviz .evax .evnowt{color:var(--accent);grid-column:1}
 .ezviz.ezviz .evhd{margin:8px 0 0;font-size:.82rem;line-height:1.4}.ezviz.ezviz .evhz{display:block;color:var(--muted);font-size:.78rem}
+/* 2.13.0: rosa táctil, paso largo, estaciones del rumbo elegido y «Raras en el aire» */
+.ezviz.ezviz path.evlp{fill-opacity:.42;stroke:var(--fg);stroke-width:.8;stroke-dasharray:2 2}
+.ezviz.ezviz .evlpk{display:inline-block;width:.8em;height:.8em;border:1px dashed var(--fg);border-radius:2px;background:color-mix(in srgb,var(--muted) 40%,transparent);vertical-align:-.1em;margin-right:5px}
+.ezviz.ezviz path.evhit{fill:transparent;stroke:none;cursor:pointer;outline:none}
+.ezviz.ezviz path.evhit:hover{fill:color-mix(in srgb,var(--fg) 7%,transparent)}
+.ezviz.ezviz path.evhit:focus-visible{stroke:var(--accent);stroke-width:2}
+.ezviz.ezviz path.evhit.evsel{stroke:var(--accent);stroke-width:2;fill:color-mix(in srgb,var(--accent) 10%,transparent)}
+/* cada rumbo de la lista es un botón (dentro de su <li>) */
+.ezviz.ezviz .evtop>li{display:block;padding:0}
+.ezviz.ezviz .evtopb{all:unset;box-sizing:border-box;width:100%;cursor:pointer;border-radius:4px;display:grid;grid-template-columns:max-content minmax(0,1fr);grid-template-areas:"d n" "x x";gap:1px 10px;align-items:baseline;padding:4px 2px}
+.ezviz.ezviz .evtopb:hover{background:color-mix(in srgb,var(--line) 35%,transparent)}
+.ezviz.ezviz .evtopb:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.ezviz.ezviz .evtopb.evsel{box-shadow:inset 3px 0 0 var(--accent);padding-left:8px}
+.ezviz.ezviz .evsec{margin:8px 0 4px;padding:8px 10px;border:1px solid var(--accent);border-radius:8px;background:var(--panel)}
+.ezviz.ezviz .evsech{display:flex;align-items:center;gap:6px;font-size:.85rem;margin:0 0 6px}.ezviz.ezviz .evsecx{margin-left:auto;font-size:1.1rem;line-height:1;padding:2px 8px;min-width:32px;min-height:32px}
+.ezviz.ezviz .evsecl,.ezviz.ezviz .evrare{list-style:none;margin:0;padding:0;display:grid;gap:2px;font-size:.8rem}
+.ezviz.ezviz .evsecl>li,.ezviz.ezviz .evrare>li{display:grid;grid-template-columns:minmax(0,max-content) max-content max-content minmax(0,1fr) max-content;grid-template-areas:"c b f m a" "e e e e e";gap:0 8px;align-items:baseline;padding:3px 0;border-top:1px solid var(--line)}
+.ezviz.ezviz .evrare>li{grid-template-areas:"c b f a a" "e e e e e"}
+.ezviz.ezviz .evsc{grid-area:c;font-family:var(--f-m,monospace);overflow-wrap:anywhere}.ezviz.ezviz .evsb{grid-area:b;font-family:var(--f-m,monospace);font-weight:600;white-space:nowrap}
+.ezviz.ezviz .evsf{grid-area:f;font-family:var(--f-m,monospace);font-variant-numeric:tabular-nums;white-space:nowrap}.ezviz.ezviz .evsm{grid-area:m;color:var(--muted);white-space:nowrap}
+.ezviz.ezviz .evse{grid-area:e;color:var(--muted);overflow-wrap:anywhere}.ezviz.ezviz .evsa{grid-area:a;color:var(--muted);text-align:right;white-space:nowrap}
+.ezviz.ezviz .evsecm{display:block;margin:6px auto 0;font-weight:600;color:var(--accent)}
+.ezviz.ezviz .evnone{margin:2px 0;font-size:.82rem}
+/* 2.13.0: frecuencias con décima de kHz («144.300.5», 9 caracteres): la columna de la lista, a su medida y sin «…» */
+html.vl body .sc.scl.scl.scl.scl>.l-f{overflow:visible!important;text-overflow:clip!important}
