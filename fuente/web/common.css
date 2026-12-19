@@ -3682,3 +3682,4 @@ table.btab .note .agr.agr{height:auto!important;min-height:1.6em;white-space:nor
 .ezviz.ezviz .evsun>b{white-space:nowrap}
 @container (max-width:14rem){.ezviz.ezviz .evsuns{grid-template-columns:1fr}.ezviz.ezviz .evsun{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"v l" "v s";text-align:left;column-gap:12px;padding:8px 12px}.ezviz.ezviz .evsun>b{grid-area:v;align-self:center}.ezviz.ezviz .evsun>span:not(.evst){grid-area:l}.ezviz.ezviz .evsun>.evst{grid-area:s}}
 .ezviz.ezviz .evcard{container-type:inline-size}
+.ezviz.ezviz summary.evrow{font-weight:400}.ezviz.ezviz summary.evrow .evbn{font-weight:600}

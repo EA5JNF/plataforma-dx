@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.12.3
+
+- De un vistazo › Bandas ahora: las bandas que se despliegan salían en negrita y las demás no. Ahora todas tienen el mismo peso.
+
+- At a glance › Bands now: bands that expand were shown in bold and the others were not. They now all look the same.
+
 ## 2.12.2
 
 - Ahora › Resumen: «De un vistazo» sustituye a la tarjeta «Ahora» anterior y a la franja «Más actividad en el clúster». No se pierde nada:
