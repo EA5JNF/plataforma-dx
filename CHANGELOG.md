@@ -5,6 +5,18 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.6
+
+- Ahora › Resumen: vuelven los botones «Previsión» y «En el aire», con su funcionamiento de siempre. Se habían quitado sin que se pidiera, al sustituir la tarjeta antigua (2.12.2). Arriba del bloque:
+  - «En el aire» (encendido al empezar) muestra «De un vistazo», con lo que oye el clúster.
+  - «Previsión» muestra la tarjeta de previsión calculada (modelo VOACAP): la mejor banda, sus zonas y hacia dónde apuntar, las próximas horas y las bandas de VHF.
+  - Los dos a la vez muestran ambas cosas. Siempre queda al menos uno encendido.
+
+- Now › Summary: the «Forecast» and «On the air» buttons are back, working as before. They had been removed without being asked for, when the old card was replaced (2.12.2). At the top of the block:
+  - «On the air» (on at start) shows «At a glance», with what the cluster hears.
+  - «Forecast» shows the calculated forecast card (VOACAP model): best band, its zones and where to point, the next hours and the VHF bands.
+  - Both together show both. At least one always stays on.
+
 ## 2.13.5
 
 - De un vistazo, mucho más compacto (sobre todo en la vista compacta, la predeterminada):

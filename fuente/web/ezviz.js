@@ -113,8 +113,8 @@ function html(){const h=nowH();const r=rose(h);let bands=[];try{bands=BI0()}catc
     return `<details class="evrd" data-evb="${b}"${OPEN.has(b)?" open":""}><summary class="evrow" title="${tt}">${line}<span class="evchv" aria-hidden="true"></span></summary><div class="ez evez"><p class="evsub">${tt}${o.by?" · "+[...o.by.entries()].sort((a,c)=>c[1].length-a[1].length).slice(0,3).map(x=>e2(x[0])).join(" · "):""}</p><div class="evls" data-evls="${b}"></div></div></details>`}).join("");
   CUR={obj,h};
   const ro=r?roseSVG(r):null;const inR=r?ORD.filter(b=>r.sec.some(m=>m.has(b))):[];
-  /* 2.12.5: sin leyenda suelta arriba: cada casilla explica lo suyo */
-  return `<div class="evgrid">
+  /* 2.12.5: sin leyenda suelta arriba: cada casilla explica lo suyo. 2.13.6: arriba, los botones «Previsión» y «En el aire» de siempre */
+  return `${typeof ezSw==="function"?`<div class="evsw">${ezSw()}</div>`:""}<div class="evgrid">
    <div class="evcard evrosec eva-rose"><div class="evh"><span>${T("Hacia dónde apuntar","Where to point")}</span>${ro&&ro.best!=null?`<b class="evaccent">${Math.round(ro.best)}° ${pt16(ro.best)}</b>`:""}${document.getElementById("ezheat")?`<button type="button" class="lnk evmap" data-evmap title="${T("Ver el mapa de actividad","See the activity map")}">${T("Mapa","Map")} ›</button>`:""}</div>${ro?ro.svg:""}
     ${r&&r.tot?(()=>{/* 2.13.5: debajo de la rosa, una sola fila cerrada; dentro, los rumbos (cada uno desplegable) y la leyenda */
       const sums=r.sec.map(m=>[...m.values()].reduce((a,b)=>a+b,0)),nd=sums.filter(Boolean).length,bi=sums.indexOf(Math.max(...sums));
@@ -138,7 +138,8 @@ document.addEventListener("click",ev=>{const m=ev.target.closest&&ev.target.clos
 function render(){const fe=document.getElementById("f_easy"),ez=document.getElementById("easy");if(!fe||!ez||typeof L==="undefined")return;
   let el=document.getElementById("ezviz");if(!el){el=document.createElement("section");el.id="ezviz";el.className="ezviz";el.setAttribute("aria-label",T("De un vistazo","At a glance"))}
   const nv=fe.querySelector(".eznav");if(nv){if(nv.nextElementSibling!==el)nv.insertAdjacentElement("afterend",el)}else{const anchor=document.getElementById("ezheat")||ez;if(el.nextElementSibling!==anchor)anchor.insertAdjacentElement("beforebegin",el)}
-  fe.classList.add("evon");
+  /* 2.13.6: «En el aire» = este bloque; «Previsión» = la tarjeta de previsión de siempre; los dos a la vez, ambas */
+  let voa=false,cl=true;try{voa=!!EZV.voa;cl=!!EZV.cl}catch(_){}fe.classList.add("evtog");fe.classList.toggle("evon",!voa);fe.classList.toggle("evnocl",!cl);
   let h="";try{h=html()}catch(e){console.error(e);return}if(h!==LAST){LAST=h;el.innerHTML=h;el.querySelectorAll("details.evrd[open]").forEach(fillList)}}
 window.ACRACB_ezviz=render;window.ACRACB_evOn=true;
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-evmap]");if(!b)return;const hz=document.getElementById("ezheat");if(hz)hz.click()});

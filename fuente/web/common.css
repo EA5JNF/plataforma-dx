@@ -3769,3 +3769,9 @@ html.vc .ezviz.ezviz .evlast{margin-top:4px}
 html.vc .ezviz.ezviz .evhc{height:11px}
 html.vc .ezviz.ezviz .evhd{margin-top:5px;font-size:.78rem}
 html.vc .ezviz.ezviz .evdsum{padding:6px 2px}
+/* 2.13.6: botones «Previsión» y «En el aire» arriba de «De un vistazo» (uno solo: el de la tarjeta antigua se oculta) */
+.ezviz.ezviz .evsw{display:flex;justify-content:flex-end;margin:0 0 8px}
+.ezviz.ezviz .evsw .ezsw{margin:0}
+#f_easy.evtog #easy .ezsw{display:none!important}
+#f_easy.evnocl .ezviz.ezviz .evgrid{display:none}
+#f_easy.evnocl .ezviz.ezviz .evsw{justify-content:flex-start}
