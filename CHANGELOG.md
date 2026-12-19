@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.315
+
+- Pruebas: la matriz de pruebas visuales incluye ahora el motor de Firefox (Firefox, Zen, LibreWolf, Tor Browser y Firefox de Android), además de Chrome y Safari. Cubre 8 pantallas, del móvil de 360 px a la tele, con letra al 100, 150 y 200 %, tema oscuro, alto contraste, modo rojo, vista completa, tarjetas e inglés: 48 de 48 combinaciones sin problemas. `publicar.sh` pasa también una versión rápida con Firefox y no publica si algo falla. Desde ahora las pruebas usan además los datos reales del momento.
+
+- Tests: the visual test matrix now includes the Firefox engine (Firefox, Zen, LibreWolf, Tor Browser and Firefox for Android) as well as Chrome and Safari. It covers 8 screens, from a 360 px phone to a TV, with text at 100, 150 and 200 %, dark theme, high contrast, red mode, full view, cards and English: 48 of 48 combinations with no issues. `publicar.sh` also runs a quick Firefox version and does not publish if anything fails. Tests now also use live data.
+
 ## 2.11.314
 
 - Clúster en el móvil: menos hueco entre la segunda línea de cada fila y la de «¿Lo oyes?» y «Anunciar» (de 12 a 6 px).

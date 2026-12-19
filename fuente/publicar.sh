@@ -8,7 +8,7 @@ python3 -m pip show pillow >/dev/null 2>&1 || python3 -m pip install pillow
 (cd "$F/web" && python3 build.py | tail -1)
 for f in "$F"/web/out/lib/*.js; do node --check "$f" >/dev/null 2>&1 || { echo "ERROR de sintaxis en $f: no se publica"; exit 1; }; done
 O="$F/web/out"
-# 2.11.313: antes de publicar, la matriz rápida de pruebas visuales (motor de Chrome y, si está instalado, el de Safari/WebKit):
+# 2.11.313: antes de publicar, la matriz rápida de pruebas visuales (motor de Chrome y, si están instalados, los de Safari/WebKit y Firefox, este desde 2.11.315):
 # textos que se pisan, textos cortados con «…», cosas que se salen de la pantalla y errores de JavaScript, en móviles, tableta y
 # ordenador, con letra normal y grande, tema oscuro, tarjetas, vista completa e inglés. Si algo falla, NO se publica.
 # Para publicar sin pruebas (solo en caso de urgencia): SIN_PRUEBAS=1 ./publicar.sh
@@ -18,6 +18,9 @@ if [ "${SIN_PRUEBAS:-0}" != "1" ]; then
   if command -v xvfb-run >/dev/null 2>&1 && command -v WebKitWebDriver >/dev/null 2>&1; then
     echo "Pruebas visuales (Safari/WebKit)…"; (cd "$F/pub" && xvfb-run -a python3 matriz_webkit.py rapida > /tmp/matriz_webkit_rapida.log 2>&1) || { grep -v "^bien" /tmp/matriz_webkit_rapida.log | tail -20; echo "NO SE PUBLICA: la matriz de Safari/WebKit ha encontrado problemas (detalle en /tmp/matriz_webkit_rapida.txt)"; exit 1; }; tail -1 /tmp/matriz_webkit_rapida.log
   else echo "(Sin WebKit en este equipo: se omite la prueba con el motor de Safari)"; fi
+  if [ -x "${FIREFOX:-/opt/firefox/firefox}" ] && [ -d "$F/pub/node_modules/puppeteer-core" ]; then
+    echo "Pruebas visuales (Firefox)…"; (cd "$F/pub" && node matriz_firefox.js rapida > /tmp/matriz_firefox_rapida.log 2>&1) || { grep -v "^bien" /tmp/matriz_firefox_rapida.log | tail -20; echo "NO SE PUBLICA: la matriz de Firefox ha encontrado problemas (detalle en /tmp/matriz_firefox_rapida.txt)"; exit 1; }; tail -1 /tmp/matriz_firefox_rapida.log
+  else echo "(Sin Firefox en este equipo: se omite la prueba con el motor de Firefox)"; fi
   [ -n "$SRV" ] && pkill -f "gzs.py web/out 8768" 2>/dev/null || true
 fi
 cp "$O"/index.html "$O"/en.html "$O"/sw.js "$O"/icon-*.png "$O"/manifest*.webmanifest "$R"/
