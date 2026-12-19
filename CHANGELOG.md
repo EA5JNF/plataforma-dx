@@ -5,6 +5,22 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.12.0
+
+- Ahora › Resumen: nuevo bloque gráfico «De un vistazo», arriba del resumen, con los colores de la plataforma (siguen al tema claro u oscuro, al modo rojo y al alto contraste):
+  - Hacia dónde apuntar: rosa de 16 rumbos con las estaciones que oye el clúster, apiladas por banda con el color de cada una. El radio crece con el número de estaciones y la aguja marca el mejor rumbo.
+  - Bandas ahora: una barra por banda con las estaciones del clúster (las mismas que en la tarjeta «Ahora») y su estado según el cálculo: punto lleno abierta, medio lleno regular, anillo cerrada.
+  - Próximas 12 horas: día, crepúsculo y noche en tu QTH, la hora actual y la mejor banda de cada hora.
+  - El Sol: flujo solar, Kp ahora y Kp máximo previsto por la NOAA.
+  - Al pasar el ratón, cada rumbo y cada hora dicen qué hay. El resto del resumen sigue igual, debajo.
+
+- Now › Summary: new «At a glance» graphic block at the top of the summary, using the platform colours (they follow light or dark theme, red mode and high contrast):
+  - Where to point: a 16-point rose with the stations the cluster hears, stacked by band in each band's colour. The radius grows with the number of stations and the needle marks the best heading.
+  - Bands now: one bar per band with the cluster stations (the same as in the «Now» card) and its forecast state: filled dot open, half-filled fair, ring closed.
+  - Next 12 hours: day, twilight and night at your QTH, the current time and the best band for each hour.
+  - The Sun: solar flux, current Kp and NOAA forecast Kp peak.
+  - Hovering over each heading and hour shows what is there. The rest of the summary is unchanged, below.
+
 ## 2.11.319
 
 - DXpediciones en la lista (Qué hacer ahora): la explicación salía como un párrafo largo en la fila. Ahora la fila muestra una nota corta («frecuencia habitual de SSB, sin confirmar · hasta el 22 dic»). La explicación entera sale al pasar el ratón y al desplegar la fila.

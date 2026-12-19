@@ -3605,3 +3605,45 @@ table.btab .note .agr.agr{height:auto!important;min-height:1.6em;white-space:nor
 @container (min-width:701px){
  html.bigt.vl .sc.scl.scl.scl.scl.scl>.l-by{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;line-height:1.2}
 }
+
+/* 2.12.0: «De un vistazo», el resumen gráfico de Ahora (ezviz.js). Solo colores del tema: bandas (--b…), estado (--ok, --warn, --bad), acento */
+.ezviz{margin:4px 0 12px;container-type:inline-size}
+.ezviz .evleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:var(--muted);margin:0 0 8px}
+.ezviz .evgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:10px;align-items:start}
+.ezviz .evcard{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.ezviz .evh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;font-weight:600;margin:0 0 6px}
+.ezviz .evmut{color:var(--muted);font-weight:400;font-size:.8rem}
+.ezviz .evaccent{color:var(--accent)}
+.ezviz .evst{white-space:nowrap}.ezviz .evst-ok{color:var(--ok)}.ezviz .evst-warn{color:var(--warn)}.ezviz .evst-bad{color:var(--bad)}
+.ezviz .evrose{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+.ezviz .evg{fill:none;stroke:var(--line);stroke-width:1}
+.ezviz .evs{stroke:var(--line);stroke-width:.6;opacity:.6}
+.ezviz .evt{stroke:var(--line);stroke-width:1}.ezviz .evt9{stroke:var(--muted)}
+.ezviz .evrl{fill:var(--muted);font:10px var(--f-m,monospace)}
+.ezviz .evcd{fill:var(--fg);font:600 13px var(--f-b,sans-serif);text-anchor:middle}
+.ezviz path.evw{stroke:var(--panel2);stroke-width:1.2}
+.ezviz .evn{stroke:var(--accent);stroke-width:2.5;stroke-linecap:round}.ezviz .evnh{fill:var(--accent)}
+.ezviz .evc{fill:var(--fg)}
+.ezviz .evbl{display:flex;flex-wrap:wrap;justify-content:center;gap:3px 12px;font-size:.78rem;color:var(--muted);margin-top:4px}
+.ezviz .evbl i{display:inline-block;width:.7em;height:.7em;border-radius:2px;margin-right:4px;vertical-align:-.05em}
+.ezviz .evbands{display:grid;grid-template-columns:max-content minmax(3rem,1fr) max-content max-content;gap:7px 8px;align-items:center;font-size:.85rem}
+.ezviz .evbn{font-weight:600;font-family:var(--f-m,monospace);white-space:nowrap}
+.ezviz .evbar{height:.6rem;border-radius:0 4px 4px 0;background:color-mix(in srgb,var(--line) 45%,transparent);overflow:hidden}
+.ezviz .evbar>i{display:block;height:100%;border-radius:0 4px 4px 0}
+.ezviz .evbc{text-align:right;font-variant-numeric:tabular-nums}
+.ezviz .evwd{margin-left:.3em;font-size:.8em}
+.ezviz .evstrip{display:block;width:100%;height:auto}
+.ezviz .evd{fill:var(--muted);opacity:.55}.ezviz .evtw{fill:var(--muted);opacity:.28}.ezviz .evnt{fill:var(--bg);stroke:var(--line);stroke-width:.5}
+.ezviz .evsl{fill:var(--muted);font:11px var(--f-b,sans-serif)}
+.ezviz .evnow{stroke:var(--accent);stroke-width:2}.ezviz .evnowt{fill:var(--accent)}
+.ezviz .evsuns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6.5rem),1fr));gap:8px;text-align:center}
+.ezviz .evsun{display:flex;flex-direction:column;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 4px;min-width:0}
+.ezviz .evsun>b{font-size:1.25rem;font-family:var(--f-m,monospace)}
+.ezviz .evsun>span{font-size:.78rem;color:var(--muted);overflow-wrap:anywhere}.ezviz .evsun>.evst{white-space:normal}
+.ezviz .evsun>.evst-ok{color:var(--ok)}.ezviz .evsun>.evst-warn{color:var(--warn)}.ezviz .evsun>.evst-bad{color:var(--bad)}
+@container (max-width:20rem){.ezviz .evwd{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+.ezviz .evdot{display:inline-block;width:.62em;height:.62em;border-radius:50%;border:2px solid currentColor;box-sizing:border-box;margin-right:.35em;vertical-align:-.02em;flex:none}
+.ezviz .evst-ok .evdot{background:currentColor}.ezviz .evst-warn .evdot{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}.ezviz .evst-bad .evdot{background:transparent}
+/* el contorno blanco de los textos del mapa (tema claro) no va en estos dibujos: borraba las etiquetas */
+:root .ezviz.ezviz svg text{stroke:none!important}
+:root .ezviz.ezviz svg text.evsl,:root .ezviz.ezviz svg text.evrl{fill:var(--muted)}:root .ezviz.ezviz svg text.evcd{fill:var(--fg)}:root .ezviz.ezviz svg text.evnowt{fill:var(--accent)}
