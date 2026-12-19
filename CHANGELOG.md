@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.319
+
+- DXpediciones en la lista (Qué hacer ahora): la explicación salía como un párrafo largo en la fila. Ahora la fila muestra una nota corta («frecuencia habitual de SSB, sin confirmar · hasta el 22 dic»). La explicación entera sale al pasar el ratón y al desplegar la fila.
+
+- DXpeditions in the list (What to do now): the explanation showed as a long paragraph in the row. The row now shows a short note («usual SSB frequency, unconfirmed · until 22 Dec»). The full explanation shows on hover and when the row is expanded.
+
 ## 2.11.318
 
 - Sol › Balizas, en el móvil con letra grande: la etiqueta de balizas oídas («oída 21.150 10:32…») pisaba el lugar y la distancia. Ahora se parte en varias líneas dentro de su etiqueta.

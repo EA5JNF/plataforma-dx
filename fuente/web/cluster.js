@@ -197,7 +197,7 @@ function listRow(o){const strip0=h=>String(h||"").replace(/<[^>]+>/g," ").replac
   /* 2.11.99: lo que dice el sufijo del indicativo (/P, /M, /MM…), como información adicional en una fila «Estación», solo si lo lleva */
   {const st_=sufTag(o.call);if(st_)o=Object.assign({},o,{sufx:`<span class="sfx">${e2(st_[1])}</span>`})}
   const ctyL=String(cty||"").toLowerCase();o=Object.assign({},o,{tags:(o.tags||[]).filter(t=>!ctyL||strip0(t).toLowerCase()!==ctyL)});
-  const com=(o.tags||[]).join("")+(o.xs?`<span class="l-ct">${o.xs}</span>`:"")+(o.note?`<span class="l-ct">${e2(o.note)}</span>`:"");
+  const com=(o.tags||[]).join("")+(o.xs?`<span class="l-ct">${o.xs}</span>`:"")+((o.noteS||o.note)?`<span class="l-ct">${e2(o.noteS||o.note)}</span>`:"");
   const comT=[strip((o.tags||[]).join(" · ")),strip(o.xs),o.note||""].filter(Boolean).join(" · ");
   /* 2.11.302: las etiquetas (chips) van en la primera línea; el texto libre del comentario va al desplegable, con entidades decodificadas una sola vez */
   const decE=h=>{const t=document.createElement("textarea");t.innerHTML=h;return t.value};
@@ -269,6 +269,8 @@ function recCards(go,dxn){const out=[];
     /* 2.11.96: también la fila «Señal» en las DXpediciones de «Qué hacer ahora», como en el resto de tarjetas */
     let sgD="";try{if(isFinite(d.lon)&&isFinite(d.lat)){const ss={call,band:x.b,mode,f:String(f),dx:[d.lon,d.lat],kind:"dx",from:[]};const e=spotEval(ss,localNow());sgD=sigRow(ss,e,{lp:plp,p:pp})}else sgD=sigWhy({band:x.b},null,{})}catch(_){}
     out.push(card({call,f,band:x.b,mode,tags:tg,geo:isFinite(d.lon)&&isFinite(d.lat)?geoOf([d.lon,d.lat]):null,p:Math.round(pp*100),lpb:plp,sig:sgD,oh:(()=>{try{const t=tFor(d);return t?{t:t.id,b:x.b,call,mode}:null}catch(_){return null}})(),
+      /* 2.11.319: en la fila de la lista, la nota corta (la explicación entera, al pasar el ratón y al desplegar la fila) */
+      noteS:[mguess?T(`frecuencia habitual de ${mode}, sin confirmar`,`usual ${mode} frequency, unconfirmed`):hab?T("frecuencia habitual, sin confirmar","usual frequency, unconfirmed"):"",d.until?T("hasta el "+e2(d.until),"until "+e2(String(d.until).replace(/\b(ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)\b/g,m=>({ene:"Jan",feb:"Feb",mar:"Mar",abr:"Apr",may:"May",jun:"Jun",jul:"Jul",ago:"Aug",sep:"Sep",oct:"Oct",nov:"Nov",dic:"Dec"})[m]))):""].filter(Boolean).join(" · "),
       note:[mguess?T(`No se ha anunciado en qué modos trabaja: puede que no esté en ${mode}. Es la frecuencia habitual de ${mode}; confírmala en el clúster.`,`Its modes have not been announced: it may not be on ${mode}. This is the usual ${mode} frequency; check the cluster.`):hab?T("Frecuencia habitual de las DXpediciones en este modo: confírmala en el clúster.","Usual DXpedition frequency for this mode: check the cluster."):"",d.until?T("Activa hasta el "+e2(d.until)+".","Active until "+e2(String(d.until).replace(/\b(ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)\b/g,m=>({ene:"Jan",feb:"Feb",mar:"Mar",abr:"Apr",may:"May",jun:"Jun",jul:"Jul",ago:"Aug",sep:"Sep",oct:"Oct",nov:"Nov",dic:"Dec"})[m]))+"."):""].filter(Boolean).join(" ")}))});
   return out.length?`<div class="alc reccards">${out.join("")}</div>`:""}
 window.ACRACB_recCards=recCards;
