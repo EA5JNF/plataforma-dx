@@ -2545,7 +2545,7 @@ html.vc .sc.scx .sc-d>.scxd{display:revert!important}
 }
 /* pantallas plegables cerradas (≈280 px de ancho, listado de unos 220): letra algo menor y la frecuencia a la segunda línea si no cabe */
 @container (max-width:250px){
- html.vl .sc.scl.scl.scl{grid-template-columns:auto auto auto minmax(0,1fr)!important;grid-template-areas:"cty call m ." "f f r2 r2"!important;column-gap:4px!important}
+ html.vl .sc.scl.scl.scl{grid-template-columns:auto auto auto minmax(0,1fr)!important;grid-template-areas:"cty call m ." "f f . ." "r2 r2 r2 r2"!important;column-gap:4px!important}
  html.vl .sc.scl.scl.scl>.l-call{font-size:.82em}
  html.vl .sc.scl.scl.scl>.l-f{grid-area:f;font-size:.8em}
  html.vl .sc.scl.scl.scl>.l-r2{grid-area:r2;justify-content:flex-end}
@@ -2886,9 +2886,11 @@ html body .ez .ezab>.ezbd[open]>summary.ezt2>.ezbt{display:none}
  html.vl body .sc.scl.scl.scl.scl>:is(.l-x,.l-hx>.l-x){display:none!important}
 }
 @container (max-width:13.5em){
- html.vl body .sc.scl.scl.scl.scl{grid-template-columns:auto auto auto minmax(0,1fr)!important;grid-template-areas:"cty call m ." "f f r2 r2"!important}
+ html.vl body .sc.scl.scl.scl.scl{grid-template-columns:auto auto auto minmax(0,1fr)!important;grid-template-areas:"cty call m ." "f f . ." "r2 r2 r2 r2"!important}
  html.vl body .sc.scl.scl.scl.scl>.l-f{grid-area:f}
  html.vl body .sc.scl.scl.scl.scl>.l-r2{grid-area:r2;justify-content:flex-end}
+ html.vl body .sc.scl.scl.scl.scl>.l-r2>.r2cty{flex:1 0 100%!important}
+ html.vl body .sc.scl.scl.scl.scl>.l-r2>:is(.r2oq,.r2sp){flex:0 0 auto}
  html.vl body .sc.scl.scl.scl.scl>.l-r2>:is(.r2c,.r2by){display:none}
 }
 @container (max-width:700px) or (max-width:64em){html.vl body .sc.scl.scl.scl.scl>.l-r2>.r2c{row-gap:3em!important}}
@@ -3770,13 +3772,13 @@ html.vc .ezviz.ezviz .evhc{height:11px}
 html.vc .ezviz.ezviz .evhd{margin-top:5px;font-size:.78rem}
 html.vc .ezviz.ezviz .evdsum{padding:6px 2px}
 /* 2.13.6: botones «Previsión» y «En el aire» arriba de «De un vistazo» (uno solo: el de la tarjeta antigua se oculta) */
-.ezviz.ezviz .evsw{display:flex;justify-content:flex-end;margin:0 0 8px}
+.ezviz.ezviz .evsw{display:flex;justify-content:flex-start;margin:0 0 8px}/* 2.13.8: siempre en el mismo sitio, a la izquierda */
 .ezviz.ezviz .evsw .ezsw{margin:0}
 #f_easy.evtog #easy .ezsw{display:none!important}
 /* 2.13.7: con «Previsión» sola, la rosa (según el cálculo) y las 12 horas; fuera lo que viene del clúster */
 #f_easy.evnocl .ezviz.ezviz :is(.eva-bands,.eva-rare){display:none}
 #f_easy.evnocl .ezviz.ezviz .evgrid{grid-template-areas:"rose" "strip"}
-#f_easy.evnocl .ezviz.ezviz .evsw{justify-content:flex-start}
+
 @container (min-width:40rem){#f_easy.evnocl .ezviz.ezviz .evgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"rose strip"}}
 /* 2.13.7: «Bandas ahora» plegable: cerrada, una línea con las abiertas y las bandas con más estaciones */
 .ezviz.ezviz .evbsumm{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"h c" "s c";gap:2px 8px;align-items:center}
@@ -3788,3 +3790,8 @@ html.vc .ezviz.ezviz .evdsum{padding:6px 2px}
 .ezviz.ezviz .evbandsd[open]>.evbsumm{margin-bottom:6px}
 .ezviz.ezviz .evbsumm:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
 .ezviz.ezviz .evbsum .evst{font-family:var(--f-b,sans-serif)}
+/* 2.13.8: en filas muy estrechas (letra grande, dentro de «Bandas ahora») la línea de «¿Lo oyes?» y «Anunciar» va en su propia fila
+   con todo el ancho; antes compartía fila con la frecuencia y «Anunciar» caía solo a otra línea */
+/* 2.13.8: la hora elegida en «Próximas 12 horas», con un borde fino por dentro de cada casilla (antes un recuadro grueso por fuera que se montaba sobre las vecinas) */
+.ezviz.ezviz .evhc.evhs{outline:1.5px solid var(--accent);outline-offset:-1.5px}
+.ezviz.ezviz .evhc.evh0.evhs{box-shadow:none}.ezviz.ezviz .evhc.evnt.evh0.evhs{box-shadow:inset 0 0 0 1px var(--line)}

@@ -5,6 +5,20 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.8
+
+- Concursos: faltaba el 9A DX Contest (Croacia), que se celebra el tercer fin de semana completo de diciembre, de 14:00 del sábado a 13:59 del domingo (UTC), en CW y SSB. Ya está en el calendario y avisa cuando está en marcha (fechas según DX Zone y cq.sk).
+- «¿Lo oyes?» y «Anunciar» van siempre juntos. Con letra grande, dentro de «Bandas ahora», «Anunciar» caía solo a otra línea. En filas tan estrechas, el país va ahora en su línea y los dos botones juntos debajo.
+- Los botones «Previsión» y «En el aire» ya no cambian de sitio al pulsarlos: siempre a la izquierda.
+- El índice del Resumen ya no cambia según el modo: «Próximas horas» está siempre y lleva a la franja de 12 horas.
+- Próximas 12 horas: la hora elegida se marcaba con un recuadro grueso que se montaba sobre las casillas vecinas. Ahora es un borde fino por dentro.
+
+- Contests: the 9A DX Contest (Croatia) was missing. It runs on the third full weekend of December, from 14:00 Saturday to 13:59 Sunday (UTC), on CW and SSB. It is now in the calendar and flagged while it is running (dates per DX Zone and cq.sk).
+- «Can you hear it?» and «Post» now always stay together. With large text, inside «Bands now», «Post» used to drop to a line of its own. In such narrow rows the country now has its own line, with both buttons together below.
+- The «Forecast» and «On the air» buttons no longer move when pressed: always on the left.
+- The Summary index no longer changes with the mode: «Next hours» is always there and goes to the 12-hour strip.
+- Next 12 hours: the selected hour was marked with a thick box that overlapped the neighbouring cells. It is now a thin inner border.
+
 ## 2.13.7
 
 - De un vistazo › Bandas ahora, plegable: cerrada ocupa una línea con cuántas bandas están abiertas y las tres con más estaciones («5 abiertas · 40 m 42 · 20 m 41 · 80 m 16»). Al abrirla sale la lista entera. Empieza cerrada y la web recuerda cómo la dejaste. La fila «Rumbos» de debajo de la rosa también se recuerda.
