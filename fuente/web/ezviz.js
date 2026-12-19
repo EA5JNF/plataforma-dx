@@ -32,11 +32,11 @@ function rose(h){let bands=[];try{bands=clBands().concat(clBands(true))}catch(_)
     const i=Math.round((((az%360)+360)%360)/22.5)%16;sec[i].set(x.b,(sec[i].get(x.b)||0)+1);ent[i].set(en,(ent[i].get(en)||0)+1);if(e.lp){secL[i].set(x.b,(secL[i].get(x.b)||0)+1);nlp++}secS[i].push({s,b:x.b,en,lp:!!e.lp});tot++}
   RC={k,v:{sec,ent,secL,secS,tot,nlp,bands}};return RC.v}
 function niceMax(v){for(const m of [5,10,15,20,30,40,50,75,100,150,200,300,500])if(v<=m)return m;return Math.ceil(v/100)*100}
-function roseSVG(r){const C=170,R=122,{sec,tot}=r;if(SELS!=null&&!sec[SELS].size)SELS=null;const sums=sec.map(m=>[...m.values()].reduce((a,b)=>a+b,0));const mx=Math.max(1,...sums),MX=niceMax(mx);
+function roseSVG(r){const C=170,R=122,{sec,tot}=r;const sums=sec.map(m=>[...m.values()].reduce((a,b)=>a+b,0));const mx=Math.max(1,...sums),MX=niceMax(mx);
   const rr=v=>R*Math.sqrt(v/MX);const P=(az,q)=>{const a=az*Math.PI/180;return [(C+q*Math.sin(a)).toFixed(1),(C-q*Math.cos(a)).toFixed(1)]};
   let g="";
   const stp=[1,2,5,10,20,25,50,100,200].find(x=>MX/x<=4)||Math.ceil(MX/4);const rings=[];for(let v=stp;v<=MX;v+=stp)rings.push(v);
-  for(const v of rings){g+=`<circle class="evg" cx="${C}" cy="${C}" r="${rr(v).toFixed(1)}"/>`;const [x,y]=P(191.25,rr(v));g+=`<text class="evrl" x="${(+x+3).toFixed(1)}" y="${(+y+4).toFixed(1)}">${v}</text>`}
+  /* 2.13.4: los anillos, sin números dentro del círculo */for(const v of rings){g+=`<circle class="evg" cx="${C}" cy="${C}" r="${rr(v).toFixed(1)}"/>`}
   for(let a=0;a<360;a+=22.5){const [x,y]=P(a,R);g+=`<line class="evs" x1="${C}" y1="${C}" x2="${x}" y2="${y}"/>`}
   for(let a=0;a<360;a+=10){const [x1,y1]=P(a,R+3),[x2,y2]=P(a,R+(a%30?7:11));g+=`<line class="${a%90?"evt":"evt evt9"}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`}
   for(let a=30;a<360;a+=30){if(a%90===0)continue;const [x,y]=P(a,R+22);g+=`<text class="evdg" x="${x}" y="${(+y+4).toFixed(1)}">${a}°</text>`}
@@ -49,25 +49,29 @@ function roseSVG(r){const C=170,R=122,{sec,tot}=r;if(SELS!=null&&!sec[SELS].size
       if(nl){g+=wedge(rr(acc),rr(acc+nl),"evw evlp",`fill:${bc(b)}`,`${pt16(i*22.5)} · ${bn(b)} ${nl} ${T("por paso largo","by long path")}`);acc+=nl}}
     /* zona táctil de todo el rumbo: al tocarla, debajo salen sus estaciones */
     const hp0=P(a0-1.2,8),hp1=P(a0-1.2,R),hp2=P(a1+1.2,R),hp3=P(a1+1.2,8);
-    g+=`<path class="evhit${SELS===i?" evsel":""}" data-evs="${i}" tabindex="0" role="button" aria-pressed="${SELS===i}" aria-label="${Math.round(i*22.5)}° ${pt16(i*22.5)}: ${sums[i]} ${sums[i]===1?T("estación","station"):T("estaciones","stations")} (${tip.join(", ")})" d="M${hp0} L${hp1} A${R} ${R} 0 0 1 ${hp2} L${hp3} A8 8 0 0 0 ${hp0}Z"><title>${pt16(i*22.5)} · ${tip.join(", ")}</title></path>`});
+    g+=`<path class="evhit${OPENS.has(i)?" evsel":""}" data-evs="${i}" tabindex="0" role="button" aria-pressed="${OPENS.has(i)}" aria-label="${Math.round(i*22.5)}° ${pt16(i*22.5)}: ${sums[i]} ${sums[i]===1?T("estación","station"):T("estaciones","stations")} (${tip.join(", ")})" d="M${hp0} L${hp1} A${R} ${R} 0 0 1 ${hp2} L${hp3} A8 8 0 0 0 ${hp0}Z"><title>${pt16(i*22.5)} · ${tip.join(", ")}</title></path>`});
   if(best>=0){const az=best*22.5,[nx,ny]=P(az,R+2),h1=P(az,R+16),h2=P(az-4.5,R+5),h3=P(az+4.5,R+5);g+=`<line class="evn" x1="${C}" y1="${C}" x2="${nx}" y2="${ny}"/><path class="evnh" d="M${h1} L${h2} L${h3}Z"/>`}
   g+=`<circle class="evc" cx="${C}" cy="${C}" r="4"><title>${T("Tu QTH","Your QTH")}</title></circle>`;
   for(const [l,a] of (EN()?[["N",0],["E",90],["S",180],["W",270]]:[["N",0],["E",90],["S",180],["O",270]])){const [x,y]=P(a,R+30);g+=`<text class="evcd" x="${x}" y="${(+y+5).toFixed(1)}">${l}</text>`}
   const lbl=tot?T(`Estaciones del clúster por rumbo: ${tot}. Mejor rumbo ${Math.round(best*22.5)}° ${pt16(best*22.5)}.`,`Cluster stations by heading: ${tot}. Best heading ${Math.round(best*22.5)}° ${pt16(best*22.5)}.`):T("Sin estaciones en el clúster","No stations on the cluster");
   return {svg:`<svg class="evrose" viewBox="-6 -6 352 352" role="group" aria-label="${e2(lbl)}">${g}</svg>`,best:best<0?null:best*22.5}}
 /* 2.13.0: rumbo elegido en la rosa: sus estaciones (indicativo, banda, frecuencia, modo, país, hace cuánto) */
-let SELS=null,SELALL=false;
-function secList(r){if(SELS==null)return "";const L0=r.secS[SELS]||[];if(!L0.length)return "";
+/* 2.13.4: debajo de la rosa, cada rumbo es una fila desplegable (como las bandas): al abrirla, sus estaciones.
+   Se pueden abrir varias; tocar un rumbo en la rosa abre (o cierra) su fila. */
+let SELS=null;const OPENS=new Set(),ALLS=new Set();let ALLDIRS=false;
+function secRows(r,i){const L0=r.secS[i]||[];if(!L0.length)return "";
   const ag=s=>{try{const a=spotAge(s);return a==null?"":(typeof ezAgoT==="function"?ezAgoT(a):Math.round(a)+" min")}catch(_){return ""}};
-  const srt=L0.slice().sort((a,b)=>{let x=0,y=0;try{x=spotAge(a.s)||0;y=spotAge(b.s)||0}catch(_){}return x-y});const sh=SELALL?srt:srt.slice(0,12);
+  const srt=L0.slice().sort((a,b)=>{let x=0,y=0;try{x=spotAge(a.s)||0;y=spotAge(b.s)||0}catch(_){}return x-y});const sh=ALLS.has(i)?srt:srt.slice(0,12);
   const fs=window.ACRACB_fShow||String;
-  return `<div class="evsec" role="region" aria-label="${T("Estaciones hacia","Stations towards")} ${Math.round(SELS*22.5)}° ${pt16(SELS*22.5)}"><div class="evsech"><b class="evaccent">${Math.round(SELS*22.5)}° ${pt16(SELS*22.5)}</b> · ${L0.length} ${L0.length===1?T("estación","station"):T("estaciones","stations")}<button type="button" class="lnk evsecx" data-evs="${SELS}" aria-label="${T("Cerrar","Close")}">×</button></div>
-   <ul class="evsecl">${sh.map(x=>`<li><b class="evsc">${e2(x.s.call)}</b><span class="evsb" style="color:${bc(x.b)}">${bn(x.b)}</span><span class="evsf">${e2(fs(x.s.f))}</span><span class="evsm">${e2(x.s.mode||"")}</span><span class="evse">${e2(x.en)}${x.lp?` · <i>${T("paso largo","long path")}</i>`:""}</span><span class="evsa">${ag(x.s)}</span></li>`).join("")}</ul>
-   ${!SELALL&&srt.length>12?`<button type="button" class="lnk evsecm" data-evsall>${T("Ver las ","Show all ")}${srt.length}${T(""," ")} ›</button>`:""}</div>`}
-/* 2.12.1: los tres rumbos con más estaciones: cuántas, en qué bandas y desde dónde */
-function topDirs(r){const sums=r.sec.map(m=>[...m.values()].reduce((a,b)=>a+b,0));return sums.map((n,i)=>({i,n})).filter(x=>x.n).sort((a,b)=>b.n-a.n).slice(0,3).map(({i,n})=>{
-  const bs=ORD.filter(b=>r.sec[i].has(b)),en=[...r.ent[i].entries()].sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>e2(x[0]));
-  return `<li><button type="button" class="evtopb${SELS===i?" evsel":""}" data-evs="${i}" aria-pressed="${SELS===i}"><b class="evtd">${Math.round(i*22.5)}° ${pt16(i*22.5)}</b><span class="evtn">${n} ${n===1?T("estación","station"):T("estaciones","stations")}</span><span class="evtx"><span class="evtb">${bs.map(b=>`<span style="color:${bc(b)}">${bn(b)}</span>`).join(" ")}</span><span class="evte">${en.join(" · ")}</span></span></button></li>`}).join("")}
+  return `<ul class="evsecl">${sh.map(x=>`<li><b class="evsc">${e2(x.s.call)}</b><span class="evsb" style="color:${bc(x.b)}">${bn(x.b)}</span><span class="evsf">${e2(fs(x.s.f))}</span><span class="evsm">${e2(x.s.mode||"")}</span><span class="evse">${e2(x.en)}${x.lp?` · <i>${T("paso largo","long path")}</i>`:""}</span><span class="evsa">${ag(x.s)}</span></li>`).join("")}</ul>
+   ${!ALLS.has(i)&&srt.length>12?`<button type="button" class="lnk evsecm" data-evsall="${i}">${T("Ver las ","Show all ")}${srt.length}${T(""," ")} ›</button>`:""}`}
+function topDirs(r){const sums=r.sec.map(m=>[...m.values()].reduce((a,b)=>a+b,0));const all=sums.map((n,i)=>({i,n})).filter(x=>x.n).sort((a,b)=>b.n-a.n);
+  for(const i of [...OPENS])if(!sums[i])OPENS.delete(i);
+  const show=ALLDIRS?all:all.filter((x,k)=>k<3||OPENS.has(x.i));
+  const rows=show.map(({i,n})=>{const bs=ORD.filter(b=>r.sec[i].has(b)),en=[...r.ent[i].entries()].sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>e2(x[0])),op=OPENS.has(i);
+    return `<li><details class="evdd" data-evd="${i}"${op?" open":""}><summary class="evtopb${op?" evsel":""}"><b class="evtd">${Math.round(i*22.5)}° ${pt16(i*22.5)}</b><span class="evtn">${n} ${n===1?T("estación","station"):T("estaciones","stations")}</span><span class="evchv" aria-hidden="true"></span><span class="evtx"><span class="evtb">${bs.map(b=>`<span style="color:${bc(b)}">${bn(b)}</span>`).join(" ")}</span><span class="evte">${en.join(" · ")}</span></span></summary><div class="evddc">${op?secRows(r,i):""}</div></details></li>`}).join("");
+  const more=all.length>3?`<li class="evmore"><button type="button" class="lnk evsecm" data-evalldirs>${ALLDIRS?T("Ver solo los principales","Show only the main ones"):T(`Ver todos los rumbos (${all.length})`,`Show all headings (${all.length})`)} ›</button></li>`:"";
+  return rows+more}
 /* las próximas 12 horas: día/noche en tu QTH y la mejor banda de cada hora (si ya está calculada).
    2.12.5: casillas de página (no un dibujo que se agranda): las letras tienen siempre su tamaño y cada hora se puede tocar */
 let SELH=null;
@@ -110,9 +114,8 @@ function html(){const h=nowH();const r=rose(h);let bands=[];try{bands=BI0()}catc
   /* 2.12.5: sin leyenda suelta arriba: cada casilla explica lo suyo */
   return `<div class="evgrid">
    <div class="evcard evrosec eva-rose"><div class="evh"><span>${T("Hacia dónde apuntar","Where to point")}</span>${ro&&ro.best!=null?`<b class="evaccent">${Math.round(ro.best)}° ${pt16(ro.best)}</b>`:""}</div>${ro?ro.svg:""}
-    ${r&&r.tot?secList(r):""}
     ${r&&r.tot?`<ol class="evtop" aria-label="${T("Rumbos con más estaciones","Headings with most stations")}">${topDirs(r)}</ol>`:""}
-    ${inR.length?`<div class="evbl">${inR.map(b=>`<span><i style="background:${bc(b)}"></i>${bn(b)}</span>`).join("")}<span class="evmut">${T("radio = estaciones","radius = stations")}</span><span class="evmut"><i class="evneedle" aria-hidden="true"></i>${T("mejor rumbo","best heading")}</span>${r&&r.nlp?`<span class="evmut"><i class="evlpk" aria-hidden="true"></i>${T("paso largo","long path")}</span>`:""}<span class="evmut">${T("toca un rumbo para ver sus estaciones","tap a heading to see its stations")}</span></div>`+(document.getElementById("ezheat")?`<button type="button" class="lnk evmap" data-evmap>${T("Ver el mapa de actividad","See the activity map")} ›</button>`:""):`<p class="note">${T("El clúster no oye estaciones en tus bandas ahora mismo.","The cluster hears no stations on your bands right now.")}</p>`}</div>
+    ${inR.length?`<div class="evbl">${inR.map(b=>`<span><i style="background:${bc(b)}"></i>${bn(b)}</span>`).join("")}<span class="evmut">${T("radio = estaciones","radius = stations")}</span><span class="evmut"><i class="evneedle" aria-hidden="true"></i>${T("mejor rumbo","best heading")}</span>${r&&r.nlp?`<span class="evmut"><i class="evlpk" aria-hidden="true"></i>${T("paso largo","long path")}</span>`:""}<span class="evmut">${T("toca un rumbo o ábrelo en la lista para ver sus estaciones","tap a heading or open it in the list to see its stations")}</span></div>`+(document.getElementById("ezheat")?`<button type="button" class="lnk evmap" data-evmap>${T("Ver el mapa de actividad","See the activity map")} ›</button>`:""):`<p class="note">${T("El clúster no oye estaciones en tus bandas ahora mismo.","The cluster hears no stations on your bands right now.")}</p>`}</div>
    <div class="evcard eva-bands"><div class="evh"><span>${T("Bandas ahora","Bands now")} · ${(()=>{try{return ezClock()}catch(_){return String(h).padStart(2,"0")+":00"}})()}</span><span class="evmut">${T("estaciones · estado","stations · state")}</span></div><div class="evbands">${rows}</div><p class="evlast">${(()=>{try{let ag=1e9;(r?r.bands:[]).forEach(x=>x.by.forEach(a=>{const v=spotAge(a[0]);if(v!=null&&v<ag)ag=v}));return ag<1e9?T("Último spot: ","Last spot: ")+(typeof ezAgoT==="function"?ezAgoT(ag):Math.round(ag)+" min"):""}catch(_){return ""}})()}</p></div>
    <div class="evcard eva-strip"><div class="evh"><span>${T("Próximas 12 horas","Next 12 hours")}</span><span class="evmut">${T("mejor banda","best band")}</span></div>${strip(h)}</div>
    <div class="evcard eva-rare"><div class="evh"><span>${T("Raras en el aire","Rare ones on air")}</span><span class="evmut">${T("DXpediciones · última hora","DXpeditions · last hour")}</span></div>${rareBox(h)}</div>
@@ -134,10 +137,17 @@ function render(){const fe=document.getElementById("f_easy"),ez=document.getElem
   let h="";try{h=html()}catch(e){console.error(e);return}if(h!==LAST){LAST=h;el.innerHTML=h;el.querySelectorAll("details.evrd[open]").forEach(fillList)}}
 window.ACRACB_ezviz=render;window.ACRACB_evOn=true;
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-evmap]");if(!b)return;const hz=document.getElementById("ezheat");if(hz)hz.click()});
-function pickSec(el){const i=+el.dataset.evs,kind=el.tagName.toLowerCase()==="path"?"path.evhit":"button.evtopb",kb=document.activeElement===el;SELS=SELS===i?null:i;SELALL=false;LAST="";render();
-  /* el foco vuelve al mismo rumbo (rosa o lista) tras redibujar, al abrirlo y al cerrarlo */
-  if(kb)try{const f=document.querySelector(`#ezviz ${kind}[data-evs="${i}"]`);if(f)f.focus({preventScroll:true})}catch(_){}}
-document.addEventListener("click",ev=>{const a=ev.target.closest&&ev.target.closest("#ezviz [data-evsall]");if(a){SELALL=true;LAST="";render();return}const c=ev.target.closest&&ev.target.closest("#ezviz [data-evs]");if(c)pickSec(c)});
+function pickSec(el){const i=+el.dataset.evs,kb=document.activeElement===el;if(OPENS.has(i))OPENS.delete(i);else{OPENS.add(i);SELS=i}LAST="";render();
+  if(kb)try{const f=document.querySelector(`#ezviz path.evhit[data-evs="${i}"]`);if(f)f.focus({preventScroll:true})}catch(_){}
+  /* en el móvil la lista queda debajo: se lleva a la vista la fila abierta */
+  if(OPENS.has(i))try{const d=document.querySelector(`#ezviz details.evdd[data-evd="${i}"]`);if(d&&d.getBoundingClientRect().top>innerHeight-80)d.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(_){}}
+document.addEventListener("toggle",ev=>{const d=ev.target;if(!d||!d.matches||!d.matches("#ezviz details.evdd"))return;const i=+d.dataset.evd,was=OPENS.has(i);if(d.open===was)return;
+  if(d.open){OPENS.add(i);SELS=i}else OPENS.delete(i);const kb=d.contains(document.activeElement);LAST="";render();
+  if(kb)try{const s0=document.querySelector(`#ezviz details.evdd[data-evd="${i}"]>summary`);if(s0)s0.focus({preventScroll:true})}catch(_){}},true);
+document.addEventListener("click",ev=>{const t=ev.target.closest&&ev.target;if(!t)return;
+  const a=t.closest("#ezviz [data-evsall]");if(a){ALLS.add(+a.dataset.evsall);LAST="";render();return}
+  const m=t.closest("#ezviz [data-evalldirs]");if(m){ALLDIRS=!ALLDIRS;LAST="";render();return}
+  const c=t.closest("#ezviz path[data-evs]");if(c)pickSec(c)});
 document.addEventListener("keydown",ev=>{if(ev.key!=="Enter"&&ev.key!==" ")return;const c=ev.target.closest&&ev.target.closest("#ezviz path[data-evs]");if(!c)return;ev.preventDefault();pickSec(c)});
 document.addEventListener("click",ev=>{const c=ev.target.closest&&ev.target.closest("#ezviz [data-evh]");if(!c)return;const hh=+c.dataset.evh;SELH=SELH===hh?null:hh;LAST="";render()});
 function hook(){if(window.__hkViz)return true;const o=window.renderEasyS;if(typeof o!=="function")return false;window.__hkViz=1;const w=function(){const r=o.apply(this,arguments);try{render()}catch(e){}return r};

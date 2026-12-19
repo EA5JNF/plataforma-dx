@@ -5,6 +5,22 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.4
+
+- Hacia dónde apuntar:
+  - Debajo de la rosa, cada rumbo es una fila desplegable, como las bandas. Al abrirla salen sus estaciones, y se pueden tener varias abiertas.
+  - Al tocar un rumbo en la rosa se abre o se cierra su fila. Si no estaba entre los tres principales, se añade a la lista. «Ver todos los rumbos» enseña el resto.
+  - Lo abierto sigue abierto cuando se actualizan los datos.
+- La rosa ya no lleva números de escala dentro del círculo.
+- En el móvil, tocar la rosa ya no deja una cuña gris «pegada»: ese efecto es solo para el ratón.
+
+- Where to point:
+  - Below the rose, each heading is an expandable row, like the bands. Opening it shows its stations, and several can be open at once.
+  - Tapping a heading on the rose opens or closes its row. If it was not among the top three, it is added to the list. «Show all headings» shows the rest.
+  - What you open stays open when the data updates.
+- The rose no longer has scale numbers inside the circle.
+- On phones, tapping the rose no longer leaves a grey wedge «stuck»: that effect is now for the mouse only.
+
 ## 2.13.3
 
 - De un vistazo: fuera la casilla «El Sol», que repetía el flujo solar y el Kp que ya están arriba de la página. «Próximas 12 horas» y «Raras en el aire» ocupan su sitio.

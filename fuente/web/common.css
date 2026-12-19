@@ -3708,13 +3708,13 @@ table.btab .note .agr.agr{height:auto!important;min-height:1.6em;white-space:nor
 .ezviz.ezviz path.evlp{fill-opacity:.42;stroke:var(--fg);stroke-width:.8;stroke-dasharray:2 2}
 .ezviz.ezviz .evlpk{display:inline-block;width:.8em;height:.8em;border:1px dashed var(--fg);border-radius:2px;background:color-mix(in srgb,var(--muted) 40%,transparent);vertical-align:-.1em;margin-right:5px}
 .ezviz.ezviz path.evhit{fill:transparent;stroke:none;cursor:pointer;outline:none}
-.ezviz.ezviz path.evhit:hover{fill:color-mix(in srgb,var(--fg) 7%,transparent)}
+@media (hover:hover){.ezviz.ezviz path.evhit:hover{fill:color-mix(in srgb,var(--fg) 7%,transparent)}}
 .ezviz.ezviz path.evhit:focus-visible{stroke:var(--accent);stroke-width:2}
 .ezviz.ezviz path.evhit.evsel{stroke:var(--accent);stroke-width:2;fill:color-mix(in srgb,var(--accent) 10%,transparent)}
 /* cada rumbo de la lista es un botón (dentro de su <li>) */
 .ezviz.ezviz .evtop>li{display:block;padding:0}
 .ezviz.ezviz .evtopb{all:unset;box-sizing:border-box;width:100%;cursor:pointer;border-radius:4px;display:grid;grid-template-columns:max-content minmax(0,1fr);grid-template-areas:"d n" "x x";gap:1px 10px;align-items:baseline;padding:4px 2px}
-.ezviz.ezviz .evtopb:hover{background:color-mix(in srgb,var(--line) 35%,transparent)}
+@media (hover:hover){.ezviz.ezviz .evtopb:hover{background:color-mix(in srgb,var(--line) 35%,transparent)}}
 .ezviz.ezviz .evtopb:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.ezviz.ezviz .evtopb.evsel{box-shadow:inset 3px 0 0 var(--accent);padding-left:8px}
 .ezviz.ezviz .evsec{margin:8px 0 4px;padding:8px 10px;border:1px solid var(--accent);border-radius:8px;background:var(--panel)}
 .ezviz.ezviz .evsech{display:flex;align-items:center;gap:6px;font-size:.85rem;margin:0 0 6px}.ezviz.ezviz .evsecx{margin-left:auto;font-size:1.1rem;line-height:1;padding:2px 8px;min-width:32px;min-height:32px}
@@ -3732,3 +3732,15 @@ html.vl body .sc.scl.scl.scl.scl>.l-f{overflow:visible!important;text-overflow:c
 .ezviz.ezviz .evgrid{grid-template-areas:"rose" "bands" "strip" "rare"}
 @container (min-width:40rem){.ezviz.ezviz .evgrid{grid-template-areas:"rose bands" "strip rare"}}
 @container (min-width:66rem){.ezviz.ezviz .evgrid{grid-template-rows:auto 1fr;grid-template-areas:"rose bands strip" "rose bands rare"}}
+/* 2.13.4: los rumbos de debajo de la rosa, desplegables como las bandas */
+.ezviz.ezviz .evdd>summary.evtopb{list-style:none;grid-template-columns:max-content minmax(0,1fr) auto;grid-template-areas:"d n c" "x x x"}
+.ezviz.ezviz .evdd>summary::-webkit-details-marker{display:none}.ezviz.ezviz .evdd>summary::marker{content:""}
+.ezviz.ezviz .evdd>summary>.evchv{grid-area:c;align-self:center}
+.ezviz.ezviz .evdd[open]>summary .evchv::before{transform:rotate(90deg)}
+.ezviz.ezviz .evddc{padding:2px 0 8px 2px}
+.ezviz.ezviz .evtop>li.evmore{border-top:1px solid var(--line);padding-top:4px}
+.ezviz.ezviz .evdd>summary{font-weight:400}.ezviz.ezviz .evdd>summary .evtd,.ezviz.ezviz .evdd>summary .evtb{font-weight:600}
+/* 2.13.4: filas de estaciones (rumbos y raras): lo que no cabe baja de línea, nunca se pisa */
+.ezviz.ezviz .evsecl>li,.ezviz.ezviz .evrare>li{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+.ezviz.ezviz .evsecl>li>.evse,.ezviz.ezviz .evrare>li>.evse{flex:1 0 100%;order:9}
+.ezviz.ezviz .evsecl>li>.evsa,.ezviz.ezviz .evrare>li>.evsa{margin-left:auto}
