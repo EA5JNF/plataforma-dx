@@ -5,6 +5,22 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.5
+
+- De un vistazo, mucho más compacto (sobre todo en la vista compacta, la predeterminada):
+  - Debajo de la rosa queda una sola fila cerrada, «Rumbos · 15 · 293° ONO 59 ›». Al abrirla salen los rumbos, cada uno también desplegable, y la leyenda de colores.
+  - Al tocar un rumbo en la rosa, esa fila se abre sola.
+  - «Ver el mapa de actividad» pasa a ser un enlace pequeño, «Mapa ›», en la cabecera.
+  - En la vista compacta, la rosa es más pequeña y las filas de bandas y las 12 horas van más juntas.
+- Bandas ahora: una banda podía salir con «0» estaciones y «Mejor de lo previsto», sin explicar por qué. El número son tus estaciones en tu modo ahora, y el estado es la conclusión de «Bandas», con todos los spots de la última hora. Ahora se explica al pasar el ratón por «estaciones · estado ⓘ» y por el estado de cada banda (por ejemplo, «6 spots en la última hora, todos los modos»).
+
+- At a glance, much more compact (especially in compact view, the default):
+  - Below the rose there is a single closed row, «Headings · 15 · 293° WNW 59 ›». Opening it shows the headings, each also expandable, and the colour key.
+  - Tapping a heading on the rose opens that row by itself.
+  - «See the activity map» becomes a small «Map ›» link in the header.
+  - In compact view the rose is smaller, and the band rows and the 12-hour strip sit closer together.
+- Bands now: a band could show «0» stations and «Better than expected» with no explanation. The number is your stations in your mode right now, and the state is the verdict from «Bands», using every spot from the last hour. This is now explained on hover over «stations · state ⓘ» and over each band's state (for example «6 spots in the last hour, all modes»).
+
 ## 2.13.4
 
 - Hacia dónde apuntar:

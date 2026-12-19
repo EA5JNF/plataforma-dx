@@ -3744,3 +3744,28 @@ html.vl body .sc.scl.scl.scl.scl>.l-f{overflow:visible!important;text-overflow:c
 .ezviz.ezviz .evsecl>li,.ezviz.ezviz .evrare>li{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
 .ezviz.ezviz .evsecl>li>.evse,.ezviz.ezviz .evrare>li>.evse{flex:1 0 100%;order:9}
 .ezviz.ezviz .evsecl>li>.evsa,.ezviz.ezviz .evrare>li>.evsa{margin-left:auto}
+.ezviz.ezviz .evnote{margin:6px 0 0;font-size:.75rem;color:var(--muted);line-height:1.35}
+/* 2.13.5: más compacto. Debajo de la rosa, una sola fila desplegable con los rumbos y la leyenda; el mapa, enlace pequeño en la cabecera */
+.ezviz.ezviz .evh{align-items:center}
+.ezviz.ezviz .evh>.evmap{display:inline;margin:0 0 0 auto;padding:2px 0;font-size:.8rem;font-weight:600;min-height:0}
+.ezviz.ezviz .evh>.evaccent+.evmap{margin-left:8px}
+.ezviz.ezviz .evdirs{border-top:1px solid var(--line);margin-top:4px}
+.ezviz.ezviz .evdsum{list-style:none;display:flex;align-items:center;gap:8px;padding:8px 2px;cursor:pointer;font-size:.85rem}
+.ezviz.ezviz .evdsum::-webkit-details-marker{display:none}.ezviz.ezviz .evdsum::marker{content:""}
+.ezviz.ezviz .evdsum>.evdt{font-weight:600}.ezviz.ezviz .evdsum>.evchv{margin-left:auto}
+.ezviz.ezviz .evdirs[open]>.evdsum .evchv::before{transform:rotate(90deg)}
+.ezviz.ezviz .evdsum:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-radius:4px}
+.ezviz.ezviz .evdirs .evtop{margin-top:0}
+.ezviz.ezviz .evdirs .evbl{margin:6px 0 4px;font-size:.72rem}
+/* vista compacta (la predeterminada): todo más junto */
+html.vc .ezviz.ezviz{margin:2px 0 8px}
+html.vc .ezviz.ezviz .evgrid{gap:8px}
+html.vc .ezviz.ezviz .evcard{padding:8px 10px}
+html.vc .ezviz.ezviz .evh{margin-bottom:2px;font-size:.92rem}
+html.vc .ezviz.ezviz .evrose{max-width:min(100%,290px)}
+html.vc .ezviz.ezviz .evrow{padding:2px 0;min-height:1.6em;font-size:.8rem}
+html.vc .ezviz.ezviz .evbar{height:.5rem}
+html.vc .ezviz.ezviz .evlast{margin-top:4px}
+html.vc .ezviz.ezviz .evhc{height:11px}
+html.vc .ezviz.ezviz .evhd{margin-top:5px;font-size:.78rem}
+html.vc .ezviz.ezviz .evdsum{padding:6px 2px}
