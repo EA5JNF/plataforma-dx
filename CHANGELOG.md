@@ -5,6 +5,18 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.12.5
+
+- De un vistazo, en pantallas anchas (ordenador y tele): las cuatro casillas iban en fila con alturas muy distintas y dejaban un hueco enorme. Ahora la rosa y las bandas van a lo alto, y «Próximas 12 horas» y «El Sol», apilados a la derecha. En tamaño medio van en dos columnas, y en el móvil, en una.
+- La rosa se ve más grande, y la leyenda suelta de arriba, con un símbolo que se montaba sobre el texto («ahora · mejor rumbo»), desaparece: cada casilla explica lo suyo, con una marca dibujada para «mejor rumbo».
+- Próximas 12 horas: las letras ya no se agrandan con la casilla. Cada hora se puede tocar y muestra su mejor banda, la probabilidad, hacia dónde apuntar y los destinos. Sin tocar nada, muestra la hora actual.
+- El Sol: el estado («desfavorable», «en calma»…) ya no se separa de su punto.
+
+- At a glance, on wide screens (computer and TV): the four tiles sat in a row with very different heights and left a huge gap. The rose and bands now run full height, with «Next 12 hours» and «The Sun» stacked on the right. Medium screens use two columns and phones one.
+- The rose is larger, and the loose legend at the top, with a symbol that overlapped its text («now · best heading»), is gone: each tile explains its own content, with a drawn mark for «best heading».
+- Next 12 hours: the text no longer grows with the tile. Each hour can be tapped and shows its best band, probability, where to point and the destinations. With nothing tapped, it shows the current hour.
+- The Sun: the state («poor», «quiet»…) no longer splits from its dot.
+
 ## 2.12.4
 
 - Ahora › Resumen: «Ahora» salía dos veces en el índice de arriba. Ahora sale una vez y lleva a «De un vistazo».

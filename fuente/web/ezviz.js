@@ -51,25 +51,31 @@ function roseSVG(r){const C=170,R=122,{sec,tot}=r;const sums=sec.map(m=>[...m.va
   for(const [l,a] of (EN()?[["N",0],["E",90],["S",180],["W",270]]:[["N",0],["E",90],["S",180],["O",270]])){const [x,y]=P(a,R+30);g+=`<text class="evcd" x="${x}" y="${(+y+5).toFixed(1)}">${l}</text>`}
   const lbl=tot?T(`Estaciones del clúster por rumbo: ${tot}. Mejor rumbo ${Math.round(best*22.5)}° ${pt16(best*22.5)}.`,`Cluster stations by heading: ${tot}. Best heading ${Math.round(best*22.5)}° ${pt16(best*22.5)}.`):T("Sin estaciones en el clúster","No stations on the cluster");
   return {svg:`<svg class="evrose" viewBox="-6 -6 352 352" role="img" aria-label="${e2(lbl)}">${g}</svg>`,best:best<0?null:best*22.5}}
-/* las próximas 12 horas: día/noche en tu QTH y la mejor banda de cada hora (si ya está calculada) */
 /* 2.12.1: los tres rumbos con más estaciones: cuántas, en qué bandas y desde dónde */
 function topDirs(r){const sums=r.sec.map(m=>[...m.values()].reduce((a,b)=>a+b,0));return sums.map((n,i)=>({i,n})).filter(x=>x.n).sort((a,b)=>b.n-a.n).slice(0,3).map(({i,n})=>{
   const bs=ORD.filter(b=>r.sec[i].has(b)),en=[...r.ent[i].entries()].sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>e2(x[0]));
   return `<li><b class="evtd">${Math.round(i*22.5)}° ${pt16(i*22.5)}</b><span class="evtn">${n} ${n===1?T("estación","station"):T("estaciones","stations")}</span><span class="evtx"><span class="evtb">${bs.map(b=>`<span style="color:${bc(b)}">${bn(b)}</span>`).join(" ")}</span><span class="evte">${en.join(" · ")}</span></span></li>`}).join("")}
-function strip(h){const W=300,X0=46,HW=(W-X0)/12;let ok=0;const cells=[];
-  for(let i=0;i<12;i++){const hh=(h+i)%24;let el=0;try{el=sunElF(TXP,hh+.5)}catch(_){}let e=null;try{/* 2.12.4: la hora actual se calcula siempre (las siguientes, cuando el Resumen las tiene listas) */if(i===0||ezDone(hh)){ok++;e=easyAt(hh)}}catch(_){}cells.push({hh,el,b:e?e.b:null})}
+/* las próximas 12 horas: día/noche en tu QTH y la mejor banda de cada hora (si ya está calculada).
+   2.12.5: casillas de página (no un dibujo que se agranda): las letras tienen siempre su tamaño y cada hora se puede tocar */
+let SELH=null;
+function strip(h){let ok=0;const cells=[];
+  for(let i=0;i<12;i++){const hh=(h+i)%24;let el=0;try{el=sunElF(TXP,hh+.5)}catch(_){}let e=null;try{/* 2.12.4: la hora actual se calcula siempre (las siguientes, cuando el Resumen las tiene listas) */if(i===0||ezDone(hh)){ok++;e=easyAt(hh)}}catch(_){}cells.push({hh,el,e,b:e?e.b:null})}
   const bs=[...new Set(cells.map(c=>c.b).filter(b=>b!=null))].sort((a,b)=>ORD.indexOf(a)-ORD.indexOf(b));
-  const rowH=16,top=30,H=top+Math.max(1,bs.length)*rowH+24;let g="";
-  cells.forEach((c,i)=>{g+=`<rect class="${c.el>0?"evd":c.el>-6?"evtw":"evnt"}" x="${(X0+i*HW).toFixed(1)}" y="6" width="${(HW+.3).toFixed(1)}" height="12"><title>${String(c.hh).padStart(2,"0")}:00 · ${c.el>0?T("día","day"):c.el>-6?T("crepúsculo","twilight"):T("noche","night")}</title></rect>`});
-  g+=`<text class="evsl" x="0" y="16">${T("sol","sun")}</text>`;
-  bs.forEach((b,k)=>{const y=top+k*rowH;g+=`<text class="evsl" x="0" y="${y+9}" style="fill:${bc(b)}">${bn(b)}</text>`;
-    cells.forEach((c,i)=>{if(c.b!==b)return;const x=X0+i*HW;g+=`<rect style="fill:${bc(b)}" x="${(x+.6).toFixed(1)}" y="${y}" width="${(HW-1.2).toFixed(1)}" height="10" rx="2"><title>${String(c.hh).padStart(2,"0")}:00 · ${bn(b)}</title></rect>`})});
-  if(!bs.length)g+=`<text class="evsl" x="${X0}" y="${top+9}">${ok<12?T("Calculando…","Calculating…"):T("Bandas tranquilas","Quiet bands")}</text>`;
-  const yb=H-6;g+=`<line class="evnow" x1="${X0+1}" y1="2" x2="${X0+1}" y2="${yb-12}"/>`;
-  g+=`<text class="evsl evnowt" x="${X0}" y="${yb}">${T("ahora","now")}</text>`;
-  for(const i of [4,8])g+=`<text class="evsl" x="${(X0+i*HW).toFixed(1)}" y="${yb}" text-anchor="middle">${String((h+i)%24).padStart(2,"0")} h</text>`;
-  g+=`<text class="evsl" x="${W}" y="${yb}" text-anchor="end">${String((h+12)%24).padStart(2,"0")} h</text>`;
-  return `<svg class="evstrip" viewBox="0 0 ${W} ${H}" role="img" aria-label="${e2(T("Próximas 12 horas: día y noche en tu QTH y la mejor banda de cada hora","Next 12 hours: day and night at your QTH and the best band for each hour"))}">${g}</svg>`}
+  const hl=hh=>String(hh).padStart(2,"0")+":00",dn=el=>el>0?T("día","day"):el>-6?T("crepúsculo","twilight"):T("noche","night");
+  const cell=(c,i,inner,cls)=>`<button type="button" class="evhc ${cls}${i===0?" evh0":""}${(SELH!=null?SELH===c.hh:i===0)?" evhs":""}" data-evh="${c.hh}" title="${hl(c.hh)} · ${dn(c.el)}${c.b!=null?" · "+bn(c.b):""}" aria-label="${hl(c.hh)}, ${dn(c.el)}${c.b!=null?", "+T("mejor banda ","best band ")+bn(c.b):""}">${inner||""}</button>`;
+  let g=`<div class="evsg"><span class="evsl">${T("sol","sun")}</span><div class="evcells">${cells.map((c,i)=>cell(c,i,"",c.el>0?"evd":c.el>-6?"evtw":"evnt")).join("")}</div>`;
+  bs.forEach(b=>{g+=`<span class="evsl" style="color:${bc(b)}">${bn(b)}</span><div class="evcells">${cells.map((c,i)=>cell(c,i,c.b===b?`<i style="background:${bc(b)}"></i>`:"","evbb")).join("")}</div>`});
+  if(!bs.length)g+=`<span></span><span class="evsl">${ok<12?T("Calculando…","Calculating…"):T("Bandas tranquilas","Quiet bands")}</span>`;
+  g+=`<span></span><div class="evax"><span class="evnowt">${T("ahora","now")}</span><span style="grid-column:5">${String((h+4)%24).padStart(2,"0")} h</span><span style="grid-column:9">${String((h+8)%24).padStart(2,"0")} h</span><span style="grid-column:12;justify-self:end">${String((h+11)%24).padStart(2,"0")} h</span></div></div>`;
+  /* 2.13.0: al tocar una hora, su detalle: mejor banda, probabilidad y hacia dónde */
+  const sc=(SELH!=null?cells.find(c=>c.hh===SELH):null)||cells[0];/* sin tocar nada, la hora actual */
+  if(sc){const e=sc.e;let d=`<b>${hl(sc.hh)}</b> · ${dn(sc.el)}`;
+    if(e&&e.b!=null){const ts=e.ts||[],t0=ts[0];d+=` · <b style="color:${bc(e.b)}">${bn(e.b)}</b>`;
+      if(t0){const az=t0.lp?t0.t.laz:t0.t.az;d+=` · ${Math.round(t0.p*100)} % · ${T("apunta a","point to")} ${Math.round(az)}° ${pt16(az)}${t0.lp?" ("+T("paso largo","long path")+")":""}`;
+        const nm=x=>String(x.t.name||"").split(" (")[0];d+=`<span class="evhz">${ts.slice(0,4).map(x=>e2(nm(x))+" "+Math.round(x.p*100)+" %").join(" · ")}${ts.length>4?" · +"+(ts.length-4):""}</span>`}}
+    else d+=` · ${T("aún sin calcular","not calculated yet")}`;
+    g+=`<p class="evhd" role="status">${d}</p>`}
+  return g}
 function sunBox(){const sfi=L.sfi!=null&&L.sfi!==""?+L.sfi:null,kp=L.kp!=null&&L.kp!==""?+L.kp:null;let kx=null,kd="";
   try{const f=L.kpfc;if(f&&f.blocks){f.blocks.forEach((d,i)=>d.forEach(v=>{if(kx==null||v>kx){kx=v;kd=(f.days||[])[i]||""}}))}}catch(_){}
   const lv=(v,g,y,inv)=>v==null||isNaN(v)?null:inv?(v<g?"ok":v<y?"warn":"bad"):(v>=g?"ok":v>=y?"warn":"bad");
@@ -88,14 +94,14 @@ function html(){const h=nowH();const r=rose(h);let bands=[];try{bands=BI0()}catc
     return `<details class="evrd" data-evb="${b}"${OPEN.has(b)?" open":""}><summary class="evrow" title="${tt}">${line}<span class="evchv" aria-hidden="true"></span></summary><div class="ez evez"><p class="evsub">${tt}${o.by?" · "+[...o.by.entries()].sort((a,c)=>c[1].length-a[1].length).slice(0,3).map(x=>e2(x[0])).join(" · "):""}</p><div class="evls" data-evls="${b}"></div></div></details>`}).join("");
   CUR={obj,h};
   const ro=r?roseSVG(r):null;const inR=r?ORD.filter(b=>r.sec.some(m=>m.has(b))):[];
-  return `<div class="evleg" aria-hidden="true"><span class="evst evst-ok"><i class="evdot"></i>${T("abierta","open")}</span><span class="evst evst-mx"><i class="evdot"></i>${T("las fuentes no coinciden","sources disagree")}</span><span class="evst evst-cl"><i class="evdot"></i>${T("cerrada","closed")}</span><span>${T("largo = estaciones","length = stations")}</span><span class="evaccent">▍${T("ahora · mejor rumbo","now · best heading")}</span></div>
-  <div class="evgrid">
-   <div class="evcard evrosec"><div class="evh"><span>${T("Hacia dónde apuntar","Where to point")}</span>${ro&&ro.best!=null?`<b class="evaccent">${Math.round(ro.best)}° ${pt16(ro.best)}</b>`:""}</div>${ro?ro.svg:""}
+  /* 2.12.5: sin leyenda suelta arriba: cada casilla explica lo suyo */
+  return `<div class="evgrid">
+   <div class="evcard evrosec eva-rose"><div class="evh"><span>${T("Hacia dónde apuntar","Where to point")}</span>${ro&&ro.best!=null?`<b class="evaccent">${Math.round(ro.best)}° ${pt16(ro.best)}</b>`:""}</div>${ro?ro.svg:""}
     ${r&&r.tot?`<ol class="evtop" aria-label="${T("Rumbos con más estaciones","Headings with most stations")}">${topDirs(r)}</ol>`:""}
-    ${inR.length?`<div class="evbl">${inR.map(b=>`<span><i style="background:${bc(b)}"></i>${bn(b)}</span>`).join("")}<span class="evmut">${T("radio = estaciones","radius = stations")}</span></div>`+(document.getElementById("ezheat")?`<button type="button" class="lnk evmap" data-evmap>${T("Ver el mapa de actividad","See the activity map")} ›</button>`:""):`<p class="note">${T("El clúster no oye estaciones en tus bandas ahora mismo.","The cluster hears no stations on your bands right now.")}</p>`}</div>
-   <div class="evcard"><div class="evh"><span>${T("Bandas ahora","Bands now")} · ${(()=>{try{return ezClock()}catch(_){return String(h).padStart(2,"0")+":00"}})()}</span><span class="evmut">${T("estaciones · estado","stations · state")}</span></div><div class="evbands">${rows}</div><p class="evlast">${(()=>{try{let ag=1e9;(r?r.bands:[]).forEach(x=>x.by.forEach(a=>{const v=spotAge(a[0]);if(v!=null&&v<ag)ag=v}));return ag<1e9?T("Último spot: ","Last spot: ")+(typeof ezAgoT==="function"?ezAgoT(ag):Math.round(ag)+" min"):""}catch(_){return ""}})()}</p></div>
-   <div class="evcard"><div class="evh"><span>${T("Próximas 12 horas","Next 12 hours")}</span><span class="evmut">${T("mejor banda","best band")}</span></div>${strip(h)}</div>
-   <div class="evcard"><div class="evh"><span>${T("El Sol","The Sun")}</span></div>${sunBox()}</div>
+    ${inR.length?`<div class="evbl">${inR.map(b=>`<span><i style="background:${bc(b)}"></i>${bn(b)}</span>`).join("")}<span class="evmut">${T("radio = estaciones","radius = stations")}</span><span class="evmut"><i class="evneedle" aria-hidden="true"></i>${T("mejor rumbo","best heading")}</span></div>`+(document.getElementById("ezheat")?`<button type="button" class="lnk evmap" data-evmap>${T("Ver el mapa de actividad","See the activity map")} ›</button>`:""):`<p class="note">${T("El clúster no oye estaciones en tus bandas ahora mismo.","The cluster hears no stations on your bands right now.")}</p>`}</div>
+   <div class="evcard eva-bands"><div class="evh"><span>${T("Bandas ahora","Bands now")} · ${(()=>{try{return ezClock()}catch(_){return String(h).padStart(2,"0")+":00"}})()}</span><span class="evmut">${T("estaciones · estado","stations · state")}</span></div><div class="evbands">${rows}</div><p class="evlast">${(()=>{try{let ag=1e9;(r?r.bands:[]).forEach(x=>x.by.forEach(a=>{const v=spotAge(a[0]);if(v!=null&&v<ag)ag=v}));return ag<1e9?T("Último spot: ","Last spot: ")+(typeof ezAgoT==="function"?ezAgoT(ag):Math.round(ag)+" min"):""}catch(_){return ""}})()}</p></div>
+   <div class="evcard eva-strip"><div class="evh"><span>${T("Próximas 12 horas","Next 12 hours")}</span><span class="evmut">${T("mejor banda","best band")}</span></div>${strip(h)}</div>
+   <div class="evcard eva-sun"><div class="evh"><span>${T("El Sol","The Sun")}</span></div>${sunBox()}</div>
   </div>`}
 let LAST="",CUR={obj:new Map(),h:0};const OPEN=new Set(),OPENC=new Set(),MORE=new Set();
 /* 2.12.4: lo que tienes abierto (bandas, países y «Ver más estaciones») sigue abierto tras cada actualización de datos */
@@ -114,6 +120,7 @@ function render(){const fe=document.getElementById("f_easy"),ez=document.getElem
   let h="";try{h=html()}catch(e){console.error(e);return}if(h!==LAST){LAST=h;el.innerHTML=h;el.querySelectorAll("details.evrd[open]").forEach(fillList)}}
 window.ACRACB_ezviz=render;window.ACRACB_evOn=true;
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-evmap]");if(!b)return;const hz=document.getElementById("ezheat");if(hz)hz.click()});
+document.addEventListener("click",ev=>{const c=ev.target.closest&&ev.target.closest("#ezviz [data-evh]");if(!c)return;const hh=+c.dataset.evh;SELH=SELH===hh?null:hh;LAST="";render()});
 function hook(){if(window.__hkViz)return true;const o=window.renderEasyS;if(typeof o!=="function")return false;window.__hkViz=1;const w=function(){const r=o.apply(this,arguments);try{render()}catch(e){}return r};
   for(const k in o)try{w[k]=o[k]}catch(_){}window.renderEasyS=w;return true}
 function boot(){let n=0;const t=setInterval(()=>{if(hook()||++n>75){clearInterval(t);try{render()}catch(e){}}},200);setInterval(()=>{if(!document.hidden)try{render()}catch(e){}},60000)}
