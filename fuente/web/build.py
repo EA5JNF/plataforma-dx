@@ -215,7 +215,7 @@ for _k in ("blend","uMon","PRM","nzv","hzv","lNow","ANTS","MOD"):
     R('memo("%s",' % _k, 'memoC("%s",' % _k)
 R('scaleExtent([1,10])','scaleExtent([1,41])')
 R('.fitExtent([[8,8],[W-8,H-8]],{type:"Sphere"}).precision(.4)','.fitExtent([[8,8],[W-8,H-8]],{type:"Sphere"}).precision(.4/Math.max(1,Math.min((typeof ZT!=="undefined"&&ZT&&ZT.k)||1,12)))')
-R('if(n>1000)n/=1000;const s4=n.toFixed(4);return s4.endsWith("0")?n.toFixed(3):s4}','if(n>1000)n/=1000;return n.toFixed(3)}')
+# 2.13.1: ya no se redondean las frecuencias al kHz: se conserva la décima (7.1496 → «7.149.6» en pantalla)
 if 'id="f_log"' not in s: R('<details class="card fold" id="f_info" data-tab="Ficha">',
   '<details class="card fold" id="f_log" data-tab="Mi log"><summary><h2>Mi log y mis objetivos</h2><span class="fsum" id="s_log"></span></summary><div id="logbox"></div></details>\n<details class="card fold" id="f_info" data-tab="Ficha">')
 R('const conf=(f.APP_QRZLOG_STATUS||"").toUpperCase()==="C";',

@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.1
+
+- Frecuencias con décima de kHz, ahora sí en todos los spots: una regla antigua de la compilación volvía a redondear al kHz casi todos los spots del clúster, aunque la 2.13.0 ya conservaba la décima. Quitada esa regla, se ve 7.149.6 en todas partes.
+
+- Frequencies with tenths of a kHz, now on every spot: an old build rule rounded almost all cluster spots back to the kHz, even though 2.13.0 already kept the tenth. With that rule removed, 7.149.6 shows everywhere.
+
 ## 2.13.0
 
 - Frecuencias con décima de kHz:
