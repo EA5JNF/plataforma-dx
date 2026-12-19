@@ -3728,3 +3728,7 @@ table.btab .note .agr.agr{height:auto!important;min-height:1.6em;white-space:nor
 .ezviz.ezviz .evnone{margin:2px 0;font-size:.82rem}
 /* 2.13.0: frecuencias con décima de kHz («144.300.5», 9 caracteres): la columna de la lista, a su medida y sin «…» */
 html.vl body .sc.scl.scl.scl.scl>.l-f{overflow:visible!important;text-overflow:clip!important}
+/* 2.13.3: sin la casilla del Sol (sus datos ya están arriba de la página) */
+.ezviz.ezviz .evgrid{grid-template-areas:"rose" "bands" "strip" "rare"}
+@container (min-width:40rem){.ezviz.ezviz .evgrid{grid-template-areas:"rose bands" "strip rare"}}
+@container (min-width:66rem){.ezviz.ezviz .evgrid{grid-template-rows:auto 1fr;grid-template-areas:"rose bands strip" "rose bands rare"}}

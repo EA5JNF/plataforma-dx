@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.3
+
+- De un vistazo: fuera la casilla «El Sol», que repetía el flujo solar y el Kp que ya están arriba de la página. «Próximas 12 horas» y «Raras en el aire» ocupan su sitio.
+
+- At a glance: the «The Sun» tile is gone, as it repeated the solar flux and Kp already shown at the top of the page. «Next 12 hours» and «Rare ones on air» take its place.
+
 ## 2.13.2
 
 - Raras en el aire: una DXpedición con probabilidad casi nula salía con «0 %». Ahora sale «<1 %», y al pasar el ratón se explica qué es ese porcentaje.

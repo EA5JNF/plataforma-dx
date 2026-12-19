@@ -5,7 +5,6 @@
    2) Bandas ahora: una barra por banda (largo = estaciones en el clúster, las mismas que en la tarjeta «Ahora») y su estado
       según el cálculo (forma y color: punto lleno abierta, medio lleno regular, anillo cerrada).
    3) Próximas 12 horas: día y noche en tu QTH, la hora actual y, hora a hora, la mejor banda según el cálculo.
-   4) El Sol: flujo solar, Kp ahora y Kp máximo previsto (NOAA), con el mismo código de colores.
    Todo con los colores de la plataforma (variables del tema), así que sigue al tema claro u oscuro, al modo rojo y al alto contraste. */
 (function(){
 "use strict";
@@ -96,13 +95,7 @@ function rareBox(h){let L0=[];try{L0=(L.dx||[]).filter(d=>{try{return dxNew(d)}c
   const fs=window.ACRACB_fShow||String;
   if(!L0.length)return `<p class="evmut evnone">${T("Ninguna DXpedición con spots en la última hora.","No DXpedition spotted in the last hour.")}</p>`;
   return `<ul class="evrare">${L0.map(x=>{const az=x.lp?x.t.laz:x.t.az;return `<li><b class="evsc">${e2(String(x.d.call||"").split(/[ ,]/)[0])}</b><span class="evsb" style="color:${bc(x.b)}">${bn(x.b)}</span><span class="evsf">${e2(fs(x.f||""))}</span><span class="evse">${e2(String(x.t.name||"").split(" (")[0])} · ${Math.round(az)}° ${pt16(az)}${x.lp?" · "+T("paso largo","long path"):""}</span><span class="evsa" title="${T("Probabilidad de que llegue a ti ahora","Chance it reaches you now")}">${x.p>=.005?Math.round(x.p*100)+" %":"&lt;1 %"}</span></li>`}).join("")}</ul>`}
-function sunBox(){const sfi=L.sfi!=null&&L.sfi!==""?+L.sfi:null,kp=L.kp!=null&&L.kp!==""?+L.kp:null;let kx=null,kd="";
-  try{const f=L.kpfc;if(f&&f.blocks){f.blocks.forEach((d,i)=>d.forEach(v=>{if(kx==null||v>kx){kx=v;kd=(f.days||[])[i]||""}}))}}catch(_){}
-  const lv=(v,g,y,inv)=>v==null||isNaN(v)?null:inv?(v<g?"ok":v<y?"warn":"bad"):(v>=g?"ok":v>=y?"warn":"bad");
-  const W={ok:["●",T("favorable","good")],warn:["◐",T("regular","fair")],bad:["○",T("desfavorable","poor")]};
-  const tile=(val,lab,l,wd)=>`<div class="evsun"><b>${e2(val)}</b><span>${lab}</span>${l?`<span class="evst evst-${l}"><i class="evdot" aria-hidden="true"></i>${wd||W[l][1]}</span>`:""}</div>`;
-  const nf=v=>(Math.round(v*10)/10).toString().replace(".",EN()?".":",");
-  return `<div class="evsuns">${sfi!=null?tile(sfi,T("flujo solar","solar flux"),lv(sfi,120,90)):""}${kp!=null?tile("Kp "+nf(kp),T("ahora","now"),lv(kp,3,5,1),kp<3?T("en calma","quiet"):kp<5?T("inquieto","unsettled"):T("tormenta","storm")):""}${kx!=null?tile("Kp "+nf(kx),T("previsto","forecast")+(kd?" · "+e2(EN()?kd.replace(/^Sáb/,"Sat").replace(/^Dom/,"Sun").replace(/^Lun/,"Mon").replace(/^Mar/,"Tue").replace(/^Mié/,"Wed").replace(/^Jue/,"Thu").replace(/^Vie/,"Fri"):kd):""),lv(kx,3,5,1),kx<3?T("en calma","quiet"):kx<5?T("inquieto","unsettled"):T("tormenta","storm")):""}</div>`}
+/* 2.13.3: sin casilla del Sol: esos datos ya están arriba de la página (casillas y panel del Sol) */
 function html(){const h=nowH();const r=rose(h);let bands=[];try{bands=BI0()}catch(_){try{bands=BI()}catch(_){}}const VD=verdicts(h);
   const cnt=new Map(),obj=new Map();(r?r.bands:[]).forEach(x=>{cnt.set(x.b,x.n);obj.set(x.b,x)});const mx=Math.max(1,...cnt.values());
   /* 2.12.2: cada banda con estaciones se despliega con su lista (la misma que tenía la tarjeta «Ahora» anterior) */
@@ -122,7 +115,6 @@ function html(){const h=nowH();const r=rose(h);let bands=[];try{bands=BI0()}catc
     ${inR.length?`<div class="evbl">${inR.map(b=>`<span><i style="background:${bc(b)}"></i>${bn(b)}</span>`).join("")}<span class="evmut">${T("radio = estaciones","radius = stations")}</span><span class="evmut"><i class="evneedle" aria-hidden="true"></i>${T("mejor rumbo","best heading")}</span>${r&&r.nlp?`<span class="evmut"><i class="evlpk" aria-hidden="true"></i>${T("paso largo","long path")}</span>`:""}<span class="evmut">${T("toca un rumbo para ver sus estaciones","tap a heading to see its stations")}</span></div>`+(document.getElementById("ezheat")?`<button type="button" class="lnk evmap" data-evmap>${T("Ver el mapa de actividad","See the activity map")} ›</button>`:""):`<p class="note">${T("El clúster no oye estaciones en tus bandas ahora mismo.","The cluster hears no stations on your bands right now.")}</p>`}</div>
    <div class="evcard eva-bands"><div class="evh"><span>${T("Bandas ahora","Bands now")} · ${(()=>{try{return ezClock()}catch(_){return String(h).padStart(2,"0")+":00"}})()}</span><span class="evmut">${T("estaciones · estado","stations · state")}</span></div><div class="evbands">${rows}</div><p class="evlast">${(()=>{try{let ag=1e9;(r?r.bands:[]).forEach(x=>x.by.forEach(a=>{const v=spotAge(a[0]);if(v!=null&&v<ag)ag=v}));return ag<1e9?T("Último spot: ","Last spot: ")+(typeof ezAgoT==="function"?ezAgoT(ag):Math.round(ag)+" min"):""}catch(_){return ""}})()}</p></div>
    <div class="evcard eva-strip"><div class="evh"><span>${T("Próximas 12 horas","Next 12 hours")}</span><span class="evmut">${T("mejor banda","best band")}</span></div>${strip(h)}</div>
-   <div class="evcard eva-sun"><div class="evh"><span>${T("El Sol","The Sun")}</span></div>${sunBox()}</div>
    <div class="evcard eva-rare"><div class="evh"><span>${T("Raras en el aire","Rare ones on air")}</span><span class="evmut">${T("DXpediciones · última hora","DXpeditions · last hour")}</span></div>${rareBox(h)}</div>
   </div>`}
 let LAST="",CUR={obj:new Map(),h:0};const OPEN=new Set(),OPENC=new Set(),MORE=new Set();
