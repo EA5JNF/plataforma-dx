@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.316
+
+- Países y log › QRP: en la tabla «Ahora en QRP», con letra muy grande en el iPhone (Safari), los nombres de zona largos («Mauritania», «Europa central») se metían en la columna de al lado. Ahora se parten dentro de su casilla.
+- Revisión completa con datos reales en los tres motores: Chrome 75 de 75, Safari 36 de 36 y Firefox 48 de 48 combinaciones sin problemas, sin errores de JavaScript ni de accesibilidad.
+
+- Countries and log › QRP: in the «QRP right now» table, with very large text on iPhone (Safari), long zone names («Mauritania», «Central Europe») spilled into the next column. They now wrap within their cell.
+- Full review with live data on all three engines: Chrome 75 of 75, Safari 36 of 36 and Firefox 48 of 48 combinations with no issues, no JavaScript or accessibility errors.
+
 ## 2.11.315
 
 - Pruebas: la matriz de pruebas visuales incluye ahora el motor de Firefox (Firefox, Zen, LibreWolf, Tor Browser y Firefox de Android), además de Chrome y Safari. Cubre 8 pantallas, del móvil de 360 px a la tele, con letra al 100, 150 y 200 %, tema oscuro, alto contraste, modo rojo, vista completa, tarjetas e inglés: 48 de 48 combinaciones sin problemas. `publicar.sh` pasa también una versión rápida con Firefox y no publica si algo falla. Desde ahora las pruebas usan además los datos reales del momento.

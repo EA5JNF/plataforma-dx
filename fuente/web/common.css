@@ -3575,3 +3575,6 @@ table.caltab td.cald,table.caltab td:nth-child(3),table.caltab td:last-child{min
 /* 2.11.314: menos hueco entre la segunda línea y la de «¿Lo oyes?»: el salto invisible cuenta como una línea más y duplicaba el espacio */
 html.vl .sc.scl.scl.scl>.l-r2{row-gap:2px!important}
 html.vl .sc.scl.scl.scl>.l-r2>:is(.r2oq,.r2sp,.r2cty){margin-top:2px}
+/* 2.11.316: tabla «Ahora en QRP» (columnas fijas): con letra muy grande, las palabras largas («Mauritania») se parten dentro de su casilla en vez de meterse en la de al lado */
+table.qrpg td,table.qrpg th{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
+table.qrpg td b,table.qrpg td small{overflow-wrap:anywhere}
