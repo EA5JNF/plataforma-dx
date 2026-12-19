@@ -5,6 +5,24 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.12.1
+
+- Ahora › De un vistazo, más coherente con el resto de «Ahora»:
+  - El estado de cada banda es ahora la conclusión de la pestaña «Bandas», que cruza el cálculo con los spots de la última hora y WSPR. Usa sus mismas palabras («Abierta», «Floja», «Mejor de lo previsto», «Dudosa», «Cerrada») y sus colores: verde abierta, ámbar si las fuentes no coinciden, gris cerrada.
+  - Las estaciones por banda son las mismas que en la tarjeta «Ahora», también 6 m, 2 m y 70 cm.
+- La rosa da más información:
+  - Grados cada 30° alrededor y anillos de escala en números redondos.
+  - Debajo, los tres rumbos con más estaciones, con cuántas hay, en qué bandas y desde qué países.
+  - El rumbo, en grados enteros.
+
+- Now › At a glance, more consistent with the rest of «Now»:
+  - Each band's state is now the verdict from the «Bands» tab, which combines the forecast with the last hour's spots and WSPR. It uses the same words («Open», «Weak», «Better than expected», «Uncertain», «Closed») and colours: green open, amber when sources disagree, grey closed.
+  - Stations per band are the same as in the «Now» card, including 6 m, 2 m and 70 cm.
+- The rose shows more:
+  - Degrees every 30° around it and scale rings with round numbers.
+  - Below it, the three headings with most stations, with how many there are, on which bands and from which countries.
+  - The heading, in whole degrees.
+
 ## 2.12.0
 
 - Ahora › Resumen: nuevo bloque gráfico «De un vistazo», arriba del resumen, con los colores de la plataforma (siguen al tema claro u oscuro, al modo rojo y al alto contraste):

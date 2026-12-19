@@ -2213,15 +2213,18 @@ function renderCotejo(){const el=$("cotejo");if(!el)return;const R=cotejoRows();
   el.innerHTML=`<p class="note" style="margin-top:0">Cada dato se lee en varias webs independientes y se usa el valor en el que coinciden (la mediana o el más repetido). <b>${nOk} de ${nC}</b> datos coinciden entre fuentes${L.cotejo.at?` · revisado ${esc(String(L.cotejo.at).slice(11,16))} UTC`:""}.</p>
   <div class="scroll"><table class="bt cotab"><tr><th>Dato</th><th>Valor usado</th><th>Fuentes</th><th>Resultado</th></tr>${R.map(r=>`<tr><td>${r.n}</td><td><b>${esc(String(r.used).replace(".",","))}</b>${r.u?" "+r.u:""}</td><td class="note">${r.src.map(s=>`${esc(s[0])}: <b>${esc(String(s[1]).replace(".",","))}</b>`).join(" · ")}</td><td><span class="agr ${r.ok==null?"":r.ok?"ok":"dif"}">${r.txt}</span></td></tr>`).join("")}</table></div>`}
 
-/* ---------- contraste: modelo vs lo que se oye en el clúster y en WSPR ---------- */
-function renderContrast(){const el=$("contra");if(!el)return;const lh=localNow(),se=sunEvents(TXP),day=se.rise!=null&&se.set!=null?(lh>=se.rise&&lh<se.set):lh>=8&&lh<18;
-  const now=Date.now();const ref=Date.parse([L.spotsChecked,L.spotsUTC,L.updatedUTC].filter(Boolean).sort().pop()||"")||now;
-  /* 2.11.84: también 2 m y 70 cm (su fiabilidad es la del balance troposférico, como en V-UHF) */const rows=BI0().filter(b=>b<=12).map(b=>{let mx=0;for(const t of TG().filter(inMode)){const a=prob(t,lh,b,false).p,c=t.l?prob(t,lh,b,true).p:0;if(a>mx)mx=a;if(c>mx)mx=c}
+/* 2.12.1: conclusión por banda (cálculo, spots de la última hora y WSPR): la usan «Bandas» y «De un vistazo» */
+function contraRows(lh){/* 2.11.84: también 2 m y 70 cm (su fiabilidad es la del balance troposférico, como en V-UHF) */return BI0().filter(b=>b<=12).map(b=>{let mx=0;for(const t of TG().filter(inMode)){const a=prob(t,lh,b,false).p,c=t.l?prob(t,lh,b,true).p:0;if(a>mx)mx=a;if(c>mx)mx=c}
     const m=mx>=.3?2:mx>=.1?1:0;const h=null;
     const sp=(L.spots||[]).filter(s=>s.band===b&&(s.kind==="dx"||s.kind==="ind"||s.kind==="vhf")).filter(s=>{const a=spotAge(s);return a==null||a<=60}).length;const c=sp>=3?2:sp>=1?1:0;
     const wn=wsprN(b),w=wn==null?null:wn>=20?2:wn>=3?1:0;
     const vs=[m,h,c,w].filter(v=>v!=null);const op=vs.filter(v=>v>=1).length,cl=vs.length-op;const v=op===vs.length?"ok":cl===vs.length?"cl":"mx";
-    return {b,mx,m,h,sp,c,wn,w,v,txt:v==="ok"?(vs.every(x=>x===2)?"Abierta":"Floja"):v==="cl"?"Cerrada":c===2&&m===0?"Mejor de lo previsto":m>=1&&c===0?"Abierta, sin spots":"Dudosa"}});
+    return {b,mx,m,h,sp,c,wn,w,v,txt:v==="ok"?(vs.every(x=>x===2)?"Abierta":"Floja"):v==="cl"?"Cerrada":c===2&&m===0?"Mejor de lo previsto":m>=1&&c===0?"Abierta, sin spots":"Dudosa"}});}
+window.ACRACB_contraRows=contraRows;
+/* ---------- contraste: modelo vs lo que se oye en el clúster y en WSPR ---------- */
+function renderContrast(){const el=$("contra");if(!el)return;const lh=localNow(),se=sunEvents(TXP),day=se.rise!=null&&se.set!=null?(lh>=se.rise&&lh<se.set):lh>=8&&lh<18;
+  const now=Date.now();const ref=Date.parse([L.spotsChecked,L.spotsUTC,L.updatedUTC].filter(Boolean).sort().pop()||"")||now;
+  /* 2.12.1: el cálculo, en contraRows(), compartido con «De un vistazo» */const rows=contraRows(lh);
   const W=["cerrada","floja","abierta"],WC=["cl","mx","ok"];
   {const op=rows.filter(r=>r.v==="ok"),all=op.filter(r=>[r.m,r.c,r.w].every(x=>x==null||x===2));const lst=x=>x.map(r=>BANDS[r.b].replace(" m","")).join(", ")+" m";
    setSum("contra",op.length?`Abiertas: ${lst(op)}`+(all.length?` · todas las fuentes coinciden en ${lst(all)}`:""):"Ninguna banda abierta según las fuentes")}

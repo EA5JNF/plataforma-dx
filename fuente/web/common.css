@@ -3647,3 +3647,17 @@ table.btab .note .agr.agr{height:auto!important;min-height:1.6em;white-space:nor
 /* el contorno blanco de los textos del mapa (tema claro) no va en estos dibujos: borraba las etiquetas */
 :root .ezviz.ezviz svg text{stroke:none!important}
 :root .ezviz.ezviz svg text.evsl,:root .ezviz.ezviz svg text.evrl{fill:var(--muted)}:root .ezviz.ezviz svg text.evcd{fill:var(--fg)}:root .ezviz.ezviz svg text.evnowt{fill:var(--accent)}
+/* 2.12.1: estados con la conclusión de «Bandas» (verde abierta, ámbar las fuentes no coinciden, gris cerrada), grados y rumbos principales */
+.ezviz .evst-mx{color:var(--warn)}.ezviz .evst-cl{color:var(--muted)}
+.ezviz .evst-mx .evdot{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}.ezviz .evst-cl .evdot{background:transparent}
+.ezviz .evbands{grid-template-columns:max-content minmax(3rem,1fr) max-content minmax(0,max-content)}
+.ezviz .evbands>.evst{white-space:normal;line-height:1.2;display:flex;align-items:center}
+.ezviz .evdg{fill:var(--muted);font:10px var(--f-m,monospace);text-anchor:middle}
+:root .ezviz.ezviz svg text.evdg{fill:var(--muted)}
+.ezviz .evtop{list-style:none;margin:6px 0 2px;padding:0;display:grid;gap:4px;font-size:.82rem}
+.ezviz .evtop>li{display:grid;grid-template-columns:max-content minmax(0,1fr);grid-template-areas:"d n" "x x";gap:1px 10px;align-items:baseline;padding:4px 0;border-top:1px solid var(--line)}
+.ezviz .evtx{grid-area:x;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}
+.ezviz .evtd{grid-area:d;color:var(--accent);font-family:var(--f-m,monospace)}
+.ezviz .evtn{grid-area:n;font-variant-numeric:tabular-nums}
+.ezviz .evtb{font-family:var(--f-m,monospace);font-weight:600;white-space:nowrap}
+.ezviz .evte{color:var(--muted);overflow-wrap:anywhere;min-width:0}

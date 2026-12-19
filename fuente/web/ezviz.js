@@ -13,42 +13,49 @@ const EN=()=>window.ACRACB_LANG==="en";const T=(es,en)=>EN()?en:es;
 const e2=x=>String(x==null?"":x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const BV=["--b160","--b80","--b40","--b20","--b17","--b15","--b12","--b10","--b60","--b30","--b6","--b2","--b70"];
 const bc=b=>`var(${BV[b]||"--muted"})`;
-const ORD=[0,1,8,2,9,3,4,5,6,7];/* de 160 a 10 m, por frecuencia */
+const ORD=[0,1,8,2,9,3,4,5,6,7,10,11,12];/* de 160 m a 70 cm, por frecuencia */
 const bn=b=>{try{return BANDS[b]}catch(_){return ""}};
 const PTS=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSO","SO","OSO","O","ONO","NO","NNO"],PTSEN=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
 const pt16=az=>(EN()?PTSEN:PTS)[Math.round(((az%360)+360)%360/22.5)%16];
 /* estado: la misma escala que la probabilidad de las filas (50 % y 20 %) */
-const ST=p=>p==null?null:p>=.5?["ok","●",T("abierta","open")]:p>=.2?["warn","◐",T("regular","fair")]:["bad","○",T("cerrada","closed")];
+/* 2.12.1: el estado de cada banda es la conclusión de «Bandas» (cálculo, spots de la última hora y WSPR), con sus mismas palabras y colores */
+const VTX={"Abierta":"Open","Floja":"Weak","Cerrada":"Closed","Mejor de lo previsto":"Better than expected","Abierta, sin spots":"Open, no spots","Dudosa":"Uncertain"};
+const ST=r=>!r?null:[r.v==="ok"?"ok":r.v==="cl"?"cl":"mx","",EN()?(VTX[r.txt]||r.txt):r.txt];
 const stHTML=s=>s?`<span class="evst evst-${s[0]}" title="${s[2]}"><i class="evdot" aria-hidden="true"></i><span class="evwd">${s[2]}</span></span>`:"";
 function nowH(){try{return localNow()}catch(_){return new Date().getHours()}}
-function bestP(b,h){try{let m=0;for(const t of TG().filter(inMode)){const a=prob(t,h,b,false).p,c=prob(t,h,b,true).p;if(a>m)m=a;if(c>m)m=c}return m}catch(_){return null}}
+function verdicts(h){const m=new Map();try{(window.ACRACB_contraRows?ACRACB_contraRows(h):[]).forEach(r=>m.set(r.b,r))}catch(_){}return m}
 /* estaciones del clúster por banda y rumbo (las mismas que cuenta la tarjeta «Ahora») */
 let RC={k:"",v:null};
-function rose(h){let bands=[];try{bands=clBands()}catch(_){return null}
+function rose(h){let bands=[];try{bands=clBands().concat(clBands(true))}catch(_){return null}
   const k=(L.spots||[]).length+"|"+h+"|"+bands.map(x=>x.b+":"+x.n).join(",");if(RC.k===k)return RC.v;
-  const sec=Array.from({length:16},()=>new Map());let tot=0;
-  for(const x of bands)for(const a of x.by.values())for(const s of a){let e=null;try{e=spotEval(s,h)}catch(_){}if(!e)continue;const az=e.lp?e.laz:e.az;if(!isFinite(az))continue;
-    const i=Math.round((((az%360)+360)%360)/22.5)%16;sec[i].set(x.b,(sec[i].get(x.b)||0)+1);tot++}
-  RC={k,v:{sec,tot,bands}};return RC.v}
+  const sec=Array.from({length:16},()=>new Map()),ent=Array.from({length:16},()=>new Map());let tot=0;
+  for(const x of bands)for(const [en,a] of x.by.entries())for(const s of a){let e=null;try{e=spotEval(s,h)}catch(_){}if(!e)continue;const az=e.lp?e.laz:e.az;if(!isFinite(az))continue;
+    const i=Math.round((((az%360)+360)%360)/22.5)%16;sec[i].set(x.b,(sec[i].get(x.b)||0)+1);ent[i].set(en,(ent[i].get(en)||0)+1);tot++}
+  RC={k,v:{sec,ent,tot,bands}};return RC.v}
 function niceMax(v){for(const m of [5,10,15,20,30,40,50,75,100,150,200,300,500])if(v<=m)return m;return Math.ceil(v/100)*100}
 function roseSVG(r){const C=170,R=122,{sec,tot}=r;const sums=sec.map(m=>[...m.values()].reduce((a,b)=>a+b,0));const mx=Math.max(1,...sums),MX=niceMax(mx);
   const rr=v=>R*Math.sqrt(v/MX);const P=(az,q)=>{const a=az*Math.PI/180;return [(C+q*Math.sin(a)).toFixed(1),(C-q*Math.cos(a)).toFixed(1)]};
   let g="";
-  const rings=MX<=5?[MX]:[MX/4,MX/2,MX*3/4,MX].map(v=>Math.round(v));
+  const stp=[1,2,5,10,20,25,50,100,200].find(x=>MX/x<=4)||Math.ceil(MX/4);const rings=[];for(let v=stp;v<=MX;v+=stp)rings.push(v);
   for(const v of rings){g+=`<circle class="evg" cx="${C}" cy="${C}" r="${rr(v).toFixed(1)}"/>`;const [x,y]=P(191.25,rr(v));g+=`<text class="evrl" x="${(+x+3).toFixed(1)}" y="${(+y+4).toFixed(1)}">${v}</text>`}
   for(let a=0;a<360;a+=22.5){const [x,y]=P(a,R);g+=`<line class="evs" x1="${C}" y1="${C}" x2="${x}" y2="${y}"/>`}
   for(let a=0;a<360;a+=10){const [x1,y1]=P(a,R+3),[x2,y2]=P(a,R+(a%30?7:11));g+=`<line class="${a%90?"evt":"evt evt9"}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`}
+  for(let a=30;a<360;a+=30){if(a%90===0)continue;const [x,y]=P(a,R+22);g+=`<text class="evdg" x="${x}" y="${(+y+4).toFixed(1)}">${a}°</text>`}
   let best=-1;sums.forEach((s,i)=>{if(s&&(best<0||s>sums[best]))best=i});
   sec.forEach((m,i)=>{if(!m.size)return;const a0=i*22.5-10,a1=i*22.5+10;let acc=0;const tip=[];
     for(const b of ORD.concat([...m.keys()].filter(b=>!ORD.includes(b)))){const n=m.get(b);if(!n)continue;tip.push(bn(b)+" "+n);
       const r0=rr(acc),r1=rr(acc+n);acc+=n;const p0=P(a0,r0),p1=P(a0,r1),p2=P(a1,r1),p3=P(a1,r0);
       g+=`<path class="evw" style="fill:${bc(b)}" d="M${p0} L${p1} A${r1.toFixed(1)} ${r1.toFixed(1)} 0 0 1 ${p2} L${p3} A${r0.toFixed(1)} ${r0.toFixed(1)} 0 0 0 ${p0}Z"><title>${pt16(i*22.5)} · ${tip.join(", ")}</title></path>`}});
   if(best>=0){const az=best*22.5,[nx,ny]=P(az,R+2),h1=P(az,R+16),h2=P(az-4.5,R+5),h3=P(az+4.5,R+5);g+=`<line class="evn" x1="${C}" y1="${C}" x2="${nx}" y2="${ny}"/><path class="evnh" d="M${h1} L${h2} L${h3}Z"/>`}
-  g+=`<circle class="evc" cx="${C}" cy="${C}" r="4"/>`;
-  for(const [l,a] of (EN()?[["N",0],["E",90],["S",180],["W",270]]:[["N",0],["E",90],["S",180],["O",270]])){const [x,y]=P(a,R+27);g+=`<text class="evcd" x="${x}" y="${(+y+5).toFixed(1)}">${l}</text>`}
-  const lbl=tot?T(`Estaciones del clúster por rumbo: ${tot}. Mejor rumbo ${best*22.5}° ${pt16(best*22.5)}.`,`Cluster stations by heading: ${tot}. Best heading ${best*22.5}° ${pt16(best*22.5)}.`):T("Sin estaciones en el clúster","No stations on the cluster");
-  return {svg:`<svg class="evrose" viewBox="0 0 340 340" role="img" aria-label="${e2(lbl)}">${g}</svg>`,best:best<0?null:best*22.5}}
+  g+=`<circle class="evc" cx="${C}" cy="${C}" r="4"><title>${T("Tu QTH","Your QTH")}</title></circle>`;
+  for(const [l,a] of (EN()?[["N",0],["E",90],["S",180],["W",270]]:[["N",0],["E",90],["S",180],["O",270]])){const [x,y]=P(a,R+30);g+=`<text class="evcd" x="${x}" y="${(+y+5).toFixed(1)}">${l}</text>`}
+  const lbl=tot?T(`Estaciones del clúster por rumbo: ${tot}. Mejor rumbo ${Math.round(best*22.5)}° ${pt16(best*22.5)}.`,`Cluster stations by heading: ${tot}. Best heading ${Math.round(best*22.5)}° ${pt16(best*22.5)}.`):T("Sin estaciones en el clúster","No stations on the cluster");
+  return {svg:`<svg class="evrose" viewBox="-6 -6 352 352" role="img" aria-label="${e2(lbl)}">${g}</svg>`,best:best<0?null:best*22.5}}
 /* las próximas 12 horas: día/noche en tu QTH y la mejor banda de cada hora (si ya está calculada) */
+/* 2.12.1: los tres rumbos con más estaciones: cuántas, en qué bandas y desde dónde */
+function topDirs(r){const sums=r.sec.map(m=>[...m.values()].reduce((a,b)=>a+b,0));return sums.map((n,i)=>({i,n})).filter(x=>x.n).sort((a,b)=>b.n-a.n).slice(0,3).map(({i,n})=>{
+  const bs=ORD.filter(b=>r.sec[i].has(b)),en=[...r.ent[i].entries()].sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>e2(x[0]));
+  return `<li><b class="evtd">${Math.round(i*22.5)}° ${pt16(i*22.5)}</b><span class="evtn">${n} ${n===1?T("estación","station"):T("estaciones","stations")}</span><span class="evtx"><span class="evtb">${bs.map(b=>`<span style="color:${bc(b)}">${bn(b)}</span>`).join(" ")}</span><span class="evte">${en.join(" · ")}</span></span></li>`}).join("")}
 function strip(h){const W=300,X0=46,HW=(W-X0)/12;let ok=0;const cells=[];
   for(let i=0;i<12;i++){const hh=(h+i)%24;let el=0;try{el=sunElF(TXP,hh+.5)}catch(_){}let e=null;try{if(ezDone(hh)){ok++;e=easyAt(hh)}}catch(_){}cells.push({hh,el,b:e?e.b:null})}
   const bs=[...new Set(cells.map(c=>c.b).filter(b=>b!=null))].sort((a,b)=>ORD.indexOf(a)-ORD.indexOf(b));
@@ -70,16 +77,17 @@ function sunBox(){const sfi=L.sfi!=null&&L.sfi!==""?+L.sfi:null,kp=L.kp!=null&&L
   const tile=(val,lab,l,wd)=>`<div class="evsun"><b>${e2(val)}</b><span>${lab}</span>${l?`<span class="evst evst-${l}"><i class="evdot" aria-hidden="true"></i>${wd||W[l][1]}</span>`:""}</div>`;
   const nf=v=>(Math.round(v*10)/10).toString().replace(".",EN()?".":",");
   return `<div class="evsuns">${sfi!=null?tile(sfi,T("flujo solar","solar flux"),lv(sfi,120,90)):""}${kp!=null?tile("Kp "+nf(kp),T("ahora","now"),lv(kp,3,5,1),kp<3?T("en calma","quiet"):kp<5?T("inquieto","unsettled"):T("tormenta","storm")):""}${kx!=null?tile("Kp "+nf(kx),T("máximo previsto","forecast peak")+(kd?" · "+e2(EN()?kd.replace(/^Sáb/,"Sat").replace(/^Dom/,"Sun").replace(/^Lun/,"Mon").replace(/^Mar/,"Tue").replace(/^Mié/,"Wed").replace(/^Jue/,"Thu").replace(/^Vie/,"Fri"):kd):""),lv(kx,3,5,1),kx<3?T("en calma","quiet"):kx<5?T("inquieto","unsettled"):T("tormenta","storm")):""}</div>`}
-function html(){const h=nowH();const r=rose(h);let bands=[];try{bands=BI()}catch(_){}
+function html(){const h=nowH();const r=rose(h);let bands=[];try{bands=BI0()}catch(_){try{bands=BI()}catch(_){}}const VD=verdicts(h);
   const cnt=new Map();(r?r.bands:[]).forEach(x=>cnt.set(x.b,x.n));const mx=Math.max(1,...cnt.values());
-  const rows=ORD.filter(b=>bands.includes(b)).map(b=>{const n=cnt.get(b)||0,s=ST(bestP(b,h));
+  const rows=ORD.filter(b=>bands.includes(b)).map(b=>{const n=cnt.get(b)||0,s=ST(VD.get(b));
     return `<span class="evbn" style="color:${bc(b)}">${bn(b)}</span><span class="evbar"><i style="width:${n?Math.max(3,Math.round(n/mx*100)):0}%;background:${bc(b)}"></i></span><span class="evbc">${n}</span>${stHTML(s)}`}).join("");
   const ro=r?roseSVG(r):null;const inR=r?ORD.filter(b=>r.sec.some(m=>m.has(b))):[];
-  return `<div class="evleg" aria-hidden="true"><span class="evst evst-ok"><i class="evdot"></i>${T("abierta","open")}</span><span class="evst evst-warn"><i class="evdot"></i>${T("regular","fair")}</span><span class="evst evst-bad"><i class="evdot"></i>${T("cerrada","closed")}</span><span>${T("largo = estaciones","length = stations")}</span><span class="evaccent">▍${T("ahora · mejor rumbo","now · best heading")}</span></div>
+  return `<div class="evleg" aria-hidden="true"><span class="evst evst-ok"><i class="evdot"></i>${T("abierta","open")}</span><span class="evst evst-mx"><i class="evdot"></i>${T("las fuentes no coinciden","sources disagree")}</span><span class="evst evst-cl"><i class="evdot"></i>${T("cerrada","closed")}</span><span>${T("largo = estaciones","length = stations")}</span><span class="evaccent">▍${T("ahora · mejor rumbo","now · best heading")}</span></div>
   <div class="evgrid">
-   <div class="evcard evrosec"><div class="evh"><span>${T("Hacia dónde apuntar","Where to point")}</span>${ro&&ro.best!=null?`<b class="evaccent">${ro.best}° ${pt16(ro.best)}</b>`:""}</div>${ro?ro.svg:""}
+   <div class="evcard evrosec"><div class="evh"><span>${T("Hacia dónde apuntar","Where to point")}</span>${ro&&ro.best!=null?`<b class="evaccent">${Math.round(ro.best)}° ${pt16(ro.best)}</b>`:""}</div>${ro?ro.svg:""}
+    ${r&&r.tot?`<ol class="evtop" aria-label="${T("Rumbos con más estaciones","Headings with most stations")}">${topDirs(r)}</ol>`:""}
     ${inR.length?`<div class="evbl">${inR.map(b=>`<span><i style="background:${bc(b)}"></i>${bn(b)}</span>`).join("")}<span class="evmut">${T("radio = estaciones","radius = stations")}</span></div>`:`<p class="note">${T("El clúster no oye estaciones en tus bandas ahora mismo.","The cluster hears no stations on your bands right now.")}</p>`}</div>
-   <div class="evcard"><div class="evh"><span>${T("Bandas ahora","Bands now")}</span><span class="evmut">${T("clúster · cálculo","cluster · forecast")}</span></div><div class="evbands">${rows}</div></div>
+   <div class="evcard"><div class="evh"><span>${T("Bandas ahora","Bands now")}</span><span class="evmut">${T("estaciones · estado","stations · state")}</span></div><div class="evbands">${rows}</div></div>
    <div class="evcard"><div class="evh"><span>${T("Próximas 12 horas","Next 12 hours")}</span><span class="evmut">${T("mejor banda","best band")}</span></div>${strip(h)}</div>
    <div class="evcard"><div class="evh"><span>${T("El Sol","The Sun")}</span></div>${sunBox()}</div>
   </div>`}
