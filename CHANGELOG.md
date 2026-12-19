@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.7
+
+- De un vistazo › Bandas ahora, plegable: cerrada ocupa una línea con cuántas bandas están abiertas y las tres con más estaciones («5 abiertas · 40 m 42 · 20 m 41 · 80 m 16»). Al abrirla sale la lista entera. Empieza cerrada y la web recuerda cómo la dejaste. La fila «Rumbos» de debajo de la rosa también se recuerda.
+- Los botones «Previsión» y «En el aire» se recuerdan: la web abre como los dejaste.
+- Con «Previsión» sola, la rosa muestra hacia dónde apuntar según el cálculo: las zonas con un 30 % o más en tus bandas, por rumbo. Al tocar un rumbo salen esas zonas con su banda y su probabilidad. Lo que viene del clúster (bandas ahora, raras en el aire) se oculta en ese modo, porque es «En el aire».
+
+- At a glance › Bands now, collapsible: closed, it takes one line with how many bands are open and the three with most stations («5 open · 40 m 42 · 20 m 41 · 80 m 16»). Opening it shows the whole list. It starts closed and the site remembers how you left it. The «Headings» row below the rose is remembered too.
+- The «Forecast» and «On the air» buttons are remembered: the site opens as you left them.
+- With «Forecast» alone, the rose shows where to point according to the forecast: zones at 30 % or more on your bands, by heading. Tapping a heading lists those zones with their band and probability. What comes from the cluster (bands now, rare ones on air) is hidden in that mode, since that is «On the air».
+
 ## 2.13.6
 
 - Ahora › Resumen: vuelven los botones «Previsión» y «En el aire», con su funcionamiento de siempre. Se habían quitado sin que se pidiera, al sustituir la tarjeta antigua (2.12.2). Arriba del bloque:
