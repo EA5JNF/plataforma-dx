@@ -3597,3 +3597,11 @@ html.bigt .hmr.hmh>span{min-width:0;hyphens:auto;-webkit-hyphens:auto;overflow-w
 html body .ez .ezsp .ezs.ezsl.ezsl>.ezc{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;line-height:1.25}
 @container (max-width:300px){html body .ez .ezsp .ezs.ezsl.ezsl{grid-template-columns:auto auto minmax(0,1fr) auto!important;grid-template-areas:"c c c p" "a f m m" "x x x x"!important}
  html body .ez .ezsp .ezs.ezsl.ezsl>.ezf{text-align:left}}
+
+/* 2.11.318: más casos hallados con datos reales en la web publicada */
+/* Balizas: «oída 21.150 10:32, 18.110 10:35…» parte en varias líneas dentro de su etiqueta, sin pisar el lugar ni la distancia */
+table.btab .note .agr.agr{height:auto!important;min-height:1.6em;white-space:normal!important;line-height:1.3;padding-block:2px!important;text-align:left;margin-top:3px;max-width:100%}
+/* Lista ancha (ordenador) con letra grande: «Publica» («vía Spothole») entero en dos líneas si hace falta, sin «…» */
+@container (min-width:701px){
+ html.bigt.vl .sc.scl.scl.scl.scl.scl>.l-by{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;line-height:1.2}
+}

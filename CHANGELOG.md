@@ -5,6 +5,18 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.318
+
+- Sol › Balizas, en el móvil con letra grande: la etiqueta de balizas oídas («oída 21.150 10:32…») pisaba el lugar y la distancia. Ahora se parte en varias líneas dentro de su etiqueta.
+- Lista ancha (ordenador) con letra grande: «Publica» («vía Spothole») se cortaba con «…». Ahora se lee entero, en dos líneas si hace falta.
+- Publicación: el aviso de versión nueva (version.json) no se publicaba en la 2.11.317 y la web seguía anunciando la 2.11.316. Ahora `publicar.sh` lo copia siempre, y la comprobación de la web publicada lo vigila. Fue esa comprobación la que encontró el fallo.
+- Pruebas: la revisión automática añade balizas «oídas» de prueba, para probar este caso aunque en ese momento no se oiga ninguna.
+
+- Sun › Beacons, on phones with large text: the heard-beacons tag («heard 21.150 10:32…») overlapped the place and distance. It now wraps onto several lines within its tag.
+- Wide list (computer) with large text: «Spotter» («via Spothole») was cut off with «…». It now shows in full, on two lines if needed.
+- Publishing: the new-version notice (version.json) was not published in 2.11.317, so the site still announced 2.11.316. `publicar.sh` now always copies it, and the published-site check watches it. That check is what caught the issue.
+- Tests: the automated review adds sample «heard» beacons, so this case is tested even when no beacon is being heard at that moment.
+
 ## 2.11.317
 
 - Ahora (contactos fáciles y recomendados), en el móvil: los indicativos largos («OE100OEVSV») y su país se veían cortados con «…» o pisaban el porcentaje. En pantallas estrechas, el indicativo va ahora arriba junto al porcentaje, y la hora, la frecuencia y el modo, debajo.
