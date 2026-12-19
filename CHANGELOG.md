@@ -5,6 +5,20 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.12.4
+
+- Ahora › Resumen: «Ahora» salía dos veces en el índice de arriba. Ahora sale una vez y lleva a «De un vistazo».
+- De un vistazo › Bandas ahora: si desplegabas una banda y un país, el país se cerraba solo en cada actualización de datos. Ahora lo abierto sigue abierto, también «Ver N estaciones más».
+- De un vistazo, más ligero: las listas de estaciones se preparan al desplegar cada banda, y la tarjeta antigua, que ya no se veía, deja de calcularse. El Resumen pasa de más de 1 MB de página a unos 16 KB, y se nota en el móvil.
+- Próximas 12 horas: la casilla de la hora actual podía quedar vacía. Ahora siempre tiene su mejor banda.
+- Pruebas: la revisión automática avisa también de botones repetidos en un mismo índice o grupo de pestañas.
+
+- Now › Summary: «Now» appeared twice in the index at the top. It now appears once and goes to «At a glance».
+- At a glance › Bands now: if you expanded a band and a country, the country closed by itself on every data update. What you open now stays open, including «Show N more stations».
+- At a glance, lighter: station lists are built when each band is expanded, and the old card, no longer shown, is no longer calculated. The Summary goes from over 1 MB of page to about 16 KB, which shows on phones.
+- Next 12 hours: the current-hour cell could be empty. It now always shows its best band.
+- Tests: the automated review also flags repeated buttons in the same index or tab group.
+
 ## 2.12.3
 
 - De un vistazo › Bandas ahora: las bandas que se despliegan salían en negrita y las demás no. Ahora todas tienen el mismo peso.

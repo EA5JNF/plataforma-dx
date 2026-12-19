@@ -32,6 +32,9 @@ function solapes(root){const vw=innerWidth;
       const a=iw*ih,ma=Math.min((x.r-x.l)*(x.b-x.t),(y.r-y.l)*(y.b-y.t));if(a<Math.max(12,ma*.15))continue;
       const k=[nm(x.e)+x.x,nm(y.e)+y.x].sort().join("|");if(seen.has(k))continue;seen.add(k);out.push("SOLAPE «"+x.x+"» ("+nm(x.e)+") / «"+y.x+"» ("+nm(y.e)+")")}
     for(const k of ks){const L=grid.get(k);if(L)L.push(i);else grid.set(k,[i])}});
+  /* 2.12.4: botones repetidos en un mismo índice o grupo de pestañas (p. ej. «Ahora» dos veces) */
+  root.querySelectorAll("nav,[role=group],[role=tablist],.seg,.ptabs,.eznav").forEach(g=>{const t=[...g.querySelectorAll(":scope>button,:scope>a")].filter(b=>b.offsetParent!==null||b.getClientRects().length).map(b=>b.textContent.replace(/\s+/g," ").trim()).filter(Boolean);
+    const d=t.filter((x,i)=>t.indexOf(x)!==i);if(d.length)out.push("REPETIDO «"+[...new Set(d)].join("», «")+"» ("+nm(g)+")")});
   return out}
 /* filas de prueba «difíciles» (muchas etiquetas, comentario largo, varios publicadores): se añaden al principio de cada lista
    de estaciones de la pestaña, hechas con la misma función que las filas reales, para que la prueba no dependa de los datos del día */

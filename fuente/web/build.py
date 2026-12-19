@@ -151,7 +151,7 @@ function clCard(now){const EN=window.ACRACB_LANG==="en";const L0=clBands();
    <details class="ezd ezd0"><summary class="ezsm">${EN?`See the ${o.n} station${o.n===1?"":"s"}`:`Ver ${o.n===1?"la estación":`las ${o.n} estaciones`}`}</summary>${clList(o,now)}</details>
    ${rest.length?`<div class="ezalt ezab"><span class="ezl">${EN?"Other bands · stations":"Otras bandas · estaciones"}</span>${rest.map(x=>`<details class="ezd ezbd"><summary class="ezbr ezt2">${ezTI(x.b,x.n,Math.max(4,Math.round(x.n/mx*100)),ezNe(x.ne))}<span class="ezbs"></span></summary>${clList(x,now)}</details>`).join("")}</div>`:""}${clVU(now)}</div>`}
 function ezVHF(){return [10,11,12].map(b=>{const [lv,t]=vhfStatus(b);return `<span class="ezv"><b style="color:${BC[b]}">${BANDS[b]}</b> <span class="lv-${lv}" style="background:none;border:0;padding:0">${t}</span></span>`}).join("")}
-function renderEasyS(now,full){if(!EZV.voa)return renderEasyCl(now);const CL=EZV.cl;const e0=easyAt(now);
+function renderEasyS(now,full){/* 2.12.4: con «De un vistazo» la tarjeta antigua ya no se calcula (estaba oculta y pesaba más de 500 KB) */if(window.ACRACB_evOn){$("easy").innerHTML=`<div class="ezg"></div><details class="why"><summary>Términos y expresiones que conviene saber</summary><div class="ez ezg2" id="glos"></div></details>`;return}if(!EZV.voa)return renderEasyCl(now);const CL=EZV.cl;const e0=easyAt(now);
   /* 2.11.85: tarjeta «Ahora» rediseñada: la banda en grande con su calidad y sus destinos, los datos en una rejilla
      (con quién, fiabilidad, rumbo) y las otras bandas abiertas como barras comparables, en vez de líneas de texto sueltas */
   let card=easyCard("Ahora · "+ezClock(),now,e0);const alt=e0?ezAlt(now,e0.b):[];
