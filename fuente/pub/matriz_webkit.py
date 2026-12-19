@@ -15,6 +15,7 @@ try:
     from selenium.webdriver.webkitgtk.options import Options
 except Exception:
     print("Falta selenium (pip install selenium): se omite la prueba con el motor de Safari."); sys.exit(0)
+BASE = os.environ.get("BASE", "http://localhost:8768").rstrip("/")  # ver matriz.js
 REV = Path(__file__).with_name("revision_pagina.js").read_text(encoding="utf-8")
 DEV = {"iphone": (440, 956), "ipad": (820, 1180), "ipadH": (1180, 820), "mac": (1440, 900)}
 VAR = {"base": {}, "letra150": {"acracb_zoom": "1.5"}, "letra200": {"acracb_zoom": "2"},
@@ -32,7 +33,7 @@ for dev, var in PLAN:
     d = webdriver.WebKitGTK(options=Options())
     try:
         d.set_script_timeout(400)  # la revisión recorre todas las páginas y pestañas: en pantallas grandes tarda más de 30 s
-        d.set_window_size(w, h); d.get(f"http://localhost:8768/{lang}.html"); time.sleep(1.5)
+        d.set_window_size(w, h); d.get(f"{BASE}/{lang}.html"); time.sleep(1.5)
         # tema oscuro elegido a mano: se guarda junto al tema del sistema, como hace la plataforma
         js = "localStorage.clear();localStorage.setItem('acracb_tour','1');"
         for k, val in v.items():

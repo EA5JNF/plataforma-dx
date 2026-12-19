@@ -3578,3 +3578,22 @@ html.vl .sc.scl.scl.scl>.l-r2>:is(.r2oq,.r2sp,.r2cty){margin-top:2px}
 /* 2.11.316: tabla «Ahora en QRP» (columnas fijas): con letra muy grande, las palabras largas («Mauritania») se parten dentro de su casilla en vez de meterse en la de al lado */
 table.qrpg td,table.qrpg th{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
 table.qrpg td b,table.qrpg td small{overflow-wrap:anywhere}
+
+/* 2.11.317: arreglos hallados al revisar la web publicada con datos reales */
+/* VHF y superiores (Sol): el veredicto («conductos: llega lejos») ya no deja sin sitio al nombre con letra grande en pantallas estrechas */
+.vxr.vxr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.vxr.vxr>.vxk{flex:1 1 11em;min-width:0}.vxr.vxr>.vxv{flex:0 1 auto;margin-left:auto;min-width:0}.vxt{overflow-wrap:anywhere}
+/* Propagación por banda (Sol): con letra grande, la columna «Banda» mide lo justo y las horas de la cabecera caben sin pisarse */
+html.bigt .hmr.hmr{grid-template-columns:max-content repeat(3,minmax(0,1fr))}
+html.bigt .hmr.hmh{font-size:.72em}
+html.bigt .hmr.hmh>span{min-width:0;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+/* Lista ancha (ordenador) con letra grande: las etiquetas largas («Indicativo especial») bajan de línea en vez de cortarse */
+@container (min-width:701px){
+ html.bigt.vl .sc.scl.scl.scl>.l-tags{flex-wrap:wrap!important;overflow:visible!important;white-space:normal!important;row-gap:3px}
+ html.bigt.vl .sc.scl.scl.scl>.l-tags :is(.xtag,.tag,.nwb,.nsb,.agr){white-space:normal!important;max-width:100%!important;min-width:0;flex:0 1 auto!important;height:auto!important;line-height:1.2!important;padding-block:2px!important}
+ html.bigt.vl .sc.scl.scl.scl>.l-tags{height:auto!important;max-height:none!important}
+}
+/* «Ahora» (contactos fáciles y recomendados): el indicativo y el país enteros; si no caben en la fila, el país baja de línea */
+html body .ez .ezsp .ezs.ezsl.ezsl>.ezc{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere;line-height:1.25}
+@container (max-width:300px){html body .ez .ezsp .ezs.ezsl.ezsl{grid-template-columns:auto auto minmax(0,1fr) auto!important;grid-template-areas:"c c c p" "a f m m" "x x x x"!important}
+ html body .ez .ezsp .ezs.ezsl.ezsl>.ezf{text-align:left}}

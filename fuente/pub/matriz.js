@@ -5,6 +5,8 @@
 // Sale con código 1 si encuentra errores de JavaScript, solapes, textos cortados o elementos fuera de la pantalla.
 // Ver PERMITIDOS más abajo para lo que se acepta a propósito.
 const {chromium}=require("playwright");const fs=require("fs");const path=require("path");
+/* BASE: dónde está la plataforma. Por defecto la copia local (antes de publicar); BASE=https://ea5jnf.github.io/plataforma-dx revisa la web publicada, con sus datos reales */
+const BASE=(process.env.BASE||"http://localhost:8768").replace(/\/$/,"");const LOCAL=/localhost/.test(BASE);const EXTRA=process.env.CSS_EXTRA?fs.readFileSync(process.env.CSS_EXTRA,"utf8"):""; // CSS de prueba (para ensayar un arreglo sobre la web publicada)
 const REV=fs.readFileSync(path.join(__dirname,"revision_pagina.js"),"utf8");
 // Pantallas: nombre, ancho, alto, densidad, móvil/táctil, agente de usuario (para que la página se crea en ese sistema)
 const UA={
@@ -32,8 +34,8 @@ function plan(modo){const P=[];const D=n=>DEV.find(d=>d[0]===n);
 (async()=>{const modo=process.argv[2]||"rapida";const b=await chromium.launch(require("./nav")());let P=plan(modo);if(process.env.SOLO){const f=process.env.SOLO.split(",");P=P.filter(([d,,e])=>f.some(x=>x===d[0]||x===d[0]+":"+e))}let malos=0;const rep=[];
  for(const [[nm,w,h,dpr,mob,ua],v,etq] of P){const c=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:dpr,isMobile:!!mob,hasTouch:!!mob,userAgent:ua,colorScheme:v.scheme||"light"});
   const ls=Object.assign({acracb_tour:"1",acracb_zoom:String(v.zoom||1)},v.ls||{});await c.addInitScript(ls=>{try{for(const k in ls)localStorage.setItem(k,ls[k])}catch(e){}},ls);
-  const p=await c.newPage();const errs=[];p.on("pageerror",e=>errs.push(e.message));await p.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
-  let r=[];try{await p.goto(`http://localhost:8768/${v.lang==="en"?"en":"index"}.html`);await p.waitForTimeout(4000);r=await p.evaluate(REV+"()")}catch(e){r=["FALLO DE LA PRUEBA: "+String(e.message).slice(0,160)]}
+  const p=await c.newPage();const errs=[];p.on("pageerror",e=>errs.push(e.message));if(LOCAL)await p.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+  let r=[];try{await p.goto(`${BASE}/${v.lang==="en"?"en":"index"}.html`,{timeout:60000});await p.waitForTimeout(4000);if(EXTRA)await p.addStyleTag({content:EXTRA});r=await p.evaluate(REV+"()")}catch(e){r=["FALLO DE LA PRUEBA: "+String(e.message).slice(0,160)]}
   r=r.map(x=>{const [pg,rest]=x.split(/: (.*)/s);const k=rest.split(" | ").filter(i=>!PERMITIDOS.some(re=>re.test(i)));return k.length?pg+": "+k.join(" | "):null}).filter(Boolean);
   const ok=!r.length&&!errs.length;if(!ok)malos++;const line=`${ok?"bien":"MAL "} ${nm} ${w}×${h} · ${etq}${r.length?"\n    "+r.join("\n    "):""}${errs.length?"\n    ERROR JS: "+errs.slice(0,3).join(" ; "):""}`;rep.push(line);console.log(line);await c.close()}
- await b.close();const fin=`\nChrome (${modo}): ${P.length-malos} de ${P.length} combinaciones sin problemas.`;console.log(fin);fs.writeFileSync(`/tmp/matriz_${modo}.txt`,rep.join("\n")+fin);process.exit(malos?1:0)})();
+ await b.close();const fin=`\nChrome (${modo}): ${P.length-malos} de ${P.length} combinaciones sin problemas.`;console.log(fin);fs.writeFileSync(`/tmp/matriz_${LOCAL?"":"web_"}${modo}.txt`,rep.join("\n")+fin);process.exit(malos?1:0)})();

@@ -7,6 +7,7 @@ const fs=require("fs");const path=require("path");
 const FF=process.env.FIREFOX||"/opt/firefox/firefox";
 if(!fs.existsSync(FF)){console.log("Firefox no está instalado en este equipo: se omite la prueba con el motor de Firefox.");process.exit(0)}
 let pup;try{pup=require("puppeteer-core")}catch(e){console.log("Falta puppeteer-core (npm i puppeteer-core): se omite la prueba con el motor de Firefox.");process.exit(0)}
+const BASE=(process.env.BASE||"http://localhost:8768").replace(/\/$/,"");/* ver matriz.js */
 const REV=fs.readFileSync(path.join(__dirname,"revision_pagina.js"),"utf8");
 const UA={android:"Mozilla/5.0 (Android 14; Mobile; rv:133.0) Gecko/133.0 Firefox/133.0",tab:"Mozilla/5.0 (Android 14; Tablet; rv:133.0) Gecko/133.0 Firefox/133.0"};
 // nombre, ancho, alto, densidad, agente (solo en móvil y tableta; en escritorio, el de este Firefox)
@@ -30,7 +31,7 @@ function plan(modo){const P=[];const D=n=>DEV.find(d=>d[0]===n);
    const ls=Object.assign({acracb_tour:"1",acracb_zoom:String(v.zoom||1)},v.ls||{});
    await p.evaluateOnNewDocument((ls,dark)=>{try{for(const k in ls)localStorage.setItem(k,ls[k]);
      if(dark)localStorage.setItem("acracb_thman",JSON.stringify({t:"dark",dev:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}))}catch(e){}},ls,!!v.dark);
-   await p.goto(`http://localhost:8768/${v.lang==="en"?"en":"index"}.html`,{waitUntil:"load",timeout:60000});await new Promise(r=>setTimeout(r,4000));
+   await p.goto(`${BASE}/${v.lang==="en"?"en":"index"}.html`,{waitUntil:"load",timeout:60000});await new Promise(r=>setTimeout(r,4000));
    r=await p.evaluate(REV+"()")}catch(e){r=["FALLO DE LA PRUEBA: "+String(e.message).slice(0,160)]}finally{if(b)await b.close().catch(()=>{})}
   r=r.map(x=>{const i=x.indexOf(": ");if(i<0)return x;const k=x.slice(i+2).split(" | ").filter(s=>!PERMITIDOS.some(re=>re.test(s)));return k.length?x.slice(0,i)+": "+k.join(" | "):null}).filter(Boolean);
   const ok=!r.length&&!errs.length;if(!ok)malos++;const line=`${ok?"bien":"MAL "} ${nm} ${w}×${h} · ${etq}${r.length?"\n    "+r.join("\n    "):""}${errs.length?"\n    ERROR JS: "+errs.slice(0,3).join(" ; "):""}`;rep.push(line);console.log(line)}

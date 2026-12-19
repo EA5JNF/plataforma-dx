@@ -5,6 +5,18 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.11.317
+
+- Ahora (contactos fáciles y recomendados), en el móvil: los indicativos largos («OE100OEVSV») y su país se veían cortados con «…» o pisaban el porcentaje. En pantallas estrechas, el indicativo va ahora arriba junto al porcentaje, y la hora, la frecuencia y el modo, debajo.
+- Lista ancha (ordenador y tele) con letra grande: las etiquetas largas como «Indicativo especial» se cortaban. Ahora bajan de línea y se leen enteras.
+- Sol, en móviles estrechos con letra muy grande: «Tropo (2 m y 70 cm)» y su veredicto se pisaban, y en la tabla por bandas las horas de la cabecera se montaban unas sobre otras. Ahora el veredicto baja debajo cuando no cabe, y la columna «Banda» ocupa solo lo necesario.
+- Pruebas: las tres matrices visuales (Chrome, Safari y Firefox) pueden revisar también la web publicada con sus datos reales, y no solo la copia local. Nueva comprobación de la web publicada: espera a que GitHub sirva la versión nueva y mira que no haya errores de JavaScript, que la versión sea la correcta, que el clúster tenga spots, que los datos tengan menos de 45 minutos y que lleguen el flujo solar y el Kp. Los tres fallos de arriba solo salían con datos reales y se encontraron así.
+
+- Right now (easy and recommended contacts), on phones: long callsigns («OE100OEVSV») and their country were cut off with «…» or overlapped the percentage. On narrow screens the callsign now sits on top next to the percentage, with time, frequency and mode below.
+- Wide list (computer and TV) with large text: long tags such as «Special callsign» were cut off. They now wrap and can be read in full.
+- Sun, on narrow phones with very large text: «Tropo (2 m and 70 cm)» overlapped its verdict, and in the per-band table the header times overlapped each other. The verdict now moves below when it does not fit, and the «Band» column takes only the space it needs.
+- Tests: the three visual matrices (Chrome, Safari and Firefox) can now also check the published site with its live data, not just the local copy. New published-site check: it waits until GitHub serves the new version, then checks for JavaScript errors, the right version, cluster spots, data less than 45 minutes old, and solar flux and Kp arriving. The three issues above only showed up with live data and were found this way.
+
 ## 2.11.316
 
 - Países y log › QRP: en la tabla «Ahora en QRP», con letra muy grande en el iPhone (Safari), los nombres de zona largos («Mauritania», «Europa central») se metían en la columna de al lado. Ahora se parten dentro de su casilla.

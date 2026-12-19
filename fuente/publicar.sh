@@ -28,3 +28,4 @@ mkdir -p "$R/lib" "$R/fonts"; cp "$O"/lib/* "$R/lib/"; cp "$O"/fonts/* "$R/fonts
 cd "$R"; keep=$(grep -oh 'lib/[a-z0-9.-]*\.js' index.html en.html; ls "$O/lib" | sed 's|^|lib/|')
 for f in lib/*-??????????.js; do [ -e "$f" ] || continue; echo "$keep" | grep -qx "$f" || rm -f "$f"; done
 echo "Listo. Revisa con «git status» y publica con «git add -A && git commit -m '…' && git push»."
+echo "Después de «git push», comprueba la web publicada con: ./comprobar_publicada.sh $(cat "$F/web/VERSION")"
