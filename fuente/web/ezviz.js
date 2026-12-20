@@ -85,7 +85,7 @@ function topDirs(r){const sums=r.sec.map(m=>[...m.values()].reduce((a,b)=>a+b,0)
   return rows+more}
 /* las próximas 12 horas: día/noche en tu QTH y la mejor banda de cada hora (si ya está calculada).
    2.12.5: casillas de página (no un dibujo que se agranda): las letras tienen siempre su tamaño y cada hora se puede tocar */
-let SELH=null,Y0=null;
+let SELH=null,Y0=null,LASTR=null;
 function strip(h){let ok=0;const cells=[];
   for(let i=0;i<12;i++){const hh=(h+i)%24;let el=0;try{el=sunElF(TXP,hh+.5)}catch(_){}let e=null;try{/* 2.12.4: la hora actual se calcula siempre (las siguientes, cuando el Resumen las tiene listas) */if(i===0||ezDone(hh)){ok++;e=easyAt(hh)}}catch(_){}cells.push({hh,el,e,b:e?e.b:null})}
   const bs=[...new Set(cells.map(c=>c.b).filter(b=>b!=null))].sort((a,b)=>ORD.indexOf(a)-ORD.indexOf(b));
@@ -116,7 +116,7 @@ function rareBox(h){let L0=[];try{L0=(L.dx||[]).filter(d=>{try{return dxNew(d)}c
   if(!L0.length)return `<p class="evmut evnone">${T("Ninguna DXpedición con spots en la última hora.","No DXpedition spotted in the last hour.")}</p>`;
   return `<ul class="evrare">${L0.map(x=>{const az=x.lp?x.t.laz:x.t.az;return `<li><b class="evsc">${e2(String(x.d.call||"").split(/[ ,]/)[0])}</b><span class="evsb" style="color:${bc(x.b)}">${bn(x.b)}</span><span class="evsf">${e2(fs(x.f||""))}</span><span class="evse">${e2(String(x.t.name||"").split(" (")[0])} · ${Math.round(az)}° ${pt16(az)}${x.lp?" · "+T("paso largo","long path"):""}</span><span class="evsa" title="${T("Probabilidad de que llegue a ti ahora","Chance it reaches you now")}">${x.p>=.005?Math.round(x.p*100)+" %":"&lt;1 %"}</span></li>`}).join("")}</ul>`}
 /* 2.13.3: sin casilla del Sol: esos datos ya están arriba de la página (casillas y panel del Sol) */
-function html(){const h=nowH();let voa=false,clo=true;try{voa=!!EZV.voa;clo=!!EZV.cl}catch(_){}const FC=voa&&!clo;const r=FC?roseF(h):rose(h);let bands=[];try{bands=BI0()}catch(_){try{bands=BI()}catch(_){}}const VD=verdicts(h);
+function html(){const h=nowH();let voa=false,clo=true;try{voa=!!EZV.voa;clo=!!EZV.cl}catch(_){}const FC=voa&&!clo;const r=FC?roseF(h):rose(h);LASTR=r;let bands=[];try{bands=BI0()}catch(_){try{bands=BI()}catch(_){}}const VD=verdicts(h);
   const cnt=new Map(),obj=new Map();(r?r.bands:[]).forEach(x=>{cnt.set(x.b,x.n);obj.set(x.b,x)});const mx=Math.max(1,...cnt.values());
   /* 2.12.2: cada banda con estaciones se despliega con su lista (la misma que tenía la tarjeta «Ahora» anterior) */
   const rows=ORD.filter(b=>bands.includes(b)).map(b=>{const n=cnt.get(b)||0,vd=VD.get(b),s=ST(vd),o=obj.get(b);
@@ -161,7 +161,15 @@ function render(){const fe=document.getElementById("f_easy"),ez=document.getElem
   if(Y0&&Math.abs(scrollY-Y0.y)>1&&TOUCH<=Y0.t)window.scrollTo(0,Y0.y);
   /* 2.13.6: «En el aire» = este bloque; «Previsión» = la tarjeta de previsión de siempre; los dos a la vez, ambas */
   let voa=false,cl=true;try{voa=!!EZV.voa;cl=!!EZV.cl}catch(_){}fe.classList.add("evtog");fe.classList.toggle("evon",!voa);fe.classList.toggle("evnocl",!cl);
-  let h="";try{h=html()}catch(e){console.error(e);return}if(h!==LAST){LAST=h;const pin=pinTake(el);el.innerHTML=h;el.querySelectorAll("details.evrd[open]").forEach(fillList);pinFix(pin)}}
+  let h="";try{h=html()}catch(e){console.error(e);return}if(h!==LAST){LAST=h;const pin=pinTake(el);if(el.firstChild){const t=document.createElement("template");t.innerHTML=h;morph(el,t.content)}else el.innerHTML=h;el.querySelectorAll("details.evrd[open]").forEach(fillList);pinFix(pin)}}
+/* 2.13.14: al actualizarse (cada minuto cambia al menos la hora) ya no se borra y se vuelve a dibujar todo el bloque: se cambia solo
+   lo que es distinto (un número, un color, una fila). Así no parpadea la rosa ni se mueve lo que estás mirando */
+function morph(a,b){if(a.nodeType===1){for(const at of [...a.attributes])if(!b.hasAttribute(at.name))a.removeAttribute(at.name);for(const at of [...b.attributes])if(a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value)}
+  const ac=[...a.childNodes],bc=[...b.childNodes];
+  for(let i=0;i<bc.length;i++){const x=ac[i],y=bc[i];if(!x){a.appendChild(y);continue}
+    if(x.nodeType!==y.nodeType||x.nodeName!==y.nodeName||(x.nodeType===1&&x.getAttribute("data-evls")!==y.getAttribute("data-evls"))){a.replaceChild(y,x);continue}
+    if(x.nodeType!==1){if(x.nodeValue!==y.nodeValue)x.nodeValue=y.nodeValue;continue}morph(x,y)}
+  for(let i=bc.length;i<ac.length;i++)ac[i].remove()}
 /* 2.13.8: al redibujarse con datos nuevos, la página no se mueve. Safari (iPhone, iPad, Mac) no compensa solo los cambios de altura
    de lo que hay por encima de lo que estás viendo, y parecía que la página bajaba sola: se apunta qué hay arriba de la pantalla y,
    tras redibujar, se deja en el mismo sitio. Chrome y Firefox ya lo hacen solos (overflow-anchor), y ahí no se toca nada */
@@ -185,15 +193,22 @@ document.addEventListener("toggle",ev=>{const d=ev.target;if(d&&d.matches&&d.mat
   if(d&&d.matches&&d.matches("#ezviz details.evbandsd")){BOPEN=d.open;try{localStorage.setItem("acracb_evbands",d.open?"1":"0")}catch(_){}return}if(!d||!d.matches||!d.matches("#ezviz details.evdd"))return;const i=+d.dataset.evd,was=OPENS.has(i);if(d.open===was)return;
   if(d.open){OPENS.add(i);SELS=i}else OPENS.delete(i);const kb=d.contains(document.activeElement);
   /* 2.13.12: al abrir o cerrar un rumbo, la fila tocada se queda donde estaba (antes la página daba un salto hacia arriba) */
-  const sm=d.querySelector(":scope>summary"),p0=sm?{q:`details.evdd[data-evd="${i}"]>summary`,ix:0,el:document.getElementById("ezviz"),y:sm.getBoundingClientRect().top,t:Date.now()}:null;
-  LAST="";NOPIN=true;try{render()}finally{NOPIN=false}if(p0)pinFix(p0,true);
+  /* 2.13.14: abrir o cerrar un rumbo ya no vuelve a dibujar todo el bloque (eso hacía que Safari moviera la página y se viera
+     un salto): solo se rellena o vacía esa fila y se marca su sector en la rosa */
+  try{const c=d.querySelector(":scope>.evddc");if(c)c.innerHTML=d.open&&LASTR?secRows(LASTR,i):"";
+    const sm=d.querySelector(":scope>summary");if(sm)sm.classList.toggle("evsel",d.open);
+    const pth=document.querySelector(`#ezviz path.evhit[data-evs="${i}"]`);if(pth){pth.classList.toggle("evsel",d.open);pth.setAttribute("aria-pressed",String(d.open))}
+    LAST=html()}catch(e){console.error(e)}return;
   if(kb)try{const s0=document.querySelector(`#ezviz details.evdd[data-evd="${i}"]>summary`);if(s0)s0.focus({preventScroll:true})}catch(_){}},true);
 document.addEventListener("click",ev=>{const t=ev.target.closest&&ev.target;if(!t)return;
   const a=t.closest("#ezviz [data-evsall]");if(a){ALLS.add(+a.dataset.evsall);LAST="";render();return}
   const m=t.closest("#ezviz [data-evalldirs]");if(m){ALLDIRS=!ALLDIRS;LAST="";render();return}
   const c=t.closest("#ezviz path[data-evs]");if(c)pickSec(c)});
 document.addEventListener("keydown",ev=>{if(ev.key!=="Enter"&&ev.key!==" ")return;const c=ev.target.closest&&ev.target.closest("#ezviz path[data-evs]");if(!c)return;ev.preventDefault();pickSec(c)});
-document.addEventListener("click",ev=>{const c=ev.target.closest&&ev.target.closest("#ezviz [data-evh]");if(!c)return;const hh=+c.dataset.evh;SELH=SELH===hh?null:hh;LAST="";const p0={q:`[data-evh="${hh}"]`,el:document.getElementById("ezviz"),y:c.getBoundingClientRect().top,t:Date.now()};render();pinFix(p0,true)});
+document.addEventListener("click",ev=>{const c=ev.target.closest&&ev.target.closest("#ezviz [data-evh]");if(!c)return;const hh=+c.dataset.evh;SELH=SELH===hh?null:hh;
+  /* 2.13.14: tocar una hora solo cambia la franja, no todo el bloque */
+  try{const card=c.closest(".eva-strip"),hd=card&&card.querySelector(":scope>.evh");if(!hd)throw 0;while(hd.nextSibling)hd.nextSibling.remove();hd.insertAdjacentHTML("afterend",strip(nowH()));
+    const n=card.querySelector(`[data-evh="${hh}"]`);if(n&&ev.detail===0)n.focus({preventScroll:true})/* solo con teclado */;LAST=html()}catch(_){LAST="";render()}});
 function hook(){if(window.__hkViz)return true;const o=window.renderEasyS;if(typeof o!=="function")return false;window.__hkViz=1;const w=function(){Y0={y:scrollY,t:Date.now()};let ga=null;try{ga=gTake()}catch(_){}/* mientras se rehace la ficha, conserva su alto: si la página encoge un instante, el navegador la recoloca solo */
     const fe=document.getElementById("f_easy"),mh=fe?fe.style.minHeight:"";if(fe&&fe.offsetParent)fe.style.minHeight=fe.offsetHeight+"px";
     let r;try{r=o.apply(this,arguments)}finally{try{render()}catch(e){}Y0=null;try{gFix(ga)}catch(_){}if(fe)requestAnimationFrame(()=>{fe.style.minHeight=mh})}return r};
@@ -217,3 +232,9 @@ function gFix(p){if(!p)return;if(p.g){p.el=document.getElementById("ezviz")||p.e
   const fe=document.getElementById("f_easy");const fix=()=>{if(TOUCH>p.t)return;let n=p.n.isConnected&&p.n.getClientRects().length?p.n:null;
     if(!n&&fe)n=[...fe.querySelectorAll(p.tag)].find(x=>x.className===p.cls&&(x.textContent||"").trim().slice(0,60)===p.tx&&x.getClientRects().length)||null;if(!n)return;
     const dy=n.getBoundingClientRect().top-p.y;if(Math.abs(dy)>1&&Math.abs(dy)<innerHeight*1.5)window.scrollBy(0,dy)};fix();requestAnimationFrame(fix);[150,400].forEach(ms=>setTimeout(fix,ms))}
+/* 2.13.14: la línea de estado de arriba («Actualizando…», «Actualización automática a las …») cambiaba de una a dos líneas cada
+   minuto y empujaba toda la página arriba y abajo. Ahora guarda el alto mayor que ha tenido (hasta que cambie el ancho de la
+   pantalla): el texto cambia, la página no se mueve */
+(()=>{try{const u=document.getElementById("updst");if(!u||typeof MutationObserver!=="function")return;let mx=0,w=innerWidth;
+  const fit=()=>{if(innerWidth!==w){w=innerWidth;mx=0}u.style.minHeight="";const h=u.offsetHeight;if(h>mx)mx=h;if(mx)u.style.minHeight=mx+"px"};
+  new MutationObserver(fit).observe(u,{childList:true,characterData:true,subtree:true});addEventListener("resize",()=>{if(innerWidth!==w)fit()},{passive:true});fit()}catch(_){}})();

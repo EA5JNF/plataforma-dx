@@ -5,6 +5,22 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.14
+
+- Resumen · Ahora: al abrir o cerrar un rumbo, la página ya no salta.
+  - Causa: abrir un rumbo volvía a dibujar todo el bloque (la rosa, las bandas, la franja…). Safari movía la página unos 250 píxeles y luego se corregía, y ese ir y volver era el salto que se veía.
+  - Ahora solo se rellena o vacía esa fila y se marca su sector en la rosa.
+- Resumen · Próximas 12 horas: tocar una hora solo cambia la franja, no todo el bloque.
+- Resumen: el bloque ya no se borra y se vuelve a dibujar cada minuto (lo provocaba el cambio de la hora del título). Ahora se cambia solo lo que es distinto: la rosa no parpadea y lo que estás mirando no se mueve.
+- Cabecera: la línea de estado («Actualizando…», «Actualización automática a las …») pasaba de dos líneas a una y volvía cada minuto, y empujaba toda la página 17 píxeles arriba y abajo. Ahora mantiene su alto.
+
+- Summary · Now: opening or closing a heading no longer makes the page jump.
+  - Cause: opening a heading redrew the whole block (rose, bands, strip…). Safari moved the page by about 250 pixels and then corrected it, and that back-and-forth was the visible jump.
+  - Now only that row is filled or emptied and its sector is marked on the rose.
+- Summary · Next 12 hours: tapping an hour only changes the strip, not the whole block.
+- Summary: the block is no longer erased and redrawn every minute (the clock in the title caused it). Only what differs changes now: the rose does not flicker and what you are looking at does not move.
+- Header: the status line («Updating…», «Automatic update at …») went from two lines to one and back every minute, pushing the whole page 17 pixels up and down. It now keeps its height.
+
 ## 2.13.13
 
 - Concursos: en la 2.13.12 faltaba una coma en el calendario y el 9A DX (Croacia) y el OK DX RTTY de diciembre no salían bien. Corregido. Lo detectó la comprobación nueva del calendario nada más publicar.
