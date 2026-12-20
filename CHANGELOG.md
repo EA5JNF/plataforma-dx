@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.11
+
+- Resumen: la cabecera se reagrupa. El índice (Ahora · Qué hacer · Próximas horas · Términos) es ahora una sola línea de enlaces ligeros, no cuatro botones partidos en dos filas. Debajo queda solo el conmutador «Previsión / En el aire», con las dos mitades redondeadas por igual.
+- «Hacia dónde apuntar»: el enlace «Mapa ›» no llevaba al mapa sino a la actividad del clúster por banda y continente. Ahora se llama «Actividad ›».
+- Rumbos: la línea resumen se explica sola: «7 activos · mejor 45° NE · 9 estaciones» (antes, «7 · 45° NE 9»).
+
+- Summary: the header is regrouped. The index (Now · What to do · Next hours · Terms) is now a single line of light links instead of four buttons split over two rows. Below it sits only the «Forecast / On the air» switch, with both halves equally rounded.
+- «Where to point»: the «Map ›» link did not open the map but the cluster activity by band and continent. It is now called «Activity ›».
+- Headings: the summary line explains itself: «7 active · best 45° NE · 9 stations» (was «7 · 45° NE 9»).
+
 ## 2.13.10
 
 - Concursos: el UBA DX (SSB en enero y CW en febrero) salía una semana antes de tiempo. Empieza el último sábado del mes aunque el domingo ya sea del mes siguiente (en 2026, 31 de enero y 28 de febrero). Corregido (fuente: reglas de la UBA).

@@ -3795,3 +3795,14 @@ html.vc .ezviz.ezviz .evdsum{padding:6px 2px}
 /* 2.13.8: la hora elegida en «Próximas 12 horas», con un borde fino por dentro de cada casilla (antes un recuadro grueso por fuera que se montaba sobre las vecinas) */
 .ezviz.ezviz .evhc.evhs{outline:1.5px solid var(--accent);outline-offset:-1.5px}
 .ezviz.ezviz .evhc.evh0.evhs{box-shadow:none}.ezviz.ezviz .evhc.evnt.evh0.evhs{box-shadow:inset 0 0 0 1px var(--line)}
+/* 2.13.11: cabecera del Resumen reagrupada. El índice de partes es una sola línea de enlaces ligeros (no botones que se parten en dos filas)
+   y debajo queda solo el conmutador «Previsión / En el aire», con las dos mitades redondeadas por igual */
+#f_easy .eznav{flex-wrap:wrap;overflow:visible;gap:0;row-gap:0;margin:0 0 8px;align-items:center;-webkit-overflow-scrolling:touch}
+#f_easy .eznav::-webkit-scrollbar{display:none}
+#f_easy .eznav button{flex:none;border:0;background:transparent;border-radius:6px;padding:4px 7px 4px 0;min-height:32px;font:600 .8rem var(--f-s,system-ui,sans-serif);letter-spacing:0;color:var(--muted);white-space:nowrap}
+#f_easy .eznav button:not(:last-child)::after{content:"·";color:var(--dim);margin-left:7px;font-weight:400}
+@media(hover:hover){#f_easy .eznav button:hover{color:var(--accent);border:0}}
+#f_easy .eznav button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ezviz.ezviz .evsw .ezsw{padding:3px;gap:3px;border-radius:999px}
+.ezviz.ezviz .evsw .ezsw button{border-radius:999px!important;border:0!important}
+.ezviz.ezviz .evdsum .evaccent{white-space:nowrap}
