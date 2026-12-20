@@ -176,8 +176,12 @@ function render(){const fe=document.getElementById("f_easy"),ez=document.getElem
    con «overflow-anchor»). Aquí se hace lo mismo que ellos, solo en el Resumen: se recuerda qué hay en lo alto de la pantalla y,
    cada vez que algo cambia de alto (aunque sea un momento después de dibujarse), se corrige en el mismo instante, antes de pintar.
    Si lo de arriba no cambia, no hace nada */
-const ANC=!(window.CSS&&CSS.supports&&CSS.supports("overflow-anchor","auto"));let AN=null,ANRO=null;
-function ancSet(){AN=null;if(!ANC)return;try{const fe=document.getElementById("f_easy");if(!fe||!fe.getClientRects().length)return;const nav=document.querySelector(".nav"),y=Math.min(innerHeight-2,((nav&&nav.getBoundingClientRect().bottom)||0)+8);
+const ANC=!(window.CSS&&CSS.supports&&CSS.supports("overflow-anchor","auto"));let AN=null,ANRO=null,ANF=null;
+/* 2.13.19: lo último que tocaste dentro del bloque (un desplegable, un botón, una hora) es lo que se queda quieto mientras siga en pantalla,
+   aunque cambie algo entre eso y lo de arriba del todo (por ejemplo, si llegan datos nuevos justo al pulsar) */
+if(ANC)document.addEventListener("click",e=>{try{const t=e.target&&e.target.closest&&e.target.closest("#ezviz summary,#ezviz button,#ezviz [data-evh],#ezviz [data-evalldirs],#ezviz a");ANF=t||null;ancSet()}catch(_){}},true);
+function ancSet(){AN=null;if(!ANC)return;try{const fe=document.getElementById("f_easy");if(!fe||!fe.getClientRects().length)return;const nav=document.querySelector(".nav"),nb=(nav&&nav.getBoundingClientRect().bottom)||0,y=Math.min(innerHeight-2,nb+8);
+  if(ANF&&ANF.isConnected&&ANF.getClientRects().length&&fe.contains(ANF)){const r=ANF.getBoundingClientRect();if(r.bottom>nb&&r.top<innerHeight){const ch=[];for(let m=ANF,k=0;m&&m!==fe&&k<12;k++,m=m.parentElement)ch.push([m,m.getBoundingClientRect().top]);AN=ch;return}}
   let n=document.elementFromPoint(Math.round(innerWidth/2),Math.round(y));if(!n||!fe.contains(n))return;const ch=[];for(let k=0;n&&n!==fe&&k<12;k++,n=n.parentElement)ch.push([n,n.getBoundingClientRect().top]);AN=ch}catch(_){AN=null}}
 function ancFix(){if(!AN)return;for(const [n,t] of AN){if(!n.isConnected||!n.getClientRects().length)continue;const dy=n.getBoundingClientRect().top-t;if(Math.abs(dy)>=1){window.scrollBy(0,dy)}return}ancSet()}
 function ancWatch(){if(!ANC||typeof ResizeObserver!=="function")return;if(!ANRO){ANRO=new ResizeObserver(()=>{try{ancFix()}catch(_){}});addEventListener("scroll",ancSet,{passive:true});addEventListener("resize",ancSet,{passive:true});ancSet()}

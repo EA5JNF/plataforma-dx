@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.19
+
+- Bloque «Ahora» en Safari (iPhone, iPad): si llegaban datos nuevos justo al abrir un desplegable, lo que habías pulsado podía bajar unos 20 píxeles. Ahora se queda quieto lo último que tocaste (mientras siga en pantalla), no solo lo de arriba del todo.
+- Prueba nueva: simula que llega algo nuevo justo al pulsar y comprueba que lo pulsado no se mueve.
+
+- «Now» block in Safari (iPhone, iPad): if new data arrived just as you opened a dropdown, what you had tapped could drop about 20 pixels. Now the last thing you touched stays put (while it is still on screen), not only what is at the very top.
+- New test: it simulates something new arriving just as you tap and checks that what you tapped does not move.
+
 ## 2.13.18
 
 - Previsión VOACAP con actividad solar muy baja:

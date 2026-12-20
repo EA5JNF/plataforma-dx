@@ -94,11 +94,26 @@ try:
                 continue
             time.sleep(.8)
             r = d.execute_script("return [Math.round(scrollY-window.__y0),window.__sc.length,window.__n0.isConnected?Math.round(window.__n0.getBoundingClientRect().top-window.__t0):0]")
-            if r[0] or r[1] or abs(r[2]) > 2: mal(f"al pulsar {sel} la página se mueve ({r})")
+            # cuenta lo que se ve: que lo pulsado se quede en su sitio en pantalla (la página puede desplazarse para conseguirlo)
+            if abs(r[2]) > 2: mal(f"al pulsar {sel} lo pulsado se mueve en pantalla ({r})")
             else: bien(f"al pulsar {sel} la página no se mueve")
         except Exception as ex:
             if 'Stale' not in type(ex).__name__: raise
 
+    # 1b. llegan datos justo al pulsar y crece algo entre lo de arriba de la pantalla y lo pulsado: lo pulsado no se mueve
+    try:
+        e = [x for x in d.find_elements("css selector", "#ezviz details.evbandsd>summary") if x.is_displayed()][0]
+        d.execute_script("arguments[0].scrollIntoView({block:'center'})", e); time.sleep(.5)
+        t0 = d.execute_script("return arguments[0].getBoundingClientRect().top", e)
+        ActionChains(d).move_to_element(e).click().perform()
+        d.execute_script("const c=arguments[0].closest('.evcard');const x=document.createElement('div');x.className='zzgrow';x.style.height='22px';c.parentElement.insertBefore(x,c)", e)
+        time.sleep(.8)
+        t1 = d.execute_script("const r=arguments[0].isConnected?arguments[0].getBoundingClientRect().top:null;document.querySelectorAll('.zzgrow').forEach(x=>x.remove());return r", e)
+        ActionChains(d).move_to_element(e).click().perform(); time.sleep(.4)
+        if t1 is None or abs(t1 - t0) > 2: mal(f"si llega algo nuevo al pulsar, lo pulsado se mueve ({round(t0)} → {t1})")
+        else: bien("si llega algo nuevo al pulsar, lo pulsado no se mueve")
+    except Exception as ex:
+        if 'Stale' not in type(ex).__name__ and 'Index' not in type(ex).__name__: raise
 
     # 2. se actualiza solo cada minuto, sin redibujar la rosa ni mover la página
     d.execute_script("""const s=document.querySelector('#ezviz .eva-strip');s.scrollIntoView({block:'start'});window.__sc=[];window.__svg=document.querySelector('#ezviz svg');
