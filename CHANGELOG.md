@@ -5,6 +5,52 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.12
+
+- Concursos: aviso «Próximos concursos» desde tres días antes de cada concurso del calendario, con el día, la hora local y la hora UTC, y un enlace al calendario. Se puede cerrar. Si tienes las notificaciones activadas, llega también una notificación dos días antes.
+- Concursos: siete fechas nuevas, comprobadas en las reglas de cada organizador o en DX Zone:
+  - Holyland DX: tercer fin de semana de abril, de 21:00 del viernes a 20:59 del sábado.
+  - SARTG WW RTTY: tercer fin de semana completo de agosto, en tres tramos (00:00–08:00 y 16:00–24:00 del sábado, 08:00–16:00 del domingo).
+  - OK DX RTTY: sábado del tercer fin de semana completo de diciembre, de 00:00 a 24:00.
+  - Stew Perry Topband (160 m, CW), sus cuatro ediciones: segundo sábado de marzo, tercero de junio, tercero de octubre y cuarto de diciembre, de 15:00 del sábado a 15:00 del domingo.
+- Concursos: los que terminan en sábado ya no aparecen en el calendario como si durasen hasta el domingo.
+- Concursos: al pie del calendario, «¿Falta un concurso o hay una fecha mal? Avísame por Telegram».
+- Comprobación diaria: revisa también el calendario de concursos de los próximos seis años. Avisa si un concurso cae fuera de sábado o de su mes, si el domingo de un «fin de semana completo» cae en otro mes o si un horario no dice cuándo acaba.
+- Resumen · Bandas ahora: «20 m: 25 estaciones · 40 m: 19 · 15 m: 15», en lugar de «20 m 25 · 40 m 19 · 15 m 15».
+- Resumen · Próximas 12 horas: sin la fila «sol» aparte. El fondo de cada hora dice si es de día (más claro) o de noche (más oscuro), y la cabecera lo explica. Así la franja ocupa una fila menos.
+- Resumen · hora elegida: si los destinos salen igual, se dice una vez: «4 zonas al 100 %: Madeira, Libia, Turquía, Chipre · y 125 más».
+- Resumen: el índice cabe en una línea también en el iPhone pequeño (375 px).
+- Novedades: la ventana de novedades recoge lo de estas versiones.
+- Listas: «¿Lo oyes?» y «Anunciar» van siempre juntos. Si no caben al lado del país, bajan los dos a la línea siguiente, nunca uno solo (pasaba con nombres largos como «Kaliningrado (Rusia)» o «Guayana Francesa»).
+- Resumen · Rumbos: al abrir o cerrar un rumbo, la página ya no da un salto: la fila que tocas se queda donde estaba.
+- Lista completa en iPad y pantallas medianas:
+  - «¿Lo oyes?» ya no pisa las etiquetas de al lado (p. ej. «V-UHF a tu alcance · 2 m»).
+  - Las etiquetas largas se parten dentro de su columna.
+  - El indicativo cabe entero (p. ej. «MW1TJM/P», que la bandera tapaba).
+- Tiempo espacial: con letra muy grande, el valor de «Llamaradas» ya no se sale de su casilla.
+
+- Contests: «Coming contests» notice from three days before each contest in the calendar, with the day, local time and UTC time, plus a link to the calendar. It can be closed. If you have notifications on, you also get one two days before.
+- Contests: seven new dates, checked against each organiser's rules or DX Zone:
+  - Holyland DX: third weekend of April, 21:00 Friday to 20:59 Saturday.
+  - SARTG WW RTTY: third full weekend of August, in three periods (00:00–08:00 and 16:00–24:00 Saturday, 08:00–16:00 Sunday).
+  - OK DX RTTY: Saturday of the third full weekend of December, 00:00 to 24:00.
+  - Stew Perry Topband (160 m, CW), all four editions: second Saturday of March, third of June, third of October and fourth of December, 15:00 Saturday to 15:00 Sunday.
+- Contests: contests ending on Saturday no longer show in the calendar as if they lasted until Sunday.
+- Contests: at the foot of the calendar, «Is a contest missing or a date wrong? Tell me on Telegram».
+- Daily check: it now also checks the contest calendar for the next six years. It warns if a contest falls off a Saturday or outside its month, if the Sunday of a «full weekend» falls in another month, or if a time window does not say when it ends.
+- Summary · Bands now: «20 m: 25 stations · 40 m: 19 · 15 m: 15» instead of «20 m 25 · 40 m 19 · 15 m 15».
+- Summary · Next 12 hours: no separate «sun» row. Each hour's background shows daytime (lighter) or night (darker), and the header explains it, so the strip is one row shorter.
+- Summary · selected hour: when the destinations come out equal, it is said once: «4 zones at 100%: Madeira, Libya, Turkey, Cyprus · and 125 more».
+- Summary: the index fits on one line on the small iPhone (375 px) too.
+- What's new: the news window covers these versions.
+- Lists: «Do you hear it?» and «Spot it» always stay together. If they do not fit next to the country, both move to the next line, never just one (it happened with long names such as «Kaliningrad (Russia)» or «French Guiana»).
+- Summary · Headings: opening or closing a heading no longer makes the page jump: the row you tap stays where it was.
+- Full list on iPad and medium screens:
+  - «Do you hear it?» no longer covers the tags next to it (e.g. «V-UHF in your reach · 2 m»).
+  - Long tags wrap inside their column.
+  - The callsign fits in full (e.g. «MW1TJM/P», which the flag used to cover).
+- Space weather: with very large text, the «Flares» value no longer spills out of its box.
+
 ## 2.13.11
 
 - Resumen: la cabecera se reagrupa. El índice (Ahora · Qué hacer · Próximas horas · Términos) es ahora una sola línea de enlaces ligeros, no cuatro botones partidos en dos filas. Debajo queda solo el conmutador «Previsión / En el aire», con las dos mitades redondeadas por igual.

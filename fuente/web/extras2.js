@@ -23,7 +23,12 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   const k=KEYS.find(x=>x[0].toLowerCase()===String(e.key).toLowerCase());if(!k)return;e.preventDefault();k[1]()});
 /* --- novedades para socios: lo último, en lenguaje llano, solo una vez por versión --- */
 /* 2.11.170: novedades cortas y sin tecnicismos: como mucho cuatro, en una línea cada una */
-const NEWS=[["2.13.0",T("Novedades","What's new"),[
+const NEWS=[["2.13.12",T("Novedades","What's new"),[
+  T("La página del Resumen ya no se mueve sola en iPhone, iPad y Safari al actualizarse los datos.","The Summary page no longer moves by itself on iPhone, iPad and Safari when data refreshes."),
+  T("Calendario de concursos más completo: 9A DX, Hungarian DX, EU DX, Portugal Day, Marconi, YU DX, Ukrainian DX, Holyland, SARTG RTTY, OK DX RTTY y Stew Perry. El UBA DX ya sale en su fecha.","Fuller contest calendar: 9A DX, Hungarian DX, EU DX, Portugal Day, Marconi, YU DX, Ukrainian DX, Holyland, SARTG RTTY, OK DX RTTY and Stew Perry. UBA DX now shows on its right date."),
+  T("Aviso «Próximos concursos» desde tres días antes, con el día y la hora.","«Coming contests» notice from three days before, with day and time."),
+  T("Resumen más claro: índice en una línea, «Actividad ›», rumbos y bandas explicados, y el día y la noche en el fondo de «Próximas 12 horas».","Clearer Summary: index on one line, «Activity ›», headings and bands explained, and day and night shown in the background of «Next 12 hours».")]],
+ ["2.13.0",T("Novedades","What's new"),[
   T("Frecuencias con décima de kHz: 7.150.5, también al anunciar un spot.","Frequencies with tenths of a kHz: 7.150.5, also when posting a spot."),
   T("De un vistazo: toca un rumbo de la rosa para ver sus estaciones; el paso largo se distingue.","At a glance: tap a heading on the rose to see its stations; long path is marked."),
   T("Nueva casilla «Raras en el aire» y detalle de cada hora en «Próximas 12 horas».","New «Rare ones on air» tile, and details for each hour in «Next 12 hours».")]]];

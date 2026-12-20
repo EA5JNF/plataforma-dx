@@ -42,7 +42,8 @@ function leave(x){LS.set("acracb_ctdecl",x.key);LS.set("acracb_ctauto",null);try
 function draw(){const L0=list();let b=document.getElementById("ctnowbn");const x=L0[0];
   /* al terminar el concurso que se activó solo, vuelta a modo DX */
   const au=LS.get("acracb_ctauto");if(au&&!L0.some(y=>y.key===au)){LS.set("acracb_ctauto",null);try{if(st.mode==="contest"){restoreMode();setMode("dx",true);refresh()}}catch(e){}}
-  if(!x){if(b)b.remove();renderCt(null);return}
+  if(!x){if(b)b.remove();renderCt(null);week();return}
+  {const w=document.getElementById("ctweekbn");if(w)w.remove()}
   /* 2.11.75: ya no se pasa sola a modo concursos ni cambia tu modo (SSB, CW…): se queda lo último que elegiste.
      Para usar el concurso, «Participar» en el aviso. Si antes se había cambiado sola, se deshace una vez */
   if(LS.get("acracb_ctauto")&&!LS.get("acracb_ctmig75")){LS.set("acracb_ctmig75","1");LS.set("acracb_ctauto",null);LS.set("acracb_ctdecl",x.key);try{restoreMode();if(st.mode==="contest"){setMode("dx",true);refresh()}}catch(e){}}
@@ -56,6 +57,21 @@ function draw(){const L0=list();let b=document.getElementById("ctnowbn");const x
       :` · <span>${T("La plataforma aún no tiene sus reglas, así que no calcula su estrategia.","The platform does not have its rules yet, so it does not calculate its strategy.")}</span>`)+
     (others.length?` <span class="ctoth">${T("También en marcha","Also running")}: ${e2(others.join(", "))}</span>`:"")+XB();
   if(b.innerHTML!==h)b.innerHTML=h;renderCt(x)}
+/* 2.13.12: aviso con antelación. Desde 3 días antes, «Este fin de semana: …» con el día y la hora de cada concurso del calendario.
+   Se puede cerrar y no vuelve hasta el fin de semana siguiente. Mientras hay un concurso en marcha manda el aviso de arriba */
+function soon(){const out=[];if(typeof CAL==="undefined"||typeof calDate!=="function")return out;const now=Date.now();
+  for(const c of CAL){for(const y of [new Date().getUTCFullYear(),new Date().getUTCFullYear()+1]){const sat=calDate(y,c[2],c[3],c[8]);if(!sat)continue;const w=win(c,sat);if(!w)continue;
+    const d=+w.st-now;if(d>0&&d<=3*864e5)out.push({c,st:w.st,en:w.en})}}return out.sort((a,b)=>a.st-b.st)}
+const dayT=d=>{try{const now=new Date(),dd=Math.round((new Date(d.toDateString())-new Date(now.toDateString()))/864e5);
+  const dn=dd===0?T("hoy","today"):dd===1?T("mañana","tomorrow"):d.toLocaleDateString(EN()?"en-GB":"es-ES",{weekday:"long"});return dn+" "+hhmm(d)+" ("+d.toISOString().slice(11,16)+" UTC)"}catch(e){return hhmm(d)}};
+function week(){let w=document.getElementById("ctweekbn");const L=soon();const k=L.length?"wk|"+L[0].st.toISOString().slice(0,10):"";
+  if(!L.length||LS.get("acracb_ctwkclose")===k){if(w)w.remove();return}
+  if(!w){w=document.createElement("div");w.id="ctweekbn";w.className="ctnowbn ctweek";w.setAttribute("role","status");const ref=document.getElementById("albar")||document.querySelector(".updrow");if(!ref)return;ref.insertAdjacentElement("beforebegin",w)}
+  const h=`<b>${T("Próximos concursos","Coming contests")}:</b> `+L.slice(0,4).map(y=>`<span class="ctwi">${e2(y.c[0])} <span class="ctm">${e2(y.c[1])}</span> · ${dayT(y.st)}</span>`).join(" · ")+(L.length>4?` · +${L.length-4}`:"")+
+    ` <button type="button" class="lnk" data-ctcal>${T("Ver el calendario","See the calendar")}</button><button type="button" class="ctx" data-ctwkclose="${k}" aria-label="${T("Cerrar aviso de próximos concursos","Close coming contests notice")}" title="${T("Cerrar","Close")}">×</button>`;
+  if(w.innerHTML!==h)w.innerHTML=h}
+document.addEventListener("click",ev=>{const t=ev.target;if(!t.closest)return;const c=t.closest("[data-ctwkclose]");if(c){LS.set("acracb_ctwkclose",c.dataset.ctwkclose);week();return}
+  if(t.closest("[data-ctcal]")){try{go("concursos")}catch(e){}}});
 /* en la sección Concursos, arriba */
 function renderCt(x){const sec=document.querySelector('section.page[data-pg="concursos"]');if(!sec)return;let c=document.getElementById("ctnowc");
   if(!x||LS.get("acracb_ctclose")===x.key){if(c)c.remove();return}if(!c){c=document.createElement("div");c.id="ctnowc";c.className="ctnowbn ctnowc";sec.insertBefore(c,sec.firstChild)}
@@ -81,6 +97,7 @@ function sentSet(){try{return new Set(JSON.parse(LS.get("acracb_ctnotif2")||"[]"
 function markSent(k){const s=[...sentSet(),k].slice(-80);LS.set("acracb_ctnotif2",JSON.stringify(s))}
 const hhmm=d=>{try{return d.toLocaleTimeString(EN()?"en-US":"es-ES",{hour:"2-digit",minute:"2-digit"})}catch(e){return d.toISOString().slice(11,16)+" UTC"}};
 function notif(){try{if(!(window.ACRACB_notifOn&&ACRACB_notifOn())||!window.ACRACB_notify)return;const S=sentSet();let q=Promise.resolve();
+  {const L=soon().filter(y=>+y.st-Date.now()<=2*864e5);if(L.length){const k="wk|"+L[0].st.toISOString().slice(0,10);if(!S.has(k))q=q.then(()=>ACRACB_notify(T("Concursos este fin de semana","Contests this weekend"),L.slice(0,4).map(y=>y.c[0]+" · "+dayT(y.st)).join(" · "),"ctwk")).then(ok=>{if(ok)markSent(k)}).catch(()=>{})}}
   for(const x of upcoming()){if(S.has(x.key))continue;q=q.then(()=>ACRACB_notify(T("Concurso dentro de una hora: ","Contest in one hour: ")+x.c[0],x.c[1]+" · "+T("empieza a las ","starts at ")+hhmm(x.st),"ctpre|"+x.c[0])).then(ok=>{if(ok)markSent(x.key)}).catch(()=>{})}
   for(const x of list()){if(S.has(x.key)||LS.get("acracb_ctnotif")===x.key)continue;
     q=q.then(()=>ACRACB_notify(T("Concurso en marcha: ","Contest running: ")+x.c[0],x.c[1]+" · "+whenEnd(x.en)+(x.plan?" · "+T("la plataforma ya está preparada para él","the platform is set up for it"):""),"ctnow|"+x.c[0])).then(ok=>{if(ok)markSent(x.key)}).catch(()=>{})}}catch(e){}}

@@ -19,6 +19,13 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   try{await p.goto(`${BASE}/${lang}.html?t=${Date.now()}`,{timeout:60000});await p.waitForTimeout(15000);
    const r=await p.evaluate(want=>{const out=[];let D=null;try{D=(typeof L!=="undefined")?L:null}catch(e){}/* L: los datos de la plataforma (variable global de la página) */
     const pie=document.body.innerText.includes(want);if(!pie)out.push("el pie no muestra la versión "+want);
+    /* 2.13.13: calendario de concursos: cada concurso, en los próximos 6 años, cae en sábado y en su mes; los de «fin de semana
+       completo» tienen también el domingo en ese mes; ninguno se queda sin fecha. Así un error como el del UBA DX salta solo */
+    try{const cy=new Date().getUTCFullYear();const bad=[];for(const c of CAL)for(let y=cy;y<cy+6;y++){const s=calDate(y,c[2],c[3],c[8]);
+      if(!s){bad.push(c[0]+" "+y+": sin fecha");continue}if(s.getUTCDay()!==6||s.getUTCMonth()!==c[2]-1)bad.push(c[0]+" "+y+": "+s.toISOString().slice(0,10)+" no es sábado del mes "+c[2]);
+      else if(c[8]!=="s"&&new Date(+s+864e5).getUTCMonth()!==c[2]-1)bad.push(c[0]+" "+y+": el domingo cae fuera del mes");
+      if(c[5]!==2&&!/\d{1,2}:\d{2}.*(dom|sun|sáb|sat)/i.test(String(c[4])))bad.push(c[0]+": horario sin día de fin ("+c[4]+")")}
+      if(bad.length)out.push("calendario de concursos: "+[...new Set(bad)].slice(0,4).join(" · "))}catch(e){out.push("no se pudo revisar el calendario de concursos: "+e.message)}
     if(!D)return out.concat("no hay datos cargados");
     const n=(D.spots||[]).length;if(!n)out.push("el clúster no tiene spots");
     const age=D.updatedUTC?(Date.now()-Date.parse(D.updatedUTC))/60000:1e9;if(age>45)out.push("los datos tienen "+Math.round(age)+" min (más de 45)");

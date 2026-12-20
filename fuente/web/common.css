@@ -2516,10 +2516,10 @@ html.vc .sc.scx .sc-d>.scxd{display:revert!important}
  html.vl .sc.scl.scl.scl>.l-r2{height:24px;overflow:hidden}
  .l-r2>.r2by{flex:0 1 auto;min-width:0;max-width:15ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .l-r2>.r2a{flex:0 0 auto;white-space:nowrap;font-variant-numeric:tabular-nums}
- .l-r2>.r2sp{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:30px;height:22px;min-height:0;font-size:inherit;line-height:1;padding:0;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--fg);cursor:pointer}
- .l-r2>.r2sp svg{width:15px;height:15px;flex:0 0 auto}
- .l-r2>.r2sp:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
- html.vl .sc.scl.scl.scl.scx>.l-r2>.r2sp{visibility:hidden}
+ .l-r2 .r2sp{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:30px;height:22px;min-height:0;font-size:inherit;line-height:1;padding:0;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--fg);cursor:pointer}
+ .l-r2 .r2sp svg{width:15px;height:15px;flex:0 0 auto}
+ .l-r2 .r2sp:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ html.vl .sc.scl.scl.scl.scx>.l-r2 .r2sp{visibility:hidden}
 }
 /* estrecho (≤400 px de listado): la banda ya la dice el color de la frecuencia; menos separación */
 @container (max-width:400px){
@@ -2807,7 +2807,7 @@ html body .ez .ezab>.ezbd[open]>summary.ezt2>.ezbt{display:none}
  html.vl .sc.scl.scl.scl>.l-r2>.r2c{flex:1 1 0!important;flex-wrap:wrap!important;align-content:flex-start;row-gap:8px}
  html.vl .sc.scl.scl.scl>.l-r2>.r2by{flex:0 1 auto;margin-left:auto;text-align:right}
  html.vl .sc.scl.scl.scl>.l-r2>.r2a{min-width:6.2ch;text-align:right}
- html.vl .sc.scl.scl.scl>.l-r2:not(:has(>.r2sp))::after{content:"";flex:0 0 30px}
+ html.vl .sc.scl.scl.scl>.l-r2:not(:has(.r2sp))::after{content:"";flex:0 0 30px}
 }
 @container (max-width:330px){html.vl .sc.scl.scl.scl>.l-call{min-width:8ch!important}html.vl .sc.scl.scl.scl>.l-f{min-width:6.6ch!important}}
 @container (max-width:700px) or (max-width:64em){
@@ -2890,7 +2890,7 @@ html body .ez .ezab>.ezbd[open]>summary.ezt2>.ezbt{display:none}
  html.vl body .sc.scl.scl.scl.scl>.l-f{grid-area:f}
  html.vl body .sc.scl.scl.scl.scl>.l-r2{grid-area:r2;justify-content:flex-end}
  html.vl body .sc.scl.scl.scl.scl>.l-r2>.r2cty{flex:1 0 100%!important}
- html.vl body .sc.scl.scl.scl.scl>.l-r2>:is(.r2oq,.r2sp){flex:0 0 auto}
+ html.vl body .sc.scl.scl.scl.scl>.l-r2>:is(.r2oq,.r2sp,.r2act){flex:0 0 auto}
  html.vl body .sc.scl.scl.scl.scl>.l-r2>:is(.r2c,.r2by){display:none}
 }
 @container (max-width:700px) or (max-width:64em){html.vl body .sc.scl.scl.scl.scl>.l-r2>.r2c{row-gap:3em!important}}
@@ -3284,7 +3284,7 @@ details.clfilt>summary{font-weight:600}
  html.vc.vl .sc.scl.scl.scl.scl>.l-r2>.r2c{display:flex!important;flex-wrap:wrap;gap:4px 6px;flex:1 1 auto;min-width:0;height:auto!important;overflow:visible!important;white-space:normal!important;-webkit-mask-image:none!important;mask-image:none!important}
  html.vc.vl .sc.scl.scl.scl.scl>.l-r2>.r2c:empty{display:none!important}
  html.vc.vl .sc.scl.scl.scl.scl>.l-r2>.r2c>*{height:auto!important;max-width:none!important;white-space:normal!important;overflow:visible!important;display:inline-flex!important}
- html.vc.vl .sc.scl.scl.scl.scl>.l-r2>:is(.r2by,.r2a,.r2p,.r2sp){display:none!important}
+ html.vc.vl .sc.scl.scl.scl.scl>.l-r2 :is(.r2by,.r2a,.r2p,.r2sp){display:none!important}
  html.vc.vl .sclh>.l-tags{grid-column:10;grid-row:1;display:block!important;min-width:0}
  html.vc.vl .sc.scl.scl.scl.scl>.l-tags{grid-column:10;grid-row:1;display:flex!important;align-items:center;gap:6px;min-width:0;overflow:hidden;white-space:nowrap;font-size:.9em}
  html.vc.vl .sc.scl.scl.scl.scl>.l-tags .xtag{font-size:.8em!important;padding:1px 5px!important;flex:0 0 auto}
@@ -3416,12 +3416,12 @@ html.vc #updst{white-space:normal!important;overflow:visible!important;text-over
    «¿Lo oyes?» y «Anunciar» van en su propia línea, debajo, alineados a la derecha (sustituye a la 2.11.309, que montaba las etiquetas) */
 html.vl .sc.scl.scl.scl>.l-r2{height:auto!important;overflow:visible!important;flex-wrap:wrap!important;row-gap:6px}
 html.vl .sc.scl.scl.scl>.l-r2::after{content:"";order:50;flex:0 0 100%;height:0}
-html.vl .sc.scl.scl.scl>.l-r2>:is(.r2oq,.r2sp){order:51}
-.l-r2>.r2oq{flex:0 0 auto;display:inline-flex;align-items:center;height:26px;min-height:0;padding:0 10px;font:600 .95em/1 var(--f-s,inherit);border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--fg);cursor:pointer;white-space:nowrap;margin-left:auto}
-.l-r2>.r2oq:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-html.vl .sc.scl.scl.scl>.l-r2>.r2sp{width:auto!important;height:26px!important;padding:0 10px!important;gap:4px;white-space:nowrap;margin-left:0!important}
-html.vl .sc.scl.scl.scl>.l-r2>.r2sp>span{font-size:.95em}
-html.vl .sc.scl.scl.scl.scx>.l-r2>:is(.r2oq,.r2sp){display:none!important}
+html.vl .sc.scl.scl.scl>.l-r2>:is(.r2oq,.r2sp,.r2act){order:51}
+.l-r2 .r2oq{flex:0 0 auto;display:inline-flex;align-items:center;height:26px;min-height:0;padding:0 10px;font:600 .95em/1 var(--f-s,inherit);border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--fg);cursor:pointer;white-space:nowrap;margin-left:auto}
+.l-r2 .r2oq:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html.vl .sc.scl.scl.scl>.l-r2 .r2sp{width:auto!important;height:26px!important;padding:0 10px!important;gap:4px;white-space:nowrap;margin-left:0!important}
+html.vl .sc.scl.scl.scl>.l-r2 .r2sp>span{font-size:.95em}
+html.vl .sc.scl.scl.scl.scx>.l-r2 :is(.r2oq,.r2sp){display:none!important}
 html.vl .sc.scl.scl.scl.scx>.l-r2::after{display:none}
 /* 2.11.309: franja del Sol: la etiqueta («Llamarada») no se encoge; si falta sitio, es el valor el que pasa a otra línea */
 #sw .chip>.k{flex:0 0 auto!important;max-width:none!important;overflow:visible!important;text-overflow:clip!important}
@@ -3464,7 +3464,7 @@ html.vl .sc.scl.scl.scl.scx>.l-r2::after{display:none}
  html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-r2>.r2c{display:flex!important;flex-wrap:wrap;gap:4px 6px;flex:1 1 auto;min-width:0;height:auto!important;overflow:visible!important;white-space:normal!important;-webkit-mask-image:none!important;mask-image:none!important}
  html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-r2>.r2c:empty{display:none!important}
  html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-r2>.r2c>*{height:auto!important;max-width:none!important;white-space:normal!important;overflow:visible!important;display:inline-flex!important}
- html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-r2>:is(.r2by,.r2a,.r2p,.r2sp){display:none!important}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-r2 :is(.r2by,.r2a,.r2p,.r2sp){display:none!important}
  html.vl:not(.vc) .sclh>.l-tags{grid-column:10;grid-row:1;display:block!important;min-width:0}
  html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-tags{grid-column:10;grid-row:1;display:flex!important;align-items:center;gap:6px;min-width:0;overflow:hidden;white-space:nowrap;font-size:.9em}
  html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-tags .xtag{font-size:.8em!important;padding:1px 5px!important;flex:0 0 auto}
@@ -3576,7 +3576,7 @@ table.caltab td.cald,table.caltab td:nth-child(3),table.caltab td:last-child{min
 .hlist>.hrow>.hn *{white-space:normal!important;text-overflow:clip!important}
 /* 2.11.314: menos hueco entre la segunda línea y la de «¿Lo oyes?»: el salto invisible cuenta como una línea más y duplicaba el espacio */
 html.vl .sc.scl.scl.scl>.l-r2{row-gap:2px!important}
-html.vl .sc.scl.scl.scl>.l-r2>:is(.r2oq,.r2sp,.r2cty){margin-top:2px}
+html.vl .sc.scl.scl.scl>.l-r2>:is(.r2act,.r2cty){margin-top:2px}
 /* 2.11.316: tabla «Ahora en QRP» (columnas fijas): con letra muy grande, las palabras largas («Mauritania») se parten dentro de su casilla en vez de meterse en la de al lado */
 table.qrpg td,table.qrpg th{overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
 table.qrpg td b,table.qrpg td small{overflow-wrap:anywhere}
@@ -3799,10 +3799,38 @@ html.vc .ezviz.ezviz .evdsum{padding:6px 2px}
    y debajo queda solo el conmutador «Previsión / En el aire», con las dos mitades redondeadas por igual */
 #f_easy .eznav{flex-wrap:wrap;overflow:visible;gap:0;row-gap:0;margin:0 0 8px;align-items:center;-webkit-overflow-scrolling:touch}
 #f_easy .eznav::-webkit-scrollbar{display:none}
-#f_easy .eznav button{flex:none;border:0;background:transparent;border-radius:6px;padding:4px 7px 4px 0;min-height:32px;font:600 .8rem var(--f-s,system-ui,sans-serif);letter-spacing:0;color:var(--muted);white-space:nowrap}
-#f_easy .eznav button:not(:last-child)::after{content:"·";color:var(--dim);margin-left:7px;font-weight:400}
+#f_easy .eznav button{flex:none;border:0;background:transparent;border-radius:6px;padding:4px 6px 4px 0;min-height:32px;font:600 .78rem var(--f-s,system-ui,sans-serif);letter-spacing:0;color:var(--muted);white-space:nowrap}
+#f_easy .eznav button:not(:last-child)::after{content:"·";color:var(--dim);margin-left:6px;font-weight:400}
 @media(hover:hover){#f_easy .eznav button:hover{color:var(--accent);border:0}}
 #f_easy .eznav button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .ezviz.ezviz .evsw .ezsw{padding:3px;gap:3px;border-radius:999px}
 .ezviz.ezviz .evsw .ezsw button{border-radius:999px!important;border:0!important}
 .ezviz.ezviz .evdsum .evaccent{white-space:nowrap}
+/* 2.13.12: aviso de próximos concursos, más discreto que el de «en marcha» */
+.ctnowbn.ctweek{border-color:var(--line);border-left-color:var(--accent);background:var(--panel)}
+.ctnowbn.ctweek .ctwi{white-space:normal}
+.ctnowbn.ctweek .lnk{margin-left:6px}
+/* 2.13.13: día/noche en el fondo de cada hora de la franja (sin fila «sol» aparte) */
+.ezviz.ezviz .evhc.evbb.evbd{background:color-mix(in srgb,var(--muted) 30%,transparent)}
+.ezviz.ezviz .evhc.evbb.evbt{background:color-mix(in srgb,var(--muted) 16%,transparent)}
+.ezviz.ezviz .evhc.evbb.evbn{background:color-mix(in srgb,var(--line) 22%,transparent)}
+.ezviz.ezviz .evbsum .evbi{white-space:nowrap}
+html.vc .ctnowbn.ctweek>span.ctwi{display:inline}
+/* 2.13.12: «¿Lo oyes?» y «Anunciar» van juntos en un mismo grupo: si no caben al lado del país, bajan los dos a la línea siguiente,
+   nunca uno solo (antes, con nombres largos como «Kaliningrado (Rusia)», «Anunciar» se quedaba solo abajo) */
+.l-r2>.r2act{display:inline-flex;flex:0 0 auto;align-items:center;gap:6px;flex-wrap:nowrap;margin-left:auto}
+.l-r2>.r2act:empty{display:none}
+/* 2.13.12: lista completa (iPad, ordenador): la columna de «¿Lo oyes?» mide lo que miden sus botones. En Safari se quedaba
+   en 34 px y los botones pisaban las etiquetas de al lado (p. ej. «V-UHF a tu alcance · 2 m») */
+html.vl:not(.vc) .sc.scl>.l-oh,html.vl:not(.vc) .sclh>.l-oh{min-width:max-content}
+/* … y para que esa columna quepa, el país y «por …» pasan a dos líneas si son largos, en lugar de pisar la columna de al lado */
+@media (min-width:561px) and (max-width:1100px){html.vl:not(.vc) .sc.scl.scl.scl.scl>:is(.l-cty,.l-by){white-space:normal!important;overflow-wrap:anywhere;min-width:0;line-height:1.25}}
+/* … y las etiquetas (p. ej. «V-UHF a tu alcance · 2 m») se quedan dentro de su columna: se colocan una debajo de otra y,
+   si una es más larga que la columna, parte su texto en dos líneas en lugar de meterse debajo de «¿Lo oyes?» */
+@media (min-width:561px) and (max-width:1100px){html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-tags{flex-wrap:wrap!important;justify-content:flex-start!important;align-content:center;min-width:0;overflow:visible!important}
+ html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-tags .xtag{white-space:normal!important;height:auto!important;min-height:1.6em;max-width:100%;text-align:left;line-height:1.2;padding-top:2px!important;padding-bottom:2px!important}}
+/* el indicativo cabe entero en la vista completa (p. ej. «MW1TJM/P»): antes la bandera del país pisaba la última letra */
+@media (min-width:561px) and (max-width:1100px){html.vl:not(.vc) .sclh.sclh.sclh.sclh.sclh,html.vl:not(.vc) .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:8ch 9.6ch 5.5ch 4.5ch 10.5ch minmax(7ch,13ch) minmax(6ch,8ch) 5ch auto minmax(11ch,1fr) 1.1em!important}}
+/* 2.13.12: con letra muy grande, el valor de «Llamaradas» («M 10 % · X 1 %») podía salirse de su casilla y pisar la de al lado:
+   ahora cada parte puede partirse dentro de la casilla */
+#sw .chip .v .nw{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;vertical-align:top}

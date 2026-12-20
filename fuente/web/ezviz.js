@@ -91,8 +91,11 @@ function strip(h){let ok=0;const cells=[];
   const bs=[...new Set(cells.map(c=>c.b).filter(b=>b!=null))].sort((a,b)=>ORD.indexOf(a)-ORD.indexOf(b));
   const hl=hh=>String(hh).padStart(2,"0")+":00",dn=el=>el>0?T("día","day"):el>-6?T("crepúsculo","twilight"):T("noche","night");
   const cell=(c,i,inner,cls)=>`<button type="button" class="evhc ${cls}${i===0?" evh0":""}${(SELH!=null?SELH===c.hh:i===0)?" evhs":""}" data-evh="${c.hh}" title="${hl(c.hh)} · ${dn(c.el)}${c.b!=null?" · "+bn(c.b):""}" aria-label="${hl(c.hh)}, ${dn(c.el)}${c.b!=null?", "+T("mejor banda ","best band ")+bn(c.b):""}">${inner||""}</button>`;
-  let g=`<div class="evsg"><span class="evsl">${T("sol","sun")}</span><div class="evcells">${cells.map((c,i)=>cell(c,i,"",c.el>0?"evd":c.el>-6?"evtw":"evnt")).join("")}</div>`;
-  bs.forEach(b=>{g+=`<span class="evsl" style="color:${bc(b)}">${bn(b)}</span><div class="evcells">${cells.map((c,i)=>cell(c,i,c.b===b?`<i style="background:${bc(b)}"></i>`:"","evbb")).join("")}</div>`});
+  /* 2.13.13: sin la fila «sol» aparte: el fondo de cada hora ya dice si es de día (más claro), crepúsculo o de noche (más oscuro).
+     Si no hay ninguna banda que dibujar, se mantiene la fila del sol para que la franja no quede vacía */
+  const dnc=c=>c.el>0?"evbd":c.el>-6?"evbt":"evbn";
+  let g=`<div class="evsg">`+(bs.length?"":`<span class="evsl">${T("sol","sun")}</span><div class="evcells">${cells.map((c,i)=>cell(c,i,"",c.el>0?"evd":c.el>-6?"evtw":"evnt")).join("")}</div>`);
+  bs.forEach(b=>{g+=`<span class="evsl" style="color:${bc(b)}">${bn(b)}</span><div class="evcells">${cells.map((c,i)=>cell(c,i,c.b===b?`<i style="background:${bc(b)}"></i>`:"","evbb "+dnc(c))).join("")}</div>`});
   if(!bs.length)g+=`<span></span><span class="evsl">${ok<12?T("Calculando…","Calculating…"):T("Bandas tranquilas","Quiet bands")}</span>`;
   g+=`<span></span><div class="evax"><span class="evnowt" style="grid-column:1/span 4">${T("ahora","now")}</span><span style="grid-column:5/span 4">${String((h+4)%24).padStart(2,"0")} h</span><span style="grid-column:9/span 4">${String((h+8)%24).padStart(2,"0")} h</span></div></div>`;
   /* 2.13.0: al tocar una hora, su detalle: mejor banda, probabilidad y hacia dónde */
@@ -100,7 +103,9 @@ function strip(h){let ok=0;const cells=[];
   if(sc){const e=sc.e;let d=`<b>${hl(sc.hh)}</b> · ${dn(sc.el)}`;
     if(e&&e.b!=null){const ts=e.ts||[],t0=ts[0];d+=` · <b style="color:${bc(e.b)}">${bn(e.b)}</b>`;
       if(t0){const az=t0.lp?t0.t.laz:t0.t.az;d+=` · ${Math.round(t0.p*100)} % · ${T("apunta a","point to")} ${Math.round(az)}° ${pt16(az)}${t0.lp?" ("+T("paso largo","long path")+")":""}`;
-        const nm=x=>String(x.t.name||"").split(" (")[0];d+=` <span class="evhz">${ts.slice(0,4).map(x=>e2(nm(x))+" "+Math.round(x.p*100)+" %").join(" · ")}${ts.length>4?" · +"+(ts.length-4):""}</span>`}}
+        const nm=x=>String(x.t.name||"").split(" (")[0];{const t4=ts.slice(0,4),ps=t4.map(x=>Math.round(x.p*100)),same=t4.length>1&&ps.every(v=>v===ps[0]),more=ts.length>4?` · ${T("y","and")} ${ts.length-4} ${T("más","more")}`:"";
+          /* 2.13.13: si todas salen igual, se dice una vez: «4 zonas al 100 %: Líbano, Israel, Chipre, Siria · y 87 más» */
+          d+=` <span class="evhz">${same?`${t4.length} ${T("zonas al","zones at")} ${ps[0]} %: ${t4.map(x=>e2(nm(x))).join(", ")}`:t4.map(x=>e2(nm(x))+" "+Math.round(x.p*100)+" %").join(" · ")}${more}</span>`}}}
     else d+=` · ${T("aún sin calcular","not calculated yet")}`;
     g+=`<p class="evhd" role="status">${d}</p>`}
   return g}
@@ -134,8 +139,8 @@ function html(){const h=nowH();let voa=false,clo=true;try{voa=!!EZV.voa;clo=!!EZ
       <div class="evbl">${inR.map(b=>`<span><i style="background:${bc(b)}"></i>${bn(b)}</span>`).join("")}<span class="evmut">${FC?T("radio = zonas con 30 % o más","radius = zones at 30 % or more"):T("radio = estaciones","radius = stations")}</span><span class="evmut"><i class="evneedle" aria-hidden="true"></i>${T("mejor rumbo","best heading")}</span>${r.nlp?`<span class="evmut"><i class="evlpk" aria-hidden="true"></i>${T("paso largo","long path")}</span>`:""}</div></details>`})():`<p class="note">${FC?T("Ahora mismo ninguna zona llega al 30 % en tus bandas.","No zone reaches 30 % on your bands right now."):T("El clúster no oye estaciones en tus bandas ahora mismo.","The cluster hears no stations on your bands right now.")}</p>`}</div>
    <div class="evcard eva-bands"><details class="evbandsd" data-evbands${BOPEN?" open":""}><summary class="evbsumm"><span class="evh"><span>${T("Bandas ahora","Bands now")} · ${(()=>{try{return ezClock()}catch(_){return String(h).padStart(2,"0")+":00"}})()}</span><span class="evmut" title="${(()=>{let md="";try{md=ezAll()?T("todos los modos","all modes"):MOD()}catch(_){}return T(`Número: estaciones en ${md||"tu modo"} ahora. Estado: conclusión de «Bandas», con todos los spots de la última hora.`,`Number: stations in ${md||"your mode"} now. State: verdict from «Bands», using every spot from the last hour.`)})()}">${T("estaciones · estado","stations · state")} ⓘ</span></span>${(()=>{/* 2.13.7: cerrada, una línea: cuántas abiertas y las bandas con más estaciones */const op=ORD.filter(b=>bands.includes(b)).filter(b=>{const v=VD.get(b);return v&&v.v==="ok"}).length;
       const tp=[...cnt.entries()].filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3);
-      return `<span class="evbsum"><span class="evst ${op?"evst-ok":"evst-cl"}"><i class="evdot" aria-hidden="true"></i>${op} ${op===1?T("abierta","open"):T("abiertas","open")}</span>${tp.map(x=>` · <b style="color:${bc(x[0])}">${bn(x[0])}</b> ${x[1]}`).join("")}</span>`})()}<span class="evchv evchvb" aria-hidden="true"></span></summary><div class="evbands">${rows}</div><p class="evlast">${(()=>{try{let ag=1e9;(r?r.bands:[]).forEach(x=>x.by.forEach(a=>{const v=spotAge(a[0]);if(v!=null&&v<ag)ag=v}));return ag<1e9?T("Último spot: ","Last spot: ")+(typeof ezAgoT==="function"?ezAgoT(ag):Math.round(ag)+" min"):""}catch(_){return ""}})()}</p></details></div>
-   <div class="evcard eva-strip"><div class="evh"><span>${T("Próximas 12 horas","Next 12 hours")}</span><span class="evmut">${T("mejor banda","best band")}</span></div>${strip(h)}</div>
+      return `<span class="evbsum"><span class="evst ${op?"evst-ok":"evst-cl"}"><i class="evdot" aria-hidden="true"></i>${op} ${op===1?T("abierta","open"):T("abiertas","open")}</span>${tp.map((x,i)=>` · <span class="evbi"><b style="color:${bc(x[0])}">${bn(x[0])}</b>: ${x[1]}${i===0?" "+(x[1]===1?T("estación","station"):T("estaciones","stations")):""}</span>`).join("")}</span>`})()}<span class="evchv evchvb" aria-hidden="true"></span></summary><div class="evbands">${rows}</div><p class="evlast">${(()=>{try{let ag=1e9;(r?r.bands:[]).forEach(x=>x.by.forEach(a=>{const v=spotAge(a[0]);if(v!=null&&v<ag)ag=v}));return ag<1e9?T("Último spot: ","Last spot: ")+(typeof ezAgoT==="function"?ezAgoT(ag):Math.round(ag)+" min"):""}catch(_){return ""}})()}</p></details></div>
+   <div class="evcard eva-strip"><div class="evh"><span>${T("Próximas 12 horas","Next 12 hours")}</span><span class="evmut">${T("mejor banda · fondo claro: de día","best band · light background: daytime")}</span></div>${strip(h)}</div>
    <div class="evcard eva-rare"><div class="evh"><span>${T("Raras en el aire","Rare ones on air")}</span><span class="evmut">${T("DXpediciones · última hora","DXpeditions · last hour")}</span></div>${rareBox(h)}</div>
   </div>`}
 let LAST="",CUR={obj:new Map(),h:0};let BOPEN=(()=>{try{return localStorage.getItem("acracb_evbands")==="1"}catch(_){return false}})();const OPEN=new Set(),OPENC=new Set(),MORE=new Set();
@@ -161,7 +166,7 @@ function render(){const fe=document.getElementById("f_easy"),ez=document.getElem
    de lo que hay por encima de lo que estás viendo, y parecía que la página bajaba sola: se apunta qué hay arriba de la pantalla y,
    tras redibujar, se deja en el mismo sitio. Chrome y Firefox ya lo hacen solos (overflow-anchor), y ahí no se toca nada */
 const NEEDPIN=!(window.CSS&&CSS.supports&&CSS.supports("overflow-anchor","auto"));let TOUCH=0;["touchstart","wheel","keydown","pointerdown"].forEach(e=>addEventListener(e,()=>{TOUCH=Date.now()},{passive:true,capture:true}));
-function pinTake(el){if(!NEEDPIN||!el.isConnected||!el.offsetParent)return null;const nav=document.querySelector(".nav"),top=Math.min(innerHeight-2,((nav&&nav.getBoundingClientRect().bottom)||0)+12);
+let NOPIN=false;function pinTake(el){if(NOPIN||!NEEDPIN||!el.isConnected||!el.offsetParent)return null;const nav=document.querySelector(".nav"),top=Math.min(innerHeight-2,((nav&&nav.getBoundingClientRect().bottom)||0)+12);
   const er=el.getBoundingClientRect();if(er.top>=top)return null;/* el bloque empieza por debajo de lo que ves: no afecta */
   const pt=document.elementFromPoint(Math.round(innerWidth/2),Math.round(top));if(!pt)return null;
   if(!el.contains(pt))return {n:pt,y:pt.getBoundingClientRect().top,t:Date.now()};
@@ -178,7 +183,10 @@ function pickSec(el){const i=+el.dataset.evs,kb=document.activeElement===el;if(O
   if(OPENS.has(i))try{const d=document.querySelector(`#ezviz details.evdd[data-evd="${i}"]`);if(d&&d.getBoundingClientRect().top>innerHeight-80)d.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(_){}}
 document.addEventListener("toggle",ev=>{const d=ev.target;if(d&&d.matches&&d.matches("#ezviz details.evdirs")){DIRSOPEN=d.open;try{localStorage.setItem("acracb_evdirs",d.open?"1":"0")}catch(_){}return}
   if(d&&d.matches&&d.matches("#ezviz details.evbandsd")){BOPEN=d.open;try{localStorage.setItem("acracb_evbands",d.open?"1":"0")}catch(_){}return}if(!d||!d.matches||!d.matches("#ezviz details.evdd"))return;const i=+d.dataset.evd,was=OPENS.has(i);if(d.open===was)return;
-  if(d.open){OPENS.add(i);SELS=i}else OPENS.delete(i);const kb=d.contains(document.activeElement);LAST="";render();
+  if(d.open){OPENS.add(i);SELS=i}else OPENS.delete(i);const kb=d.contains(document.activeElement);
+  /* 2.13.12: al abrir o cerrar un rumbo, la fila tocada se queda donde estaba (antes la página daba un salto hacia arriba) */
+  const sm=d.querySelector(":scope>summary"),p0=sm?{q:`details.evdd[data-evd="${i}"]>summary`,ix:0,el:document.getElementById("ezviz"),y:sm.getBoundingClientRect().top,t:Date.now()}:null;
+  LAST="";NOPIN=true;try{render()}finally{NOPIN=false}if(p0)pinFix(p0,true);
   if(kb)try{const s0=document.querySelector(`#ezviz details.evdd[data-evd="${i}"]>summary`);if(s0)s0.focus({preventScroll:true})}catch(_){}},true);
 document.addEventListener("click",ev=>{const t=ev.target.closest&&ev.target;if(!t)return;
   const a=t.closest("#ezviz [data-evsall]");if(a){ALLS.add(+a.dataset.evsall);LAST="";render();return}
