@@ -21,6 +21,21 @@ const AREA={
  318:{re:/^(?:B[A-Z]?)(\d)/,p:{1:[116.4,39.9],2:[126.6,45.8],3:[117.2,39.1],4:[121.5,31.2],5:[119.3,26.1],6:[114.3,30.6],7:[113.3,23.1],8:[104.1,30.7],9:[103.8,36.1],0:[87.6,43.8]}}};
 /* radio máximo (km) entre el centro de la entidad y una posición de la estación que se pueda creer; 1.300 km para el resto */
 const POSMAX={15:4500,54:2500,291:3500,1:3500,6:2000,150:3000,108:3000,100:2500,318:3000,324:2200,130:1800,237:2000,13:4000,112:2500,50:2000,327:3000,400:1500,436:1500,466:1500,414:1500,378:1500,330:1500,363:1500,136:1500,116:1500,104:1500,462:1500,266:1500,339:2000,284:1500,224:1500,281:1500,227:1500,248:1500,230:1500};
+/* 2.13.20: las activaciones de diplomas españoles (castillos, ermitas, estaciones, monumentos, vértices, municipios) se sitúan en la
+   capital de la provincia de la referencia («MVLO-495» → Logroño) y no en el centro de España: así el rumbo, la distancia, la línea gris
+   y la zona VOACAP son las de donde está la estación. Si el comentario trae un locator, manda el locator. Posiciones [longitud, latitud] */
+const EAPROV={"A Coruña":[-8.41,43.36],"Albacete":[-1.86,38.99],"Alicante":[-0.48,38.35],"Almería":[-2.46,36.84],"Asturias":[-5.85,43.36],"Badajoz":[-6.97,38.88],
+  "Barcelona":[2.17,41.39],"Bizkaia":[-2.93,43.26],"Burgos":[-3.70,42.34],"Cantabria":[-3.80,43.46],"Castellón":[-0.04,39.99],"Ceuta":[-5.32,35.89],"Ciudad Real":[-3.93,38.99],
+  "Cuenca":[-2.13,40.07],"Cáceres":[-6.37,39.47],"Cádiz":[-6.29,36.53],"Córdoba":[-4.78,37.89],"Gipuzkoa":[-1.98,43.32],"Girona":[2.82,41.98],"Granada":[-3.60,37.18],
+  "Guadalajara":[-3.17,40.63],"Huelva":[-6.95,37.26],"Huesca":[-0.41,42.14],"Illes Balears":[2.65,39.57],"Jaén":[-3.79,37.78],"La Rioja":[-2.45,42.47],"Las Palmas":[-15.43,28.10],
+  "León":[-5.57,42.60],"Lleida":[0.62,41.62],"Lugo":[-7.56,43.01],"Madrid":[-3.70,40.42],"Melilla":[-2.94,35.29],"Murcia":[-1.13,37.99],"Málaga":[-4.42,36.72],"Navarra":[-1.64,42.81],
+  "Ourense":[-7.86,42.34],"Palencia":[-4.53,42.01],"Pontevedra":[-8.64,42.43],"Salamanca":[-5.66,40.97],"Santa Cruz de Tenerife":[-16.25,28.47],"Segovia":[-4.12,40.95],
+  "Sevilla":[-5.98,37.39],"Soria":[-2.46,41.76],"Tarragona":[1.25,41.12],"Teruel":[-1.11,40.34],"Toledo":[-4.03,39.86],"Valencia":[-0.38,39.47],"Valladolid":[-4.72,41.65],
+  "Zamora":[-5.74,41.50],"Zaragoza":[-0.89,41.65],"Álava":[-2.67,42.85],"Ávila":[-4.70,40.66]};
+const EADX=new Set([281,21,29,32]);
+function refPos(txt,call,e){try{if(!e||!EADX.has(e.dxcc))return null;const L=window.ACRACB_earefList;if(typeof L!=="function")return null;
+  for(const x of L(txt,call)){const p=EAPROV[x.pv];if(p&&posOK(p,e))return p}}catch(_){}return null}
+window.ACRACB_refPos=(txt,call)=>refPos(txt,call,ent(call));
 function posOK(pos,e){return !(pos&&e&&e.pos&&distKm(pos,e.pos)>(POSMAX[e.dxcc]||1300))}
 function areaPos(call,e){try{if(!e||!AREA[e.dxcc])return e?e.pos:null;const A=AREA[e.dxcc];const c=String(call||"").toUpperCase();
   const sl=c.match(/\/(\d)$/);const d=sl?sl[1]:((c.split("/").find(x=>A.re.test(x))||"").match(A.re)||[])[1];return (d!=null&&A.p[d])||e.pos}catch(x){return e?e.pos:null}}
@@ -312,7 +327,7 @@ function buildCluster(prev,res,dxcalls){const t0=Date.now(),raw=[],ok=[];for(con
       if(!o||tt>o._t){const n=o?o.n+1:1;o={call:dc,sc:call,f:fmtF(f),band:b,mode:md,t:new Date(tt).toISOString().slice(11,16),utc:iso(tt),by:by||"",c:String(s.c||"").replace(/\s+/g," ").trim().slice(0,60),n,_t:+tt};DXO.set(k,o)}else o.n++}}
     {/* 2.10.18: además de POTA, SOTA y WWFF, el resto de programas (IOTA, GMA, castillos, faros, diplomas españoles…) */const rm=String(s.ref||"").match(/^([A-Z][A-Z0-9]{1,7})\s+(\S+)/i)||String(s.c||"").match(/\b(POTA|SOTA|WWFF|IOTA|GMA|WCA|HEMA|WWBOTA|BOTA|LLOTA|ILLW|ARLHS|SIOTA|ZLOTA|DME|DVGE|DFE|DCE|DEFE|DIE|DMVE|DEE)[ :#-]*([A-Z0-9]{1,5}[\/-][A-Z0-9\/-]{1,12})\b/i);
       const rf0=rm?String(rm[2]).toUpperCase().match(/^[A-Z0-9][A-Z0-9\/-]{2,15}/):null;if(rm&&rf0&&age<=60){const pg=rm[1].toUpperCase(),rf=rf0[0],k=call+"|"+rf;let o=ACT.get(k);
-        if(!o||tt>o._t){let dx=s.dxpos&&s.dxpos[0]!=null&&s.dxpos[1]!=null&&posOK([s.dxpos[0],s.dxpos[1]],ed)?[s.dxpos[0],s.dxpos[1]]:(o&&o.dx)||areaPos(call,ed)||null;
+        if(!o||tt>o._t){let dx=cmtPos(s.c)||refPos(pg+" "+rf+" "+String(s.c||""),call,ed);if(dx&&!posOK(dx,ed))dx=null;dx=dx||(s.dxpos&&s.dxpos[0]!=null&&s.dxpos[1]!=null&&posOK([s.dxpos[0],s.dxpos[1]],ed)?[s.dxpos[0],s.dxpos[1]]:(o&&o.dx)||areaPos(call,ed)||null);
           o={call,prog:pg,ref:rf,f:fmtF(f),band:b,mode:modeFrom(f,s.c,s.mode),t:new Date(tt).toISOString().slice(11,16),utc:iso(tt),by:by||"",c:String(s.c||"").replace(/\s+/g," ").trim().slice(0,50),dx,dxcc:ed?ed.dxcc:null,_t:+tt};ACT.set(k,o)}
         else if(!o.dx&&s.dxpos&&s.dxpos[0]!=null&&posOK([s.dxpos[0],s.dxpos[1]],ed))o.dx=[s.dxpos[0],s.dxpos[1]]}}
     if(age>(b>=10?120:60))continue;const key=call+"|"+Math.round(f*500);
@@ -320,7 +335,7 @@ function buildCluster(prev,res,dxcalls){const t0=Date.now(),raw=[],ok=[];for(con
     g.srcs.add(s.src);if(s.src==="RBN")g.skim=true;if(tt>g.t)g.t=tt;
     if(by&&!g.by.includes(by)&&g.by.length<4&&(deEU||b>=10||!g.by.length)){g.by.push(by);g.from.push(depos||[0,0])}
     if(s.c&&g.c.length<6)g.c.push(String(s.c).slice(0,200));if(s.ref&&!g.ref)g.ref=s.ref;if(s.mode&&!g.mode)g.mode=s.mode;
-    if(s.dxpos&&s.dxpos[0]!=null&&s.dxpos[1]!=null&&!g.dxpos)g.dxpos=s.dxpos;if(!g.dxpos){const cp=cmtPos(s.c);if(cp)g.dxpos=cp}g.eu=g.eu||deEU}
+    if(s.dxpos&&s.dxpos[0]!=null&&s.dxpos[1]!=null&&!g.dxpos)g.dxpos=s.dxpos;if(!g.loc){const cp=cmtPos(s.c);if(cp){g.dxpos=cp;g.loc=1}}g.eu=g.eu||deEU}
   const pm=new Map();(prev.spots||[]).forEach(p=>pm.set(p.call+"|"+Math.round(parseFloat(p.f)*500),p));
   let spots=[],nn=0,cf=0;
   for(const [key,g] of groups){const e=g.ed,o0=pm.get(key);
@@ -330,6 +345,7 @@ function buildCluster(prev,res,dxcalls){const t0=Date.now(),raw=[],ok=[];for(con
     /* 2.8.35: una posición «exacta» que cae lejos de la entidad del indicativo es falsa (la dirección de QRZ del mánager de una
        DXpedición, el locator del que avisa escrito en el comentario...): se descarta y se usa la zona de la entidad */
     if(g.dxpos&&!posOK(g.dxpos,e))g.dxpos=null;
+    if(!g.loc){const rp=refPos((g.ref||"")+" "+g.c.join(" "),g.call,e);if(rp)g.dxpos=rp}
     const dx=g.dxpos||areaPos(g.call,e);if(!dx)continue;const dxcc=e?e.dxcc:null,cont=e?e.cont:null;let kind;
     const far=()=>g.from.filter(p=>p[0]||p[1]).map(p=>distKm(dx,p));
     /* 2.10.29: la referencia DME del comentario manda sobre el prefijo (EA9 desde Ávila es España; EA1 desde Mallorca, Baleares) */

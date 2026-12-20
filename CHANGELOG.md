@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.20
+
+- Activaciones de diplomas españoles (DCE, DEFE, DMVE, DEE, DVGE y DME): la estación se sitúa en la capital de la provincia de la referencia (por ejemplo, «MVLO-495» → Logroño; «DME 03014» → Alicante) y no en el centro de España. Así el rumbo, la distancia, la línea gris y la zona VOACAP son las de donde está de verdad. Si el comentario trae un locator, manda el locator. Si la referencia no cuadra con el indicativo (una provincia de la península con un EA8), se ignora.
+
+- Spanish award activations (DCE, DEFE, DMVE, DEE, DVGE and DME): the station is placed at the capital of the reference's province (for example «MVLO-495» → Logroño; «DME 03014» → Alicante) instead of the centre of Spain. Bearing, distance, grey line and VOACAP zone now match where it really is. A locator in the comment still takes priority. If the reference does not fit the callsign (a mainland province with an EA8), it is ignored.
+
 ## 2.13.19
 
 - Bloque «Ahora» en Safari (iPhone, iPad): si llegaban datos nuevos justo al abrir un desplegable, lo que habías pulsado podía bajar unos 20 píxeles. Ahora se queda quieto lo último que tocaste (mientras siga en pantalla), no solo lo de arriba del todo.
