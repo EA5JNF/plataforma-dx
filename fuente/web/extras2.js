@@ -23,7 +23,12 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   const k=KEYS.find(x=>x[0].toLowerCase()===String(e.key).toLowerCase());if(!k)return;e.preventDefault();k[1]()});
 /* --- novedades para socios: lo último, en lenguaje llano, solo una vez por versión --- */
 /* 2.11.170: novedades cortas y sin tecnicismos: como mucho cuatro, en una línea cada una */
-const NEWS=[["2.13.12",T("Novedades","What's new"),[
+const NEWS=[["2.13.21",T("Novedades","What's new"),[
+  T("Si hay una llamarada o una tormenta de protones, «Ahora» y «Bandas» avisan de qué bandas y rumbos están tocados y hasta cuándo (NOAA D-RAP), y la previsión de esta hora ya lo descuenta.","If there is a solar flare or a proton storm, «Now» and «Bands» warn which bands and headings are affected and until when (NOAA D-RAP), and this hour's forecast already accounts for it."),
+  T("«Bandas ahora» solo cuenta los spots oídos desde Europa: un QSO entre Japón y EE. UU. ya no hace parecer abierta una banda que aquí está cerrada.","«Bands now» only counts spots heard from Europe: a QSO between Japan and the US no longer makes a band look open when it is closed here."),
+  T("Debajo de «Próximas 12 horas», con cuántas manchas solares se calcula la previsión y de dónde sale ese número.","Below «Next 12 hours», how many sunspots the forecast uses and where that number comes from."),
+  T("Las activaciones de diplomas españoles (castillos, estaciones, monumentos, vértices, municipios…) se sitúan en su provincia: rumbo y distancia correctos.","Spanish award activations (castles, stations, monuments, geodetic points, municipalities…) are placed in their province: correct bearing and distance.")]],
+ ["2.13.12",T("Novedades","What's new"),[
   T("La página del Resumen ya no se mueve sola en iPhone, iPad y Safari al actualizarse los datos.","The Summary page no longer moves by itself on iPhone, iPad and Safari when data refreshes."),
   T("Calendario de concursos más completo: 9A DX, Hungarian DX, EU DX, Portugal Day, Marconi, YU DX, Ukrainian DX, Holyland, SARTG RTTY, OK DX RTTY y Stew Perry. El UBA DX ya sale en su fecha.","Fuller contest calendar: 9A DX, Hungarian DX, EU DX, Portugal Day, Marconi, YU DX, Ukrainian DX, Holyland, SARTG RTTY, OK DX RTTY and Stew Perry. UBA DX now shows on its right date."),
   T("Aviso «Próximos concursos» desde tres días antes, con el día y la hora.","«Coming contests» notice from three days before, with day and time."),

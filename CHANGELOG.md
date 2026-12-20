@@ -5,6 +5,26 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.21
+
+- Absorción en la capa D medida ahora (NOAA D-RAP): llamaradas (lado de día) y tormentas de protones (casquetes polares).
+  - La web ya leía D-RAP pero no lo usaba. Ahora guarda los avisos de NOAA, la hora estimada de recuperación y, cuando hay absorción en algún sitio, su mapa.
+  - En la hora actual, el modelo resta a cada camino la absorción de los puntos donde cruza la capa D (dos por salto), según la frecuencia. Es una medida de ahora, no una previsión: las horas siguientes no cambian. En «Por qué» sale cuántos dB resta.
+  - Aviso en «Ahora» y en «Bandas»: qué es (llamarada, protones o las dos cosas), qué bandas están tocadas aquí, hacia qué rumbos hay absorción en 20 m y cuándo estima NOAA que se normaliza.
+  - Los trayectos polares con Kp alto ya se penalizaban (óvalo auroral y fase negativa); ahora también con protones.
+- «Bandas ahora» (y «Bandas», que usan el mismo cálculo) solo cuenta los spots DX oídos desde Europa. Antes contaban todos: en una prueba, 359 spots DX, de los que solo 108 se oían desde Europa.
+- Debajo de «Próximas 12 horas»: con cuántas manchas se calcula la previsión y de dónde sale (SSN efectivo, flujo solar o el valor que pusiste a mano).
+- Noticias de la versión.
+
+- D-layer absorption measured now (NOAA D-RAP): flares (day side) and proton storms (polar caps).
+  - The site already read D-RAP but did not use it. It now keeps NOAA's messages, the estimated recovery time and, when there is absorption anywhere, its map.
+  - For the current hour, the model subtracts from each path the absorption at the points where it crosses the D layer (two per hop), depending on frequency. It is a measurement of now, not a forecast: later hours do not change. «Why» shows how many dB it subtracts.
+  - Notice in «Now» and «Bands»: what it is (flare, protons or both), which bands are affected here, towards which headings there is absorption on 20 m and when NOAA expects recovery.
+  - Polar paths with high Kp were already penalised (auroral oval and negative phase); now also with protons.
+- «Bands now» (and «Bands», which use the same calculation) only count DX spots heard from Europe. Before, they counted all of them: in one test, 359 DX spots, of which only 108 were heard from Europe.
+- Below «Next 12 hours»: how many sunspots the forecast uses and where the number comes from (effective SSN, solar flux or the value you entered).
+- Release news.
+
 ## 2.13.20
 
 - Activaciones de diplomas españoles (DCE, DEFE, DMVE, DEE, DVGE y DME): la estación se sitúa en la capital de la provincia de la referencia (por ejemplo, «MVLO-495» → Logroño; «DME 03014» → Alicante) y no en el centro de España. Así el rumbo, la distancia, la línea gris y la zona VOACAP son las de donde está de verdad. Si el comentario trae un locator, manda el locator. Si la referencia no cuadra con el indicativo (una provincia de la península con un EA8), se ignora.

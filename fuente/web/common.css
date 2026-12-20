@@ -3836,3 +3836,7 @@ html.vl:not(.vc) .sc.scl>.l-oh,html.vl:not(.vc) .sclh>.l-oh{min-width:max-conten
 #sw .chip .v .nw{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;vertical-align:top}
 /* 2.13.16: en «Bandas ahora», la palabra «estaciones» en texto normal (antes, negrita monoespaciada muy pesada) */
 .ezviz.ezviz .evbsum .evbu{font:400 .88em var(--f-s,system-ui,sans-serif);color:var(--muted);letter-spacing:0}
+
+/* 2.13.21: aviso de absorción (llamarada o protones) en «Ahora» y en «Bandas» */
+.evalert{margin:0 0 10px;padding:8px 10px;border-left:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 8%,transparent);border-radius:6px;font-size:.86rem;line-height:1.4}
+.evalert .evmut{color:var(--muted)}

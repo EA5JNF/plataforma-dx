@@ -1352,6 +1352,34 @@ function localNoisePen(b,lh){return memo("lnp"+b+"|"+lh,()=>{const s=memo("lnzv"
 /* tormenta geomagnética: fase negativa de la capa F (la foF2 y la MUF bajan) según Kp y la latitud geomagnética
    máxima del camino, y absorción auroral en la capa D al cruzar el óvalo (borde ≈ 67° − 2,5·Kp), ∝ f^−1,5 */
 function stormK(t,lp,lh){if(useMonth())return 1;const kp=kpAt(lh);if(kp<=3)return 1;const g=lp?t.lgm:t.gm;return 1-Math.min(.4,(kp-3)*.07)*Math.max(0,Math.min(1,(g-40)/20))}
+/* 2.13.21: absorción en la capa D medida ahora por NOAA (D-RAP): la de una llamarada (lado de día) y la de una tormenta de
+   protones (casquetes polares). D-RAP da, en cada punto, la frecuencia más alta con 1 dB de absorción (HAF); por debajo crece
+   como (HAF/f)^1,5. En cada salto la señal cruza dos veces la capa D, inclinada (unas 2,5 veces más camino que en vertical).
+   Solo para la hora actual: es una medida de ahora, no una previsión. Si no hay absorción en ningún sitio, no cambia nada */
+function drapAt(la,lo){const D=L.drap;if(!D||!D.g||!D.lons)return 0;let br=D.g[0],bd=1e9;for(const r of D.g){const d=Math.abs(r[0]-la);if(d<bd){bd=d;br=r}}
+  let bi=0,bl=1e9;D.lons.forEach((x,i)=>{const d=Math.abs(((x-lo+540)%360)-180);if(d<bl){bl=d;bi=i}});return (br[1][bi]||0)/10}
+function drapOn(lh){const D=L.drap;if(!D||!D.g||!D.lons||useMonth()||window.ACRACB_NOLIVE)return false;const a=Date.now()-Date.parse(D.at||"");if(!(a>=-36e5&&a<3*36e5))return false;return lh===localNow()}
+/* punto a «dk» km de «a» ([lon,lat]) con rumbo inicial «az» (grados) */
+function gcDest(a,az,dk){const R=Math.PI/180,d=dk/6371,la1=a[1]*R,lo1=a[0]*R,th=az*R;const la2=Math.asin(Math.sin(la1)*Math.cos(d)+Math.cos(la1)*Math.sin(d)*Math.cos(th));
+  const lo2=lo1+Math.atan2(Math.sin(th)*Math.sin(d)*Math.cos(la1),Math.cos(d)-Math.sin(la1)*Math.sin(la2));return [((lo2/R+540)%360)-180,la2/R]}
+function gcAz(a,b){const R=Math.PI/180,la1=a[1]*R,la2=b[1]*R,dl=(b[0]-a[0])*R;return (Math.atan2(Math.sin(dl)*Math.cos(la2),Math.cos(la1)*Math.sin(la2)-Math.sin(la1)*Math.cos(la2)*Math.cos(dl))/R+360)%360}
+function gcKm(a,b){const R=Math.PI/180,x=Math.sin((b[1]-a[1])*R/2)**2+Math.cos(a[1]*R)*Math.cos(b[1]*R)*Math.sin((b[0]-a[0])*R/2)**2;return 2*6371*Math.asin(Math.min(1,Math.sqrt(x)))}
+/* dB de absorción en un camino que sale de «o» con rumbo «az» y mide «dk» km, a la frecuencia «f» (MHz) */
+function drapPath(o,az,dk,f){const n=Math.max(1,Math.ceil(dk/3500)),Lh=dk/n;let A=0;
+  for(let j=0;j<n;j++)for(const x of [j*Lh+.08*Lh,(j+1)*Lh-.08*Lh]){const p=gcDest(o,az,x),h=drapAt(p[1],p[0]);if(h>0)A+=2.5*Math.pow(h/f,1.5)}
+  return Math.min(45,A)}
+function drapDb(t,lp,lh,b){if(!drapOn(lh)||!t||!TXP)return 0;return memo("drap"+t.id+"|"+(lp?1:0)+"|"+b,()=>{const P=[t.lon,t.lat],d=gcKm(TXP,P);if(!(d>50))return 0;
+  const az=gcAz(TXP,P);return -drapPath(TXP,lp?(az+180)%360:az,lp?40030-d:d,MHZ[b])})}
+/* resumen para avisar en «Ahora» y en «Bandas»: qué pasa (llamarada o protones), qué bandas están tocadas aquí y hacia qué rumbos */
+function drapNote(){const D=L.drap;if(!D||!(D.max>0)||!drapOn(localNow()))return null;
+  const xr=/normal/i.test(D.xr||"")?false:!!D.xr,pr=/normal/i.test(D.pr||"")?false:!!D.pr;
+  const here=drapAt(TXP[1],TXP[0]),hb=BI0().filter(b=>b<=10&&MHZ[b]<here).sort((a,b)=>MHZ[a]-MHZ[b]);
+  const dirs=[];for(let i=0;i<16;i++){if(drapPath(TXP,i*22.5,6000,MHZ[3])>=3)dirs.push(i)}
+  if(!hb.length&&!dirs.length)return null;
+  let rec=null;if(D.rec){const r=new Date(D.rec);if(!isNaN(r)&&r>Date.now())rec=r.toLocaleTimeString("es-ES",{timeZone:"Europe/Madrid",hour:"2-digit",minute:"2-digit"})}
+  return {xr,pr,here:Math.round(here*10)/10,max:D.max,bands:hb,dirs,rec}}
+window.ACRACB_drapNote=drapNote;
+window.ACRACB_ssnInfo=()=>{const sf=+$("sfi").value;if(st.sfiManual)return {ssn:ssnFrom(sf),src:"manual",sfi:sf};if(L.essn!=null&&isFinite(+L.essn))return {ssn:+L.essn,src:L.essnSrc||"KC2G",sfi:sf};return {ssn:ssnFrom(sf),src:"sfi",sfi:sf}};
 function auroraDb(t,lp,lh,b){if(useMonth())return 0;const kp=kpAt(lh);if(kp<3)return 0;const g=lp?t.lgm:t.gm;if(g<67-2.5*kp)return 0;return -Math.min(25,(kp-2)*2.5*Math.pow(10/MHZ[b],1.5))}
 /* horizonte de tu QTH: si el ángulo de salida de VOACAP queda por debajo del obstáculo, difracción en filo de
    cuchillo (ITU-R P.526): J(v) = 6,9 + 20·log(√((v−0,1)²+1) + v − 0,1), con el obstáculo a unos 300 m */
@@ -1366,7 +1394,7 @@ const PRM=()=>memo("PRM",()=>({ssn:SSNNOW(),pdb:10*Math.log10(+$("eq").value/100
 /* margen sobre el umbral en un sentido: tú → él (te oye) o él → tú (RX: le oyes) */
 function marg(t,lh,b,lp,RXM){const aa=antAdj(t,lh,b,lp);if(aa===null)return null;const Q=PRM(),x=interp(t,Q.ssn,hidx(lh),b,lp,lh);
   let [a]=hopRaw(t,lp&&t.l,hidx(lh),b);if(!a)a=6;
-  const prop=aa+Q.rx+horizDb(a,b)+auroraDb(t,lp,lh,b);
+  const prop=aa+Q.rx+horizDb(a,b)+auroraDb(t,lp,lh,b)+drapDb(t,lp,lh,b);
   const adj=RXM?Q.opw-coaxLoss(b)-swrLoss()-localNoisePen(b,lh)+prop:(b===8?Math.min(Q.pdb,P60):Q.pdb)+lineAdj(b)-dxNoisePen(t,b,lh)+prop;
   return {m:x.S+adj,DL:x.DL,DU:x.DU,thr:Q.thr,muf:x.muf}}
 function prob(t,lh,b,lp,extra){const RXM=extra==="rx";if(RXM)extra=0;const key=t.id+"|"+lh+"|"+b+"|"+(lp?1:0)+"|"+(extra||0)+(RXM?"|rx":"");if(CACHE.has(key))return CACHE.get(key);
@@ -1601,6 +1629,7 @@ function explain(t,b,lh,lp,km){const r=prob(t,lh,b,lp),f=MHZ[b],m=r.muf,df=dayFr
   {let [ang]=hopRaw(t,lp&&t.l,hidx(lh),b);if(!ang)ang=6;const pk=antPick(b,ang);if(pk&&!ANT[pk.id].vert&&ANT[pk.id].h&&Math.abs(pk.g)>=1)out.push(`con ${ANT[pk.id].n} a ${$(ANT[pk.id].h).value} m tienes ${pk.g>0?"+":""}${pk.g.toFixed(0)} dB frente a la vertical portable con ese ángulo de salida`);else if(pk&&ANTS().length>1)out.push(`en esta banda la mejor de tus antenas es ${ANT[pk.id].n}`)}
   const ik=ionoK(lh);if(ik!==1&&b>=3)out.push(`${ionoSrc()==="ionosonda"?"la ionosonda de hoy":"lo que se oye hoy en el clúster"} indica una MUF un ${Math.abs(Math.round((ik-1)*100))} % ${ik>1?"más alta":"más baja"} que la mediana del mes, y ya está aplicado`);
   const sk=stormK(t,lp,lh),ad=auroraDb(t,lp,lh,b);if(sk<.99||ad<0)out.push(`el camino sube hasta ${lp?t.lgm:t.gm}° de latitud geomagnética y con Kp ${kpAt(lh)} hay tormenta: ${sk<.99?"la MUF baja un "+Math.round((1-sk)*100)+" % (fase negativa de la capa F)":""}${sk<.99&&ad<0?" y ":""}${ad<0?"cruza el óvalo auroral: "+Math.round(-ad)+" dB de absorción en la capa D":""}`);
+  {const dd=drapDb(t,lp,lh,b);if(dd<=-1){const pp=L.drap&&L.drap.pr&&!/normal/i.test(L.drap.pr);out.push(TT(`ahora mismo hay absorción en la capa D en el camino (${pp?"tormenta de protones":"llamarada solar"}, medida de NOAA D-RAP): resta ${Math.round(-dd)} dB`,`right now there is D-layer absorption on the path (${pp?"proton storm":"solar flare"}, measured by NOAA D-RAP): ${Math.round(-dd)} dB lost`))}}
   {let [a]=hopRaw(t,lp&&t.l,hidx(lh),b);const hd=horizDb(a||6,b);if(hd<-.5)out.push(`sale a ${a}° y tu horizonte está a ${$("hz").value}°: pierde ${Math.round(-hd)} dB por difracción en el obstáculo`)}
   {const n=dxNoisePen(t,b,lh);if(Math.abs(n)>.5)out.push(`el ruido en la estación DX resta ${n>0?"":"o suma "}${Math.abs(n).toFixed(0)} dB (ITU-R P.372)`)}
   if(lp){const ds=dayFrac(t,false,lh);out.push(`va por el paso largo ${df>ds+.2?"porque por ahí el camino va iluminado y por el corto no":"porque por el corto la MUF o la absorción lo impiden"}`)}
@@ -2222,7 +2251,7 @@ function renderCotejo(){const el=$("cotejo");if(!el)return;const R=cotejoRows();
 /* 2.12.1: conclusión por banda (cálculo, spots de la última hora y WSPR): la usan «Bandas» y «De un vistazo» */
 function contraRows(lh){/* 2.11.84: también 2 m y 70 cm (su fiabilidad es la del balance troposférico, como en V-UHF) */return BI0().filter(b=>b<=12).map(b=>{let mx=0;for(const t of TG().filter(inMode)){const a=prob(t,lh,b,false).p,c=t.l?prob(t,lh,b,true).p:0;if(a>mx)mx=a;if(c>mx)mx=c}
     const m=mx>=.3?2:mx>=.1?1:0;const h=null;
-    const sp=(L.spots||[]).filter(s=>s.band===b&&(s.kind==="dx"||s.kind==="ind"||s.kind==="vhf")).filter(s=>{const a=spotAge(s);return a==null||a<=60}).length;const c=sp>=3?2:sp>=1?1:0;
+    /* 2.13.21: solo cuenta lo oído desde Europa: un spot entre Japón y EE. UU. no dice nada de cómo está la banda desde aquí */const sp=(L.spots||[]).filter(s=>s.band===b&&((s.kind==="dx"&&s.eu)||s.kind==="ind"||s.kind==="vhf")).filter(s=>{const a=spotAge(s);return a==null||a<=60}).length;const c=sp>=3?2:sp>=1?1:0;
     const wn=wsprN(b),w=wn==null?null:wn>=20?2:wn>=3?1:0;
     const vs=[m,h,c,w].filter(v=>v!=null);const op=vs.filter(v=>v>=1).length,cl=vs.length-op;const v=op===vs.length?"ok":cl===vs.length?"cl":"mx";
     return {b,mx,m,h,sp,c,wn,w,v,txt:v==="ok"?(vs.every(x=>x===2)?"Abierta":"Floja"):v==="cl"?"Cerrada":c===2&&m===0?"Mejor de lo previsto":m>=1&&c===0?"Abierta, sin spots":"Dudosa"}});}
@@ -2234,9 +2263,9 @@ function renderContrast(){const el=$("contra");if(!el)return;const lh=localNow()
   const W=["cerrada","floja","abierta"],WC=["cl","mx","ok"];
   {const op=rows.filter(r=>r.v==="ok"),all=op.filter(r=>[r.m,r.c,r.w].every(x=>x==null||x===2));const lst=x=>x.map(r=>BANDS[r.b].replace(" m","")).join(", ")+" m";
    setSum("contra",op.length?`Abiertas: ${lst(op)}`+(all.length?` · todas las fuentes coinciden en ${lst(all)}`:""):"Ninguna banda abierta según las fuentes")}
-  el.innerHTML=`<h2>Tus bandas ahora</h2>
+  el.innerHTML=`<h2>Tus bandas ahora</h2>${(()=>{try{return (window.ACRACB_evDrap?ACRACB_evDrap():"")}catch(_){return ""}})()}
   <div class="scroll"><table class="bt cotab ctab"><tr><th>Banda</th><th>Plataforma</th><th>Spots 1 h</th><th>WSPR 1 h</th><th>Conclusión</th></tr>${rows.map(r=>`<tr><td style="color:${BC[r.b]};font-weight:700">${BANDS[r.b]}</td><td data-l="Plataforma"><span class="dot ${WC[r.m]}"></span><span class="ww">${W[r.m]} </span><span style="white-space:nowrap">${Math.round(r.mx*100)} %</span></td><td data-l="Clústeres"><span class="dot ${WC[r.c]}"></span>${r.sp}<span class="ww"> spot${r.sp===1?"":"s"}</span></td><td data-l="WSPR">${r.w==null?'<span class="note">—</span>':`<span class="dot ${WC[r.w]}"></span>${r.wn}`}</td><td><span class="agr ${r.v==="ok"?"ok":r.v==="cl"?"":"dif"}">${r.txt}</span></td></tr>`).join("")}</table></div>
-  <details class="why"><summary>Ver por qué</summary><p>Tres opiniones independientes a las ${hh(lh)}:00: la predicción de esta plataforma para tu estación, lo que se oye en los clústeres en la última hora y las señales WSPR de más de 2.500 km recibidas en Europa (wspr.live).</p><p class="note">Si el clúster oye una banda que el modelo da cerrada, la ionosfera está mejor que la media del mes y la plataforma sube la MUF de las horas próximas.</p></details>`}
+  <details class="why"><summary>Ver por qué</summary><p>Tres opiniones independientes a las ${hh(lh)}:00: la predicción de esta plataforma para tu estación, lo que se oye desde Europa en los clústeres en la última hora y las señales WSPR de más de 2.500 km recibidas en Europa (wspr.live).</p><p class="note">Si el clúster oye una banda que el modelo da cerrada, la ionosfera está mejor que la media del mes y la plataforma sube la MUF de las horas próximas.</p></details>`}
 
 /* ---------- ayudas para empezar ---------- */
 const PGHELP={facil:"Lo esencial en un vistazo: qué banda usar ahora, cuándo será mejor y hacia dónde apuntar.",ahora:"Tus bandas en este momento, qué hacer y si las fuentes coinciden.",mapa:"Dónde llega tu señal: elige qué ver (1), el modo (2), las bandas (3) y la hora (4).",dx:"Lo que se está oyendo ahora en los clústeres del mundo, con lo nuevo marcado.",concursos:"Plan de bandas hora a hora para el próximo concurso. Activa «Modo concursos» arriba.",sol:"El Sol hoy, cómo afecta a la radio y en qué punto del ciclo solar estamos.",balizas:"Las balizas NCDXF: si oyes una, el camino hacia ese lugar está abierto.",fichas:"Busca un país y mira su fiabilidad hora a hora y banda a banda.",metodo:"Cómo se calcula todo y de dónde salen los datos."};

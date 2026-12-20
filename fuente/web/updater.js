@@ -172,7 +172,12 @@ SRC["NOAA D-RAP"]=async()=>{const t=await T("https://services.swpc.noaa.gov/text
   if(!lons||rows.length<10)return null;
   const at2=(la,lo)=>{let br=rows[0],bd=1e9;for(const r of rows){const d=Math.abs(r[0]-la);if(d<bd){bd=d;br=r}}let bi=0,bl=1e9;lons.forEach((x,i)=>{let d=Math.abs(((x-lo+540)%360)-180);if(d<bl){bl=d;bi=i}});return br[1][bi]};
   const P=(typeof TXP!=="undefined"&&TXP)?TXP:[-0.5,38.4];let mx=0;for(const r of rows)for(const v of r[1])if(v>mx)mx=v;
-  return {here:Math.round(at2(P[1],P[0])*10)/10,max:Math.round(mx*10)/10,at}};
+  /* 2.13.21: también los avisos de NOAA (rayos X, protones, recuperación estimada) y, si hay absorción en algún sitio, el mapa
+     (cada 4° de latitud y longitud, en décimas de MHz) para calcular la absorción en el camino de cada zona */
+  const msg=r=>{const x=t.match(r);return x?x[1].replace(/\s+/g," ").trim():""};const rc=msg(/Estimated Recovery Time\s*:\s*(.*)/i);
+  let g=null;if(mx>0){g=[];for(let i=0;i<rows.length;i+=2)g.push([rows[i][0],rows[i][1].map(v=>Math.round(v*10))])}
+  return {here:Math.round(at2(P[1],P[0])*10)/10,max:Math.round(mx*10)/10,at,xr:msg(/X-RAY Message\s*:\s*(.*)/i),pr:msg(/Proton Message\s*:\s*(.*)/i),
+    rec:/^\d{4}-\d\d-\d\d \d\d:\d\d/.test(rc)?rc.slice(0,16).replace(" ","T")+"Z":null,lons:g?lons:null,g}};
 SRC["SILSO EISN"]=async()=>{const t=await T("https://www.sidc.be/SILSO/DATA/EISN/EISN_current.txt");const r=t.split("\n").map(l=>l.trim().split(/\s+/)).filter(p=>/^\d{4}$/.test(p[0]));return r.length?num(r[r.length-1][4]):null};
 SRC["NOAA manchas"]=async()=>{const j=await J("https://services.swpc.noaa.gov/json/solar-cycle/swpc_observed_ssn.json");const r=j.filter(x=>num(x.swpc_ssn)!=null).sort((a,b)=>String(a.Obsdate).localeCompare(b.Obsdate));return r.length?num(r.pop().swpc_ssn):null};
 SRC["NOAA viento"]=async()=>{let s=await J("https://services.swpc.noaa.gov/products/summary/solar-wind-speed.json"),m=await J("https://services.swpc.noaa.gov/products/summary/solar-wind-mag-field.json");

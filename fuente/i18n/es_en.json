@@ -1268,7 +1268,7 @@
  ":00: la predicción de esta plataforma para tu estación, la de": ":00: this platform's prediction for your station, that of",
  "de día": "daytime",
  "de noche": "nighttime",
- ", lo que se oye en los clústeres en la última hora y las señales WSPR de más de 2.500 km recibidas en Europa": ", what is heard on the clusters in the last hour and the WSPR signals over 2,500 km received in Europe",
+ ", lo que se oye desde Europa en los clústeres en la última hora y las señales WSPR de más de 2.500 km recibidas en Europa": ", what is heard from Europe on the clusters in the last hour and the WSPR signals over 2,500 km received in Europe",
  "Si el clúster oye una banda que el modelo da cerrada, la ionosfera está mejor que la media del mes y la plataforma sube la MUF de las horas próximas. HamQSL da una previsión general por grupos de bandas, no para tu antena.": "If the cluster hears a band the model gives as closed, the ionosphere is better than the monthly average and the platform raises the MUF for the next hours. HamQSL gives a general forecast by band groups, not for your antenna.",
  "Lo esencial en un vistazo: qué banda usar ahora, cuándo será mejor y hacia dónde apuntar.": "The essentials at a glance: which band to use now, when it will be better and where to point.",
  "Tus bandas en este momento, qué hacer y si las fuentes coinciden.": "Your bands right now, what to do and whether the sources agree.",
