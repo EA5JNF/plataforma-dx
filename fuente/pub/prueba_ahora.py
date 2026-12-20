@@ -30,7 +30,10 @@ try:
     for _ in range(30):
         time.sleep(1)
         if d.execute_script("return !!document.querySelector('#ezviz details.evdirs')"): break
-    time.sleep(3)
+    for _ in range(15):  # con datos reales, «Ver todos los rumbos» aparece cuando llega el clúster
+        time.sleep(1)
+        if d.execute_script("return !!document.querySelector('#ezviz [data-evalldirs]')"): break
+    time.sleep(2)
     d.execute_script("window.__err=[];addEventListener('error',e=>__err.push(e.message));window.__sc=[];addEventListener('scroll',()=>__sc.push(Math.round(scrollY)),{passive:true})")
 
     # 4. actualización en el sitio
