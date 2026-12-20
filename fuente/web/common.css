@@ -3834,3 +3834,5 @@ html.vl:not(.vc) .sc.scl>.l-oh,html.vl:not(.vc) .sclh>.l-oh{min-width:max-conten
 /* 2.13.12: con letra muy grande, el valor de «Llamaradas» («M 10 % · X 1 %») podía salirse de su casilla y pisar la de al lado:
    ahora cada parte puede partirse dentro de la casilla */
 #sw .chip .v .nw{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;vertical-align:top}
+/* 2.13.16: en «Bandas ahora», la palabra «estaciones» en texto normal (antes, negrita monoespaciada muy pesada) */
+.ezviz.ezviz .evbsum .evbu{font:400 .88em var(--f-s,system-ui,sans-serif);color:var(--muted);letter-spacing:0}

@@ -5,6 +5,42 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.16
+
+- Diplomas ACRACB: cada tarjeta dice ahora «Diploma Castillos de España», «Diploma Estaciones de Ferrocarril de España» y «Diploma Monumentos y Vestigios de España», y el aviso, «activaciones de los diplomas DCE, DEFE ni DMVE».
+- Resumen · Rumbos: al pulsar «Ver todos los rumbos» o «Ver solo los principales», el botón se queda debajo del dedo y la pantalla no salta. Lo mismo con «Ver las N» dentro de un rumbo.
+- Resumen · Hacia dónde apuntar: la rosa cuenta solo HF (160 m a 6 m). Las estaciones locales de 2 m y 70 cm no dicen hacia dónde hay DX: siguen en «Bandas ahora» y en V-UHF. La leyenda lo indica («solo HF»).
+- Resumen · Próximas 12 horas:
+  - La franja muestra la mejor banda de HF de cada hora. De noche ya no sale 2 m como «mejor banda».
+  - Mientras se recalculan las horas tras llegar datos nuevos, cada hora conserva lo último calculado. Antes la franja se quedaba un momento con una sola fila («Calculando…») y volvía a crecer, y eso movía la página.
+- Resumen · Bandas ahora: «estaciones» en texto normal (antes, negrita monoespaciada muy pesada).
+- Resumen: las filas de «Bandas ahora» y de «Rumbos» se reconocen por su banda o su rumbo al actualizarse. Si cambian de orden, cada una conserva si estaba abierta y su lista. Antes, una lista abierta podía pasar a otra fila y crecer de golpe.
+- Resumen, en iPhone, iPad y Mac:
+  - Quitadas las correcciones de desplazamiento de días anteriores, que esperaban y corregían después (el ir y venir que se veía).
+  - Ahora, cuando de verdad cambia algo de arriba, se mantiene en su sitio lo que estás leyendo, en el mismo instante y antes de que se pinte. No se ve ningún salto.
+- Pruebas fijas del bloque «Ahora» (prueba_ahora.py, motor de Safari), antes de publicar y en la comprobación de la web publicada:
+  - Abrir y cerrar desplegables y tocar una hora no mueven la página.
+  - El bloque se actualiza solo cada minuto.
+  - «Ver todos los rumbos» abre y cierra la lista sin mover el botón.
+  - La actualización en el sitio deja exactamente el contenido nuevo.
+
+- ACRACB awards: each card now reads «Award: Castles of Spain», «Award: Railway Stations of Spain» and «Award: Monuments and Remains of Spain», and the notice says «activations for the DCE, DEFE or DMVE awards».
+- Summary · Headings: tapping «Show all headings» or «Show only the main ones» keeps the button under your finger and the screen does not jump. Same for «Show all N» inside a heading.
+- Summary · Where to point: the rose counts HF only (160 m to 6 m). Local 2 m and 70 cm stations do not show where DX is: they stay in «Bands now» and V-UHF. The legend says so («HF only»).
+- Summary · Next 12 hours:
+  - The strip shows the best HF band for each hour. At night, 2 m no longer appears as «best band».
+  - While hours are recalculated after new data arrives, each hour keeps its last result. Before, the strip briefly dropped to a single row («Calculating…») and grew back, which moved the page.
+- Summary · Bands now: «stations» in normal text (it was a very heavy bold monospace).
+- Summary: the «Bands now» and «Headings» rows are matched by band or heading when updating. If they change order, each keeps whether it was open and its list. Before, an open list could jump to another row and grow suddenly.
+- Summary, on iPhone, iPad and Mac:
+  - Removed the scroll corrections from earlier days, which waited and corrected afterwards (the visible back-and-forth).
+  - Now, when something above really changes, what you are reading stays in place, at the same instant and before the screen is painted. No jump is visible.
+- Fixed tests for the «Now» block (prueba_ahora.py, Safari engine), before publishing and when checking the live site:
+  - Opening and closing dropdowns and tapping an hour do not move the page.
+  - The block updates itself every minute.
+  - «Show all headings» opens and closes the list without moving the button.
+  - The in-place update leaves exactly the new content.
+
 ## 2.13.15
 
 - Resumen · Ahora: «Ver todos los rumbos» no hacía nada, y el bloque «Ahora» tampoco se actualizaba solo cada minuto. Lo rompí en la 2.13.14: el cambio para no redibujar todo el bloque fallaba en cada actualización. Corregido y comprobado: la actualización se aplica (la hora de «Bandas ahora» avanza) sin redibujar la rosa ni mover la página. Si algo volviera a fallar, el bloque se dibuja entero como antes en lugar de quedarse parado.
