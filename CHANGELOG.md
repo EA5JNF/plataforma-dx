@@ -15,6 +15,7 @@ Numeración MAYOR.MENOR.PARCHE:
 - «Bandas ahora» (y «Bandas», que usan el mismo cálculo) solo cuenta los spots DX oídos desde Europa. Antes contaban todos: en una prueba, 359 spots DX, de los que solo 108 se oían desde Europa.
 - Debajo de «Próximas 12 horas»: con cuántas manchas se calcula la previsión y de dónde sale (SSN efectivo, flujo solar o el valor que pusiste a mano).
 - Noticias de la versión.
+- Órbitas de satélites (tarea automática): CelesTrak no respondió en 30 s el 20-12-2026 y la tarea falló. Ahora hace tres intentos de hasta 60 s y, si aun así no responde, sigue con las órbitas guardadas mientras tengan menos de 3 días, sin dar error.
 
 - D-layer absorption measured now (NOAA D-RAP): flares (day side) and proton storms (polar caps).
   - The site already read D-RAP but did not use it. It now keeps NOAA's messages, the estimated recovery time and, when there is absorption anywhere, its map.
@@ -24,6 +25,7 @@ Numeración MAYOR.MENOR.PARCHE:
 - «Bands now» (and «Bands», which use the same calculation) only count DX spots heard from Europe. Before, they counted all of them: in one test, 359 DX spots, of which only 108 were heard from Europe.
 - Below «Next 12 hours»: how many sunspots the forecast uses and where the number comes from (effective SSN, solar flux or the value you entered).
 - Release news.
+- Satellite orbits (automatic task): CelesTrak did not answer within 30 s on 2026-12-20 and the task failed. It now tries three times for up to 60 s and, if it still gets no answer, keeps the saved orbits while they are less than 3 days old, without an error.
 
 ## 2.13.20
 

@@ -25,13 +25,27 @@ jobs:
           fetch-depth: 1
       - name: Descargar las órbitas
         run: |
+          # 2.13.21: CelesTrak a veces tarda en responder (el 20-12-2026 no contestó en 30 s). Tres intentos de hasta 60 s.
+          # Si aun así no responde y las órbitas guardadas tienen menos de 3 días, se siguen usando sin dar error
+          # (para un pase de satélite sirven de sobra); si son más viejas, sí falla, para que se note.
           mkdir -p datos; ok=""
-          for u in "https://celestrak.org/NORAD/elements/gp.php?GROUP=amateur&FORMAT=tle"; do
-            if curl -fsSL --max-time 30 -A "ACRACB-PlataformaDX (+https://ea5jnf.github.io/plataforma-dx/)" "$u" -o t.txt \
+          u="https://celestrak.org/NORAD/elements/gp.php?GROUP=amateur&FORMAT=tle"
+          for i in 1 2 3; do
+            if curl -fsSL --max-time 60 -A "ACRACB-PlataformaDX (+https://ea5jnf.github.io/plataforma-dx/)" "$u" -o t.txt \
                && grep -q '^1 25544' t.txt && [ "$(grep -c '^1 ' t.txt)" -ge 3 ]; then ok="$u"; break; fi
-            echo "No responde bien: $u"
+            echo "Intento $i: CelesTrak no responde bien"; [ $i -lt 3 ] && sleep 20
           done
-          [ -n "$ok" ] || { echo "Ninguna fuente de órbitas responde"; exit 1; }
+          if [ -z "$ok" ]; then
+            dias=$(python3 -c "
+          import re,datetime
+          try:
+              l=[x for x in open('datos/tle-amateur.txt') if x.startswith('1 25544')][0]
+              e=float(l[18:32]);y=2000+int(e//1000);d=datetime.datetime(y,1,1)+datetime.timedelta(days=e%1000-1)
+              print(int((datetime.datetime.utcnow()-d).total_seconds()//86400))
+          except Exception: print(99)")
+            if [ "$dias" -lt 3 ]; then echo "::warning::CelesTrak no responde; se siguen usando las órbitas guardadas (de hace $dias días)"; exit 0; fi
+            echo "CelesTrak no responde y las órbitas guardadas tienen $dias días"; exit 1
+          fi
           echo "Fuente: $ok · $(grep -c '^1 ' t.txt) satélites"
           tr -d '\r' < t.txt > datos/tle-amateur.txt; rm -f t.txt
       - name: Estado de los satélites (SatNOGS DB)
