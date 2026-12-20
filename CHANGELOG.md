@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.13
+
+- Concursos: en la 2.13.12 faltaba una coma en el calendario y el 9A DX (Croacia) y el OK DX RTTY de diciembre no salían bien. Corregido. Lo detectó la comprobación nueva del calendario nada más publicar.
+
+- Contests: in 2.13.12 a comma was missing in the calendar, so the 9A DX (Croatia) and the December OK DX RTTY did not show correctly. Fixed. The new calendar check caught it right after publishing.
+
 ## 2.13.12
 
 - Concursos: aviso «Próximos concursos» desde tres días antes de cada concurso del calendario, con el día, la hora local y la hora UTC, y un enlace al calendario. Se puede cerrar. Si tienes las notificaciones activadas, llega también una notificación dos días antes.
