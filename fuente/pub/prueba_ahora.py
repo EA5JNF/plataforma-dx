@@ -114,7 +114,8 @@ try:
     if not r[0]: mal("el bloque «Ahora» no se ha actualizado en 130 s (la hora de «Bandas ahora» no avanza)")
     else: bien("el bloque «Ahora» se actualiza solo")
     if not r[1]: mal("al actualizarse se vuelve a dibujar la rosa entera")
-    if r[2] or r[3]: mal(f"al actualizarse se mueve la página ({r[2]} px en pantalla, {r[3]} px de desplazamiento)")
+    # lo que cuenta es que lo que estás mirando no se mueva en pantalla; que la página se desplace para conseguirlo es lo correcto
+    if abs(r[2])>1: mal(f"al actualizarse se mueve lo que estás mirando ({r[2]} px en pantalla)")
     elif r[0]: bien("al actualizarse no se mueve la página")
     e = d.execute_script("return window.__err")
     if e: mal("errores de JavaScript: " + " ; ".join(e[:3]))

@@ -5,6 +5,34 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.18
+
+- Previsión VOACAP con actividad solar muy baja:
+  - Las tablas llegaban solo hasta 20 manchas. Por debajo de eso, la previsión se calculaba como si hubiera 20, así que salía optimista justo cuando más falta hace afinar.
+  - Nuevo formato 4 de las zonas, con 8 niveles: 0, 10, 20, 40, 60, 80, 100 y 140 manchas. Calculados con VOACAP (voacapl) para las 132 zonas, los 266 destinos, los 12 meses, las 24 horas y las 11 bandas.
+  - Ejemplo (Alicante → noreste de EE. UU., diciembre, 18 UTC): MUF de 15,75 MHz con 20 manchas, 14,25 con 10 y 12,75 con 0.
+  - Comprobación: 14.256 archivos, idénticos byte a byte a lo calculado.
+- Cuando la actividad solar se estima con el flujo solar, ya no se queda en un mínimo de 20 manchas.
+- Espacio:
+  - Los seis niveles de antes se guardan exactamente igual en el formato 4 (solo cambian de número), así que solo se suben los dos nuevos, unos 160 MB en lugar de 860.
+  - Los nuevos van comprimidos con un ajuste que ocupa un 1 % menos.
+  - En el dispositivo se sigue descargando solo lo necesario: el mes y los dos niveles que rodean al de hoy.
+  - En Cloudflare, el formato 4 sustituye al 3 en lugar de sumarse.
+- La web prueba primero el formato 4 y, si aún no está subido o no responde, usa el 3: funciona antes, durante y después del cambio.
+
+- VOACAP forecast with very low solar activity:
+  - The tables only went down to 20 sunspots. Below that, the forecast was calculated as if there were 20, so it came out optimistic exactly when precision matters most.
+  - New zone format 4 with 8 levels: 0, 10, 20, 40, 60, 80, 100 and 140 sunspots. Calculated with VOACAP (voacapl) for the 132 zones, the 266 destinations, the 12 months, the 24 hours and the 11 bands.
+  - Example (Alicante → US northeast, December, 18 UTC): MUF 15.75 MHz with 20 sunspots, 14.25 with 10 and 12.75 with 0.
+  - Check: 14,256 files, byte-for-byte identical to what was calculated.
+- When solar activity is estimated from the solar flux, it no longer stops at a minimum of 20 sunspots.
+- Space:
+  - The six previous levels are stored exactly the same way in format 4 (only their numbers change), so only the two new ones are uploaded, about 160 MB instead of 860.
+  - The new ones use a compression setting that takes 1 % less space.
+  - The device still downloads only what it needs: the month and the two levels around today's.
+  - On Cloudflare, format 4 replaces format 3 instead of being added to it.
+- The site tries format 4 first and, if it is not uploaded yet or does not respond, uses format 3: it works before, during and after the switch.
+
 ## 2.13.17
 
 - Anunciar spot · Historial de los últimos 30 días: ya no se cierra solo. La lista «Tus spots» se refresca cada vez que llega el estado de los clústeres externos (SpottedHam, WA9PIE, EA7JXH) y se volvía a dibujar con el historial cerrado. Ahora se queda abierto o cerrado como lo dejes, y la lista solo se redibuja si de verdad ha cambiado algo.

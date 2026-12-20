@@ -1,0 +1,61 @@
+# Sube las zonas VOACAP en formato 4 (8 niveles de manchas: 0, 10, 20, 40, 60, 80, 100 y 140) a Cloudflare Pages.
+# Los niveles 0 y 10 son nuevos (2.13.18) y están en la rama «voacap-datos» (carpeta nuevos/). Los otros seis son
+# exactamente los del formato 3, que ya están en Cloudflare: se descargan de allí y solo cambian de número (s0…s5 → s2…s7).
+# Antes de subir nada se comprueba la huella (SHA-256) de cada uno de los archivos montados contra la lista de la rama:
+# si falta uno o alguno no coincide, no se sube nada.
+# Se ejecuta a mano: pestaña Actions > «Zonas VOACAP formato 4 a Cloudflare» > Run workflow.
+# Usa los mismos secretos que los otros flujos de VOACAP: CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID.
+# El proyecto principal (acracb-voacap) pasa a tener solo hubs/v4. El de respaldo sigue con hubs/v3 hasta que se lance
+# «Respaldo VOACAP en Cloudflare»: así, quien tenga abierta una versión antigua de la web sigue teniendo previsión.
+name: Zonas VOACAP formato 4 a Cloudflare
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: voacap-cloudflare
+  cancel-in-progress: false
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Coger los niveles nuevos de la rama de datos
+        uses: actions/checkout@v4
+        with:
+          ref: voacap-datos
+          path: datos
+      - name: Descargar el formato 3 de Cloudflare (principal y, si falta algo, respaldo)
+        run: |
+          mkdir -p v3
+          zcat datos/archivos-v3.txt.gz > lista3.txt
+          echo "Archivos del formato 3: $(wc -l < lista3.txt)"
+          cd v3
+          for base in https://acracb-voacap.pages.dev https://acracb-voacap-respaldo.pages.dev; do
+            xargs -P 24 -I{} sh -c '[ -s "{}" ] || { mkdir -p "$(dirname "{}")" && curl -fsS --retry 4 --retry-delay 3 -o "{}" "'"$base"'/{}"; } || true' < ../lista3.txt
+          done
+          cd ..
+          N=$(find v3 -type f | wc -l); echo "Descargados: $N"
+          [ "$N" -eq "$(wc -l < lista3.txt)" ] || { echo "Faltan archivos del formato 3: no se sube nada"; exit 1; }
+      - name: Montar el formato 4
+        run: |
+          mkdir -p site/hubs/v4
+          for z in datos/nuevos/*/; do
+            z=$(basename "$z"); o=site/hubs/v4/$z; mkdir -p "$o"
+            cp datos/nuevos/$z/* "$o/"
+            for m in 01 02 03 04 05 06 07 08 09 10 11 12; do
+              for k in 0 1 2 3 4 5; do cp "v3/hubs/v3/$z/m${m}s$k.lzma" "$o/m${m}s$((k+2)).lzma"; done
+              cp "v3/hubs/v3/$z/m${m}h.lzma" "$o/m${m}h.lzma"
+            done
+          done
+          cd site && zcat ../datos/SHA256SUMS.gz | sha256sum --quiet -c - || { echo "Alguna huella no coincide: no se sube nada"; exit 1; }
+          echo "Archivos: $(find . -type f | wc -l) (esperados: $(zcat ../datos/SHA256SUMS.gz | wc -l))"
+          [ "$(find . -type f | wc -l)" -eq "$(zcat ../datos/SHA256SUMS.gz | wc -l)" ] || { echo "Sobran o faltan archivos: no se sube nada"; exit 1; }
+          printf '/hubs/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=31536000, immutable\n' > _headers
+          du -sh .
+      - name: Subir al proyecto principal
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@4.100.0 pages deploy site --project-name=acracb-voacap --branch=main --commit-dirty=true

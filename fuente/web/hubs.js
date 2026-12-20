@@ -62,12 +62,18 @@ var HUB=(function(){
 const LIST=window.ACRACB_HUBLIST||[];
 /* 2.4.0: las zonas están en Cloudflare Pages; si no responde, se prueba la copia de la propia web */
 /* 2.5.0: principal y respaldo, los dos en Cloudflare Pages (proyectos acracb-voacap y acracb-voacap-respaldo) */
-const BASES=["https://acracb-voacap.pages.dev/hubs/v3/","https://acracb-voacap-respaldo.pages.dev/hubs/v3/"];let BASE=BASES[0];
+/* 2.13.18: formato 4 (hubs/v4), con 8 niveles de manchas: 0, 10, 20, 40, 60, 80, 100 y 140. Afina la previsión cuando la
+   actividad solar es muy baja (antes, por debajo de 20 manchas, se calculaba como si hubiera 20). Si aún no está subido o no
+   responde, se usa el formato 3 de siempre */
+const BASES=["https://acracb-voacap.pages.dev/hubs/v4/","https://acracb-voacap-respaldo.pages.dev/hubs/v4/","https://acracb-voacap.pages.dev/hubs/v3/","https://acracb-voacap-respaldo.pages.dev/hubs/v3/"];let BASE=BASES[0];
 /* formato 3 (2.4.0): 6 niveles de manchas (20, 40, 60, 80, 100 y 140), comprimidos con LZMA.
    Los niveles 1 y 3 van enteros; 0 y 2 como diferencia con el 1, 4 con el 3 y 5 con el 4 (con su propia
    dispersión día a día). Los datos son exactos: idénticos a los calculados. El nivel 140 va al final de cada bloque, detrás de los ángulos,
    para que el resto de la plataforma siga leyendo los otros cinco donde siempre. */
-const REF={0:1,2:1,4:3,5:4};
+const REF3={0:1,2:1,4:3,5:4};
+/* formato 4: 0 (SSN 0) respecto al 1 (SSN 10), 1 respecto al 2 (SSN 20), 2 respecto al 3 (SSN 40, entero), 4 (60) respecto al 3,
+   5 (80, entero), 6 (100) respecto al 5 y 7 (140) respecto al 6. Los niveles a partir del 5 van detrás de los ángulos */
+const REF4={0:1,1:2,2:3,4:3,6:5,7:6};let REF=REF3;
 const NB=11,HSZ=1+NB*3,SSZ=24*HSZ,HOFF=5*SSZ,HOPSZ=24*NB*2;let BLK=HOFF+HOPSZ+SSZ,NS=6;
 const lvOff=j=>j<5?j*SSZ:HOFF+HOPSZ+(j-5)*SSZ;
 const EN=()=>window.ACRACB_LANG==="en";
@@ -93,7 +99,7 @@ function clearT(){try{for(const k in TCACHE)delete TCACHE[k]}catch(e){}try{for(c
 async function switchTo(h){cur=h;idx=null;const g=++gen;for(const k in MF)delete MF[k];for(const k in MLOAD)delete MLOAD[k];
   try{BASEQ=[h.lon,h.lat]}catch(e){}loading++;status();
   try{let r=null,ok=null;for(const b of BASES){try{r=await fetch(b+h.id+"/idx.json",{credentials:"omit"});if(r.ok){ok=b;break}}catch(e){}}if(!ok)throw new Error("idx");BASE=ok;const j=await r.json();if(g!==gen)return;
-    const ok6=Array.isArray(j.ssn)&&j.ssn.length===6&&j.ssn.every((x,i)=>Number.isFinite(x)&&(!i||x>j.ssn[i-1]))&&j.blk===HOFF+HOPSZ+SSZ;if(!ok6)throw new Error("idx");BLK=j.blk;
+    const nl=Array.isArray(j.ssn)?j.ssn.length:0,f4=j.fmt===4&&nl===8,ok6=(nl===6||f4)&&j.ssn.every((x,i)=>Number.isFinite(x)&&(!i||x>j.ssn[i-1]))&&j.blk===HOFF+HOPSZ+(nl-5)*SSZ;if(!ok6)throw new Error("idx");BLK=j.blk;NS=nl;REF=f4?REF4:REF3;
     const nm=(V.meta||[]).length,okA=a=>Array.isArray(a)&&a.length===nm&&a.every(x=>Number.isInteger(x)&&x>=-1&&x<j.n*BLK&&(x<0||x%BLK===0));
     if(!(Number.isInteger(j.n)&&j.n>0&&j.n<=4000&&okA(j.os)&&okA(j.ol)))throw new Error("idx");idx=j;try{V.ssn=j.ssn.slice()}catch(e){}
     (V.meta||[]).forEach((m,i)=>{m[10]=j.os[i];m[11]=j.ol[i]});clearT();
@@ -104,7 +110,7 @@ function raw(D,k,n,mm){if(!D.rp[k])D.rp[k]=gz(`${BASE}${cur.id}/m${mm}s${k}.lzma
 function level(D,j,n,mm){if(D.lv[j])return D.lv[j];const r=REF[j];
   D.lv[j]=(r==null?raw(D,j,n,mm):Promise.all([raw(D,j,n,mm),level(D,r,n,mm)]).then(([d,b])=>{const o=new Uint8Array(b.length);for(let i=0;i<d.length;i++)o[i]=(d[i]+b[i])&255;o.set(b.subarray(d.length),d.length);return o})).catch(e=>{D.lv[j]=null;throw e});return D.lv[j]}
 function month(m){if(!m)return;if(!idx){pend.add(m);return}if(MF[m])return MF[m];const u=new Uint8Array(idx.n*BLK);
-  MF[m]={u,s:new Int8Array(u.buffer),rp:{},lv:{},have:[0,0,0,0,0,0],req:[0,0,0,0,0,0],fail:[0,0,0,0,0,0],hop:0,hreq:0,hfail:0,m,g:gen};return MF[m]}
+  MF[m]={u,s:new Int8Array(u.buffer),rp:{},lv:{},have:new Array(NS).fill(0),req:new Array(NS).fill(0),fail:new Array(NS).fill(0),hop:0,hreq:0,hfail:0,m,g:gen};return MF[m]}
 function need(D,j){if(!D||!(j>=0&&j<NS)||D.have[j]||D.req[j]||!cur||!idx||Date.now()-D.fail[j]<20000)return;D.req[j]=1;const g=gen,n=idx.n,mm=String(D.m).padStart(2,"0");loading++;status();
   level(D,j,n,mm).then(buf=>{if(g!==gen)return;const u=D.u,P=n*24;
     for(let p=0;p<n;p++){const pb=p*BLK+lvOff(j);for(let h=0;h<24;h++){const o=pb+h*HSZ,q=p*24+h;u[o]=buf[q];
