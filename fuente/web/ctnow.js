@@ -19,7 +19,7 @@ function win(c,sat){const tx=String(c[4]||"");const tk=[];/* 2.11.75: también c
   const [f,fi]=times[0],[l,li]=times[times.length-1];const base=Date.UTC(sat.getUTCFullYear(),sat.getUTCMonth(),sat.getUTCDate());
   const st=new Date(base+dayAfter(fi)*864e5+f.t*6e4);let en=new Date(base+dayAfter(li)*864e5+l.t*6e4);if(l.t%60===59)en=new Date(+en+6e4);if(en<=st)en=new Date(+en+864e5);return {st,en}}
 function list(){const out=[];if(typeof CAL==="undefined"||typeof calDate!=="function")return out;const now=new Date();
-  for(const c of CAL){for(const y of [now.getUTCFullYear()-1,now.getUTCFullYear()]){const sat=calDate(y,c[2],c[3]);if(!sat)continue;const w=win(c,sat);if(!w)continue;
+  for(const c of CAL){for(const y of [now.getUTCFullYear()-1,now.getUTCFullYear()]){const sat=calDate(y,c[2],c[3],c[8]);if(!sat)continue;const w=win(c,sat);if(!w)continue;
     if(now>=w.st&&now<w.en)out.push({c,st:w.st,en:w.en,key:c[0]+"|"+w.st.toISOString(),plan:c[6]&&typeof CONTESTS!=="undefined"&&CONTESTS[c[6]]?c[6]:null})}}
   return out.sort((a,b)=>(!!b.plan-!!a.plan)||(a.en-b.en))}
 window.ACRACB_ctNow=list;
@@ -75,7 +75,7 @@ document.addEventListener("click",ev=>{const t=ev.target;if(!t.closest)return;co
 /* 2.11.14: avisa de TODOS los concursos del calendario: una hora antes de empezar y al empezar (cada uno una vez),
    también si coinciden varios a la vez */
 function upcoming(){const out=[];if(typeof CAL==="undefined"||typeof calDate!=="function")return out;const now=Date.now();
-  for(const c of CAL){for(const y of [new Date().getUTCFullYear(),new Date().getUTCFullYear()+1]){const sat=calDate(y,c[2],c[3]);if(!sat)continue;const w=win(c,sat);if(!w)continue;
+  for(const c of CAL){for(const y of [new Date().getUTCFullYear(),new Date().getUTCFullYear()+1]){const sat=calDate(y,c[2],c[3],c[8]);if(!sat)continue;const w=win(c,sat);if(!w)continue;
     const d=+w.st-now;if(d>0&&d<=36e5)out.push({c,st:w.st,en:w.en,key:"pre|"+c[0]+"|"+w.st.toISOString()})}}return out}
 function sentSet(){try{return new Set(JSON.parse(LS.get("acracb_ctnotif2")||"[]"))}catch(e){return new Set()}}
 function markSent(k){const s=[...sentSet(),k].slice(-80);LS.set("acracb_ctnotif2",JSON.stringify(s))}

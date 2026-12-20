@@ -5,6 +5,26 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.10
+
+- Concursos: el UBA DX (SSB en enero y CW en febrero) salía una semana antes de tiempo. Empieza el último sábado del mes aunque el domingo ya sea del mes siguiente (en 2026, 31 de enero y 28 de febrero). Corregido (fuente: reglas de la UBA).
+- Concursos: se añaden seis concursos internacionales que faltaban, con sus fechas y horas UTC comprobadas en las reglas de cada organizador o en DX Zone:
+  - Hungarian DX: tercer fin de semana completo de enero, de 12:00 del sábado a 11:59 del domingo.
+  - EU DX Contest: primer fin de semana completo de febrero, de 12:00 a 12:00.
+  - Portugal Day: segundo fin de semana de junio, de 12:00 a 11:59.
+  - Marconi Memorial HF (solo CW): primer fin de semana completo de julio, de 14:00 a 14:00.
+  - YU DX: último fin de semana completo de septiembre, de 12:00 a 11:59.
+  - Ukrainian DX: primer fin de semana completo de noviembre, de 12:00 a 12:00.
+
+- Contests: the UBA DX (SSB in January, CW in February) showed one week early. It starts on the last Saturday of the month even when the Sunday falls in the next month (in 2026, 31 January and 28 February). Fixed (source: UBA rules).
+- Contests: six missing international contests added, with dates and UTC times checked against each organiser's rules or DX Zone:
+  - Hungarian DX: third full weekend of January, 12:00 Saturday to 11:59 Sunday.
+  - EU DX Contest: first full weekend of February, 12:00 to 12:00.
+  - Portugal Day: second weekend of June, 12:00 to 11:59.
+  - Marconi Memorial HF (CW only): first full weekend of July, 14:00 to 14:00.
+  - YU DX: last full weekend of September, 12:00 to 11:59.
+  - Ukrainian DX: first full weekend of November, 12:00 to 12:00.
+
 ## 2.13.9
 
 - Resumen · Ahora: la página ya no se mueve sola. En iPhone, iPad y Safari del Mac, cada vez que se actualizaban los datos (cada minuto), la ficha se rehacía y lo que estabas leyendo bajaba o subía. Ahora se queda en su sitio.
