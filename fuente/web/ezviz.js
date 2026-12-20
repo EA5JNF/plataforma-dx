@@ -85,7 +85,7 @@ function topDirs(r){const sums=r.sec.map(m=>[...m.values()].reduce((a,b)=>a+b,0)
   return rows+more}
 /* las próximas 12 horas: día/noche en tu QTH y la mejor banda de cada hora (si ya está calculada).
    2.12.5: casillas de página (no un dibujo que se agranda): las letras tienen siempre su tamaño y cada hora se puede tocar */
-let SELH=null;
+let SELH=null,Y0=null;
 function strip(h){let ok=0;const cells=[];
   for(let i=0;i<12;i++){const hh=(h+i)%24;let el=0;try{el=sunElF(TXP,hh+.5)}catch(_){}let e=null;try{/* 2.12.4: la hora actual se calcula siempre (las siguientes, cuando el Resumen las tiene listas) */if(i===0||ezDone(hh)){ok++;e=easyAt(hh)}}catch(_){}cells.push({hh,el,e,b:e?e.b:null})}
   const bs=[...new Set(cells.map(c=>c.b).filter(b=>b!=null))].sort((a,b)=>ORD.indexOf(a)-ORD.indexOf(b));
@@ -151,9 +151,25 @@ document.addEventListener("click",ev=>{const m=ev.target.closest&&ev.target.clos
 function render(){const fe=document.getElementById("f_easy"),ez=document.getElementById("easy");if(!fe||!ez||typeof L==="undefined")return;
   let el=document.getElementById("ezviz");if(!el){el=document.createElement("section");el.id="ezviz";el.className="ezviz";el.setAttribute("aria-label",T("De un vistazo","At a glance"))}
   const nv=fe.querySelector(".eznav");if(nv){if(nv.nextElementSibling!==el)nv.insertAdjacentElement("afterend",el)}else{const anchor=document.getElementById("ezheat")||ez;if(el.nextElementSibling!==anchor)anchor.insertAdjacentElement("beforebegin",el)}
+  /* 2.13.9: la ficha de arriba se rehace entera al actualizarse y este bloque sale un instante de la página; la página se quedaba
+     más corta y el navegador subía o bajaba solo (lo que se veía como un salto sin tocar nada). Vuelto a colocar, se deja donde estaba */
+  if(Y0&&Math.abs(scrollY-Y0.y)>1&&TOUCH<=Y0.t)window.scrollTo(0,Y0.y);
   /* 2.13.6: «En el aire» = este bloque; «Previsión» = la tarjeta de previsión de siempre; los dos a la vez, ambas */
   let voa=false,cl=true;try{voa=!!EZV.voa;cl=!!EZV.cl}catch(_){}fe.classList.add("evtog");fe.classList.toggle("evon",!voa);fe.classList.toggle("evnocl",!cl);
-  let h="";try{h=html()}catch(e){console.error(e);return}if(h!==LAST){LAST=h;el.innerHTML=h;el.querySelectorAll("details.evrd[open]").forEach(fillList)}}
+  let h="";try{h=html()}catch(e){console.error(e);return}if(h!==LAST){LAST=h;const pin=pinTake(el);el.innerHTML=h;el.querySelectorAll("details.evrd[open]").forEach(fillList);pinFix(pin)}}
+/* 2.13.8: al redibujarse con datos nuevos, la página no se mueve. Safari (iPhone, iPad, Mac) no compensa solo los cambios de altura
+   de lo que hay por encima de lo que estás viendo, y parecía que la página bajaba sola: se apunta qué hay arriba de la pantalla y,
+   tras redibujar, se deja en el mismo sitio. Chrome y Firefox ya lo hacen solos (overflow-anchor), y ahí no se toca nada */
+const NEEDPIN=!(window.CSS&&CSS.supports&&CSS.supports("overflow-anchor","auto"));let TOUCH=0;["touchstart","wheel","keydown","pointerdown"].forEach(e=>addEventListener(e,()=>{TOUCH=Date.now()},{passive:true,capture:true}));
+function pinTake(el){if(!NEEDPIN||!el.isConnected||!el.offsetParent)return null;const nav=document.querySelector(".nav"),top=Math.min(innerHeight-2,((nav&&nav.getBoundingClientRect().bottom)||0)+12);
+  const er=el.getBoundingClientRect();if(er.top>=top)return null;/* el bloque empieza por debajo de lo que ves: no afecta */
+  const pt=document.elementFromPoint(Math.round(innerWidth/2),Math.round(top));if(!pt)return null;
+  if(!el.contains(pt))return {n:pt,y:pt.getBoundingClientRect().top,t:Date.now()};
+  const k=pt.closest("[data-evb],[data-evd],[data-evls],.evcard");if(!k)return null;
+  const q=k.dataset.evb!=null?`details[data-evb="${k.dataset.evb}"]`:k.dataset.evd!=null?`details[data-evd="${k.dataset.evd}"]`:k.dataset.evls!=null?`[data-evls="${k.dataset.evls}"]`:"."+[...k.classList].find(c=>c.startsWith("eva-"));
+  const ix=[...el.querySelectorAll(q)].indexOf(k);if(ix<0)return null;return {q,ix,el,y:k.getBoundingClientRect().top,t:Date.now()}}
+function pinFix(p,force){if(!p||(!NEEDPIN&&!force))return;const fix=()=>{if(TOUCH>p.t+(force?400:0))return;const n=p.n?(p.n.isConnected?p.n:null):(p.el.querySelectorAll(p.q)[p.ix||0]||null);if(!n||!n.getClientRects().length)return;const dy=n.getBoundingClientRect().top-p.y;
+  if(Math.abs(dy)>1&&(p.q||Math.abs(dy)<innerHeight*0.9))window.scrollBy(0,dy)};fix();requestAnimationFrame(fix);[150,400].forEach(ms=>setTimeout(fix,ms))}
 window.ACRACB_ezviz=render;window.ACRACB_evOn=true;
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-evmap]");if(!b)return;const hz=document.getElementById("ezheat");if(hz)hz.click()});
 function pickSec(el){const i=+el.dataset.evs,kb=document.activeElement===el;if(OPENS.has(i))OPENS.delete(i);else{OPENS.add(i);SELS=i;DIRSOPEN=true}LAST="";render();
@@ -169,9 +185,27 @@ document.addEventListener("click",ev=>{const t=ev.target.closest&&ev.target;if(!
   const m=t.closest("#ezviz [data-evalldirs]");if(m){ALLDIRS=!ALLDIRS;LAST="";render();return}
   const c=t.closest("#ezviz path[data-evs]");if(c)pickSec(c)});
 document.addEventListener("keydown",ev=>{if(ev.key!=="Enter"&&ev.key!==" ")return;const c=ev.target.closest&&ev.target.closest("#ezviz path[data-evs]");if(!c)return;ev.preventDefault();pickSec(c)});
-document.addEventListener("click",ev=>{const c=ev.target.closest&&ev.target.closest("#ezviz [data-evh]");if(!c)return;const hh=+c.dataset.evh;SELH=SELH===hh?null:hh;LAST="";render()});
-function hook(){if(window.__hkViz)return true;const o=window.renderEasyS;if(typeof o!=="function")return false;window.__hkViz=1;const w=function(){const r=o.apply(this,arguments);try{render()}catch(e){}return r};
+document.addEventListener("click",ev=>{const c=ev.target.closest&&ev.target.closest("#ezviz [data-evh]");if(!c)return;const hh=+c.dataset.evh;SELH=SELH===hh?null:hh;LAST="";const p0={q:`[data-evh="${hh}"]`,el:document.getElementById("ezviz"),y:c.getBoundingClientRect().top,t:Date.now()};render();pinFix(p0,true)});
+function hook(){if(window.__hkViz)return true;const o=window.renderEasyS;if(typeof o!=="function")return false;window.__hkViz=1;const w=function(){Y0={y:scrollY,t:Date.now()};let ga=null;try{ga=gTake()}catch(_){}/* mientras se rehace la ficha, conserva su alto: si la página encoge un instante, el navegador la recoloca solo */
+    const fe=document.getElementById("f_easy"),mh=fe?fe.style.minHeight:"";if(fe&&fe.offsetParent)fe.style.minHeight=fe.offsetHeight+"px";
+    let r;try{r=o.apply(this,arguments)}finally{try{render()}catch(e){}Y0=null;try{gFix(ga)}catch(_){}if(fe)requestAnimationFrame(()=>{fe.style.minHeight=mh})}return r};
   for(const k in o)try{w[k]=o[k]}catch(_){}window.renderEasyS=w;return true}
 function boot(){let n=0;const t=setInterval(()=>{if(hook()||++n>75){clearInterval(t);try{render()}catch(e){}}},200);setInterval(()=>{if(!document.hidden)try{render()}catch(e){}},60000)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 })();
+/* 2.13.9: la cabecera de arriba (sol, índices, hora) cambia unos píxeles de alto al actualizarse; en Safari eso movía toda la página.
+   Si la cabecera ya está por encima de lo que ves, se compensa el cambio para que lo que estás leyendo no se mueva */
+(()=>{try{if(!NEEDPIN||typeof ResizeObserver!=="function")return;const t=document.querySelector("header.top");if(!t)return;let h0=t.getBoundingClientRect().height;
+  new ResizeObserver(()=>{const r=t.getBoundingClientRect(),dh=r.height-h0;h0=r.height;if(Math.abs(dh)<1||Date.now()-TOUCH<600)return;if(t.offsetTop+r.height<=scrollY+2&&scrollY>0)window.scrollBy(0,dh)}).observe(t)}catch(_){}})();
+
+/* 2.13.9: lo que estás leyendo se queda quieto aunque cambie el alto de lo que hay encima (en Safari no lo hace el navegador).
+   Se apunta qué hay arriba de la pantalla antes de actualizar la ficha y, después, se vuelve a dejar en el mismo sitio */
+function gTake(){if(!NEEDPIN)return null;const fe=document.getElementById("f_easy");if(!fe||!fe.offsetParent)return null;const nav=document.querySelector(".nav"),top=Math.min(innerHeight-2,((nav&&nav.getBoundingClientRect().bottom)||0)+12);
+  const pt=document.elementFromPoint(Math.round(innerWidth/2),Math.round(top));if(!pt||!fe.contains(pt))return null;const ez=document.getElementById("ezviz");
+  if(ez&&ez.contains(pt)){const p=pinTake(ez);if(p)p.g=1;return p}
+  let n=pt;while(n.parentElement&&n.parentElement!==fe&&!(n.textContent||"").trim())n=n.parentElement;
+  return {n,tag:n.tagName,cls:n.className,tx:(n.textContent||"").trim().slice(0,60),y:n.getBoundingClientRect().top,t:Date.now()}}
+function gFix(p){if(!p)return;if(p.g){p.el=document.getElementById("ezviz")||p.el;return pinFix(p)}
+  const fe=document.getElementById("f_easy");const fix=()=>{if(TOUCH>p.t)return;let n=p.n.isConnected&&p.n.getClientRects().length?p.n:null;
+    if(!n&&fe)n=[...fe.querySelectorAll(p.tag)].find(x=>x.className===p.cls&&(x.textContent||"").trim().slice(0,60)===p.tx&&x.getClientRects().length)||null;if(!n)return;
+    const dy=n.getBoundingClientRect().top-p.y;if(Math.abs(dy)>1&&Math.abs(dy)<innerHeight*1.5)window.scrollBy(0,dy)};fix();requestAnimationFrame(fix);[150,400].forEach(ms=>setTimeout(fix,ms))}

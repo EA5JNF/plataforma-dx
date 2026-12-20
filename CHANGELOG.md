@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.9
+
+- Resumen · Ahora: la página ya no se mueve sola. En iPhone, iPad y Safari del Mac, cada vez que se actualizaban los datos (cada minuto), la ficha se rehacía y lo que estabas leyendo bajaba o subía. Ahora se queda en su sitio.
+- Al tocar una hora en «Próximas 12 horas», la página ya no salta: la casilla pulsada se queda donde estaba.
+- La cabecera de arriba (sol, índices, hora) cambia unos píxeles de alto al actualizarse; en Safari eso movía toda la página. Ya no.
+
+- Summary · Now: the page no longer moves by itself. On iPhone, iPad and Mac Safari, every data refresh (each minute) rebuilt the panel and what you were reading moved up or down. It now stays put.
+- Tapping an hour in «Next 12 hours» no longer makes the page jump: the tapped cell stays where it was.
+- The top header (sun, indices, clock) changes height slightly when it refreshes; in Safari that moved the whole page. Not any more.
+
 ## 2.13.8
 
 - Concursos: faltaba el 9A DX Contest (Croacia), que se celebra el tercer fin de semana completo de diciembre, de 14:00 del sábado a 13:59 del domingo (UTC), en CW y SSB. Ya está en el calendario y avisa cuando está en marcha (fechas según DX Zone y cq.sk).
