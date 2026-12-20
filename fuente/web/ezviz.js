@@ -161,10 +161,10 @@ function render(){const fe=document.getElementById("f_easy"),ez=document.getElem
   if(Y0&&Math.abs(scrollY-Y0.y)>1&&TOUCH<=Y0.t)window.scrollTo(0,Y0.y);
   /* 2.13.6: «En el aire» = este bloque; «Previsión» = la tarjeta de previsión de siempre; los dos a la vez, ambas */
   let voa=false,cl=true;try{voa=!!EZV.voa;cl=!!EZV.cl}catch(_){}fe.classList.add("evtog");fe.classList.toggle("evon",!voa);fe.classList.toggle("evnocl",!cl);
-  let h="";try{h=html()}catch(e){console.error(e);return}if(h!==LAST){LAST=h;const pin=pinTake(el);if(el.firstChild){const t=document.createElement("template");t.innerHTML=h;morph(el,t.content)}else el.innerHTML=h;el.querySelectorAll("details.evrd[open]").forEach(fillList);pinFix(pin)}}
+  let h="";try{h=html()}catch(e){console.error(e);return}if(h!==LAST){LAST=h;const pin=pinTake(el);if(el.firstChild){try{const t=document.createElement("template");t.innerHTML=h;morph(el,t.content)}catch(e){console.error(e);el.innerHTML=h}}else el.innerHTML=h;el.querySelectorAll("details.evrd[open]").forEach(fillList);pinFix(pin)}}
 /* 2.13.14: al actualizarse (cada minuto cambia al menos la hora) ya no se borra y se vuelve a dibujar todo el bloque: se cambia solo
    lo que es distinto (un número, un color, una fila). Así no parpadea la rosa ni se mueve lo que estás mirando */
-function morph(a,b){if(a.nodeType===1){for(const at of [...a.attributes])if(!b.hasAttribute(at.name))a.removeAttribute(at.name);for(const at of [...b.attributes])if(a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value)}
+window.ACRACB_evMorph=(a,b)=>morph(a,b);function morph(a,b){if(a.nodeType===1&&b.nodeType===1){/* arriba del todo, «b» es un fragmento sin atributos: el bloque conserva los suyos */for(const at of [...a.attributes])if(!b.hasAttribute(at.name))a.removeAttribute(at.name);for(const at of [...b.attributes])if(a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value)}
   const ac=[...a.childNodes],bc=[...b.childNodes];
   for(let i=0;i<bc.length;i++){const x=ac[i],y=bc[i];if(!x){a.appendChild(y);continue}
     if(x.nodeType!==y.nodeType||x.nodeName!==y.nodeName||(x.nodeType===1&&x.getAttribute("data-evls")!==y.getAttribute("data-evls"))){a.replaceChild(y,x);continue}

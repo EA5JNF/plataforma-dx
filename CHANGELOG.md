@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.15
+
+- Resumen · Ahora: «Ver todos los rumbos» no hacía nada, y el bloque «Ahora» tampoco se actualizaba solo cada minuto. Lo rompí en la 2.13.14: el cambio para no redibujar todo el bloque fallaba en cada actualización. Corregido y comprobado: la actualización se aplica (la hora de «Bandas ahora» avanza) sin redibujar la rosa ni mover la página. Si algo volviera a fallar, el bloque se dibuja entero como antes en lugar de quedarse parado.
+
+- Summary · Now: «Show all headings» did nothing, and the «Now» block stopped updating itself every minute. I broke this in 2.13.14: the change meant to avoid redrawing the whole block failed on every update. Fixed and checked: updates are applied (the «Bands now» clock advances) without redrawing the rose or moving the page. If it ever failed again, the block is drawn in full as before instead of staying frozen.
+
 ## 2.13.14
 
 - Resumen · Ahora: al abrir o cerrar un rumbo, la página ya no salta.
