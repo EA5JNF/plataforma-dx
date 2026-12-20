@@ -105,13 +105,13 @@ try:
       window.__ref=s;window.__t=s.getBoundingClientRect().top;window.__clk=(document.querySelector('#ezviz .evbsumm .evh')||{}).textContent""")
     time.sleep(1); d.execute_script("window.__sc=[];window.__y0=scrollY;window.__t=window.__ref.getBoundingClientRect().top")
     r = None
-    for _ in range(80):
+    for _ in range(130):  # se redibuja cada 60 s: el cambio de minuto puede tardar hasta 2 min en verse
         time.sleep(1)
         r = d.execute_script("return [(document.querySelector('#ezviz .evbsumm .evh')||{}).textContent!==window.__clk,window.__svg.isConnected,Math.round(window.__ref.getBoundingClientRect().top-window.__t),Math.round(scrollY-window.__y0)]")
         if r[0]: break
     time.sleep(1.5)
     r = d.execute_script("return [(document.querySelector('#ezviz .evbsumm .evh')||{}).textContent!==window.__clk,window.__svg.isConnected,Math.round(window.__ref.getBoundingClientRect().top-window.__t),Math.round(scrollY-window.__y0)]")
-    if not r[0]: mal("el bloque «Ahora» no se ha actualizado en 80 s (la hora de «Bandas ahora» no avanza)")
+    if not r[0]: mal("el bloque «Ahora» no se ha actualizado en 130 s (la hora de «Bandas ahora» no avanza)")
     else: bien("el bloque «Ahora» se actualiza solo")
     if not r[1]: mal("al actualizarse se vuelve a dibujar la rosa entera")
     if r[2] or r[3]: mal(f"al actualizarse se mueve la página ({r[2]} px en pantalla, {r[3]} px de desplazamiento)")
