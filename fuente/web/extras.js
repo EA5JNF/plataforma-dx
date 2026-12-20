@@ -17,7 +17,7 @@ window.ACRACB_split=function(c){c=String(c||"");const m=c.match(/\b(?:UP|QSX)\s*
   const v=parseFloat(m[1].replace(",",".")),d=(m[1].split(/[.,]/)[1]||"").length;
   if(v>=1000)return {abs:(v/1000).toFixed(3)};if(v>=1.8&&d===3)return {abs:v.toFixed(3)};
   if(v>60)return null;const w=m[2]?parseFloat(m[2].replace(",",".")):null;return {rel:String(+v.toFixed(1)),rel2:w!=null&&w>v&&w<=60?String(+w.toFixed(1)):null}};
-window.ACRACB_tags=function(s,inline){const c=String((s&&s.c)||"");if(!c)return "";const out=[];
+window.ACRACB_tags=function(s,inline){/* 2.13.17: también los comentarios de todos los que la han anunciado (s.ce), no solo el primero: si un socio anuncia una activación sin poner la referencia, no se pierde la del activador */const c=String((s&&s.c)||"")+(s&&s.ce?" "+s.ce:"");if(!c)return "";const out=[];
   let m=null;const sp=ACRACB_split(c);
   if(sp&&sp.abs)out.push(`<span class="xtag xs" title="Opera en split: transmite en su frecuencia y escucha en otra"><span class="xsl">Split · escucha en ${esc2(sp.abs)}</span><span class="xss">Split → ${esc2(sp.abs)}</span></span>`);
   else if(sp)out.push(`<span class="xtag xs" title="Opera en split: transmite en su frecuencia y escucha más arriba"><span class="xsl">Split · escucha +${esc2(sp.rel)}${sp.rel2?"–"+esc2(sp.rel2):""} kHz</span><span class="xss">Split +${esc2(sp.rel)}${sp.rel2?"–"+esc2(sp.rel2):""}</span></span>`);

@@ -5,6 +5,20 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.17
+
+- Anunciar spot · Historial de los últimos 30 días: ya no se cierra solo. La lista «Tus spots» se refresca cada vez que llega el estado de los clústeres externos (SpottedHam, WA9PIE, EA7JXH) y se volvía a dibujar con el historial cerrado. Ahora se queda abierto o cerrado como lo dejes, y la lista solo se redibuja si de verdad ha cambiado algo.
+- Diplomas: una activación ya no deja de contar como DCE, DEFE o DMVE (u otro diploma español) cuando otro socio la anuncia sin poner la referencia. Al juntar los avisos de la misma estación, la plataforma solo guardaba el primer comentario, y además solo si era corto. Por eso EC2AHS/EA1 (MVLO-495, MVLO-998) salía como «nadie en el aire» en DMVE cuando entró un segundo aviso sin referencias. Ahora se miran los comentarios de todos los que la anuncian: etiquetas, Diplomas ACRACB, «Spots de socios» y actividades.
+- Estaciones cercanas (menos de 1.500 km, por ejemplo dentro de España): ya no sale el consejo de «Línea gris», que es para DX y despistaba.
+- Estaciones cercanas (menos de 2.000 km): ya no sale el «Paso largo» (p. ej. «128° SE · 39.694 km» para una estación a 340 km), salvo que la señal llegue mejor por ahí.
+- Resumen, en iPhone, iPad y Mac: lo que estás leyendo se mantiene en su sitio también cuando algo de arriba cambia de alto un momento después de dibujarse. Antes, al pulsar «Ver todos los rumbos» con muchos rumbos, la lista aún crecía unas décimas después y el botón bajaba 94 píxeles. Ahora se vigila cada cambio de alto y se corrige antes de pintar, como hacen Chrome y Firefox. Solo en el Resumen y solo en Safari.
+
+- Post spot · History of the last 30 days: it no longer closes by itself. The «Your spots» list refreshes whenever the external clusters (SpottedHam, WA9PIE, EA7JXH) report their status, and it was redrawn with the history closed. It now stays open or closed as you leave it, and the list is only redrawn when something has really changed.
+- Awards: an activation no longer stops counting as DCE, DEFE or DMVE (or another Spanish award) when another member posts it without the reference. When merging reports for the same station, the platform kept only the first comment, and only if it was short. That is why EC2AHS/EA1 (MVLO-495, MVLO-998) showed «none on the air» in DMVE once a second report without references came in. Now the comments of everyone who posted it are checked: tags, ACRACB awards, «Member spots» and activities.
+- Nearby stations (under 1,500 km, e.g. within Spain): the «Grey line» advice, which is meant for DX and was misleading, is no longer shown.
+- Nearby stations (under 2,000 km): the «Long path» (e.g. «128° SE · 39,694 km» for a station 340 km away) is no longer shown, unless the signal arrives better that way.
+- Summary, on iPhone, iPad and Mac: what you are reading also stays in place when something above changes height a moment after being drawn. Before, tapping «Show all headings» with many headings let the list keep growing for a fraction of a second, and the button dropped 94 pixels. Each height change is now watched and corrected before painting, as Chrome and Firefox do. Summary only, Safari only.
+
 ## 2.13.16
 
 - Diplomas ACRACB: cada tarjeta dice ahora «Diploma Castillos de España», «Diploma Estaciones de Ferrocarril de España» y «Diploma Monumentos y Vestigios de España», y el aviso, «activaciones de los diplomas DCE, DEFE ni DMVE».

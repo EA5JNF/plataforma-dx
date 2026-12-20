@@ -171,15 +171,17 @@ function render(){const fe=document.getElementById("f_easy"),ez=document.getElem
      más corta y el navegador subía o bajaba solo (lo que se veía como un salto sin tocar nada). Vuelto a colocar, se deja donde estaba */
   /* 2.13.6: «En el aire» = este bloque; «Previsión» = la tarjeta de previsión de siempre; los dos a la vez, ambas */
   let voa=false,cl=true;try{voa=!!EZV.voa;cl=!!EZV.cl}catch(_){}fe.classList.add("evtog");fe.classList.toggle("evon",!voa);fe.classList.toggle("evnocl",!cl);
-  let h="";try{h=html()}catch(e){console.error(e);return}if(h!==LAST){LAST=h;const an=anc();if(el.firstChild){try{const t=document.createElement("template");t.innerHTML=h;morph(el,t.content)}catch(e){console.error(e);el.innerHTML=h}}else el.innerHTML=h;el.querySelectorAll("details.evrd[open]").forEach(fillList);ancFix(an)}}
-/* 2.13.16: Safari no mantiene en su sitio lo que estás leyendo cuando crece o encoge algo que está más arriba (Chrome y Firefox sí).
-   Antes de actualizar se apunta qué hay en lo alto de la pantalla y, en el mismo instante, sin esperar, se corrige la diferencia:
-   como se hace antes de que se pinte, no se ve ningún salto. Solo actúa si de verdad ha cambiado algo de arriba */
-const ANC=!(window.CSS&&CSS.supports&&CSS.supports("overflow-anchor","auto"));
-function anc(){if(!ANC)return null;try{const nav=document.querySelector(".nav"),y=Math.min(innerHeight-2,((nav&&nav.getBoundingClientRect().bottom)||0)+8);
-  let n=document.elementFromPoint(Math.round(innerWidth/2),Math.round(y));if(!n||n===document.body||n===document.documentElement)return null;const ch=[];
-  for(let k=0;n&&n!==document.body&&k<12;k++,n=n.parentElement)ch.push([n,n.getBoundingClientRect().top]);return ch}catch(_){return null}}
-function ancFix(ch){if(!ch)return;for(const [n,t] of ch){if(!n.isConnected||!n.getClientRects().length)continue;const dy=n.getBoundingClientRect().top-t;if(Math.abs(dy)>=1)window.scrollBy(0,dy);return}}
+  let h="";try{h=html()}catch(e){console.error(e);return}if(h!==LAST){LAST=h;if(el.firstChild){try{const t=document.createElement("template");t.innerHTML=h;morph(el,t.content)}catch(e){console.error(e);el.innerHTML=h}}else el.innerHTML=h;el.querySelectorAll("details.evrd[open]").forEach(fillList);try{ancWatch()}catch(_){}}}
+/* 2.13.17: Safari no mantiene en su sitio lo que estás leyendo cuando crece o encoge algo que está más arriba (Chrome y Firefox sí,
+   con «overflow-anchor»). Aquí se hace lo mismo que ellos, solo en el Resumen: se recuerda qué hay en lo alto de la pantalla y,
+   cada vez que algo cambia de alto (aunque sea un momento después de dibujarse), se corrige en el mismo instante, antes de pintar.
+   Si lo de arriba no cambia, no hace nada */
+const ANC=!(window.CSS&&CSS.supports&&CSS.supports("overflow-anchor","auto"));let AN=null,ANRO=null;
+function ancSet(){AN=null;if(!ANC)return;try{const fe=document.getElementById("f_easy");if(!fe||!fe.getClientRects().length)return;const nav=document.querySelector(".nav"),y=Math.min(innerHeight-2,((nav&&nav.getBoundingClientRect().bottom)||0)+8);
+  let n=document.elementFromPoint(Math.round(innerWidth/2),Math.round(y));if(!n||!fe.contains(n))return;const ch=[];for(let k=0;n&&n!==fe&&k<12;k++,n=n.parentElement)ch.push([n,n.getBoundingClientRect().top]);AN=ch}catch(_){AN=null}}
+function ancFix(){if(!AN)return;for(const [n,t] of AN){if(!n.isConnected||!n.getClientRects().length)continue;const dy=n.getBoundingClientRect().top-t;if(Math.abs(dy)>=1){window.scrollBy(0,dy)}return}ancSet()}
+function ancWatch(){if(!ANC||typeof ResizeObserver!=="function")return;if(!ANRO){ANRO=new ResizeObserver(()=>{try{ancFix()}catch(_){}});addEventListener("scroll",ancSet,{passive:true});addEventListener("resize",ancSet,{passive:true});ancSet()}
+  const fe=document.getElementById("f_easy");if(!fe)return;ANRO.observe(document.body);ANRO.observe(fe);fe.querySelectorAll("#ezviz,#ezviz .evcard,#ezviz details").forEach(x=>ANRO.observe(x))}
 /* 2.13.14: al actualizarse (cada minuto cambia al menos la hora) ya no se borra y se vuelve a dibujar todo el bloque: se cambia solo
    lo que es distinto (un número, un color, una fila). Así no parpadea la rosa ni se mueve lo que estás mirando */
 window.ACRACB_evMorph=(a,b)=>morph(a,b);function morph(a,b){if(a.nodeType===1&&b.nodeType===1){/* arriba del todo, «b» es un fragmento sin atributos: el bloque conserva los suyos */for(const at of [...a.attributes])if(!b.hasAttribute(at.name))a.removeAttribute(at.name);for(const at of [...b.attributes])if(a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value)}
@@ -193,7 +195,7 @@ window.ACRACB_evMorph=(a,b)=>morph(a,b);function morph(a,b){if(a.nodeType===1&&b
     if(x.nodeType!==y.nodeType||x.nodeName!==y.nodeName||(x.nodeType===1&&mkey(x)!==ky)){a.replaceChild(y,x);continue}
     if(x.nodeType!==1){if(x.nodeValue!==y.nodeValue)x.nodeValue=y.nodeValue;continue}morph(x,y)}
   while(a.childNodes.length>bc.length)a.lastChild.remove()}
-function keep(n,y){if(!n||y==null||!n.getClientRects().length)return;const dy=n.getBoundingClientRect().top-y;if(Math.abs(dy)>=1)window.scrollBy(0,dy)}
+function keep(n,y){if(!n||y==null||!n.getClientRects().length)return;const dy=n.getBoundingClientRect().top-y;if(Math.abs(dy)>=1)window.scrollBy(0,dy);try{ancSet()}catch(_){}}
 function mkey(n){if(!n||n.nodeType!==1)return null;for(const k of ["data-evb","data-evd","data-evls","data-evh","data-evs"]){const v=n.getAttribute(k);if(v!=null)return k+"="+v}return null}
 window.ACRACB_ezviz=render;window.ACRACB_evOn=true;
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-evmap]");if(!b)return;const hz=document.getElementById("ezheat");if(hz)hz.click()});
@@ -224,9 +226,9 @@ document.addEventListener("click",ev=>{const c=ev.target.closest&&ev.target.clos
   /* 2.13.14: tocar una hora solo cambia la franja, no todo el bloque */
   try{const card=c.closest(".eva-strip"),hd=card&&card.querySelector(":scope>.evh");if(!hd)throw 0;while(hd.nextSibling)hd.nextSibling.remove();hd.insertAdjacentHTML("afterend",strip(nowH()));
     const n=card.querySelector(`[data-evh="${hh}"]`);if(n&&ev.detail===0)n.focus({preventScroll:true})/* solo con teclado */;LAST=html()}catch(_){LAST="";render()}});
-function hook(){if(window.__hkViz)return true;const o=window.renderEasyS;if(typeof o!=="function")return false;window.__hkViz=1;const w=function(){const an=anc();/* mientras se rehace la ficha, conserva su alto: si la página encoge un instante, el navegador la recoloca solo */
+function hook(){if(window.__hkViz)return true;const o=window.renderEasyS;if(typeof o!=="function")return false;window.__hkViz=1;const w=function(){/* mientras se rehace la ficha, conserva su alto: si la página encoge un instante, el navegador la recoloca solo */
     const fe=document.getElementById("f_easy"),mh=fe?fe.style.minHeight:"";if(fe&&fe.offsetParent)fe.style.minHeight=fe.offsetHeight+"px";
-    let r;try{r=o.apply(this,arguments)}finally{try{render()}catch(e){}ancFix(an);if(fe)requestAnimationFrame(()=>{fe.style.minHeight=mh})}return r};
+    let r;try{r=o.apply(this,arguments)}finally{try{render()}catch(e){}if(fe)requestAnimationFrame(()=>{fe.style.minHeight=mh})}return r};
   for(const k in o)try{w[k]=o[k]}catch(_){}window.renderEasyS=w;return true}
 function boot(){let n=0;const t=setInterval(()=>{if(hook()||++n>75){clearInterval(t);try{render()}catch(e){}}},200);setInterval(()=>{if(!document.hidden)try{render()}catch(e){}},60000)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();

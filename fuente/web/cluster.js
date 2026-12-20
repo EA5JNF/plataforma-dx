@@ -43,12 +43,12 @@ function progAll(){
      vacía o vieja, decía «Ningún activador» aunque el clúster tuviera spots de POTA) */
   const base=Array.isArray(L.acts)?L.acts.map(o=>Object.assign({},o,{a:minsFrom(o.utc)})):[];
   const have=new Set(base.map(o=>String(o.call).toUpperCase()+"|"+String(o.ref||"").toUpperCase()));
-  for(const sp of (L.spots||[])){const txt=String((sp.ref||"")+" "+(sp.c||""));let m=txt.match(RXA);if(!m){const w=txt.match(/\b(POTA|SOTA|WWFF|IOTA|LLOTA|GMA)\b/i);/* 2.11.244: también las referencias de los diplomas españoles (DME, DVGE, DCE…), aunque vayan sin el nombre del diploma */const ea=!w&&window.ACRACB_earefList?ACRACB_earefList(txt,sp.call):[];if(!w&&!ea.length)continue;m=w?[w[0],w[1],""]:["",ea[0].p,ea[0].r]}const k=String(sp.call).toUpperCase()+"|"+m[2].toUpperCase();if(have.has(k))continue;have.add(k);
+  for(const sp of (L.spots||[])){const txt=String((sp.ref||"")+" "+(sp.c||"")+" "+(sp.ce||""));/* 2.13.17: con los comentarios de todos los que la anuncian */let m=txt.match(RXA);if(!m){const w=txt.match(/\b(POTA|SOTA|WWFF|IOTA|LLOTA|GMA)\b/i);/* 2.11.244: también las referencias de los diplomas españoles (DME, DVGE, DCE…), aunque vayan sin el nombre del diploma */const ea=!w&&window.ACRACB_earefList?ACRACB_earefList(txt,sp.call):[];if(!w&&!ea.length)continue;m=w?[w[0],w[1],""]:["",ea[0].p,ea[0].r]}const k=String(sp.call).toUpperCase()+"|"+m[2].toUpperCase();if(have.has(k))continue;have.add(k);
     base.push({call:sp.call,prog:m[1].toUpperCase(),ref:m[2].toUpperCase(),f:sp.f,band:sp.band,mode:sp.mode||(typeof guessMode==="function"?guessMode(sp):""),t:sp.t,by:Array.isArray(sp.by)?sp.by[0]:sp.by,dx:sp.dx,a:(()=>{try{return spotAge(sp)}catch(e){return null}})(),c:"",cm:txt})}
   if(base.length||Array.isArray(L.acts))return base;
   /* copia sin datos propios de programas (Artifact o datos antiguos): se sacan de los spots del clúster */
   const out=[],seen=new Set();
-  for(const s of (L.spots||[])){const m=String(s.c||"").match(RXA);if(!m)continue;const k=s.call+"|"+m[2].toUpperCase();if(seen.has(k))continue;seen.add(k);
+  for(const s of (L.spots||[])){const m=String((s.c||"")+" "+(s.ce||"")).match(RXA);if(!m)continue;const k=s.call+"|"+m[2].toUpperCase();if(seen.has(k))continue;seen.add(k);
     out.push({call:s.call,prog:m[1].toUpperCase(),ref:m[2].toUpperCase(),f:s.f,band:s.band,mode:s.mode,t:s.t,by:Array.isArray(s.by)?s.by[0]:s.by,dx:s.dx,a:(()=>{try{return spotAge(s)}catch(e){return null}})(),c:""})}
   return out}
 /* 2.11.100: enlaces a la ficha de cada referencia cuando el programa la tiene (POTA, SOTA, WWFF y GMA, que incluye
@@ -122,7 +122,7 @@ const ageTag=(a,t)=>a!=null||t?`<span class="sc-age" title="${t?e2(t)+" UTC":""}
 function detOf(o){const g=o.geo;let rumbo="",dist="",pr="";
   /* 2.11.176: lenguaje llano: se muestra solo el camino por el que se oye (el corto, salvo que la previsión vaya por el largo);
      el otro camino queda al pasar el dedo o el ratón, para quien lo quiera */
-  if(g){const lkm=g.lkm!=null?g.lkm:Math.max(0,40030-g.km),L=!!o.lpb;
+  /* 2.13.17: el paso largo solo se enseña si la estación está a más de 2.000 km (o si llega mejor por ahí) */if(g&&(o.lpb||g.km>=2000)){const lkm=g.lkm!=null?g.lkm:Math.max(0,40030-g.km),L=!!o.lpb;
     const tip=L?T(`Paso corto: ${g.az}° ${cab(g.az)}, ${fk(g.km)} km`,`Short path: ${g.az}° ${cab(g.az)}, ${fk(g.km)} km`):T(`Paso largo: ${g.laz}° ${cab(g.laz)}, ${fk(lkm)} km`,`Long path: ${g.laz}° ${cab(g.laz)}, ${fk(lkm)} km`);
     rumbo=`<span class="nw" title="${tip}">${L?`${g.laz}° ${cab(g.laz)}`:`${g.az}° ${cab(g.az)}`}</span>`;
     dist=`<span class="nw" title="${tip}">${fk(L?lkm:g.km)} km</span>`}
@@ -133,7 +133,7 @@ function detOf(o){const g=o.geo;let rumbo="",dist="",pr="";
     if(why)pr=pr.replace("<b>",`<b title="${why}">`)}
   /* 2.11.188: «Ver más datos» en la misma tarjeta: el otro camino y la previsión del modelo, sin tener que abrir la estación */
   const X=[];
-  if(g){const lkm=g.lkm!=null?g.lkm:Math.max(0,40030-g.km),L=!!o.lpb;
+  /* 2.13.17: el paso largo solo se enseña si la estación está a más de 2.000 km (o si llega mejor por ahí) */if(g&&(o.lpb||g.km>=2000)){const lkm=g.lkm!=null?g.lkm:Math.max(0,40030-g.km),L=!!o.lpb;
     X.push([L?T("Paso corto","Short path"):T("Paso largo","Long path"),`<span class="nw">${L?`${g.az}° ${cab(g.az)}`:`${g.laz}° ${cab(g.laz)}`}</span> · <span class="nw">${fk(L?g.km:lkm)} km</span>`])}
   if(o.p!=null&&o.p0!=null&&Math.abs(o.p-o.p0)>=2)X.push([T("Previsión","Forecast"),`${o.p0} % <span class="sgnote">${o.p>o.p0?T("(solo con el cálculo; la probabilidad de arriba es mayor porque ahora se oyen estaciones por rutas parecidas a la tuya)","(calculation only; the chance above is higher because stations on paths like yours are being heard now)"):T("(solo con el cálculo; la probabilidad de arriba es menor por lo que se oye ahora o lo que has anotado)","(calculation only; the chance above is lower because of what is heard now or what you noted)")}</span>`]);
   /* 2.11.193: a la vista, solo lo imprescindible para hacer el contacto (split, hacia dónde apuntar, probabilidad y señal);
@@ -162,7 +162,9 @@ function card(o){
     t=(sp?T(`<b>Trabaja en split</b>${o.xs?"":` (${sp})`}: transmite donde escucha, nunca en su frecuencia. `,`<b>Working split</b>${o.xs?"":` (${sp})`}: transmit where it listens, never on its frequency. `):"")+t;
     o=Object.assign({},o,{pu:`<span class="pu">${t}</span>`},sp&&/Escucha arriba|Listen up/.test(o.note||"")?{note:""}:{})}
   /* 2.11.110: su línea gris (amanecer o anochecer allí), ahora o en las próximas 3 horas, y si coincide con la tuya */
-  if(Array.isArray(o.dxp)&&isFinite(o.dxp[0])&&isFinite(o.dxp[1])&&!o.grey){try{const p=[o.dxp[0],o.dxp[1]],now=localNow(),fm=x=>{x=((x%24)+24)%24;let h=Math.floor(x),m=Math.round((x-h)*60);if(m===60){h=(h+1)%24;m=0}return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")};
+  /* 2.13.17: solo para DX (más de 1.500 km). En contactos cercanos (por ejemplo, dentro de España) la línea gris no ayuda y el consejo despistaba */
+  const gkm=(()=>{try{const a=TXP,b=o.dxp;if(!a||!b)return null;const R=Math.PI/180,[x1,y1]=[a[0]*R,a[1]*R],[x2,y2]=[b[0]*R,b[1]*R];const h=Math.sin((y2-y1)/2)**2+Math.cos(y1)*Math.cos(y2)*Math.sin((x2-x1)/2)**2;return 12742*Math.asin(Math.min(1,Math.sqrt(h)))}catch(_){return null}})();
+  if(Array.isArray(o.dxp)&&isFinite(o.dxp[0])&&isFinite(o.dxp[1])&&!o.grey&&!(gkm!=null&&gkm<1500)){try{const p=[o.dxp[0],o.dxp[1]],now=localNow(),fm=x=>{x=((x%24)+24)%24;let h=Math.floor(x),m=Math.round((x-h)*60);if(m===60){h=(h+1)%24;m=0}return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")};
     const el=x=>sunElF(p,((x%24)+24)%24),me=x=>sunElF(TXP,((x%24)+24)%24),G=e=>e>-6&&e<3;let t0=null;for(let k=0;k<=36;k++){const x=now+k/12;if(G(el(x))){t0=x;break}}
     if(t0!=null){let t1=t0;while(t1-t0<3&&G(el(t1+1/12)))t1+=1/12;const rise=el(t0+1/12)>el(t0),both=G(me(t0))||G(me(t1));const what=rise?T("su amanecer","their sunrise"):T("su anochecer","their sunset");
       const mm=Math.round((t0-now)*60);const when=mm<=0?T(`<b>ahora</b> (${what}, hasta las ${fm(t1)})`,`<b>now</b> (${what}, until ${fm(t1)})`):/* 2.11.221: «2 h» en vez de «2 h 00 min» */T(`${what} en ${(mm<60?mm+" min":Math.floor(mm/60)+" h"+(mm%60?" "+(mm%60)+" min":""))} (${fm(t0)}–${fm(t1)})`,`${what} in ${(mm<60?mm+" min":Math.floor(mm/60)+" h"+(mm%60?" "+(mm%60)+" min":""))} (${fm(t0)}–${fm(t1)})`);
@@ -573,7 +575,7 @@ function clubStrip(){const sp=$("spots"),lg=window.ACRACB_eaclub;if(!sp||!lg)ret
   const html=sm+body;if(w.dataset.h!==html){w.innerHTML=html;w.dataset.h=html}}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-cdgo]");if(!b)return;ev.preventDefault();try{selTab("dx","f_club",true);const c=$("f_club");if(c){c.open=true;c.scrollIntoView({behavior:"smooth",block:"start"})}}catch(_){}});
 function clubDip(){const lg=window.ACRACB_eaclub||{},LS=window.ACRACB_earefList;if(!LS)return {h:"",n:0};
-  const dl=SPOTS().map(s=>({s,a:spotAge(s),r:LS(String(s.c||"")+" "+String(s.ref||""),s.call).filter(x=>lg[x.p])})).filter(o=>o.r.length&&(o.a==null||o.a<=60)).sort((x,y)=>(x.a??1e9)-(y.a??1e9));
+  const dl=SPOTS().map(s=>({s,a:spotAge(s),r:LS(String(s.c||"")+" "+String(s.ref||"")+" "+String(s.ce||""),s.call).filter(x=>lg[x.p])})).filter(o=>o.r.length&&(o.a==null||o.a<=60)).sort((x,y)=>(x.a??1e9)-(y.a??1e9));
   const cnt=k=>dl.filter(o=>o.r.some(x=>x.p===k)).length,NM={DCE:[T("Castillos de España","Castles of Spain"),"DCE"],DEFE:[T("Estaciones de Ferrocarril de España","Railway Stations of Spain"),"DEFE"],DMVE:[T("Monumentos y Vestigios de España","Monuments and Remains of Spain"),"DMVE"]};
   const hd=`<h3 class="cdiph">${T("Diplomas gestionados por ACRACB","Awards managed by ACRACB")}</h3>
 <div class="cdcards">${["DCE","DEFE","DMVE"].map(k=>`<div class="cdcard">${lg[k]?`<img class="cdlogo" src="${lg[k]}" alt="" width="56" height="64" decoding="async">`:""}<div><b>${k}</b><span>${T("Diploma","Award:")} ${NM[k][0]}</span><small class="${cnt(k)?"on":""}">${cnt(k)?T(`${cnt(k)} en el aire ahora`,`${cnt(k)} on the air now`):T("nadie en el aire ahora","none on the air now")}</small></div></div>`).join("")}</div>
@@ -589,7 +591,7 @@ document.addEventListener("click",ev=>{const f=ev.target.closest&&ev.target.clos
   const m=ev.target.closest&&ev.target.closest("[data-clmore]");if(m){CLOPEN=true;render()}});
 /* un spot con referencia de programa es una activación: va en su categoría, no en DX */
 function actKeys(){const k=L.acts||[];if(actKeys.c&&actKeys.c[0]===k&&actKeys.c[1]===k.length)return actKeys.c[2];const m=new Set(k.map(o=>SK(o.call)+"|"+o.band));actKeys.c=[k,k.length,m];return m}
-function isActSpot(s){return actKeys().has(SK(s.call)+"|"+s.band)||RXA.test(String(s.c||""))}
+function isActSpot(s){return actKeys().has(SK(s.call)+"|"+s.band)||RXA.test(String((s.c||"")+" "+(s.ce||"")))}
 /* lo que el mapa dibuja: lo mismo que el clúster, con las mismas categorías (DX y activaciones con posición) */
 /* 2.11.63: en el mapa se puede dejar el clúster sin nada (pulsando «Todos» cuando ya está todo, o quitando el último):
    solo afecta al mapa, la lista del clúster sigue igual */

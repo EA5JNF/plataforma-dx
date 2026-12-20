@@ -348,7 +348,7 @@ function buildCluster(prev,res,dxcalls){const t0=Date.now(),raw=[],ok=[];for(con
     try{if(md&&window.ACRACB_modeFix){const m2=ACRACB_modeFix({mode:md,f:fmtF(g.f),c:g.c.join(" ")});if(m2)md=m2}}catch(_){}
     /* 2.11.276: en 2 m y 70 cm, un spot desde más de 4.000 km sin rebote lunar (EME, JT65, Q65) es casi seguro una frecuencia mal tecleada (144.390 por 14.390): fuera */
     if(vuFar(g.band,g.from,dx,g.c.join(" ")+" "+(md||"")))continue;
-    spots.push({call:g.call,f:fmtF(g.f),band:g.band,mode:md,t:new Date(g.t).toISOString().slice(11,16),by:g.by,from:g.from,dx,dxcc,kind,cont,c:note.join(" · "),nw,ns,src:[...new Set([...g.srcs].concat(old&&old.src||[]))].slice(0,4),utc:iso(g.t),dxp:!!g.dxpos,eu:!!g.eu,_t:+g.t,q:QF.get(g.call)||(old&&old.q)||""});
+    spots.push({call:g.call,f:fmtF(g.f),band:g.band,mode:md,t:new Date(g.t).toISOString().slice(11,16),by:g.by,from:g.from,dx,dxcc,kind,cont,c:note.join(" · "),ce:[...new Set(g.c.map(x=>String(x).replace(/\s+/g," ").trim()))].join(" | ").slice(0,400),nw,ns,src:[...new Set([...g.srcs].concat(old&&old.src||[]))].slice(0,4),utc:iso(g.t),dxp:!!g.dxpos,eu:!!g.eu,_t:+g.t,q:QF.get(g.call)||(old&&old.q)||""});
     if(nw)nn++;if(ns>1)cf++}
   /* 2.8.33: los spots aún vigentes de la actualización anterior se conservan aunque esta vez no los traiga ninguna fuente
      (una fuente que no responde ya no hace desaparecer estaciones del mapa), y el tope se aplica por antigüedad: antes se

@@ -34,6 +34,12 @@ try:
         time.sleep(1)
         if d.execute_script("return !!document.querySelector('#ezviz [data-evalldirs]')"): break
     time.sleep(2)
+    # espera a que el bloque deje de cambiar (los datos terminan de llegar) antes de pulsar nada
+    last=None
+    for _ in range(20):
+        h=d.execute_script("return document.getElementById('ezviz').innerHTML.length+'|'+document.documentElement.scrollHeight")
+        if h==last: break
+        last=h; time.sleep(1.5)
     d.execute_script("window.__err=[];addEventListener('error',e=>__err.push(e.message));window.__sc=[];addEventListener('scroll',()=>__sc.push(Math.round(scrollY)),{passive:true})")
 
     # 4. actualización en el sitio
@@ -51,8 +57,11 @@ try:
         n0 = d.execute_script("return document.querySelectorAll('#ezviz .evtop>li').length")
         d.execute_script("arguments[0].scrollIntoView({block:'center'})", b[0]); time.sleep(.4)
         y0 = d.execute_script("return arguments[0].getBoundingClientRect().top", b[0])
-        ActionChains(d).move_to_element(b[0]).click().perform(); time.sleep(1)
-        y1 = d.execute_script("const b=document.querySelector('#ezviz [data-evalldirs]');return b?b.getBoundingClientRect().top:null")
+        ActionChains(d).move_to_element(b[0]).click().perform(); time.sleep(.35)
+        y1, c1 = d.execute_script("const b=document.querySelector('#ezviz [data-evalldirs]');return [b?b.getBoundingClientRect().top:null,document.querySelectorAll('#ezviz .evtop>li').length]")
+        time.sleep(.65)
+        c2 = d.execute_script("return document.querySelectorAll('#ezviz .evtop>li').length")
+        if c2 != c1: print(f"(en ese segundo han llegado datos nuevos: {c1} → {c2} filas; se mide justo después del clic)")
         if y1 is None or abs(y1 - y0) > 2: mal(f"al pulsar «Ver todos los rumbos» el botón se mueve ({y0} → {y1})")
         else: bien("al pulsar «Ver todos los rumbos» el botón no se mueve")
         n1 = d.execute_script("return document.querySelectorAll('#ezviz .evtop>li').length")
