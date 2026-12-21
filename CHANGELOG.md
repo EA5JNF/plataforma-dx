@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.27
+
+- Fila desplegada de la lista con la letra al 200 % en tableta: la distancia podía montarse sobre la señal. Ahora los bloques se reparten según el tamaño de la letra y el texto pasa de línea en vez de salirse.
+- Bloque «Ahora» en Safari: al elegir qué se queda quieto, se prefiere algo que empiece cerca de lo visible antes que un contenedor grande que empieza muy arriba (quedaba un desajuste de 2 píxeles).
+
+- Expanded list row with 200 % text on a tablet: the distance could overlap the signal. The blocks now adapt to the text size and text wraps instead of overflowing.
+- «Now» block in Safari: when choosing what stays still, something starting near the visible area is preferred over a large container starting far above (a 2-pixel mismatch remained).
+
 ## 2.13.26
 
 - Clúster, etiquetas más claras:

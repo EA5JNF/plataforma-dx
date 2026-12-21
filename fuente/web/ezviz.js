@@ -199,7 +199,9 @@ function ancSet(){AN=null;if(!ANC)return;try{const fe=document.getElementById("f
   /* 2.13.24: si encima hay algo flotante (el aviso de novedades, un mensaje), se mira debajo: antes no se anclaba nada y, al
      actualizarse el bloque, lo de arriba de la pantalla bajaba. Se prueba en varias alturas por si en esa no hay bloque */
   let n=null;const X=Math.round(innerWidth/2);for(const yy of [y,y+40,y+120,innerHeight/2]){const L=document.elementsFromPoint?document.elementsFromPoint(X,Math.round(Math.min(innerHeight-2,yy))):[document.elementFromPoint(X,Math.round(yy))];
-    n=L.find(x=>x&&fe.contains(x)&&x!==fe)||null;if(n)break}if(!n)return;const ch=[];for(let k=0;n&&n!==fe&&k<12;k++,n=n.parentElement)ch.push([n,n.getBoundingClientRect().top]);AN=ch}catch(_){AN=null}}
+    /* mejor algo que empiece cerca de lo visible que un contenedor grande que empieza muy arriba: si cambia algo dentro de él,
+       por encima de lo que miras, el contenedor no se mueve y no se corrige nada */
+    const C=L.filter(x=>x&&fe.contains(x)&&x!==fe);n=C.find(x=>x.getBoundingClientRect().top>-60)||C[0]||null;if(n)break}if(!n)return;const ch=[];for(let k=0;n&&n!==fe&&k<12;k++,n=n.parentElement)ch.push([n,n.getBoundingClientRect().top]);AN=ch}catch(_){AN=null}}
 function ancFix(){if(!AN)return;for(const [n,t] of AN){if(!n.isConnected||!n.getClientRects().length)continue;const dy=n.getBoundingClientRect().top-t;if(Math.abs(dy)>=1){window.scrollBy(0,dy)}return}ancSet()}
 function ancWatch(){if(!ANC||typeof ResizeObserver!=="function")return;if(!ANRO){ANRO=new ResizeObserver(()=>{try{ancFix()}catch(_){}});addEventListener("scroll",ancSet,{passive:true});addEventListener("resize",ancSet,{passive:true});ancSet()}
   const fe=document.getElementById("f_easy");if(!fe)return;ANRO.observe(document.body);ANRO.observe(fe);fe.querySelectorAll("#ezviz,#ezviz .evcard,#ezviz details").forEach(x=>ANRO.observe(x))}
