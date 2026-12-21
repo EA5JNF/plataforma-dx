@@ -196,7 +196,10 @@ if(ANC)document.addEventListener("click",e=>{try{const t=e.target&&e.target.clos
 function ancSet(){AN=null;if(!ANC)return;try{const fe=document.getElementById("f_easy");if(!fe||!fe.getClientRects().length)return;const nav=document.querySelector(".nav"),nb=(nav&&nav.getBoundingClientRect().bottom)||0,y=Math.min(innerHeight-2,nb+8);
   /* lo tocado manda solo unos segundos: lo justo para cubrir lo que llega al pulsar; después, como siempre, lo de arriba de la pantalla */
   if(ANF&&Date.now()-ANFT<4000&&ANF.isConnected&&ANF.getClientRects().length&&fe.contains(ANF)){const r=ANF.getBoundingClientRect();if(r.bottom>nb&&r.top<innerHeight){const ch=[];for(let m=ANF,k=0;m&&m!==fe&&k<12;k++,m=m.parentElement)ch.push([m,m.getBoundingClientRect().top]);AN=ch;return}}
-  let n=document.elementFromPoint(Math.round(innerWidth/2),Math.round(y));if(!n||!fe.contains(n))return;const ch=[];for(let k=0;n&&n!==fe&&k<12;k++,n=n.parentElement)ch.push([n,n.getBoundingClientRect().top]);AN=ch}catch(_){AN=null}}
+  /* 2.13.24: si encima hay algo flotante (el aviso de novedades, un mensaje), se mira debajo: antes no se anclaba nada y, al
+     actualizarse el bloque, lo de arriba de la pantalla bajaba. Se prueba en varias alturas por si en esa no hay bloque */
+  let n=null;const X=Math.round(innerWidth/2);for(const yy of [y,y+40,y+120,innerHeight/2]){const L=document.elementsFromPoint?document.elementsFromPoint(X,Math.round(Math.min(innerHeight-2,yy))):[document.elementFromPoint(X,Math.round(yy))];
+    n=L.find(x=>x&&fe.contains(x)&&x!==fe)||null;if(n)break}if(!n)return;const ch=[];for(let k=0;n&&n!==fe&&k<12;k++,n=n.parentElement)ch.push([n,n.getBoundingClientRect().top]);AN=ch}catch(_){AN=null}}
 function ancFix(){if(!AN)return;for(const [n,t] of AN){if(!n.isConnected||!n.getClientRects().length)continue;const dy=n.getBoundingClientRect().top-t;if(Math.abs(dy)>=1){window.scrollBy(0,dy)}return}ancSet()}
 function ancWatch(){if(!ANC||typeof ResizeObserver!=="function")return;if(!ANRO){ANRO=new ResizeObserver(()=>{try{ancFix()}catch(_){}});addEventListener("scroll",ancSet,{passive:true});addEventListener("resize",ancSet,{passive:true});ancSet()}
   const fe=document.getElementById("f_easy");if(!fe)return;ANRO.observe(document.body);ANRO.observe(fe);fe.querySelectorAll("#ezviz,#ezviz .evcard,#ezviz details").forEach(x=>ANRO.observe(x))}

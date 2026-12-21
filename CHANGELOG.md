@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.25
+
+- Bloque «Ahora» en Safari: si al actualizarse había algo flotante encima (por ejemplo, el aviso de novedades de una versión nueva), no se anclaba nada y lo de arriba de la pantalla podía bajar unos 20 píxeles. Ahora se mira debajo de lo flotante y en varias alturas. Lo detectó la comprobación de la web publicada, que ahora además dice qué cambió de tamaño cuando falla.
+
+- «Now» block in Safari: if something was floating on top when it updated (for example, a new release's news notice), nothing was anchored and the top of the screen could drop about 20 pixels. It now looks underneath floating elements and at several heights. The check of the published site caught it, and it now also says what changed size when it fails.
+
 ## 2.13.24
 
 - Clúster: las etiquetas «Llega aquí», «Rumbo abierto» y «DXM» ya no abren un segundo desplegable, que en la vista de lista se veía mal. Son etiquetas como las demás, y su explicación va dentro del desplegable de siempre de la tarjeta, como texto: «Desde aquí» (quién lo ha oído cerca, a qué distancia, con qué señal y cuándo) y «DX Marathon» (qué te falta).
