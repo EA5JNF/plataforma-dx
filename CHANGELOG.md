@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.28
+
+- Bloque «Ahora» en Safari: se deshace el ajuste de la 2.13.27 sobre qué se queda quieto. Con datos reales hacía que «Ver todos los rumbos» subiera unos 67 píxeles al pulsarlo (2 de cada 3 pruebas). Sin él, 4 de 4 pruebas con datos reales sin ningún movimiento.
+
+- «Now» block in Safari: the 2.13.27 change to what stays still is reverted. With real data it made «Show all headings» move up about 67 pixels when tapped (2 out of 3 tests). Without it, 4 out of 4 tests with real data show no movement.
+
 ## 2.13.27
 
 - Fila desplegada de la lista con la letra al 200 % en tableta: la distancia podía montarse sobre la señal. Ahora los bloques se reparten según el tamaño de la letra y el texto pasa de línea en vez de salirse.
