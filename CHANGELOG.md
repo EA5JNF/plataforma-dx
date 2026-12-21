@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.31
+
+- Las tablas VOACAP con 0 y 10 manchas (formato 4, preparadas en la 2.13.18) ya están subidas al sitio de previsiones y la web las usa: 14.388 archivos, comprobados uno a uno por su huella antes de subirlos y, una vez subidos, idénticos a los calculados.
+- Noticia de la versión sobre la previsión con muy pocas manchas.
+
+- The VOACAP tables with 0 and 10 sunspots (format 4, prepared in 2.13.18) are now uploaded to the forecast site and the web uses them: 14,388 files, each checked by its hash before upload and, once uploaded, identical to the calculated ones.
+- Release news about the forecast with very few sunspots.
+
 ## 2.13.30
 
 - Clúster en lista (y la recomendación de «Ahora»): en el móvil, lo desplegable de una estación salía siempre abierto y no se podía cerrar. Ahora sale cerrado y se abre y se cierra al pulsar, como antes; al abrirlo sale ordenado en los cuatro bloques.
