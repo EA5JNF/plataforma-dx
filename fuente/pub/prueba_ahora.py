@@ -118,7 +118,7 @@ try:
     # 2. se actualiza solo cada minuto, sin redibujar la rosa ni mover la página
     d.execute_script("""const s=document.querySelector('#ezviz .eva-strip');s.scrollIntoView({block:'start'});window.__sc=[];window.__svg=document.querySelector('#ezviz svg');
       window.__ref=s;window.__t=s.getBoundingClientRect().top;window.__clk=(document.querySelector('#ezviz .evbsumm .evh')||{}).textContent""")
-    time.sleep(1); d.execute_script("window.__sc=[];window.__y0=scrollY;window.__t=window.__ref.getBoundingClientRect().top")
+    time.sleep(1); d.execute_script("window.__sc=[];window.__y0=scrollY;window.__t=window.__ref.getBoundingClientRect().top;window.__snap=()=>{const o=[];let n=window.__ref;while(n&&n!==document.body){let p=n.previousElementSibling;while(p){o.push([(p.id||p.className||p.tagName).toString().slice(0,40),Math.round(p.getBoundingClientRect().height)]);p=p.previousElementSibling}n=n.parentElement}return o};window.__s0=window.__snap()")
     r = None
     for _ in range(130):  # se redibuja cada 60 s: el cambio de minuto puede tardar hasta 2 min en verse
         time.sleep(1)
@@ -131,6 +131,8 @@ try:
     if not r[1]: mal("al actualizarse se vuelve a dibujar la rosa entera")
     # lo que cuenta es que lo que estás mirando no se mueva en pantalla; que la página se desplace para conseguirlo es lo correcto
     if abs(r[2])>1: mal(f"al actualizarse se mueve lo que estás mirando ({r[2]} px en pantalla)")
+    if abs(r[2])>1:  # para saber qué ha cambiado de tamaño por encima de lo que estás mirando
+        print("   detalle:", r, d.execute_script("const a=window.__s0,b=window.__snap();const out=[];for(let i=0;i<Math.max(a.length,b.length);i++){if(!a[i]||!b[i]||a[i][0]!==b[i][0]||a[i][1]!==b[i][1])out.push([a[i],b[i]])}return out.slice(0,12)"))
     elif r[0]: bien("al actualizarse no se mueve la página")
     e = d.execute_script("return window.__err")
     if e: mal("errores de JavaScript: " + " ; ".join(e[:3]))

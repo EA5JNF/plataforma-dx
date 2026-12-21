@@ -3841,10 +3841,8 @@ html.vl:not(.vc) .sc.scl>.l-oh,html.vl:not(.vc) .sclh>.l-oh{min-width:max-conten
 .evalert{margin:0 0 10px;padding:8px 10px;border-left:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 8%,transparent);border-radius:6px;font-size:.86rem;line-height:1.4}
 .evalert .evmut{color:var(--muted)}
 
-/* 2.13.22: «Oído cerca» / «Camino abierto» en los spots */
-button.xtag.rxb{display:inline-block!important;font:600 .62rem/1.5 var(--f-m,monospace);border-radius:4px;padding:0 5px;vertical-align:1px;border:1px solid currentColor;background:transparent;cursor:pointer;margin:0;min-height:0;min-width:0;height:auto;width:auto;box-shadow:none;text-transform:none;letter-spacing:normal;white-space:nowrap}
-button.xtag.rxb.rx2{color:var(--ok)}
-button.xtag.rxb.rx1{color:var(--warn)}
-.sc>.rxd{display:block;grid-column:1/-1;flex-basis:100%;width:100%;margin:6px 0 2px;font-size:.8rem;line-height:1.4;color:var(--muted);white-space:normal}
-button.xtag.rxb.mrt{color:var(--accent2)}
-button.xtag.rxb.mrt2{color:var(--bad)}
+/* 2.13.22: «Llega aquí», «Rumbo abierto», «DXM» y «Solo skimmer» en los spots: etiquetas como las demás; el detalle va dentro de la tarjeta */
+.xtag.rxb.rx2{color:var(--ok)}
+.xtag.rxb.rx1{color:var(--warn)}
+.xtag.rxb.mrt{color:var(--accent2)}
+.xtag.rxb.mrt2{color:var(--bad)}

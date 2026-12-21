@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.24
+
+- Clúster: las etiquetas «Llega aquí», «Rumbo abierto» y «DXM» ya no abren un segundo desplegable, que en la vista de lista se veía mal. Son etiquetas como las demás, y su explicación va dentro del desplegable de siempre de la tarjeta, como texto: «Desde aquí» (quién lo ha oído cerca, a qué distancia, con qué señal y cuándo) y «DX Marathon» (qué te falta).
+- Bloque «Ahora» en Safari: después de tocar algo, lo tocado seguía siendo lo que se quedaba quieto hasta el siguiente desplazamiento; si luego se actualizaba el bloque, lo de arriba de la pantalla podía bajar (en una comprobación de la web publicada, 352 píxeles). Ahora, a los 4 segundos de tocar, vuelve a quedarse quieto lo de arriba.
+
+- Cluster: the «Reaches you», «Heading open» and «DXM» labels no longer open a second dropdown, which looked wrong in list view. They are labels like the rest, and their explanation goes inside the card's usual dropdown, as text: «From here» (who heard it nearby, how far, how strong and when) and «DX Marathon» (what you need).
+- «Now» block in Safari: after tapping something, the tapped element stayed anchored until the next scroll; if the block then updated, the top of the screen could drop (352 pixels in one check of the published site). Now, 4 seconds after the tap, the top of the screen is anchored again.
+
 ## 2.13.23
 
 - Nombres nuevos, propios de la plataforma, para lo de la 2.13.22:
