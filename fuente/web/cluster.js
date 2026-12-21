@@ -523,17 +523,16 @@ function sigRow(s,e,sp){if(!e||!e.t||!window.ACRACB_sigEst)return sigWhy(s,e,sp)
   return h}
 /* 2.11.163: si el DX usa LoTW o eQSL, según HamQTH (solo cuando el dato existe) */
 function qslTags(s,tags){const q=String(s&&s.q||"");if(q.includes("L"))tags.push(`<span class="tag qslt" title="${T("Usa LoTW, según HamQTH","Uses LoTW, according to HamQTH")}">LoTW</span>`);if(q.includes("E"))tags.push(`<span class="tag qslt" title="${T("Usa eQSL, según HamQTH","Uses eQSL, according to HamQTH")}">eQSL</span>`)}
-/* 2.13.22: ¿llega aquí? Un hecho, junto a la estimación: «Oído cerca» si alguien a menos de 1.000 km de tu locator (600 en 6 m,
-   300 en 2 m y 70 cm) lo ha oído en los últimos 20 minutos; si no, «Camino abierto» si ahora se oyen en esta banda caminos
-   parecidos al tuyo hacia su zona. Sin marca no quiere decir que no llegue: solo que nadie lo ha anunciado.
-   Idea inspirada en la columna Rx de DXContest.org (EA5WU), hecha a nuestra manera */
+/* 2.13.22: ¿llega aquí? Un hecho, junto a la estimación: «Llega aquí» si alguien a menos de 1.000 km de tu locator (600 en 6 m,
+   300 en 2 m y 70 cm) lo ha oído en los últimos 20 minutos; si no, «Rumbo abierto» si ahora se oyen en esta banda estaciones
+   en tu mismo rumbo y a distancia parecida. Sin marca no quiere decir que no llegue: solo que nadie lo ha anunciado. */
 function rxTag(s){try{
   const ago=u=>{const m=Math.max(0,Math.round((Date.now()-Date.parse(u))/6e4));return m<1?T("ahora","now"):T(`hace ${m} min`,`${m} min ago`)};
   if(s.nrn&&Array.isArray(s.nr)&&s.nr.length){const det=s.nr.map(([c,km,db,u,src])=>`${c} (${km} km${db!=null?", "+(db>0?"+":"")+db+" dB":""}${src?", "+src:""}, ${ago(u)})`).join(" · ")+(s.nrn>s.nr.length?T(` y ${s.nrn-s.nr.length} más`,` and ${s.nrn-s.nr.length} more`):"");
     const R=s.band<=9?"1.000":s.band===10?"600":"300";
-    return `<button type="button" class="xtag rxb rx2" aria-expanded="false" data-rxd="${e2(T(`Lo han oído a menos de ${R} km de ti en los últimos 20 minutos: `,`Heard less than ${s.band<=9?"1000":R} km from you in the last 20 minutes: `)+det)}">${T("Oído cerca","Heard nearby")}${s.nrn>1?" · "+s.nrn:""}</button>`}
+    return `<button type="button" class="xtag rxb rx2" aria-expanded="false" data-rxd="${e2(T(`Lo han oído a menos de ${R} km de ti en los últimos 20 minutos: `,`Heard less than ${s.band<=9?"1000":R} km from you in the last 20 minutes: `)+det)}">${T("Llega aquí","Reaches you")}${s.nrn>1?" · "+s.nrn:""}</button>`}
   if(!s.dx||s.dx[0]==null||s.band==null)return "";let adj=0;try{adj=MD().adj}catch(_){}
-  const z=zoneEv(s.dx,s.band,adj,"rx:"+s.call);if(z&&z.E>=.7)return `<button type="button" class="xtag rxb rx1" aria-expanded="false" data-rxd="${e2(T("Nadie cerca de ti lo ha anunciado todavía, pero en esta banda se están oyendo ahora caminos parecidos al tuyo hacia su zona.","Nobody near you has spotted it yet, but paths similar to yours towards its area are being heard on this band right now."))}">${T("Camino abierto","Path open")}</button>`;
+  const z=zoneEv(s.dx,s.band,adj,"rx:"+s.call);if(z&&z.E>=.7)return `<button type="button" class="xtag rxb rx1" aria-expanded="false" data-rxd="${e2(T("Nadie cerca de ti lo ha anunciado todavía, pero ahora mismo en esta banda se oyen estaciones en tu mismo rumbo y a una distancia parecida.","Nobody near you has spotted it yet, but right now stations on your same heading and at a similar distance are being heard on this band."))}">${T("Rumbo abierto","Heading open")}</button>`;
   return ""}catch(_){return ""}}
 document.addEventListener("click",ev=>{const b=ev.target&&ev.target.closest&&ev.target.closest("button.rxb");if(!b)return;ev.preventDefault();ev.stopPropagation();
   /* el detalle va debajo de toda la tarjeta, a lo ancho, para que se lea entero también en la vista de lista */
@@ -545,7 +544,7 @@ document.addEventListener("click",ev=>{const b=ev.target&&ev.target.closest&&ev.
 function mrthTag(s,e){try{if(localStorage.getItem("acracb_marathon")!=="1"||typeof LOG==="undefined"||!LOG||!LOG.mx)return "";const Y=new Date().getUTCFullYear(),m=LOG.mx[Y]||{e:[],z:[]};
   const dx=s.dxcc||((()=>{try{return (callEnt(s.call)||{}).dxcc}catch(_){return null}})());if(!dx)return "";const z=e&&e.t&&+e.t.cq;
   const ne=!m.e.includes(+dx),nz=z>=1&&z<=40&&!m.z.includes(z);if(!ne&&!nz)return "";
-  /* corta, para que quepa en la vista de lista; el detalle sale al tocarla */const lbl=ne&&nz?"Marathon ×2":"Marathon";
+  /* corta, para que quepa en la vista de lista; el detalle sale al tocarla */const lbl=ne&&nz?T("DXM: te faltan 2","DXM: need 2"):T("DXM: te falta","DXM: needed");
   const d=ne&&nz?T(`Para el DX Marathon ${Y} te faltan esta entidad y la zona CQ ${z}: este QSO cuenta doble.`,`For the ${Y} DX Marathon you still need this entity and CQ zone ${z}: this QSO counts twice.`):ne?T(`Para el DX Marathon ${Y} te falta esta entidad.`,`For the ${Y} DX Marathon you still need this entity.`):T(`Para el DX Marathon ${Y} te falta la zona CQ ${z}.`,`For the ${Y} DX Marathon you still need CQ zone ${z}.`);
   return `<button type="button" class="xtag rxb mrt${ne&&nz?" mrt2":""}" aria-expanded="false" data-rxd="${e2(d+" "+T("Según el log de este dispositivo.","From the log on this device."))}">${lbl}</button>`}catch(_){return ""}}
 function dxRow(s,e,a){const st=splitTags(s);const tags=[];{const rt=rxTag(s);if(rt)tags.push(rt);const mt=mrthTag(s,e);if(mt)tags.push(mt);try{const dp=onlySkim(s)&&dxpInfo(s.call);if(dp&&(!dp.end||String(dp.end)>=new Date().toISOString().slice(0,10)))tags.push(SKIMTAG())}catch(_){}}const sp=spotProb(s,e,a);if(s.nw)tags.push(`<span class="nwb">${T("NUEVO","NEW")}</span>`);if(s.ns>1)tags.push(`<span class="nsb">${T(`en ${s.ns} clústeres`,`on ${s.ns} clusters`)}</span>`);qslTags(s,tags);
@@ -980,7 +979,7 @@ function buildAlerts(){let lh=null;try{lh=localNow()}catch(_){}if(lh==null)lh=st
 window.ACRACB_buildAlerts=()=>{try{return buildAlerts()}catch(e){console.error(e);return null}};
 function alRefresh(){if(!L.alert)L.alert={at:L.spotsUTC||L.updatedUTC||new Date().toISOString(),items:[]};const it=window.ACRACB_buildAlerts();if(it)L.alert.items=it}
 /* 2.13.22: avisada antes que nadie. Si a una DXpedición o a una entidad que te falta solo la ha oído un skimmer del RBN y aún
-   no hay spot de ninguna persona, se dice: es el momento de llegar el primero. Idea inspirada en DXContest.org (EA5WU) */
+   no hay spot de ninguna persona, se dice: es el momento de llegar el primero. */
 function onlySkim(s){return Array.isArray(s&&s.src)&&s.src.length>0&&s.src.every(x=>x==="RBN")}
 const SKIMTAG=()=>`<span class="xtag xr skimt" title="${e2(T("Solo la ha oído un skimmer del RBN: todavía no hay spot de ninguna persona.","Only an RBN skimmer has heard it: no one has spotted it yet."))}">${T("Solo skimmer · sin spot aún","Skimmer only · no spot yet")}</span>`;
 function alTag(x){const sub=x.sub||(/DXped/i.test(String(x.need||""))?"dxp":"rare");const cls=sub==="dxp"?"xs dxpt":sub==="ent"?"xs alnew":sub==="soc"?"xsoc":(sub==="rare"||sub==="cur"||sub==="far"||sub==="act"||sub==="vu")?"xr":"xr allog";

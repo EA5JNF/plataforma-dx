@@ -187,12 +187,13 @@ function render(){const fe=document.getElementById("f_easy"),ez=document.getElem
    con «overflow-anchor»). Aquí se hace lo mismo que ellos, solo en el Resumen: se recuerda qué hay en lo alto de la pantalla y,
    cada vez que algo cambia de alto (aunque sea un momento después de dibujarse), se corrige en el mismo instante, antes de pintar.
    Si lo de arriba no cambia, no hace nada */
-const ANC=!(window.CSS&&CSS.supports&&CSS.supports("overflow-anchor","auto"));let AN=null,ANRO=null,ANF=null;
+const ANC=!(window.CSS&&CSS.supports&&CSS.supports("overflow-anchor","auto"));let AN=null,ANRO=null,ANF=null,ANFT=0;
 /* 2.13.19: lo último que tocaste dentro del bloque (un desplegable, un botón, una hora) es lo que se queda quieto mientras siga en pantalla,
    aunque cambie algo entre eso y lo de arriba del todo (por ejemplo, si llegan datos nuevos justo al pulsar) */
-if(ANC)document.addEventListener("click",e=>{try{const t=e.target&&e.target.closest&&e.target.closest("#ezviz summary,#ezviz button,#ezviz [data-evh],#ezviz [data-evalldirs],#ezviz a");ANF=t||null;ancSet()}catch(_){}},true);
+if(ANC)document.addEventListener("click",e=>{try{const t=e.target&&e.target.closest&&e.target.closest("#ezviz summary,#ezviz button,#ezviz [data-evh],#ezviz [data-evalldirs],#ezviz a");ANF=t||null;ANFT=Date.now();ancSet()}catch(_){}},true);
 function ancSet(){AN=null;if(!ANC)return;try{const fe=document.getElementById("f_easy");if(!fe||!fe.getClientRects().length)return;const nav=document.querySelector(".nav"),nb=(nav&&nav.getBoundingClientRect().bottom)||0,y=Math.min(innerHeight-2,nb+8);
-  if(ANF&&ANF.isConnected&&ANF.getClientRects().length&&fe.contains(ANF)){const r=ANF.getBoundingClientRect();if(r.bottom>nb&&r.top<innerHeight){const ch=[];for(let m=ANF,k=0;m&&m!==fe&&k<12;k++,m=m.parentElement)ch.push([m,m.getBoundingClientRect().top]);AN=ch;return}}
+  /* lo tocado manda solo unos segundos: lo justo para cubrir lo que llega al pulsar; después, como siempre, lo de arriba de la pantalla */
+  if(ANF&&Date.now()-ANFT<4000&&ANF.isConnected&&ANF.getClientRects().length&&fe.contains(ANF)){const r=ANF.getBoundingClientRect();if(r.bottom>nb&&r.top<innerHeight){const ch=[];for(let m=ANF,k=0;m&&m!==fe&&k<12;k++,m=m.parentElement)ch.push([m,m.getBoundingClientRect().top]);AN=ch;return}}
   let n=document.elementFromPoint(Math.round(innerWidth/2),Math.round(y));if(!n||!fe.contains(n))return;const ch=[];for(let k=0;n&&n!==fe&&k<12;k++,n=n.parentElement)ch.push([n,n.getBoundingClientRect().top]);AN=ch}catch(_){AN=null}}
 function ancFix(){if(!AN)return;for(const [n,t] of AN){if(!n.isConnected||!n.getClientRects().length)continue;const dy=n.getBoundingClientRect().top-t;if(Math.abs(dy)>=1){window.scrollBy(0,dy)}return}ancSet()}
 function ancWatch(){if(!ANC||typeof ResizeObserver!=="function")return;if(!ANRO){ANRO=new ResizeObserver(()=>{try{ancFix()}catch(_){}});addEventListener("scroll",ancSet,{passive:true});addEventListener("resize",ancSet,{passive:true});ancSet()}
@@ -210,7 +211,9 @@ window.ACRACB_evMorph=(a,b)=>morph(a,b);function morph(a,b){if(a.nodeType===1&&b
     if(x.nodeType!==y.nodeType||x.nodeName!==y.nodeName||(x.nodeType===1&&mkey(x)!==ky)){a.replaceChild(y,x);continue}
     if(x.nodeType!==1){if(x.nodeValue!==y.nodeValue)x.nodeValue=y.nodeValue;continue}morph(x,y)}
   while(a.childNodes.length>bc.length)a.lastChild.remove()}
-function keep(n,y){if(!n||y==null||!n.getClientRects().length)return;const dy=n.getBoundingClientRect().top-y;if(Math.abs(dy)>=1)window.scrollBy(0,dy);try{ancSet()}catch(_){}}
+/* 2.13.23: el botón que se queda quieto es el nuevo (al redibujar, el que pulsaste puede haberse sustituido); si no, al llegar
+   datos justo después, se anclaba lo de arriba de la pantalla y el botón podía bajar */
+function keep(n,y){if(!n||y==null||!n.getClientRects().length)return;const dy=n.getBoundingClientRect().top-y;if(Math.abs(dy)>=1)window.scrollBy(0,dy);try{if(ANC){ANF=n;ANFT=Date.now()}ancSet()}catch(_){}}
 function mkey(n){if(!n||n.nodeType!==1)return null;for(const k of ["data-evb","data-evd","data-evls","data-evh","data-evs"]){const v=n.getAttribute(k);if(v!=null)return k+"="+v}return null}
 window.ACRACB_ezviz=render;window.ACRACB_evDrap=drapHTML;window.ACRACB_evSsn=ssnHTML;window.ACRACB_evOn=true;
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-evmap]");if(!b)return;const hz=document.getElementById("ezheat");if(hz)hz.click()});

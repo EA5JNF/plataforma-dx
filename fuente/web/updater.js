@@ -320,9 +320,9 @@ function buildCluster(prev,res,dxcalls){const t0=Date.now(),raw=[],ok=[];for(con
   (dxcalls||[]).forEach(c=>String(c).toUpperCase().split(/[\s,;]+/).map(clean).filter(x=>x.length>=3).forEach(x=>DXT.push([x,c])));
   const dxOf=call=>{for(const [x,c] of DXT)if(call===x||(x.includes("/")?false:(call.startsWith(x+"/")||call.endsWith("/"+x))))return c;return null};for(const [n,v] of Object.entries(res))if(Array.isArray(v)&&v.length){ok.push(n);raw.push(...v)}
   const groups=new Map(),heardRaw=[],beac=[];
-  /* 2.13.22: «oído cerca de ti». Quién, a menos de 1.000 km de tu locator (600 en 6 m, 300 en 2 m y 70 cm), ha oído a cada
+  /* 2.13.22: «llega aquí». Quién, a menos de 1.000 km de tu locator (600 en 6 m, 300 en 2 m y 70 cm), ha oído a cada
      estación en los últimos 20 minutos, en cualquiera de las fuentes (clúster, RBN, PSKReporter). Es un hecho, no una
-     previsión. Idea inspirada en la columna Rx de DXContest.org (EA5WU), hecha a nuestra manera */
+     previsión. */
   const UP=(typeof TXP!=="undefined"&&TXP)?TXP:[-0.5,38.4],RN=b=>b<=9?1000:b===10?600:300;
   /* 2.11.163: LoTW y eQSL del DX, según HamQTH (marcas «L» y «E» de su canal); es del indicativo, no de cada spot */
   const QF=new Map();for(const s of raw)if(s&&s.q){const c=clean(s.call);if(c)QF.set(c,[...new Set(((QF.get(c)||"")+s.q).split(""))].sort().join(""))}
