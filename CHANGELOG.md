@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.30
+
+- Clúster en lista (y la recomendación de «Ahora»): en el móvil, lo desplegable de una estación salía siempre abierto y no se podía cerrar. Ahora sale cerrado y se abre y se cierra al pulsar, como antes; al abrirlo sale ordenado en los cuatro bloques.
+
+- Cluster list (and the «Now» recommendation): on mobile, a station's dropdown was always open and could not be closed. It now starts closed and opens and closes on tap, as before; when open it is arranged in the four blocks.
+
 ## 2.13.29
 
 - «Solo RBN: nadie la anuncia aún» pasa a «Sin anunciar aún: llega el primero», más fácil de entender. Al pasar por encima se explica: ya está en el aire, la han oído los receptores automáticos de la red RBN, pero ninguna persona la ha anunciado todavía. También en la notificación y en las novedades.

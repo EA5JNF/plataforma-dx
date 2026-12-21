@@ -3845,7 +3845,9 @@ html.vl:not(.vc) .sc.scl>.l-oh,html.vl:not(.vc) .sclh>.l-oh{min-width:max-conten
 .xtag.rxb.rx2{color:var(--ok)}
 .xtag.rxb.rx1{color:var(--warn)}
 /* 2.13.26: fila desplegada de la lista, en cuatro bloques */
-.sc-d.ld.ldg{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:0 18px;align-items:start}
+/* 2.13.30: sin !important en display: con él, en el móvil la fila salía siempre desplegada y no se podía cerrar */
+.sc-d.ld.ldg{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:0 18px;align-items:start}
+.scl.scx>.sc-d.ld.ldg{display:grid}
 /* con la letra grande, en menos columnas y sin que nada se salga de la suya */
 .ldg .ldgc,.ldg .ldv{overflow-wrap:anywhere}
 .ldg .ldv .nw{white-space:normal}
