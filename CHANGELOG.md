@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.29
+
+- «Solo RBN: nadie la anuncia aún» pasa a «Sin anunciar aún: llega el primero», más fácil de entender. Al pasar por encima se explica: ya está en el aire, la han oído los receptores automáticos de la red RBN, pero ninguna persona la ha anunciado todavía. También en la notificación y en las novedades.
+- Fila desplegada en el móvil (también la recomendación de «Ahora», que sale abierta): más recogida, con la etiqueta a la izquierda y el dato a la derecha y la letra algo menor. Antes cada dato ocupaba dos líneas y la tarjeta se hacía muy larga.
+- «Comentario» ya no repite el split y la QSL, que tienen su propia fila («Split / QSL»).
+
+- «RBN only: no spot yet» becomes «Not spotted yet: be first», easier to understand. Hovering explains it: it is already on the air, the automatic receivers of the RBN network have heard it, but no person has spotted it yet. Also in the notification and in the news.
+- Expanded row on mobile (also the «Now» recommendation, which is shown open): more compact, label on the left and value on the right, slightly smaller text. Before, each item took two lines and the card got very long.
+- «Comment» no longer repeats the split and QSL, which have their own row («Split / QSL»).
+
 ## 2.13.28
 
 - Bloque «Ahora» en Safari: se deshace el ajuste de la 2.13.27 sobre qué se queda quieto. Con datos reales hacía que «Ver todos los rumbos» subiera unos 67 píxeles al pulsarlo (2 de cada 3 pruebas). Sin él, 4 de 4 pruebas con datos reales sin ningún movimiento.

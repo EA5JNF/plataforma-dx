@@ -217,7 +217,7 @@ function listRow(o){const strip0=h=>String(h||"").replace(/<[^>]+>/g," ").replac
   const comT=[strip((o.tags||[]).join(" · ")),strip(o.xs),o.note||""].filter(Boolean).join(" · ");
   /* 2.11.302: las etiquetas (chips) van en la primera línea; el texto libre del comentario va al desplegable, con entidades decodificadas una sola vez */
   const decE=h=>{const t=document.createElement("textarea");t.innerHTML=h;return t.value};
-  const txtL=decE(strip(o.xs)+" "+(o.note||"")).replace(/\s+/g," ").trim();
+  /* 2.13.29: el split y la QSL ya tienen su fila («Split / QSL»): en «Comentario» solo el texto del spot, sin repetirlos */const txtL=decE(o.xs?String(o.note||""):strip(o.xs)+" "+(o.note||"")).replace(/\s+/g," ").trim();
   /* 2.13.26: «Nota» ya va dentro de «Comentario»: salía repetida */const detL=[...detOf(o).filter(r=>!(txtL&&r[0]===T("Nota","Note"))),...(txtL?[[T("Comentario","Comment"),e2(txtL)]]:[])];
   return `<div class="sc scl ohc${old?" old":""}"${ohd}>`+
     `<span class="l-age" title="${o.t?e2(o.t)+" UTC":""}">${e2(sa)}</span>`+
@@ -988,7 +988,7 @@ function alRefresh(){if(!L.alert)L.alert={at:L.spotsUTC||L.updatedUTC||new Date(
 /* 2.13.22: avisada antes que nadie. Si a una DXpedición o a una entidad que te falta solo la ha oído un skimmer del RBN y aún
    no hay spot de ninguna persona, se dice: es el momento de llegar el primero. */
 function onlySkim(s){return Array.isArray(s&&s.src)&&s.src.length>0&&s.src.every(x=>x==="RBN")}
-const SKIMTAG=()=>`<span class="xtag xr skimt" title="${e2(T("Solo la ha oído un skimmer del RBN: todavía no hay spot de ninguna persona.","Only an RBN skimmer has heard it: no one has spotted it yet."))}">${T("Solo RBN: nadie la anuncia aún","RBN only: no spot yet")}</span>`;
+const SKIMTAG=()=>`<span class="xtag xr skimt" title="${e2(T("Ya está en el aire: la han oído los receptores automáticos de la red RBN, pero todavía ninguna persona la ha anunciado en el clúster. Suele haber poca gente llamando.","It is on the air: the automatic receivers of the RBN network have heard it, but no person has spotted it on the cluster yet. Usually few people are calling."))}">${T("Sin anunciar aún: llega el primero","Not spotted yet: be first")}</span>`;
 function alTag(x){const sub=x.sub||(/DXped/i.test(String(x.need||""))?"dxp":"rare");const cls=sub==="dxp"?"xs dxpt":sub==="ent"?"xs alnew":sub==="soc"?"xsoc":(sub==="rare"||sub==="cur"||sub==="far"||sub==="act"||sub==="vu")?"xr":"xr allog";
   const tx=x.why?T(x.why,x.whyEn||x.why):(sub==="dxp"?T("DXpedición","DXpedition"):T("entidad rara","rare entity"));
   return `<span class="xtag ${cls}">${e2(tx)}</span>`+(x.dxp&&sub!=="dxp"?`<span class="xtag xs dxpt">${T("DXpedición","DXpedition")}</span>`:"")+(x.auto?SKIMTAG():"")}
