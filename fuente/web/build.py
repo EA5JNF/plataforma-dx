@@ -303,9 +303,9 @@ R('${(()=>{const m=String(s.c||"").match(/(POTA|SOTA|WWFF|GMA)[ :]*[A-Z0-9/-]+|s
 R('<td><b>${esc(c[0])}</b>${c[7]?', '<td><b>${esc(c[0])}</b>${window.ACRACB_exch?ACRACB_exch(c[0]):""}${c[7]?')
 R('<button data-pg="fichas">Fichas</button>','<button data-pg="fichas">Países y log</button>')
 # visor del log y datos de modo e indicativo en el ADIF
-R('const recs=txt.split(/<eor>/i);const e={};let n=0,c=0;','const recs=txt.split(/<eor>/i);const e={},mm={},cs={};let n=0,c=0,sc="";')
+R('const recs=txt.split(/<eor>/i);const e={},mx={},Y0=new Date().getUTCFullYear();let n=0,c=0;','const recs=txt.split(/<eor>/i);const e={},mx={},Y0=new Date().getUTCFullYear(),mm={},cs={};let n=0,c=0,sc="";')
 R('if(conf)c++;e[dx]=e[dx]||{};','if(conf)c++;{const md=String(f.MODE||"").toUpperCase(),mc=md==="CW"?"CW":/^(SSB|USB|LSB|AM|FM|PHONE|DIGITALVOICE)$/.test(md)?"PH":"DG";mm[dx]=mm[dx]||{};if(conf||!mm[dx][mc])mm[dx][mc]=conf?"C":(mm[dx][mc]||"W");if(!sc)sc=String(f.STATION_CALLSIGN||f.OPERATOR||"").toUpperCase().trim();const ck=String(f.CALL||"").toUpperCase().trim(),dt=String(f.QSO_DATE||"").slice(0,8)||"0";if(ck&&(!cs[ck]||dt>cs[ck]))cs[ck]=dt}e[dx]=e[dx]||{};')
-R('return {e,n,c,date:new Date().toISOString()}}','return {e,n,c,m:mm,calls:cs,call:sc,date:new Date().toISOString()}}')
+R('return {e,n,c,date:new Date().toISOString(),mx:MX}}','return {e,n,c,m:mm,calls:cs,call:sc,date:new Date().toISOString(),mx:MX}}')
 # entidades y frecuencias normalizadas también al aplicar datos
 R("function normL(){try{", "function normL(){try{if(window.ACRACB_normEnt)ACRACB_normEnt();")
 # automatización: todo manual

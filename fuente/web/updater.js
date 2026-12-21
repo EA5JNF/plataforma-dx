@@ -320,6 +320,10 @@ function buildCluster(prev,res,dxcalls){const t0=Date.now(),raw=[],ok=[];for(con
   (dxcalls||[]).forEach(c=>String(c).toUpperCase().split(/[\s,;]+/).map(clean).filter(x=>x.length>=3).forEach(x=>DXT.push([x,c])));
   const dxOf=call=>{for(const [x,c] of DXT)if(call===x||(x.includes("/")?false:(call.startsWith(x+"/")||call.endsWith("/"+x))))return c;return null};for(const [n,v] of Object.entries(res))if(Array.isArray(v)&&v.length){ok.push(n);raw.push(...v)}
   const groups=new Map(),heardRaw=[],beac=[];
+  /* 2.13.22: «oído cerca de ti». Quién, a menos de 1.000 km de tu locator (600 en 6 m, 300 en 2 m y 70 cm), ha oído a cada
+     estación en los últimos 20 minutos, en cualquiera de las fuentes (clúster, RBN, PSKReporter). Es un hecho, no una
+     previsión. Idea inspirada en la columna Rx de DXContest.org (EA5WU), hecha a nuestra manera */
+  const UP=(typeof TXP!=="undefined"&&TXP)?TXP:[-0.5,38.4],RN=b=>b<=9?1000:b===10?600:300;
   /* 2.11.163: LoTW y eQSL del DX, según HamQTH (marcas «L» y «E» de su canal); es del indicativo, no de cada spot */
   const QF=new Map();for(const s of raw)if(s&&s.q){const c=clean(s.call);if(c)QF.set(c,[...new Set(((QF.get(c)||"")+s.q).split(""))].sort().join(""))}
   for(const s of raw){const call=clean(s.call),by=clean(s.by),f=s.f;let tt=s.t;if(!call||!f||!tt||call===by)continue;if(tt>t0+6e5)tt=new Date(t0);
@@ -338,6 +342,8 @@ function buildCluster(prev,res,dxcalls){const t0=Date.now(),raw=[],ok=[];for(con
     if(age>(b>=10?120:60))continue;const key=call+"|"+Math.round(f*500);
     let g=groups.get(key);if(!g){g={call,f,band:b,t:tt,by:[],from:[],srcs:new Set(),c:[],ref:"",mode:null,ed,dxpos:null,skim:false,eu:false};groups.set(key,g)}
     g.srcs.add(s.src);if(s.src==="RBN")g.skim=true;if(tt>g.t)g.t=tt;
+    if(age<=20&&by&&depos&&distKm(depos,UP)<=RN(b)){if(!g.nr)g.nr=new Map();const m=String(s.c||"").match(/([-+]?\d{1,2})\s*dB/i),db=m?+m[1]:null;
+      const o1=g.nr.get(by);if(!o1||tt>o1.t)g.nr.set(by,{t:tt,db:db!=null?db:(o1&&o1.db),src:s.src,km:Math.round(distKm(depos,UP))})}
     if(by&&!g.by.includes(by)&&g.by.length<4&&(deEU||b>=10||!g.by.length)){g.by.push(by);g.from.push(depos||[0,0])}
     if(s.c&&g.c.length<6)g.c.push(String(s.c).slice(0,200));if(s.ref&&!g.ref)g.ref=s.ref;if(s.mode&&!g.mode)g.mode=s.mode;
     if(s.dxpos&&s.dxpos[0]!=null&&s.dxpos[1]!=null&&!g.dxpos)g.dxpos=s.dxpos;if(!g.loc){const cp=cmtPos(s.c);if(cp){g.dxpos=cp;g.loc=1}}g.eu=g.eu||deEU}
@@ -369,7 +375,8 @@ function buildCluster(prev,res,dxcalls){const t0=Date.now(),raw=[],ok=[];for(con
     try{if(md&&window.ACRACB_modeFix){const m2=ACRACB_modeFix({mode:md,f:fmtF(g.f),c:g.c.join(" ")});if(m2)md=m2}}catch(_){}
     /* 2.11.276: en 2 m y 70 cm, un spot desde más de 4.000 km sin rebote lunar (EME, JT65, Q65) es casi seguro una frecuencia mal tecleada (144.390 por 14.390): fuera */
     if(vuFar(g.band,g.from,dx,g.c.join(" ")+" "+(md||"")))continue;
-    spots.push({call:g.call,f:fmtF(g.f),band:g.band,mode:md,t:new Date(g.t).toISOString().slice(11,16),by:g.by,from:g.from,dx,dxcc,kind,cont,c:note.join(" · "),ce:[...new Set(g.c.map(x=>String(x).replace(/\s+/g," ").trim()))].join(" | ").slice(0,400),nw,ns,src:[...new Set([...g.srcs].concat(old&&old.src||[]))].slice(0,4),utc:iso(g.t),dxp:!!g.dxpos,eu:!!g.eu,_t:+g.t,q:QF.get(g.call)||(old&&old.q)||""});
+    const nrA=g.nr&&dx&&distKm(dx,UP)>RN(g.band)*1.2?[...g.nr.entries()].sort((a,b)=>b[1].t-a[1].t):[];
+    spots.push({nr:nrA.length?nrA.slice(0,6).map(([c,o])=>[c,o.km,o.db==null?null:o.db,iso(o.t),o.src||""]):undefined,nrn:nrA.length||undefined,call:g.call,f:fmtF(g.f),band:g.band,mode:md,t:new Date(g.t).toISOString().slice(11,16),by:g.by,from:g.from,dx,dxcc,kind,cont,c:note.join(" · "),ce:[...new Set(g.c.map(x=>String(x).replace(/\s+/g," ").trim()))].join(" | ").slice(0,400),nw,ns,src:[...new Set([...g.srcs].concat(old&&old.src||[]))].slice(0,4),utc:iso(g.t),dxp:!!g.dxpos,eu:!!g.eu,_t:+g.t,q:QF.get(g.call)||(old&&old.q)||""});
     if(nw)nn++;if(ns>1)cf++}
   /* 2.8.33: los spots aún vigentes de la actualización anterior se conservan aunque esta vez no los traiga ninguna fuente
      (una fuente que no responde ya no hace desaparecer estaciones del mapa), y el tope se aplica por antigüedad: antes se
