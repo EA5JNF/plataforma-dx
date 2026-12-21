@@ -3841,8 +3841,12 @@ html.vl:not(.vc) .sc.scl>.l-oh,html.vl:not(.vc) .sclh>.l-oh{min-width:max-conten
 .evalert{margin:0 0 10px;padding:8px 10px;border-left:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 8%,transparent);border-radius:6px;font-size:.86rem;line-height:1.4}
 .evalert .evmut{color:var(--muted)}
 
-/* 2.13.22: «Llega aquí», «Rumbo abierto», «DXM» y «Solo skimmer» en los spots: etiquetas como las demás; el detalle va dentro de la tarjeta */
+/* 2.13.22: «Llega aquí» y «Rumbo abierto» en los spots: etiquetas como las demás; el detalle va dentro de la tarjeta */
 .xtag.rxb.rx2{color:var(--ok)}
 .xtag.rxb.rx1{color:var(--warn)}
-.xtag.rxb.mrt{color:var(--accent2)}
-.xtag.rxb.mrt2{color:var(--bad)}
+/* 2.13.26: fila desplegada de la lista, en cuatro bloques */
+.sc-d.ld.ldg{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 18px;align-items:start}
+.ldg .ldgc{display:flex;flex-direction:column;gap:8px;min-width:0;padding:2px 0 8px}
+.ldg .ldgh{font-size:.72rem;font-weight:600;letter-spacing:.03em;color:var(--muted);text-transform:none;border-bottom:1px solid var(--line,rgba(127,127,127,.25));padding-bottom:4px;margin-bottom:2px}
+.ldg .ldi{display:block}
+.ldg .ldn{font-size:.8rem;line-height:1.4;color:var(--muted);font-weight:400;margin-top:3px}

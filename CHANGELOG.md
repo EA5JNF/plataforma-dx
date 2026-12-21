@@ -5,6 +5,22 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.26
+
+- Clúster, etiquetas más claras:
+  - «Solo skimmer · sin spot aún» pasa a «Solo RBN: nadie la anuncia aún», también en la notificación.
+- Vista de lista: al abrir una tarjeta, «Nota» y «Comentario» salían con el mismo texto. Ahora solo sale «Comentario».
+- Vista de lista: la fila desplegada se ordena en cuatro bloques con los mismos datos de siempre: «¿Llega?» (probabilidad, con una frase que explica por qué difiere de la previsión sola; señal; desde aquí), «¿Hacia dónde apunto?» (rumbo y distancia, siempre; paso largo si procede; línea gris), «¿Quién la anuncia?» (quién, vía qué fuente, comentario) y «Para trabajarla» (split, QSL, pile-up y el resto). La vista compacta y la de lista siguen siendo las de entrada.
+- «Llega aquí» también cuando quien publicó el spot está a menos de 1.000 km de ti, aunque el spot tenga más de 20 minutos. Antes salía «Rumbo abierto» diciendo que nadie cerca lo había anunciado.
+- Se quita la función de diploma anual que se añadió en la 2.13.22 y su casilla en «Países y log».
+
+- Cluster, clearer labels:
+  - «Skimmer only · no spot yet» becomes «RBN only: no spot yet», also in the notification.
+- List view: when opening a card, «Note» and «Comment» showed the same text. Now only «Comment» is shown.
+- List view: the expanded row is arranged in four blocks with the same data as always: «Does it reach you?» (chance, with a sentence explaining why it differs from the forecast alone; signal; from here), «Where do I point?» (heading and distance, always; long path when relevant; grey line), «Who spotted it?» (who, via which source, comment) and «To work it» (split, QSL, pile-up and the rest). Compact and list views remain the defaults.
+- «Reaches you» also when whoever spotted it is less than 1,000 km from you, even if the spot is older than 20 minutes. Before, «Heading open» was shown saying nobody nearby had spotted it.
+- The yearly award feature added in 2.13.22 and its checkbox in «Countries and log» are removed.
+
 ## 2.13.25
 
 - Bloque «Ahora» en Safari: si al actualizarse había algo flotante encima (por ejemplo, el aviso de novedades de una versión nueva), no se anclaba nada y lo de arriba de la pantalla podía bajar unos 20 píxeles. Ahora se mira debajo de lo flotante y en varias alturas. Lo detectó la comprobación de la web publicada, que ahora además dice qué cambió de tamaño cuando falla.
@@ -13,10 +29,10 @@ Numeración MAYOR.MENOR.PARCHE:
 
 ## 2.13.24
 
-- Clúster: las etiquetas «Llega aquí», «Rumbo abierto» y «DXM» ya no abren un segundo desplegable, que en la vista de lista se veía mal. Son etiquetas como las demás, y su explicación va dentro del desplegable de siempre de la tarjeta, como texto: «Desde aquí» (quién lo ha oído cerca, a qué distancia, con qué señal y cuándo) y «DX Marathon» (qué te falta).
+- Clúster: las etiquetas «Llega aquí» y «Rumbo abierto» ya no abren un segundo desplegable, que en la vista de lista se veía mal. Son etiquetas como las demás, y su explicación va dentro del desplegable de siempre de la tarjeta, como texto: «Desde aquí» (quién lo ha oído cerca, a qué distancia, con qué señal y cuándo).
 - Bloque «Ahora» en Safari: después de tocar algo, lo tocado seguía siendo lo que se quedaba quieto hasta el siguiente desplazamiento; si luego se actualizaba el bloque, lo de arriba de la pantalla podía bajar (en una comprobación de la web publicada, 352 píxeles). Ahora, a los 4 segundos de tocar, vuelve a quedarse quieto lo de arriba.
 
-- Cluster: the «Reaches you», «Heading open» and «DXM» labels no longer open a second dropdown, which looked wrong in list view. They are labels like the rest, and their explanation goes inside the card's usual dropdown, as text: «From here» (who heard it nearby, how far, how strong and when) and «DX Marathon» (what you need).
+- Cluster: the «Reaches you» and «Heading open» labels no longer open a second dropdown, which looked wrong in list view. They are labels like the rest, and their explanation goes inside the card's usual dropdown, as text: «From here» (who heard it nearby, how far, how strong and when).
 - «Now» block in Safari: after tapping something, the tapped element stayed anchored until the next scroll; if the block then updated, the top of the screen could drop (352 pixels in one check of the published site). Now, 4 seconds after the tap, the top of the screen is anchored again.
 
 ## 2.13.23
@@ -24,14 +40,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - Nombres nuevos, propios de la plataforma, para lo de la 2.13.22:
   - «Oído cerca» pasa a «Llega aquí».
   - «Camino abierto» pasa a «Rumbo abierto», con la explicación en términos de rumbo y distancia, como la rosa de «Ahora».
-  - «Marathon» y «Marathon ×2» pasan a «DXM: te falta» y «DXM: te faltan 2», con el «te falta» de siempre de la plataforma.
 - Noticias de la versión con los nombres nuevos.
 - «Ver todos los rumbos» en Safari: en una de cada tres comprobaciones de la web publicada, si llegaban datos justo después de pulsarlo, el botón bajaba 94 píxeles. Al redibujarse, el botón pulsado se sustituye por uno nuevo y se anclaba lo de arriba de la pantalla; ahora se ancla el botón nuevo.
 
 - New names, the platform's own, for the 2.13.22 features:
   - «Heard nearby» becomes «Reaches you».
   - «Path open» becomes «Heading open», explained in terms of heading and distance, like the rose in «Now».
-  - «Marathon» and «Marathon ×2» become «DXM: needed» and «DXM: need 2», with the platform's usual «needed».
 - Release news with the new names.
 - «Show all headings» in Safari: in one of three checks of the published site, if data arrived just after tapping it, the button dropped 94 pixels. On redraw the tapped button is replaced by a new one and the top of the screen was anchored; now the new button is anchored.
 
@@ -41,9 +55,6 @@ Numeración MAYOR.MENOR.PARCHE:
   - Al juntar los spots, se apunta quién ha oído a cada estación a menos de 1.000 km de tu locator (600 km en 6 m, 300 km en 2 m y 70 cm) en los últimos 20 minutos, en cualquier fuente (clúster, RBN, POTA, Spothole…), con distancia, señal si la trae, fuente y hora. No se marca si la estación está ella misma cerca de ti.
   - Si nadie cerca la ha oído pero la evidencia de caminos parecidos al tuyo hacia su zona en esa banda (la misma que ya ajusta la probabilidad) es alta, sale «Camino abierto».
   - Al tocar la etiqueta, el detalle sale debajo de la tarjeta, a lo ancho, también en la vista de lista. En una prueba con datos reales: 19 de 344 spots DX con «Oído cerca».
-- DX Marathon con tu log:
-  - Al leer el ADIF se apuntan, además, las entidades y zonas CQ trabajadas este año y el anterior (solo eso). La zona sale del campo CQZ; si no viene, del locator del QSO; si tampoco, solo si la entidad tiene una única zona. Los /MM y /AM no cuentan.
-  - En «Países y log», una casilla (apagada de entrada) marca en el clúster «Marathon» (te falta la entidad o la zona) o «Marathon ×2» (las dos). Al tocarla, el detalle. Si el log se subió con una versión anterior, se pide subirlo otra vez.
 - «Solo skimmer · sin spot aún»: en los avisos (DXpediciones y entidades que te faltan) y en las tarjetas de DXpediciones activas, cuando a esa estación solo la ha oído el RBN y no hay spot de ninguna persona. También en la notificación.
 - Noticias de la versión.
 
@@ -51,9 +62,6 @@ Numeración MAYOR.MENOR.PARCHE:
   - When spots are merged, the app records who heard each station less than 1,000 km from your locator (600 km on 6 m, 300 km on 2 m and 70 cm) in the last 20 minutes, from any source (cluster, RBN, POTA, Spothole…), with distance, signal if given, source and time. It is not marked if the station itself is near you.
   - If nobody nearby heard it but the evidence of paths similar to yours towards its area on that band (the same one that already adjusts the probability) is high, «Path open» is shown.
   - Tapping the label shows the detail below the card, full width, also in list view. In a test with real data: 19 of 344 DX spots with «Heard nearby».
-- DX Marathon with your log:
-  - When the ADIF is read, the entities and CQ zones worked this year and last year are also recorded (only that). The zone comes from the CQZ field; if missing, from the QSO locator; if that is missing too, only when the entity has a single zone. /MM and /AM do not count.
-  - In «Countries and log», a checkbox (off by default) marks in the cluster «Marathon» (you need the entity or the zone) or «Marathon ×2» (both). Tapping it shows the detail. If the log was uploaded with an earlier version, you are asked to upload it again.
 - «Skimmer only · no spot yet»: in alerts (DXpeditions and entities you need) and on active DXpedition cards, when only the RBN has heard that station and no person has spotted it. Also in the notification.
 - Release news.
 

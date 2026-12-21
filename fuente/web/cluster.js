@@ -138,7 +138,7 @@ function detOf(o){const g=o.geo;let rumbo="",dist="",pr="";
   if(o.p!=null&&o.p0!=null&&Math.abs(o.p-o.p0)>=2)X.push([T("Previsión","Forecast"),`${o.p0} % <span class="sgnote">${o.p>o.p0?T("(solo con el cálculo; la probabilidad de arriba es mayor porque ahora se oyen estaciones por rutas parecidas a la tuya)","(calculation only; the chance above is higher because stations on paths like yours are being heard now)"):T("(solo con el cálculo; la probabilidad de arriba es menor por lo que se oye ahora o lo que has anotado)","(calculation only; the chance above is lower because of what is heard now or what you noted)")}</span>`]);
   /* 2.11.193: a la vista, solo lo imprescindible para hacer el contacto (split, hacia dónde apuntar, probabilidad y señal);
      todo lo demás, en «Ver más datos», igual en todas las secciones. En la vista de lista y al abrir la compacta sale todo */
-  const E=[["Split / QSL",o.xs],[/* 2.11.220: «Paso corto» o «Paso largo», según por dónde llega mejor (abajo sale el otro) */o.lpb?T("Paso largo","Long path"):T("Paso corto","Short path"),rumbo],[T("Probabilidad","Chance"),pr],[T("Señal","Signal"),o.sig||""],[T("Desde aquí","From here"),o.rxe?e2(o.rxe):""],["DX Marathon",o.mxe?e2(o.mxe):""]].filter(([,v])=>v);
+  const E=[["Split / QSL",o.xs],[/* 2.11.220: «Paso corto» o «Paso largo», según por dónde llega mejor (abajo sale el otro) */o.lpb?T("Paso largo","Long path"):T("Paso corto","Short path"),rumbo],[T("Probabilidad","Chance"),pr],[T("Señal","Signal"),o.sig||""],[T("Desde aquí","From here"),o.rxe?e2(o.rxe):""]].filter(([,v])=>v);
   const M=[[o.byLbl||T("Le oyen","Heard by"),o.by],[T("Distancia","Distance"),dist],[T("Nota","Note"),o.note||""],[T("Estación","Station"),o.sufx||""],[T("Línea gris","Grey line"),o.grey||""],[T("Pile-up","Pile-up"),o.pu||""]].concat(o.secs||[]).filter(([,v])=>v).concat(X);
   return E.concat(M.map(r=>[r[0],r[1],1]))}
 /* 2.11.100: las etiquetas de referencia (POTA US-1234, SOTA W7O/WV-099…) se convierten en enlaces a su ficha */
@@ -184,6 +184,20 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 /* 2.10.31: vista de lista: una fila por estación con las columnas alineadas (como un clúster web, pero con más datos),
    en todos los listados que usan la tarjeta de estación. Al tocar la fila se despliegan los detalles. Vale con la vista
    completa y con la compacta. */
+/* 2.13.26: al desplegar una fila de la lista, los mismos datos de siempre, ordenados en cuatro preguntas sencillas: ¿llega?,
+   ¿hacia dónde apunto?, ¿quién la anuncia? y para trabajarla. La «Previsión» (solo el cálculo) va como frase debajo de la
+   probabilidad, explicando por qué cambia. Nada se pierde: lo que no encaja en las tres primeras va a la cuarta */
+function ldGroups(rows,o){const K=(es,en)=>T(es,en),G=[[K("¿Llega?","Does it reach you?"),[]],[K("¿Hacia dónde apunto?","Where do I point?"),[]],[K("¿Quién la anuncia?","Who spotted it?"),[]],[K("Para trabajarla","To work it"),[]]];
+  const L={prob:T("Probabilidad","Chance"),sig:T("Señal","Signal"),rx:T("Desde aquí","From here"),fc:T("Previsión","Forecast"),sp:T("Paso corto","Short path"),lp:T("Paso largo","Long path"),dist:T("Distancia","Distance"),grey:T("Línea gris","Grey line"),com:T("Comentario","Comment"),note:T("Nota","Note")};
+  let fc=null;for(const r of rows)if(r[0]===L.fc)fc=r[1];
+  for(const [l,v] of rows){if(l===L.fc)continue;let gi=3,val=v;
+    if(l===L.prob){gi=0;if(fc&&o.p0!=null&&o.p!=null){const up=o.p>o.p0;val+=`<div class="ldn">${up?T(`La previsión sola da ${o.p0} %; sube porque ahora se oyen estaciones en tu mismo rumbo y a distancia parecida.`,`The forecast alone gives ${o.p0} %; it goes up because stations on your heading and at a similar distance are being heard now.`):T(`La previsión sola da ${o.p0} %; baja por lo que se oye ahora o lo que has anotado.`,`The forecast alone gives ${o.p0} %; it goes down because of what is heard now or what you noted.`)}</div>`}}
+    else if(l===L.sig||l===L.rx)gi=0;
+    else if(l===L.sp||l===L.lp||l===L.dist||l===L.grey)gi=1;
+    else if(l===(o.byLbl||T("Le oyen","Heard by"))||l===L.com||l===L.note)gi=2;
+    G[gi][1].push([l,val])}
+  if(!G[1][1].some(r=>r[0]===L.sp||r[0]===L.lp||r[0]===L.dist)&&o.geo&&o.geo.az!=null)G[1][1].unshift([T("Rumbo","Heading"),`<span class="nw">${o.geo.az}° ${cab(o.geo.az)}</span> · <span class="nw">${fk(o.geo.km)} km</span>`]);
+  return `<div class="sc-d ld ldg">${G.filter(g=>g[1].length).map(([h,rs])=>`<div class="ldgc"><div class="ldgh">${h}</div>${rs.map(([l,v])=>`<div class="ldi"><span class="ldl">${l}</span><div class="ldv">${v}</div></div>`).join("")}</div>`).join("")}</div>`}
 function listRow(o){const strip0=h=>String(h||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();const g=o.geo,old=o.old||(o.a!=null?!isAct(o.a):!o.t);
   /* 2.10.35: fila alineada como un clúster web (URE): una columna por dato, números a la derecha, lo que no cabe se corta
      con «…» y se ve entero al desplegar la fila (y al pasar el ratón por encima) */
@@ -204,7 +218,7 @@ function listRow(o){const strip0=h=>String(h||"").replace(/<[^>]+>/g," ").replac
   /* 2.11.302: las etiquetas (chips) van en la primera línea; el texto libre del comentario va al desplegable, con entidades decodificadas una sola vez */
   const decE=h=>{const t=document.createElement("textarea");t.innerHTML=h;return t.value};
   const txtL=decE(strip(o.xs)+" "+(o.note||"")).replace(/\s+/g," ").trim();
-  const detL=[...detOf(o),...(txtL?[[T("Comentario","Comment"),e2(txtL)]]:[])];
+  /* 2.13.26: «Nota» ya va dentro de «Comentario»: salía repetida */const detL=[...detOf(o).filter(r=>!(txtL&&r[0]===T("Nota","Note"))),...(txtL?[[T("Comentario","Comment"),e2(txtL)]]:[])];
   return `<div class="sc scl ohc${old?" old":""}"${ohd}>`+
     `<span class="l-age" title="${o.t?e2(o.t)+" UTC":""}">${e2(sa)}</span>`+
     `<span class="l-f">${o.f?`<b style="color:${BC[o.band]||"inherit"}">${e2((window.ACRACB_fShow||String)(o.f))}</b>`:""}</span>`+
@@ -223,7 +237,7 @@ function listRow(o){const strip0=h=>String(h||"").replace(/<[^>]+>/g," ").replac
     `<div class="l-r2"><span class="r2c">${com}</span>${byTx?`<span class="r2by">${T("por","by")} ${e2(byTx)}</span>`:""}${o.p!=null?`<span class="r2p"><b>${o.p}</b>%</span>`:""}<span class="r2a">${e2(sa)}</span>${cty?`<span class="r2cty">${e2(cty)}</span>`:""}${oh?`<span class="r2act"><button type="button" class="r2oq" data-ohq data-t="${e2((o.oh&&o.oh.t)||"")}" data-b="${o.oh?(o.oh.b==null?"":o.oh.b):(o.band!=null&&o.band<=12?o.band:"")}" data-call="${e2((o.oh&&o.oh.call)||SK(o.call))}" data-mode="${e2((o.oh&&o.oh.mode)||o.mode||"")}">${T("¿Lo oyes?","Do you hear it?")}</button><button type="button" class="r2sp" data-spot="${e2(SK(o.call))}" title="${T("Anunciar este spot en los clústeres","Post this spot to the clusters")}" aria-label="${T("Anunciar","Spot it")} ${e2(SK(o.call))}">${window.ACRACB_spotIcon||""}<span>${T("Anunciar","Spot it")}</span></button></span>`:""}</div>`+
     /* 2.10.39: lo desplegado, en fichas que llenan el ancho (antes una columna estrecha); el comentario solo si hay texto
        libre, porque las etiquetas ya se ven en la fila */
-    `<div class="sc-d ld">${detL.map(([l,v])=>`<div class="ldi"><span class="ldl">${l}</span><div class="ldv">${v}</div></div>`).join("")}</div>`+
+    ldGroups(detL,o)+
     (oh?`<div class="l-ohx">${oh}</div>`:"")+`</div>`}
 /* 2.11.2: quién publicó el spot (los indicativos que lo anunciaron) y en qué red: clúster DX (Spothole o HamQTH) o Reverse Beacon */
 function pubBy(s){const b=CSL(s.by,", ");const V={RBN:"Reverse Beacon",Spothole:"Spothole",HamQTH:"HamQTH",POTA:"POTA",SOTA:"SOTA"};
@@ -531,18 +545,17 @@ function rxTag(s){try{
   if(s.nrn&&Array.isArray(s.nr)&&s.nr.length){const det=s.nr.map(([c,km,db,u,src])=>`${c} (${km} km${db!=null?", "+(db>0?"+":"")+db+" dB":""}${src?", "+src:""}, ${ago(u)})`).join(" · ")+(s.nrn>s.nr.length?T(` y ${s.nrn-s.nr.length} más`,` and ${s.nrn-s.nr.length} more`):"");
     const R=s.band<=9?"1.000":s.band===10?"600":"300";
     return {h:`<span class="xtag rxb rx2">${T("Llega aquí","Reaches you")}${s.nrn>1?" · "+s.nrn:""}</span>`,d:T(`Lo han oído a menos de ${R} km de ti en los últimos 20 minutos: `,`Heard less than ${s.band<=9?"1000":R} km from you in the last 20 minutes: `)+det}}
+  /* 2.13.26: si quien lo publicó está cerca de ti, también llega aquí, aunque el spot tenga más de 20 minutos (antes salía
+     «Rumbo abierto» diciendo que nadie cerca lo había anunciado, con el que lo anunció a 500 km) */
+  try{const R=s.band<=9?1000:s.band===10?600:300,by=[].concat(s.by||[]),fr=s.from||[];if(s.dx&&distJS(TXP,s.dx)>R*1.2){const nb=[];
+    by.forEach((c,i)=>{const f=fr[i];if(f&&(f[0]||f[1])){const km=Math.round(distJS(TXP,f));if(km<=R)nb.push(`${c} (${km} km)`)}});
+    if(nb.length){const a=(()=>{try{return spotAge(s)}catch(_){return null}})();const Rt=s.band<=9?"1.000":String(R);
+      return {h:`<span class="xtag rxb rx2">${T("Llega aquí","Reaches you")}${nb.length>1?" · "+nb.length:""}</span>`,d:T(`Lo ha anunciado alguien a menos de ${Rt} km de ti: ${nb.join(" · ")}${a!=null?`, hace ${a} min`:""}.`,`Spotted by someone less than ${s.band<=9?"1000":R} km from you: ${nb.join(" · ")}${a!=null?`, ${a} min ago`:""}.`)}}}}catch(_){}
   if(!s.dx||s.dx[0]==null||s.band==null)return "";let adj=0;try{adj=MD().adj}catch(_){}
-  const z=zoneEv(s.dx,s.band,adj,"rx:"+s.call);if(z&&z.E>=.7)return {h:`<span class="xtag rxb rx1">${T("Rumbo abierto","Heading open")}</span>`,d:T("Nadie cerca de ti lo ha anunciado todavía, pero ahora mismo en esta banda se oyen estaciones en tu mismo rumbo y a una distancia parecida.","Nobody near you has spotted it yet, but right now stations on your same heading and at a similar distance are being heard on this band.")};
+  const z=zoneEv(s.dx,s.band,adj,"rx:"+s.call);if(z&&z.E>=.7)return {h:`<span class="xtag rxb rx1">${T("Rumbo abierto","Heading open")}</span>`,d:T("Nadie cerca de ti lo ha anunciado, pero ahora mismo en esta banda se oyen estaciones en tu mismo rumbo y a una distancia parecida.","Nobody near you has spotted it, but right now stations on your same heading and at a similar distance are being heard on this band.")};
   return null}catch(_){return null}}
-/* 2.13.22: DX Marathon (CQ). Con tu log en este dispositivo: si este año te falta la entidad, la zona CQ o las dos (vale doble) */
-function mrthTag(s,e){try{if(localStorage.getItem("acracb_marathon")!=="1"||typeof LOG==="undefined"||!LOG||!LOG.mx)return null;const Y=new Date().getUTCFullYear(),m=LOG.mx[Y]||{e:[],z:[]};
-  const dx=s.dxcc||((()=>{try{return (callEnt(s.call)||{}).dxcc}catch(_){return null}})());if(!dx)return null;const z=e&&e.t&&+e.t.cq;
-  const ne=!m.e.includes(+dx),nz=z>=1&&z<=40&&!m.z.includes(z);if(!ne&&!nz)return null;
-  /* corta, para que quepa en la vista de lista; el detalle va dentro de la tarjeta, al abrirla */const lbl=ne&&nz?T("DXM: te faltan 2","DXM: need 2"):T("DXM: te falta","DXM: needed");
-  const d=ne&&nz?T(`Para el DX Marathon ${Y} te faltan esta entidad y la zona CQ ${z}: este QSO cuenta doble.`,`For the ${Y} DX Marathon you still need this entity and CQ zone ${z}: this QSO counts twice.`):ne?T(`Para el DX Marathon ${Y} te falta esta entidad.`,`For the ${Y} DX Marathon you still need this entity.`):T(`Para el DX Marathon ${Y} te falta la zona CQ ${z}.`,`For the ${Y} DX Marathon you still need CQ zone ${z}.`);
-  return {h:`<span class="xtag rxb mrt${ne&&nz?" mrt2":""}">${lbl}</span>`,d:d+" "+T("Según el log de este dispositivo.","From the log on this device.")}}catch(_){return null}}
-function dxRow(s,e,a){const st=splitTags(s);const tags=[];const rt=rxTag(s),mt=mrthTag(s,e);{if(rt)tags.push(rt.h);if(mt)tags.push(mt.h);try{const dp=onlySkim(s)&&dxpInfo(s.call);if(dp&&(!dp.end||String(dp.end)>=new Date().toISOString().slice(0,10)))tags.push(SKIMTAG())}catch(_){}}const sp=spotProb(s,e,a);if(s.nw)tags.push(`<span class="nwb">${T("NUEVO","NEW")}</span>`);if(s.ns>1)tags.push(`<span class="nsb">${T(`en ${s.ns} clústeres`,`on ${s.ns} clusters`)}</span>`);qslTags(s,tags);
-  return card({dxp:s.dx,mg:!s.mode,ref:s.ref||"",cmt:s.c||"",call:s.call,a,t:s.t,f:s.f,band:s.band,mode:modeOf(s),tags:tags.concat(st.pr),byLbl:T("Publicado por","Spotted by"),by:pubBy(s),xs:st.xs,rxe:rt&&rt.d,mxe:mt&&mt.d,geo:geoOf(s.dx)||{az:e.az,laz:e.laz,km:e.km},p:Math.round(sp.p*100),p0:Math.round(sp.p0*100),lpb:sp.lp,oh:e.t?{t:e.t.id,b:s.band,call:s.call,mode:s.mode}:null,old:a>60,sig:sigRow(s,e,sp)})}
+function dxRow(s,e,a){const st=splitTags(s);const tags=[];const rt=rxTag(s);{if(rt)tags.push(rt.h);try{const dp=onlySkim(s)&&dxpInfo(s.call);if(dp&&(!dp.end||String(dp.end)>=new Date().toISOString().slice(0,10)))tags.push(SKIMTAG())}catch(_){}}const sp=spotProb(s,e,a);if(s.nw)tags.push(`<span class="nwb">${T("NUEVO","NEW")}</span>`);if(s.ns>1)tags.push(`<span class="nsb">${T(`en ${s.ns} clústeres`,`on ${s.ns} clusters`)}</span>`);qslTags(s,tags);
+  return card({dxp:s.dx,mg:!s.mode,ref:s.ref||"",cmt:s.c||"",call:s.call,a,t:s.t,f:s.f,band:s.band,mode:modeOf(s),tags:tags.concat(st.pr),byLbl:T("Publicado por","Spotted by"),by:pubBy(s),xs:st.xs,rxe:rt&&rt.d,geo:geoOf(s.dx)||{az:e.az,laz:e.laz,km:e.km},p:Math.round(sp.p*100),p0:Math.round(sp.p0*100),lpb:sp.lp,oh:e.t?{t:e.t.id,b:s.band,call:s.call,mode:s.mode}:null,old:a>60,sig:sigRow(s,e,sp)})}
 function progRow(o){const u=o.ref?refUrl(o.prog,o.ref):(PROGHOME[o.prog]||({POTA:"https://pota.app/",SOTA:"https://www.sotadata.org.uk/",WWFF:"https://wwff.co/",GMA:"https://www.cqgma.org/"})[o.prog]||""),pn=PNAME[o.prog]||["referencia","reference"];const tag=u?`<a class="xtag xr" href="${u}" target="_blank" rel="noopener noreferrer" data-ext title="${T("Ficha del","Page of the")} ${T(pn[0],pn[1])}">${e2(o.prog)} ${e2(o.ref)}</a>`:`<span class="xtag xr">${e2(o.prog)} ${e2(o.ref)}</span>`;
   /* 2.11.244: el resto de referencias españolas del mismo spot (castillo, monumento, municipio…), como en las demás secciones */
   const ea=(o.cm&&window.ACRACB_earefList?ACRACB_earefList(o.cm,o.call):[]).filter(x=>(x.p+" "+x.r)!==(String(o.prog)+" "+String(o.ref)).toUpperCase()).map(x=>window.ACRACB_eatag?ACRACB_eatag(x):"").filter(Boolean);
@@ -975,7 +988,7 @@ function alRefresh(){if(!L.alert)L.alert={at:L.spotsUTC||L.updatedUTC||new Date(
 /* 2.13.22: avisada antes que nadie. Si a una DXpedición o a una entidad que te falta solo la ha oído un skimmer del RBN y aún
    no hay spot de ninguna persona, se dice: es el momento de llegar el primero. */
 function onlySkim(s){return Array.isArray(s&&s.src)&&s.src.length>0&&s.src.every(x=>x==="RBN")}
-const SKIMTAG=()=>`<span class="xtag xr skimt" title="${e2(T("Solo la ha oído un skimmer del RBN: todavía no hay spot de ninguna persona.","Only an RBN skimmer has heard it: no one has spotted it yet."))}">${T("Solo skimmer · sin spot aún","Skimmer only · no spot yet")}</span>`;
+const SKIMTAG=()=>`<span class="xtag xr skimt" title="${e2(T("Solo la ha oído un skimmer del RBN: todavía no hay spot de ninguna persona.","Only an RBN skimmer has heard it: no one has spotted it yet."))}">${T("Solo RBN: nadie la anuncia aún","RBN only: no spot yet")}</span>`;
 function alTag(x){const sub=x.sub||(/DXped/i.test(String(x.need||""))?"dxp":"rare");const cls=sub==="dxp"?"xs dxpt":sub==="ent"?"xs alnew":sub==="soc"?"xsoc":(sub==="rare"||sub==="cur"||sub==="far"||sub==="act"||sub==="vu")?"xr":"xr allog";
   const tx=x.why?T(x.why,x.whyEn||x.why):(sub==="dxp"?T("DXpedición","DXpedition"):T("entidad rara","rare entity"));
   return `<span class="xtag ${cls}">${e2(tx)}</span>`+(x.dxp&&sub!=="dxp"?`<span class="xtag xs dxpt">${T("DXpedición","DXpedition")}</span>`:"")+(x.auto?SKIMTAG():"")}
