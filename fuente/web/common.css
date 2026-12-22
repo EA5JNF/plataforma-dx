@@ -3869,19 +3869,28 @@ html.vl:not(.vc) .sc.scl>.l-oh,html.vl:not(.vc) .sclh>.l-oh{min-width:max-conten
    cabecera y en cada fila, y nunca se montan sobre las etiquetas; por debajo de 960 px el país va solo con la bandera
    (el nombre sigue en el desplegable y al pasar por encima) para dejarles sitio */
 @container (min-width:561px) and (max-width:1060px) and (min-width:40em){
- html.vc.vl .sclh.sclh.sclh.sclh.sclh,html.vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:9ch 9.6ch 6ch 5ch 9ch 14ch 7ch 5ch 7rem minmax(0,1fr) 1.1em!important}
+ html.vc.vl .sclh.sclh.sclh.sclh.sclh,html.vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:9ch 9.6ch 6ch 5ch 12.5ch 14ch 7ch 5ch 7rem minmax(0,1fr) 1.1em!important}
  html.vc.vl .sc.scl.scl.scl.scl.scl.scl>.l-oh{min-width:0;overflow:hidden;justify-self:start}
 }
 @container (min-width:561px) and (max-width:960px) and (min-width:40em){
- html.vc.vl .sclh.sclh.sclh.sclh.sclh,html.vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:9ch 9.6ch 6ch 5ch 9ch 2.2em 7ch 5ch 7rem minmax(0,1fr) 1.1em!important}
+ html.vc.vl .sclh.sclh.sclh.sclh.sclh,html.vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:9ch 9.6ch 6ch 5ch 12.5ch 2.2em 7ch 5ch 7rem minmax(0,1fr) 1.1em!important}
  html.vc.vl .sclh.sclh.sclh.sclh.sclh>.l-cty{font-size:0!important}
  html.vc.vl .sc.scl.scl.scl.scl.scl.scl>.l-cty{font-size:0!important;gap:0!important}
 }
 
 /* 2.13.36: en inglés «Do you hear it?» es más largo: un poco más de columna para que no se corte ni pise nada */
 @container (min-width:561px) and (max-width:1060px) and (min-width:40em){
- html:lang(en).vc.vl .sclh.sclh.sclh.sclh.sclh,html:lang(en).vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:9ch 9.6ch 6ch 5ch 9ch 14ch 7ch 5ch 8.8rem minmax(0,1fr) 1.1em!important}
+ html:lang(en).vc.vl .sclh.sclh.sclh.sclh.sclh,html:lang(en).vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:9ch 9.6ch 6ch 5ch 12.5ch 14ch 7ch 5ch 8.8rem minmax(0,1fr) 1.1em!important}
 }
 @container (min-width:561px) and (max-width:960px) and (min-width:40em){
- html:lang(en).vc.vl .sclh.sclh.sclh.sclh.sclh,html:lang(en).vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:9ch 9.6ch 6ch 5ch 9ch 2.2em 7ch 5ch 8.8rem minmax(0,1fr) 1.1em!important}
+ html:lang(en).vc.vl .sclh.sclh.sclh.sclh.sclh,html:lang(en).vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:9ch 9.6ch 6ch 5ch 11ch 2.2em 7ch 5ch 8.8rem minmax(0,1fr) 1.1em!important}
+}
+/* 2.13.36: en listas anchas (ordenador) un indicativo de 11 o más caracteres («OK/SP6WBL/P») salía cortado con «…»: se encoge la
+   letra solo lo justo, como ya se hacía en las estrechas */
+@container (min-width:401px){
+ html.vl body .sc.scl.scl.scl.scl>.l-call[data-n="10"] .cs{font-size:.96em}
+ html.vl body .sc.scl.scl.scl.scl>.l-call[data-n="11"] .cs{font-size:.88em}
+ html.vl body .sc.scl.scl.scl.scl>.l-call[data-n="12"] .cs{font-size:.81em}
+ html.vl body .sc.scl.scl.scl.scl>.l-call[data-n="13"] .cs{font-size:.75em}
+ html.vl body .sc.scl.scl.scl.scl>.l-call[data-n="14"] .cs{font-size:.7em}
 }

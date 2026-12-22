@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.37
+
+- Clúster en lista: los indicativos largos («OK/SP6WBL/P», «EA8/SQ9X/P») ya no salen cortados con «…» en el ordenador: la letra se encoge solo lo justo, como ya se hacía en listas estrechas.
+- iPad en horizontal y pantallas de 1024 a 1100 px: la columna del indicativo era tan estrecha que cortaba incluso los de 8 caracteres («IU2EZO/P»); ahora caben todos.
+
+---
+
+- Cluster list: long callsigns («OK/SP6WBL/P», «EA8/SQ9X/P») are no longer cut with «…» on desktop: the letters shrink just enough, as narrow lists already did.
+- iPad landscape and 1024 to 1100 px screens: the callsign column was so narrow it cut even 8-character calls («IU2EZO/P»); they all fit now.
+
 ## 2.13.36
 
 - «Tu QTH»: el aviso de eyección de masa coronal terminaba en «undefined». Ahora dice lo que se sabe de ella: si solo roza la Tierra, el Kp previsto por la NASA y la velocidad.
