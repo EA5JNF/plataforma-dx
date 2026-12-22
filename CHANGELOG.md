@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.50
+
+- Cabecera en tableta como en el móvil, a mayor escala: números y etiquetas más grandes y botones más altos con iconos más grandes, para que las dos barras no se vean vacías en una pantalla ancha. En el ordenador sigue como en la 2.13.48. Comprobado con los textos más largos, en español e inglés, de 320 a 1920 px.
+
+---
+
+- Header on tablets like on phones, at a larger scale: bigger figures and labels, taller buttons with bigger icons, so the two bars do not look empty on a wide screen. Desktop stays as in 2.13.48. Checked with the longest texts, in Spanish and English, from 320 to 1920 px.
+
 ## 2.13.49
 
 - Cabecera en el móvil: al amanecer y al anochecer, «línea gris · −4°» no cabía en su casilla y se montaba sobre la hora local. Ahora cada casilla toma el ancho de su texto y la letra se ajusta al ancho de la pantalla. Comprobado con los textos más largos («línea gris · −45°», «de noche · −45°», y en inglés) de 320 a 1400 px, en Chrome y Safari.
