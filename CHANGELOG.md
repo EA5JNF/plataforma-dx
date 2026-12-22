@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.46
+
+- Cabecera en móvil y tableta, más compacta y sin huecos: las tres horas en casillas iguales separadas por una raya fina, con los números más grandes, y los botones del mismo ancho, uno junto a otro, como una barra de herramientas. El punto rojo del modo nocturno va junto a su icono.
+- Letra muy grande en pantalla estrecha: la hora de la cabecera puede pasar a dos líneas y «Bandas ahora» deja solo estaciones y estado; antes la página se salía por la derecha (360 px con letra al 200 %).
+
+---
+
+- Header on phones and tablets, more compact with no gaps: the three times in equal cells with a thin divider and larger figures, and the buttons the same width side by side, like a toolbar. The night-mode red dot sits next to its icon.
+- Very large text on narrow screens: the header time may wrap to two lines and «Bands now» keeps only stations and state; the page used to spill out to the right (360 px at 200 % text).
+
 ## 2.13.45
 
 - Cabecera en móvil y tableta: la franja de la hora (UTC, Local y Altura del sol) ocupa todo el ancho, repartida y centrada, y los botones (Vista, Aa, idioma, tema y modo nocturno) van debajo, repartidos también. Antes quedaba pegada a la izquierda. En el ordenador sigue igual, a la derecha del nombre.
