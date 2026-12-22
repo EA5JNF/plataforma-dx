@@ -1965,5 +1965,8 @@
  "La ganancia real de cada antena cambia con el ángulo de salida de cada camino: en cada cálculo se usa el ángulo que da VOACAP para esa zona, banda y hora. La directiva se supone girada hacia cada zona.": "The real gain of each antenna changes with the takeoff angle of each path: each calculation uses the angle VOACAP gives for that zone, band and hour. The beam is assumed to be turned toward each zone.",
  "Si eliges varias antenas, en cada banda y camino se usa la que más gana con el ángulo de salida de ese camino. Las directivas se suponen giradas hacia cada zona. Las alturas se cambian arriba, en los ajustes finos.": "If you choose several antennas, on each band and path the one with the most gain at that path's takeoff angle is used. Beams are assumed to be turned toward each zone. Heights are changed above, in the fine-tuning settings.",
  "llamando y recorriendo la banda, según la fiabilidad del camino y la actividad típica de cada zona. Es una estimación propia para comparar horas, bandas, antenas y potencias, no una promesa.": "calling and searching and pouncing, according to the path reliability and the typical activity of each zone. It is our own estimate to compare hours, bands, antennas and power levels, not a promise.",
- "NOAA avisos": "NOAA alerts"
+ "NOAA avisos": "NOAA alerts",
+ "zonas DX abiertas": "DX zones open",
+ "multiplicadores posibles abiertos": "possible multipliers open",
+ ": calculada como CW (tu modo no se usa en esta banda)": ": calculated as CW (your mode is not used on this band)"
 }

@@ -23,7 +23,10 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   const k=KEYS.find(x=>x[0].toLowerCase()===String(e.key).toLowerCase());if(!k)return;e.preventDefault();k[1]()});
 /* --- novedades para socios: lo último, en lenguaje llano, solo una vez por versión --- */
 /* 2.11.170: novedades cortas y sin tecnicismos: como mucho cuatro, en una línea cada una */
-const NEWS=[["2.13.34",T("Novedades","What's new"),[
+const NEWS=[["2.13.38",T("Novedades","What's new"),[
+  T("«Bandas ahora» enseña al lado la previsión de cada banda: así ves si va mejor o peor de lo previsto.","«Bands now» shows each band's forecast alongside: so you can see if it is doing better or worse than expected."),
+  T("Con «Todos los modos», la tabla hora a hora incluye 30 m, calculada como CW.","With «All modes», the hour-by-hour table includes 30 m, calculated as CW.")]],
+ ["2.13.34",T("Novedades","What's new"),[
   T("La previsión ya no va una hora tarde en invierno (en Canarias eran dos): cada hora local lee los datos de su hora UTC.","The forecast no longer runs an hour late in winter (two in the Canary Islands): each local hour reads the data for its UTC hour."),
   T("Clúster: botón «Ordenar» para ver arriba las estaciones más probables o las más recientes, en lista y en tarjetas.","Cluster: «Sort» button to put the most likely or the newest stations first, in list and card views."),
   T("Bz se ve igual en toda la web: con un decimal y el mismo color.","Bz looks the same everywhere: one decimal and the same colour."),

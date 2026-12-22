@@ -5,6 +5,22 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.38
+
+- «Bandas ahora» enseña al lado de las estaciones la previsión de esa banda a esta hora: qué parte de las zonas DX está abierta según el cálculo (la misma cuenta que «Busca el verde»). Así se ve de un vistazo si una banda va mejor o peor de lo previsto. La cabecera dice ahora «estaciones · previsión · estado».
+- Con «Todos los modos», la tabla hora a hora («Busca el verde») añade las bandas de esos modos que tu modo no usa, como 30 m. Va marcada «30 m·CW» porque se calcula con lo que necesita CW. Al volver a «Mi modo» desaparece.
+- Avisos al móvil: si una entidad que te falta es además una DXpedición, el aviso lo dice.
+- Safari: al actualizarse el bloque «Ahora», lo que estás mirando se corrige en el mismo momento de redibujar. Antes, alguna vez, si «Bandas ahora» crecía, lo de debajo bajaba de golpe.
+- Inglés: el texto de las casillas de la tabla hora a hora decía «of 266 zonas DX abiertas»; ahora está traducido.
+
+---
+
+- «Bands now» shows, next to the stations, the forecast for that band at this hour: the share of DX zones open according to the model (same count as «Look for green»). You can see at a glance whether a band is doing better or worse than forecast. The header now reads «stations · forecast · state».
+- With «All modes», the hour-by-hour table («Look for green») adds the bands of those modes that your mode does not use, such as 30 m. It is labelled «30 m·CW» because it is calculated with what CW needs. Back on «My mode» it disappears.
+- Phone alerts: if an entity you need is also a DXpedition, the alert says so.
+- Safari: when the «Now» block updates, what you are looking at is corrected at the same moment it is redrawn. Before, occasionally, if «Bands now» grew, what was below jumped down.
+- English: the hour table cells read «of 266 zonas DX abiertas»; now translated.
+
 ## 2.13.37
 
 - Clúster en lista: los indicativos largos («OK/SP6WBL/P», «EA8/SQ9X/P») ya no salen cortados con «…» en el ordenador: la letra se encoge solo lo justo, como ya se hacía en listas estrechas.

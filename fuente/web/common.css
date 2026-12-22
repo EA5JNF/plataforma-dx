@@ -3668,7 +3668,7 @@ table.btab .note .agr.agr{height:auto!important;min-height:1.6em;white-space:nor
 #f_easy.evon .ezg.ez2c{display:block}
 /* filas de bandas: cada una se despliega con sus estaciones */
 .ezviz.ezviz .evbands{display:block}
-.ezviz.ezviz .evrow{display:grid;grid-template-columns:3.6em minmax(1.5rem,1fr) 2.2em minmax(0,8.5em) .8em;gap:0 8px;align-items:center;padding:4px 0;font-size:.85rem;list-style:none;min-height:1.9em}
+.ezviz.ezviz .evrow{display:grid;grid-template-columns:3.6em minmax(1.5rem,1fr) 2.2em 3.1em minmax(0,8.5em) .8em;gap:0 8px;align-items:center;padding:4px 0;font-size:.85rem;list-style:none;min-height:1.9em}
 .ezviz summary.evrow{cursor:pointer;border-radius:6px}.ezviz summary.evrow::-webkit-details-marker{display:none}.ezviz summary.evrow::marker{content:""}
 .ezviz summary.evrow:hover{background:color-mix(in srgb,var(--line) 35%,transparent)}
 .ezviz.ezviz .evchv::before{content:"›";display:inline-block;color:var(--muted);transition:transform .15s}
@@ -3894,3 +3894,5 @@ html.vl:not(.vc) .sc.scl>.l-oh,html.vl:not(.vc) .sclh>.l-oh{min-width:max-conten
  html.vl body .sc.scl.scl.scl.scl>.l-call[data-n="13"] .cs{font-size:.75em}
  html.vl body .sc.scl.scl.scl.scl>.l-call[data-n="14"] .cs{font-size:.7em}
 }
+/* 2.13.38: previsión al lado de las estaciones en «Bandas ahora» */
+.ezviz .evbf{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-size:.92em;white-space:nowrap}

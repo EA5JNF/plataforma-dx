@@ -1672,6 +1672,14 @@ function mapProb(t,lh){const sel=MBS();const one=lp=>sel?bestIn(t,lh,lp,sel):bes
 const CMS=()=>{if(!st.cms||st.cmsBase!==MOD()){st.cms=[MOD()];st.cmsBase=MOD()}return st.cms};
 const CMSTXT=()=>CMS().map(k=>MODES[k].s).join(", ");
 const CMBANDS=()=>{const h=HB();if(h!=null)return new Set([h]);const s=new Set(st.mode==="contest"?CT().bands:[]);CMS().forEach(k=>(MODES[k].bands||[]).forEach(b=>s.add(b)));return s};
+/* 2.13.38: bandas de HF de los modos que estás viendo («Todos los modos») que tu modo de base no usa (30 m solo es CW y digitales).
+   Se calculan como CW: el margen sube lo que CW necesita de menos frente a tu modo */
+const XBANDS=()=>{try{const base=new Set(BI());return [...CMBANDS()].filter(b=>!base.has(b)&&!VUHF(b)&&MODES.cw.bands.includes(b))}catch(_){return []}};
+const XADJ=b=>MD().bands.includes(b)?0:(MODES.cw.adj-MD().adj);
+/* parte de las zonas DX (de tu modo) con 30 % o más en esa banda a esa hora; la misma cuenta que la tabla «Busca el verde» */
+const bandPct=(b,h)=>memo("BPCT|"+b+"|"+h,()=>{const T0=TG().filter(inMode),N=Math.max(1,T0.length),x=XADJ(b);let c=0,na=true;
+  for(const t of T0){const r=prob(t,h,b,false,x);if(!r.na)na=false;const p=Math.max(r.p,t.l?prob(t,h,b,true,x).p:0);if(p>=.3)c++}return na?null:Math.round(c/N*100)});
+window.ACRACB_bandPct=bandPct;
 /* 2.10.18: el mapa dibuja lo mismo que el clúster (DX y activaciones POTA, SOTA, WWFF y otras, con el mismo filtro) */
 const MSPOTS=()=>{try{return window.ACRACB_mapSpots?ACRACB_mapSpots():SPOTS()}catch(e){return SPOTS()}};
 /* 2.11.279: con «Todos los modos», también los modos que no tienen previsión propia (MSK144, Q65, FSK441, FST4…); antes no salían nunca */
@@ -2429,8 +2437,8 @@ function renderCCal(){const el=$("ccal");if(!el)return;if(CALSEL==null){const md
 let TL2G=0;
 function renderTL(){const g=++TL2G,el=$("tl");if(!el)return;const now=localNow(),C=st.mode==="contest";
   {const t=$("tlt");if(t)t.textContent=C?"Tu concurso hora a hora":"Tu día hora a hora"}
-  const TGM=TG().filter(inMode),BIL=BI(),G={},NT=Math.max(1,TGM.length);let x=0;
-  const hour=()=>{const row={};let bb=null,bc=-1,bp=0,ba=-1;for(const b of BIL){let c=0,mp=0,a=0,na=true;for(const t of TGM){const r=prob(t,x,b);if(!r.na)na=false;const p=st.mode==="dx"?Math.max(r.p,t.l?prob(t,x,b,true).p:0):r.p;if(p>=.3)c++;if(p>mp)mp=p;a+=C?cval(t,b,p):0}
+  const TGM=TG().filter(inMode),BIL=C?BI():BI().concat(XBANDS()),G={},NT=Math.max(1,TGM.length);let x=0;
+  const hour=()=>{const row={};let bb=null,bc=-1,bp=0,ba=-1;for(const b of BIL){const xa=XADJ(b);let c=0,mp=0,a=0,na=true;for(const t of TGM){const r=prob(t,x,b,false,xa);if(!r.na)na=false;const p=st.mode==="dx"?Math.max(r.p,t.l?prob(t,x,b,true,xa).p:0):r.p;if(p>=.3)c++;if(p>mp)mp=p;a+=C?cval(t,b,p):0}
       if(C)c=cmults(x,b).size;row[b]={c,mp,na};if(!na&&(C?a>ba:(c>bc||(c===bc&&mp>bp)))){bc=c;bb=b;bp=mp;ba=a}}
     G[x]={row,bb:bp>=.05?bb:null,bc,bp};x++};
   const fin=()=>{if(g!==TL2G)return;el.className="tl2";
@@ -2440,7 +2448,7 @@ function renderTL(){const g=++TL2G,el=$("tl");if(!el)return;const now=localNow()
     H+=`<div class="hl"></div>`+hrs.map(h=>`<b class="hx${h===now?" now":""}">${h%3===0?hh(h):""}</b>`).join("");
     H+=`<div class="hl">Sol</div>`+hrs.map(h=>cell(h,"","dn dn-"+dn[h],`${hh(h)}:00 · ${dn[h]==="d"?"de día":dn[h]==="g"?"línea gris":"de noche"}`)).join("");
     H+=`<div class="hl hlb">Mejor</div>`+hrs.map(h=>{const b=G[h].bb;return cell(h,b!=null?`<span>${BANDS[b].replace(" m","").replace(" cm","")}</span>`:"","bst",b!=null?`${hh(h)}:00 · mejor banda ${BANDS[b]} · ${G[h].bc} ${C?"multiplicadores":"zonas ≥30 %"}`:`${hh(h)}:00 · nada abierto`).replace('class="bst','style="background:'+(b!=null?BC[b]:"transparent")+'" class="bst')}).join("");
-    for(const b of BIL.slice().reverse()){H+=`<div class="hl" style="color:${BC[b]}">${BANDS[b]}</div>`+hrs.map(h=>{const r=G[h].row[b];const fr=r.c/NT;return r.na?cell(h,"","na",`${BANDS[b]} · ${hh(h)}:00 · tu antena no cubre esta banda`):cell(h,"",r.c===0?"c0":cls(Math.max(.05,fr)),`${BANDS[b]} · ${hh(h)}:00 · ${r.c} de ${NT} ${C?"multiplicadores posibles abiertos":"zonas DX abiertas"} (${Math.round(fr*100)} %)`)}).join("")}
+    for(const b of [0,1,8,2,9,3,4,5,6,7,10,11,12].filter(b=>BIL.includes(b)).reverse()){H+=`<div class="hl" style="color:${BC[b]}"${XADJ(b)?` title="${BANDS[b]}: calculada como CW (tu modo no se usa en esta banda)"`:""}>${BANDS[b]}${XADJ(b)?"·CW":""}</div>`+hrs.map(h=>{const r=G[h].row[b];const fr=r.c/NT;return r.na?cell(h,"","na",`${BANDS[b]} · ${hh(h)}:00 · tu antena no cubre esta banda`):cell(h,"",r.c===0?"c0":cls(Math.max(.05,fr)),`${BANDS[b]} · ${hh(h)}:00 · ${r.c} de ${NT} ${C?"multiplicadores posibles abiertos":"zonas DX abiertas"} (${Math.round(fr*100)} %)`)}).join("")}
     H+=`</div>`;
     /* tramos de mejor banda */
     const seg=[];for(let h=0;h<24;h++){const b=G[h].bb;const L=seg[seg.length-1];if(L&&L.b===b)L.e=h+1;else seg.push({b,s:h,e:h+1})}
@@ -2894,6 +2902,8 @@ function applyLive(n){if(!n||!n.updatedUTC||(L.updatedUTC&&n.updatedUTC<L.update
         "No se pudo pedir la actualización ("+(c||"error")+"). Inténtalo más tarde.","updst-err")}};
 })();
 setInterval(()=>{if(document.hidden)return;if(st.page==='ahora'){renderTL();renderQTH()}},60*1000);
+/* 2.13.38: al cambiar «Mi modo / Todos los modos», la tabla hora a hora añade o quita las bandas de esos modos (30 m como CW) */
+document.addEventListener("click",ev=>{if(ev.target.closest&&ev.target.closest("[data-recm]"))setTimeout(()=>{try{if(st.page==="ahora")renderTL()}catch(_){}},150)});
 
 {const b=$("tocred");if(b)b.onclick=()=>{go("metodo");setTimeout(()=>{const c=$("creditos");try{selTab("metodo","creditos",true)}catch(e){}if(c){c.open=true}if(c)c.scrollIntoView({behavior:"smooth"})},50)}}
 
