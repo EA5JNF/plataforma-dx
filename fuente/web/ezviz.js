@@ -145,7 +145,7 @@ function rareBox(h){let L0=[];try{L0=(L.dx||[]).map(d=>{let nd=false;try{nd=entN
 /* 2.13.3: sin casilla del Sol: esos datos ya están arriba de la página (casillas y panel del Sol) */
 function html(){const h=nowH();let voa=false,clo=true;try{voa=!!EZV.voa;clo=!!EZV.cl}catch(_){}const FC=voa&&!clo;const r=FC?roseF(h):rose(h);LASTR=r;let bands=[];try{bands=BI0()}catch(_){try{bands=BI()}catch(_){}}/* 2.13.34: con «Todos los modos» (o varios modos elegidos), también las bandas de esos modos: 30 m es solo CW y digitales y no salía con SSB de base */
   try{if(typeof CMBANDS==="function"&&HB()==null){const u=new Set(bands);CMBANDS().forEach(b=>u.add(b));bands=[...u]}}catch(_){}const VD=verdicts(h);
-  const cnt=new Map(),obj=new Map();(r?r.bands:[]).forEach(x=>{cnt.set(x.b,x.n);obj.set(x.b,x)});const mx=Math.max(1,...cnt.values());
+  const cnt=new Map(),obj=new Map();(r?r.bands:[]).forEach(x=>{cnt.set(x.b,x.n);obj.set(x.b,x)});/* 2.13.39: 6 m, 2 m y 70 cm salían siempre con 0 (la rosa solo cuenta HF): se cuentan igual que en el mapa de actividad */try{if(!FC)clBands().concat(clBands(true)).forEach(x=>{if(!HFB(x.b))cnt.set(x.b,(cnt.get(x.b)||0)+x.n)})}catch(_){}const mx=Math.max(1,...cnt.values());
   /* 2.12.2: cada banda con estaciones se despliega con su lista (la misma que tenía la tarjeta «Ahora» anterior) */
   const rows=ORD.filter(b=>bands.includes(b)).map(b=>{const n=cnt.get(b)||0,vd=VD.get(b),s=ST(vd),o=obj.get(b);
     /* 2.13.5: el estado es la conclusión de «Bandas» (todos los modos, última hora); el número, tus estaciones ahora: se explica al pasar el ratón */

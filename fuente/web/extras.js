@@ -27,7 +27,10 @@ window.ACRACB_tags=function(s,inline){/* 2.13.17: también los comentarios de to
   m=c.match(/\bQSL\s*(?:VIA|MGR|:)?\s*([A-Z0-9]{1,3}[0-9][A-Z0-9]{1,4})\b/i);if(m&&!/^(OQRS|LOTW)$/i.test(m[1]))q.push("vía "+m[1].toUpperCase());
   if(/\bDIRECT[OA]?\b/i.test(c))q.push("directa");if(/\bBUREAU|\bBURO\b/i.test(c))q.push("buró");
   if(q.length)out.push(`<span class="xtag xq" title="Cómo conseguir la confirmación">QSL: ${esc2(q.join(", "))}</span>`);
-  m=c.match(/\b(POTA|WWFF|SOTA|IOTA|GMA)[ :#-]*([A-Z0-9]{1,4}[\/-][A-Z0-9-]{2,8}|[A-Z]{2}-\d{3})\b/i);
+  /* 2.13.38: «POTA DME-28041» no es un parque POTA: una referencia con el código de un diploma español delante (DME, DCE, DVGE…)
+     es de ese diploma y ya sale con su etiqueta; antes salía dos veces, una de ellas como POTA */
+  const EAP=/^(DME|DCE|DVGE|DFE|DIE|DMVE|DEFE|DEE|DEMI|DPE|DCYE|DIEC|WCA)\b/i;
+  {const R=/\b(POTA|WWFF|SOTA|IOTA|GMA)[ :#-]*([A-Z0-9]{1,4}[\/-][A-Z0-9-]{2,8}|[A-Z]{2}-\d{3})\b/ig;let x;m=null;while((x=R.exec(c))){if(!EAP.test(x[2])){m=x;break}}}
   if(m)out.push(`<span class="xtag xr">${esc2(m[1].toUpperCase())} ${esc2(m[2].toUpperCase())}</span>`);
   else{m=c.match(/\b(POTA|WWFF|SOTA)\b/i);if(m)out.push(`<span class="xtag xr">${esc2(m[1].toUpperCase())}</span>`)}
   try{EAREF(c+" "+String((s&&s.ref)||""),s&&s.call).forEach(x=>out.push(x))}catch(e){}
@@ -114,7 +117,7 @@ function qrpCard0(){const el=$("qrpbox");if(!el)return;if(!QWS().includes(QW))QW
       :`<div class="empty">${T(`Ahora, con ${QW} W, ninguna banda llega con seguridad a más de 800 km. Prueba FT8 o espera a la línea gris.`,`Right now, with ${QW} W, no band reliably reaches beyond 800 km. Try FT8 or wait for the greyline.`)}</div>`;
     rows.forEach(r=>r.c.forEach((x,i)=>{if(x.n)best.push({b:r.b,m:mods[i][1],n:x.n,t:x.top})}));best.sort((a,b)=>b.n-a.n)}catch(e){}
   const loss=10*Math.log10(P/QW);const b0=best[0];
-  el.innerHTML=`<h3>${T("Qué puedes hacer ahora en QRP","What you can do now in QRP")}</h3><p class="note qrpdef">${(typeof QRPW==="function"&&QRPW()===10)?T("QRP en SSB: hasta 10 W PEP; en CW y digitales, hasta 5 W (IARU Región 1, ARRL y RSGB).","QRP on SSB: up to 10 W PEP; on CW and digital, up to 5 W (IARU Region 1, ARRL and RSGB)."):(typeof st!=="undefined"&&st.mode==="contest")?T("QRP en concursos: hasta 5 W en todos los modos.","QRP in contests: up to 5 W on every mode."):T("QRP en CW y digitales: hasta 5 W; en SSB, hasta 10 W PEP (IARU Región 1, ARRL y RSGB).","QRP on CW and digital: up to 5 W; on SSB, up to 10 W PEP (IARU Region 1, ARRL and RSGB).")}</p>
+  /* 2.13.39: al redibujarse cada minuto se cerraban los desplegables abiertos («Cómo operar en QRP»…): se recuerdan y se vuelven a abrir */const OPN=new Set([...el.querySelectorAll("details[open]>summary")].map(x=>x.textContent.trim()));el.innerHTML=`<h3>${T("Qué puedes hacer ahora en QRP","What you can do now in QRP")}</h3><p class="note qrpdef">${(typeof QRPW==="function"&&QRPW()===10)?T("QRP en SSB: hasta 10 W PEP; en CW y digitales, hasta 5 W (IARU Región 1, ARRL y RSGB).","QRP on SSB: up to 10 W PEP; on CW and digital, up to 5 W (IARU Region 1, ARRL and RSGB)."):(typeof st!=="undefined"&&st.mode==="contest")?T("QRP en concursos: hasta 5 W en todos los modos.","QRP in contests: up to 5 W on every mode."):T("QRP en CW y digitales: hasta 5 W; en SSB, hasta 10 W PEP (IARU Región 1, ARRL y RSGB).","QRP on CW and digital: up to 5 W; on SSB, up to 10 W PEP (IARU Region 1, ARRL and RSGB).")}</p>
   <div class="seg qrpw" role="group" aria-label="${T("Potencia QRP","QRP power")}"><span class="segl">${T("Potencia","Power")}</span>${(typeof QRPW==="function"&&QRPW()===10?[1,5,10]:[1,2,5]).map(w=>`<button type="button" data-qw="${w}" aria-pressed="${QW===w}">${w} W</button>`).join("")}</div>
   <p>${b0?T(`Lo mejor ahora: <b>${BANDS[b0.b]} en ${b0.m}</b>, con ${b0.n} zonas a más de 800 km${b0.t?`, por ejemplo ${esc(b0.t.name.split(" (")[0])}`:""}.`,`Best right now: <b>${BANDS[b0.b]} on ${b0.m}</b>, with ${b0.n} destinations beyond 800 km${b0.t?`, for example ${esc(b0.t.name.split(" (")[0])}`:""}.`):""} ${P>QW?T(`Con ${QW} W tu señal llega ${loss.toFixed(1).replace(".",",")} dB más débil que con tus ${P} W: unas ${String(Math.round(loss/6*10)/10).replace(".",",")} unidades S menos.`,`With ${QW} W your signal arrives ${loss.toFixed(1)} dB weaker than with your ${P} W: about ${Math.round(loss/6*10)/10} S-units less.`):""}</p>
   ${grid}<p class="note">${T(`Cada casilla: zonas a más de 800 km con al menos un 30 % de fiabilidad con ${QW} W y tu antena y, debajo, el más fácil. «—»: nada al alcance.`,`Each cell: zones beyond 800 km with at least 30 % reliability with ${QW} W and your antenna and, below, the easiest one. «—»: nothing in reach.`)}</p>
@@ -139,6 +142,7 @@ function qrpCard0(){const el=$("qrpbox");if(!el)return;if(!QWS().includes(QW))QW
    <li>${T("<b>Un parque o espacio protegido</b> (POTA, WWFF): poco ruido eléctrico y estaciones buscándote.","<b>A park or protected area</b> (POTA, WWFF): little electrical noise and stations looking for you.")}</li>
    <li>${T("<b>Lejos del ruido</b>: en ciudad, el ruido local (S7–S9) se come tu recepción; en el campo oyes señales que en casa no existen.","<b>Away from noise</b>: in town, local noise (S7–S9) eats your reception; in the country you hear signals that do not exist at home.")}</li></ul>
    <p class="note">${T("Los activadores de SOTA, POTA y WWFF están en DX › Clúster.","SOTA, POTA and WWFF activators are in DX › Cluster.")}</p></details>`;
+  el.querySelectorAll("details>summary").forEach(x=>{if(OPN.has(x.textContent.trim()))x.parentElement.open=true});
   el.querySelectorAll("[data-qw]").forEach(b=>b.onclick=()=>{QW=+b.dataset.qw;qrpCard()})}
 
 /* =================== ¿Me oyen? =================== */

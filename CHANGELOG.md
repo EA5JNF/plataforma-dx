@@ -5,6 +5,26 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.40
+
+- «Bandas ahora»: 6 m, 2 m y 70 cm salían siempre con 0 estaciones, aunque el clúster tuviera spots (solo se contaba HF). Ahora se cuentan igual que en el mapa «Actividad por banda y continente».
+- Tabla hora a hora: si una sola banda es la mejor todo el día, el tramo decía «00–00 h»; ahora dice «todo el día».
+- QRP: los desplegables («Cómo operar en QRP», «Frecuencias QRP»…) se cerraban solos al actualizarse la página cada minuto. Ahora se quedan como los dejas.
+
+---
+
+- «Bands now»: 6 m, 2 m and 70 cm always showed 0 stations even with cluster spots (only HF was counted). They are now counted as in the «Activity by band and continent» map.
+- Hour-by-hour table: when one band is best all day, the stretch read «00–00 h»; it now reads «all day».
+- QRP: the dropdowns («How to operate QRP», «QRP frequencies»…) closed by themselves when the page refreshed every minute. They now stay as you leave them.
+
+## 2.13.39
+
+- Etiquetas de referencias: con un comentario como «POTA DME-28041» salía la misma referencia dos veces, una de ellas como si fuera un parque POTA («POTA DME-28041» y «DME 28041»). Una referencia con el código de un diploma español delante (DME, DCE, DVGE…) ya no se toma por POTA, WWFF ni SOTA: sale una vez con su diploma, y «POTA» queda sola. Las referencias de verdad de POTA, WWFF, SOTA e IOTA siguen igual.
+
+---
+
+- Reference tags: with a comment such as «POTA DME-28041» the same reference showed twice, once as if it were a POTA park («POTA DME-28041» and «DME 28041»). A reference starting with a Spanish award code (DME, DCE, DVGE…) is no longer taken as POTA, WWFF or SOTA: it shows once with its award, and «POTA» stands alone. Real POTA, WWFF, SOTA and IOTA references are unchanged.
+
 ## 2.13.38
 
 - «Bandas ahora» enseña al lado de las estaciones la previsión de esa banda a esta hora: qué parte de las zonas DX está abierta según el cálculo (la misma cuenta que «Busca el verde»). Así se ve de un vistazo si una banda va mejor o peor de lo previsto. La cabecera dice ahora «estaciones · previsión · estado».
