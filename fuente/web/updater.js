@@ -304,7 +304,12 @@ function txtSolar(L,now,kpmx){const out=[],h=+madParts(now).hour,fr=h>=7&&h<13?"
   if(fut.length){const mx=Math.max(...fut.map(d=>d[1])),mn=Math.min(...fut.map(d=>d[1])),ref=sfi||fut[0][1],last=fut[fut.length-1][1];
     p.push(`NOAA espera flujo ${last>ref+5?"al alza":last<ref-5?"a la baja":"estable"} (entre ${mn} y ${mx} en diez días)`);
     const stt=fut.find(d=>d[3]>=5);if(stt){const d=new Date(stt[0]+"T00:00:00Z");p.push(`posible tormenta el ${d.getUTCDate()}${window.ACRACB_LANG==="en"?" ":" de "}${MES[d.getUTCMonth()]} (Kp ${stt[3]})`)}}
-  const c=(L.cme||[])[0];if(c&&c.arrival){const a=new Date(c.arrival);p.push(`llega una eyección de masa coronal hacia el ${a.getUTCDate()}${window.ACRACB_LANG==="en"?" ":" de "}${MES[a.getUTCMonth()]} a las ${String(a.getUTCHours()).padStart(2,"0")} UTC: ${c.note}`)}
+  const c=(L.cme||[])[0];if(c&&c.arrival){const a=new Date(c.arrival);p.push(`llega una eyección de masa coronal hacia el ${a.getUTCDate()}${window.ACRACB_LANG==="en"?" ":" de "}${MES[a.getUTCMonth()]} a las ${String(a.getUTCHours()).padStart(2,"0")} UTC: ${(()=>{/* 2.13.36: la eyección no trae «note» (salía «undefined»); se describe con lo que sí trae */
+    const en=window.ACRACB_LANG==="en",nf=v=>String(Math.round(v*10)/10).replace(".",en?".":","),q=[];
+    if(c.gb)q.push(en?"glancing blow":"le roza de lado");
+    if(c.kmax!=null)q.push(c.kmin!=null&&c.kmin!==c.kmax?(en?`Kp ${nf(c.kmin)} to ${nf(c.kmax)} expected`:`Kp previsto entre ${nf(c.kmin)} y ${nf(c.kmax)}`):(en?`Kp ${nf(c.kmax)} expected`:`Kp previsto ${nf(c.kmax)}`));
+    if(c.speed)q.push(en?`${c.speed} km/s`:`${c.speed} km/s`);
+    return c.note||(q.length?q.join(", "):(en?"no further details":"sin más detalles"))})()}`)}
   else if(kpmx!=null&&kpmx>=4)p.push(`Kp hasta ${esn(kpmx,1)} en los próximos tres días`);
   if(p.length)out.push(["Previsión",p.map(x=>x[0].toUpperCase()+x.slice(1)).join(". ")+"."]);return out}
 function txtNear(sp){const nr=sp.filter(s=>s.kind==="near");if(!nr.length)return "Pocas estaciones ibéricas destacadas en esta ronda.";

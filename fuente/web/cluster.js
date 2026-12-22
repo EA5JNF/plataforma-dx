@@ -1040,7 +1040,13 @@ document.addEventListener("click",ev=>{const t=ev.target;if(!t.closest)return;
   const m=document.getElementById("almenu");if(m&&!m.hidden&&!t.closest("#almenu")){m.hidden=true;const b=document.getElementById("almb");b&&b.setAttribute("aria-expanded","false")}});
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"){const m=document.getElementById("almenu");if(m&&!m.hidden){m.hidden=true}}});
 document.addEventListener("acracb:band",()=>{try{alBar()}catch(e){}});
-function alBar(){const el=$("albar");if(!el)return;if(alMuted()){el.hidden=true;muteBanner();return}muteBanner();try{alRefresh()}catch(_){}const al=L.alert;if(!al||!Array.isArray(al.items)){el.hidden=true;return}
+/* 2.13.36: la barra de avisos está arriba del todo; si cambia de alto mientras lees más abajo (llegan o caducan avisos),
+   en Safari todo lo de debajo subía o bajaba de golpe. Si la barra está fuera de la pantalla por arriba, se compensa el desplazamiento
+   (Chrome y Firefox ya lo hacen solos con «overflow-anchor») */
+const ALNOANC=!(window.CSS&&CSS.supports&&CSS.supports("overflow-anchor","auto"));
+function alBar(){const el=$("albar");let h0=null;try{if(ALNOANC&&el&&!el.hidden&&el.getClientRects().length&&el.getBoundingClientRect().bottom<=0)h0=el.getBoundingClientRect().height}catch(_){}
+  try{alBar0()}finally{try{if(h0!=null){const r=el.getClientRects().length&&!el.hidden?el.getBoundingClientRect().height:0,dy=r-h0;if(Math.abs(dy)>=1)window.scrollBy(0,dy)}}catch(_){}}}
+function alBar0(){const el=$("albar");if(!el)return;if(alMuted()){el.hidden=true;muteBanner();return}muteBanner();try{alRefresh()}catch(_){}const al=L.alert;if(!al||!Array.isArray(al.items)){el.hidden=true;return}
   const age=al.at?(Date.now()-Date.parse(al.at))/6e4:1e9;let off=null;try{off=sessionStorage.getItem("aloff")}catch(e){}
   const hb=(typeof HB==="function")?HB():null;const rows=al.items.map(alRow).filter(r=>(!AM.size||AM.has(r.g))&&(!AB.size||(r.band!=null&&AB.has(r.band)))&&(hb==null||r.band===hb));
   if(!rows.length||age>150||off===al.at){el.hidden=true;el.innerHTML="";return}

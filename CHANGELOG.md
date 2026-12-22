@@ -5,6 +5,18 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.36
+
+- «Tu QTH»: el aviso de eyección de masa coronal terminaba en «undefined». Ahora dice lo que se sabe de ella: si solo roza la Tierra, el Kp previsto por la NASA y la velocidad.
+- Safari (iPhone/iPad): si la barra de avisos de arriba cambiaba de alto mientras leías más abajo (llegan o caducan avisos), la página subía o bajaba de golpe; por ejemplo, al pulsar «Ver todos los rumbos». Ahora se compensa.
+- Lista compacta en tableta, en inglés: «Do you hear it?» es más largo que «¿Lo oyes?» y el botón de anunciar quedaba cortado o encima de las etiquetas; la columna es algo más ancha en inglés.
+
+---
+
+- «Your QTH»: the coronal mass ejection notice ended in «undefined». It now says what is known: whether it is a glancing blow, NASA's expected Kp and its speed.
+- Safari (iPhone/iPad): if the alert bar at the top changed height while you were reading further down (alerts arriving or expiring), the page jumped up or down; for example, when tapping «Show all headings». It is now compensated.
+- Compact list on tablets, in English: «Do you hear it?» is longer than the Spanish label and the spot button was clipped or sat on the tags; the column is a bit wider in English.
+
 ## 2.13.35
 
 - «Bandas ahora» enseña las bandas de los modos que estás viendo: con «Todos los modos» sale 30 m (solo CW y digitales), y se rehace al momento al cambiar de modo. Con tu modo (SSB), como antes.
