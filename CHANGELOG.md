@@ -5,6 +5,24 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.42
+
+- Menos texto y más visual:
+  - Desplegable de cada estación en la lista: etiqueta a la izquierda y dato a la derecha, la misma letra en todo. La probabilidad lleva una barra con una marca en lo que daba la previsión sola, y una línea corta («previsión 8 % · sube por lo que se oye en tu rumbo»). Ya no se repite tres veces lo mismo («Desde aquí» y la nota de la señal decían lo mismo que la probabilidad).
+  - «Llega aquí», «Rumbo abierto», la línea gris y las notas de la señal, en frases cortas.
+  - «Raras en el aire» sin spots: una lista con indicativo, entidad y cuándo se oyó, en vez de una frase larga.
+- «Bandas ahora», todas las bandas iguales: 6 m, 2 m y 70 cm ya se despliegan con su lista de estaciones (2 m marcaba 8 y no se abría), y la previsión pone «—» en cualquier banda que tu antena no cubra (antes 6 m ponía «—» y 2 m «0 %»).
+- Tableta (iPad y similares): las etiquetas del comentario ya no se parten dentro de su cajita ni se salen; el desplegable de la estación va en dos columnas en vez de cuatro muy estrechas.
+
+---
+
+- Less text, more visual:
+  - Each station's dropdown in the list: label on the left, value on the right, the same font throughout. The chance has a bar with a mark at what the forecast alone gave, plus one short line. The same thing is no longer said three times.
+  - «Reaches you», «Heading open», grey line and signal notes, in short phrases.
+  - «Rare ones on air» with no spots: a list with call, entity and when last heard, instead of a long sentence.
+- «Bands now», all bands alike: 6 m, 2 m and 70 cm now open with their station list (2 m showed 8 and did not open), and the forecast shows «—» on any band your antenna does not cover (6 m showed «—» and 2 m «0 %»).
+- Tablet (iPad and similar): comment tags no longer break inside their box or spill out; the station dropdown uses two columns instead of four very narrow ones.
+
 ## 2.13.41
 
 - QRP pasa de «Países y log» a «DX», como última pestaña (después de «¿Me oyen?»): son consejos para operar ahora con poca potencia y DX es donde se opera. El contenido es el mismo.

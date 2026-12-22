@@ -1677,7 +1677,7 @@ const CMBANDS=()=>{const h=HB();if(h!=null)return new Set([h]);const s=new Set(s
 const XBANDS=()=>{try{const base=new Set(BI());return [...CMBANDS()].filter(b=>!base.has(b)&&!VUHF(b)&&MODES.cw.bands.includes(b))}catch(_){return []}};
 const XADJ=b=>MD().bands.includes(b)?0:(MODES.cw.adj-MD().adj);
 /* parte de las zonas DX (de tu modo) con 30 % o más en esa banda a esa hora; la misma cuenta que la tabla «Busca el verde» */
-const bandPct=(b,h)=>memo("BPCT|"+b+"|"+h,()=>{const T0=TG().filter(inMode),N=Math.max(1,T0.length),x=XADJ(b);let c=0,na=true;
+const bandPct=(b,h)=>memo("BPCT|"+b+"|"+h,()=>{/* 2.13.42: igual en todas las bandas: si tu antena no la cubre, «—» (antes 6 m salía «—» y 2 m «0 %») */try{if(!ANTS().some(id=>ANT[id]&&ANT[id].bands.includes(b)))return null}catch(_){}const T0=TG().filter(inMode),N=Math.max(1,T0.length),x=XADJ(b);let c=0,na=true;
   for(const t of T0){const r=prob(t,h,b,false,x);if(!r.na)na=false;const p=Math.max(r.p,t.l?prob(t,h,b,true,x).p:0);if(p>=.3)c++}return na?null:Math.round(c/N*100)});
 window.ACRACB_bandPct=bandPct;
 /* 2.10.18: el mapa dibuja lo mismo que el clúster (DX y activaciones POTA, SOTA, WWFF y otras, con el mismo filtro) */
