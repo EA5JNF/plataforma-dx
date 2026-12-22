@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.47
+
+- Con letra muy grande, los valores partidos de las casillas («M 10 % · X 1 %» de las llamaradas) se montaban uno encima de otro en tableta (Firefox). Ahora cada parte pasa entera a la línea siguiente.
+- Revisión completa en los tres motores (Chrome 75, Firefox 48 y Safari 36 combinaciones de pantalla, letra, tema, vista e idioma) sobre la web publicada.
+
+---
+
+- With very large text, split values in the tiles («M 10 % · X 1 %» for flares) overlapped on tablets (Firefox). Each part now wraps whole to the next line.
+- Full check in all three engines (Chrome 75, Firefox 48 and Safari 36 combinations of screen, text size, theme, view and language) on the published site.
+
 ## 2.13.46
 
 - Cabecera en móvil y tableta, más compacta y sin huecos: las tres horas en casillas iguales separadas por una raya fina, con los números más grandes, y los botones del mismo ancho, uno junto a otro, como una barra de herramientas. El punto rojo del modo nocturno va junto a su icono.

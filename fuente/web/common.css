@@ -3947,3 +3947,7 @@ html.bigt .clock .ck b{white-space:normal!important;overflow-wrap:anywhere}
  html.bigt .ezviz.ezviz .evrow{grid-template-columns:3.6em minmax(0,1fr) 2.2em minmax(0,8.5em) .8em}
  html.bigt .ezviz .evbf{display:none}
 }
+/* 2.13.47: con letra muy grande, los valores partidos («M 10 % · X 1 %») de cualquier casilla se montaban uno sobre otro
+   (tableta en Firefox): cada parte va como un bloque que pasa entero a la línea siguiente, como ya se hacía arriba */
+.chip .v .nw,.ezviz .nw{display:inline-block;max-width:100%;vertical-align:top}
+html.bigt .chip .v .nw{white-space:normal;overflow-wrap:anywhere}
