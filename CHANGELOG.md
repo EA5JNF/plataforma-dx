@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.35
+
+- «Bandas ahora» enseña las bandas de los modos que estás viendo: con «Todos los modos» sale 30 m (solo CW y digitales), y se rehace al momento al cambiar de modo. Con tu modo (SSB), como antes.
+- «Próximas 12 horas»: el subtítulo dice ahora «previsión: la mejor banda de cada hora»; lo del fondo claro (horas de día) queda al pasar por encima.
+
+---
+
+- «Bands now» shows the bands of the modes you are viewing: with «All modes», 30 m (CW and digital only) appears, and it updates at once when you change mode. With your own mode (SSB), as before.
+- «Next 12 hours»: the subtitle now reads «forecast: the best band for each hour»; the light background (daytime) note is in the tooltip.
+
 ## 2.13.34
 
 - Previsión: cada hora local lee ahora los datos VOACAP de su hora UTC real. Antes, en invierno se leía la hora anterior (y en Canarias, dos antes), así que «Próximas 12 horas», «Bandas ahora» y las probabilidades iban una hora tarde. Comprobado contra VOACAP calculado aparte (Alicante → Ghana, diciembre): ahora coinciden hora a hora.
