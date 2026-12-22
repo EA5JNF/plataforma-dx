@@ -466,18 +466,10 @@ def assemble(w, upd, LANG, TITLE):
     i = w.rfind("</script>") + len("</script>")
     w = w[:i] + "\n<script>\n" + upd + "\n</script>\n" + w[i:]
     # VOACAP de los 12 meses dentro del archivo
-    voa_dir = os.path.join(SP, "voa")
-    blocks = []
-    for m in range(1, 13):
-        p = os.path.join(voa_dir, "m%02d.json" % m)
-        blocks.append('<script id="voa-m%02d" type="application/json">%s</script>' % (m, open(p, encoding="utf-8").read().strip()))
+    # 2.13.32: los 12 meses antiguos (fuente/voa, 16 MB) ya no se usan: la previsión sale de las zonas de Cloudflare
     w = w.replace('MLOAD[m]=fetch(`voa/m${String(m).padStart(2,"0")}.json`).then(r=>r.ok?r.json():null)',
                   'MLOAD[m]=(document.getElementById("voa-m"+String(m).padStart(2,"0"))?Promise.resolve(JSON.parse(document.getElementById("voa-m"+String(m).padStart(2,"0")).textContent)):fetch(`voa/m${String(m).padStart(2,"0")}.json`).then(r=>r.ok?r.json():null))', 1)
     assert 'document.getElementById("voa-m"' in w
-    # los 12 meses van en archivos aparte (voa/mXX.json) y solo se descargan cuando hacen falta: la página pesa 4 veces menos
-    OUTV = os.path.join(W, "out", "voa"); os.makedirs(OUTV, exist_ok=True)
-    for m in range(1, 13):
-        open(os.path.join(OUTV, "m%02d.json" % m), "w", encoding="utf-8").write(open(os.path.join(voa_dir, "m%02d.json" % m), encoding="utf-8").read().strip())
     # manifiesto para Android/escritorio (iPhone/iPad usan apple-touch-icon)
     man = {"name": "ACRACB - DX EA5RKB", "short_name": "ACRACB DX", "display": "standalone", "background_color": "#0a0e13", "theme_color": "#0a0e13",
            "start_url": ".", "icons": [{"src": "data:image/png;base64," + png(192), "sizes": "192x192", "type": "image/png"},

@@ -5,6 +5,12 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.32
+
+- Espacio: fuera la carpeta con las previsiones VOACAP antiguas de los 12 meses (fuente/voa, 16 MB). Ya no se usaban: la previsión sale de las zonas de Cloudflare desde hace tiempo, la web publicada no las ofrecía y ni la web publicada ni la de pruebas las pedían. Los archivos del proyecto pasan de 31 a 15,7 MB. Las páginas que se publican no cambian: solo el número de versión.
+
+- Space: the folder with the old 12-month VOACAP forecasts (fuente/voa, 16 MB) is removed. It was no longer used: the forecast has come from the Cloudflare zones for a long time, the published site did not serve them and neither the published nor the test site requested them. Project files go from 31 to 15.7 MB. The published pages do not change: only the version number.
+
 ## 2.13.31
 
 - Las tablas VOACAP con 0 y 10 manchas (formato 4, preparadas en la 2.13.18) ya están subidas al sitio de previsiones y la web las usa: 14.388 archivos, comprobados uno a uno por su huella antes de subirlos y, una vez subidos, idénticos a los calculados.
