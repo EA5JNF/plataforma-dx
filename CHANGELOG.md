@@ -5,6 +5,18 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.44
+
+- «Raras en el aire» es plegable: cerrada de entrada (ocupa una línea, sobre todo en el móvil), con un resumen («2 en el aire ahora», «ninguna ahora · 2 hoy»), y se recuerda si la dejas abierta.
+- Cada DXpedición con spots lleva al clúster: al tocar su indicativo se abre «DX» con la búsqueda de ese indicativo.
+- «Próximas 12 horas»: la casilla de «ahora» ya no lleva una franjita a la izquierda que en el iPhone parecía un relleno desplazado.
+
+---
+
+- «Rare ones on air» is collapsible: closed by default (one line, especially on phones), with a summary («2 on air now», «none now · 2 today»), and it remembers if you leave it open.
+- Each DXpedition with spots links to the cluster: tapping its call opens «DX» searching for that call.
+- «Next 12 hours»: the «now» cell no longer has a thin stripe on the left that looked like a misplaced fill on iPhone.
+
 ## 2.13.43
 
 - «Raras en el aire» en el móvil con letra grande: la lista nueva cortaba los nombres con «…» («Mozambique», «Camboya»); ahora pasan a la línea siguiente.
