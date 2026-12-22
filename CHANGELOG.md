@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.41
+
+- QRP pasa de «Países y log» a «DX», como última pestaña (después de «¿Me oyen?»): son consejos para operar ahora con poca potencia y DX es donde se opera. El contenido es el mismo.
+
+---
+
+- QRP moves from «Countries and log» to «DX», as the last tab (after «Who hears me?»): it is advice for operating now with low power, and DX is where you operate. The content is unchanged.
+
 ## 2.13.40
 
 - «Bandas ahora»: 6 m, 2 m y 70 cm salían siempre con 0 estaciones, aunque el clúster tuviera spots (solo se contaba HF). Ahora se cuentan igual que en el mapa «Actividad por banda y continente».
