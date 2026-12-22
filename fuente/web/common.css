@@ -3926,3 +3926,11 @@ html.vl body .sc.scl.scl.scl.scl>.sc-d.ld.ldg,.scl .sc-d.ld.ldg.ldg{grid-templat
 /* 2.13.44: la casilla de «ahora» sin la franja de 2 px a la izquierda: con el color de la banda encima parecía un relleno
    desplazado (iPhone). Ya la señala «ahora» debajo */
 .ezviz.ezviz .evhc.evh0{box-shadow:none}.ezviz.ezviz .evhc.evnt.evh0{box-shadow:inset 0 0 0 1px var(--line)}
+/* 2.13.45: cabecera en móvil y tableta: la franja de la hora ocupa todo el ancho, con UTC, Local y Altura del sol repartidos
+   y centrados; los botones, repartidos también. En el ordenador sigue a la derecha, en la línea del nombre */
+@media (max-width:1180px){
+ .brow1 .clock{flex:1 1 100%!important;justify-content:space-between;max-width:none}
+ .clock .ck{align-items:center;text-align:center}
+ .clock{flex-wrap:wrap!important;row-gap:8px}.clock::before{content:"";flex-basis:100%;order:1;height:0}
+ .clock .thbtn,.clock .langbtn{order:2;margin-left:0!important;margin-right:0!important}
+}

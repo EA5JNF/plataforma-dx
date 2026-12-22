@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.45
+
+- Cabecera en móvil y tableta: la franja de la hora (UTC, Local y Altura del sol) ocupa todo el ancho, repartida y centrada, y los botones (Vista, Aa, idioma, tema y modo nocturno) van debajo, repartidos también. Antes quedaba pegada a la izquierda. En el ordenador sigue igual, a la derecha del nombre.
+
+---
+
+- Header on phones and tablets: the time strip (UTC, Local and Sun elevation) spans the full width, spread out and centred, with the buttons (View, Aa, language, theme and night mode) below, also spread out. It used to sit to the left. On desktop it is unchanged, to the right of the name.
+
 ## 2.13.44
 
 - «Raras en el aire» es plegable: cerrada de entrada (ocupa una línea, sobre todo en el móvil), con un resumen («2 en el aire ahora», «ninguna ahora · 2 hoy»), y se recuerda si la dejas abierta.
