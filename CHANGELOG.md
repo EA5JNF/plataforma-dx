@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.49
+
+- Cabecera en el móvil: al amanecer y al anochecer, «línea gris · −4°» no cabía en su casilla y se montaba sobre la hora local. Ahora cada casilla toma el ancho de su texto y la letra se ajusta al ancho de la pantalla. Comprobado con los textos más largos («línea gris · −45°», «de noche · −45°», y en inglés) de 320 a 1400 px, en Chrome y Safari.
+
+---
+
+- Header on phones: at dawn and dusk, «grey line · −4°» did not fit its cell and overlapped the local time. Each cell now takes the width of its text and the font adapts to the screen width. Checked with the longest texts, in Spanish and English, from 320 to 1400 px, in Chrome and Safari.
+
 ## 2.13.48
 
 - Cabecera con el mismo diseño en todos los aparatos. En el ordenador cada hora va en su casilla, con la etiqueta centrada encima y una raya fina entre ellas, y los botones están a la misma distancia (antes había huecos distintos y las etiquetas iban a la derecha).

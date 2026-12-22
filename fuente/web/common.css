@@ -3962,3 +3962,13 @@ html.bigt .chip .v .nw{white-space:normal;overflow-wrap:anywhere}
  .clock .thbtn,.clock .langbtn{margin:0 0 0 8px!important}
  .clock .ck+.thbtn,.clock .ck+.langbtn{margin-left:18px!important}
 }
+/* 2.13.49: «línea gris · −4°» (o «de noche · −45°») no cabía en su casilla del móvil y se montaba sobre la hora local:
+   cada casilla toma el ancho de su texto y la letra se ajusta al ancho de la pantalla */
+@media (max-width:1180px){
+ .clock .ck{flex:1 1 auto!important}
+ .clock .ck b{overflow:hidden;text-overflow:clip}
+}
+@media (max-width:640px){
+ .clock .ck b{font-size:clamp(.82rem,4.1vw,1.15rem)!important}
+ .clock .ck{padding:2px 2px}
+}
