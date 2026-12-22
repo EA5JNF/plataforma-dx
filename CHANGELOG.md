@@ -5,6 +5,26 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.34
+
+- Previsión: cada hora local lee ahora los datos VOACAP de su hora UTC real. Antes, en invierno se leía la hora anterior (y en Canarias, dos antes), así que «Próximas 12 horas», «Bandas ahora» y las probabilidades iban una hora tarde. Comprobado contra VOACAP calculado aparte (Alicante → Ghana, diciembre): ahora coinciden hora a hora.
+- Ajuste en directo de la MUF con lo que se oye en el clúster: solo cuentan los spots oídos desde Europa y hacen falta al menos tres. Antes, spots entre otros continentes subían la MUF prevista hasta un 30 % en caminos que no tenían nada que ver.
+- Clúster: nuevo selector «Ordenar: Más recientes / Más probables», en lista y en tarjetas, en todas las vistas (Para ti, Todos, Activaciones, Diplomas ACRACB). Se recuerda la elección.
+- Bz igual en toda la web: un decimal («−1,0 nT») y la misma escala de color en la cabecera, «Campo magnético», el resumen solar y los avisos (verde hacia el norte, ámbar algo al sur, rojo de −5 nT hacia abajo).
+- «Raras en el aire»: salen todas las DXpediciones con spots en la última hora, no solo las entidades que faltan en tu log (con el log cargado casi nunca salía ninguna); las que te faltan van primero, marcadas «te falta». Si no hay ninguna en la última hora, dice cuáles están activas y cuándo se oyeron por última vez.
+- Los spots de DXpediciones se conservan hasta 6 horas entre actualizaciones, como ya decía el texto «Sin spots en las últimas 6 h».
+- Lista compacta en tableta (iPad en vertical, de 700 a 960 px): «¿Lo oyes?» y el botón de anunciar ya no se montan encima de las etiquetas del comentario, en el clúster y en «Qué hacer ahora». Tienen su propio ancho, y a ese tamaño el país va solo con la bandera (el nombre sale al pasar por encima y en el desplegable).
+
+---
+
+- Forecast: each local hour now reads the VOACAP data for its real UTC hour. In winter it used to read the previous hour (two earlier in the Canary Islands), so «Next 12 hours», «Bands now» and the probabilities ran an hour late. Checked against VOACAP run separately (Alicante → Ghana, December): they now match hour by hour.
+- Live MUF adjustment from what the cluster hears: only spots heard from Europe count, and at least three are needed. Spots between other continents used to raise the forecast MUF by up to 30 % on unrelated paths.
+- Cluster: new «Sort: Newest / Most likely» selector, in list and card views, in every view (For you, All, Activations, ACRACB awards). The choice is remembered.
+- Bz looks the same everywhere: one decimal («−1.0 nT») and the same colour scale in the header, «Magnetic field», the solar summary and the alerts (green northward, amber slightly southward, red from −5 nT down).
+- «Rare ones on air»: every DXpedition spotted in the last hour is shown, not only entities missing from your log (with the log loaded, almost none ever showed); needed ones go first, marked «needed». If none were spotted in the last hour, it lists the active ones and when they were last heard.
+- DXpedition spots are kept for up to 6 hours between updates, as the «No spots in the last 6 h» text already said.
+- Compact list on tablets (iPad portrait, 700 to 960 px): «Do you hear it?» and the spot button no longer sit on top of the comment tags, in the cluster and in «What to do now». They have their own width, and at that size the country shows as a flag only (the name appears on hover and in the expanded row).
+
 ## 2.13.33
 
 - «Rumbo abierto» solo sale cuando la previsión da la estación casi cerrada (menos del 20 %) y, aun así, ahora mismo se oyen estaciones en tu mismo rumbo y a distancia parecida. Es el aviso que interesa con poca propagación: puede que llegue aunque la previsión diga que no. Antes salía en cerca del 40 % de los spots en las horas buenas y no aportaba nada. Al abrir la estación, se ve con qué porcentaje la daba la previsión.

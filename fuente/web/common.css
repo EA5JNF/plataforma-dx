@@ -978,7 +978,7 @@ html.vc .seg.clseg,html.vc .seg.mseg{margin-top:4px!important;margin-bottom:4px!
 /* 2.8.19: sin el aviso de «Mapa en blanco» */
 #mhint{display:none!important}
 /* 2.8.20: clúster «Para ti / Todos» y otras frecuencias de la misma estación */
-.seg.clfor{margin:4px 0 6px;gap:6px}.seg.clfor small{font:600 .72rem var(--f-m,monospace);color:var(--muted);margin-left:4px}
+.seg.clfor{margin:4px 0 6px;gap:6px}.seg.clsort{align-items:center;flex-wrap:wrap}.clsortl{font-size:.8rem;color:var(--muted);margin-right:2px}.seg.clfor small{font:600 .72rem var(--f-m,monospace);color:var(--muted);margin-left:4px}
 .clfn{margin:0 0 8px;font-size:.8rem}
 .sc-f .xalt{background:var(--panel);border:1px solid var(--line);font:600 .74rem var(--f-m,monospace)}
 #spots>.llmore{display:block;margin:10px auto 0}
@@ -3722,7 +3722,7 @@ table.btab .note .agr.agr{height:auto!important;min-height:1.6em;white-space:nor
 .ezviz.ezviz .evsech{display:flex;align-items:center;gap:6px;font-size:.85rem;margin:0 0 6px}.ezviz.ezviz .evsecx{margin-left:auto;font-size:1.1rem;line-height:1;padding:2px 8px;min-width:32px;min-height:32px}
 .ezviz.ezviz .evsecl,.ezviz.ezviz .evrare{list-style:none;margin:0;padding:0;display:grid;gap:2px;font-size:.8rem}
 .ezviz.ezviz .evsecl>li,.ezviz.ezviz .evrare>li{display:grid;grid-template-columns:minmax(0,max-content) max-content max-content minmax(0,1fr) max-content;grid-template-areas:"c b f m a" "e e e e e";gap:0 8px;align-items:baseline;padding:3px 0;border-top:1px solid var(--line)}
-.ezviz.ezviz .evrare>li{grid-template-areas:"c b f a a" "e e e e e"}
+.ezviz.ezviz .evrare>li{grid-template-areas:"c b f a a" "e e e e e"}.ezviz.ezviz .evneed{font:600 .68rem var(--f-s,inherit);color:var(--ok);border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-left:4px;white-space:nowrap}.ezviz.ezviz .evract{margin-top:4px;line-height:1.5}
 .ezviz.ezviz .evsc{grid-area:c;font-family:var(--f-m,monospace);overflow-wrap:anywhere}.ezviz.ezviz .evsb{grid-area:b;font-family:var(--f-m,monospace);font-weight:600;white-space:nowrap}
 .ezviz.ezviz .evsf{grid-area:f;font-family:var(--f-m,monospace);font-variant-numeric:tabular-nums;white-space:nowrap}.ezviz.ezviz .evsm{grid-area:m;color:var(--muted);white-space:nowrap}
 .ezviz.ezviz .evse{grid-area:e;color:var(--muted);overflow-wrap:anywhere}.ezviz.ezviz .evsa{grid-area:a;color:var(--muted);text-align:right;white-space:nowrap}
@@ -3863,4 +3863,17 @@ html.vl:not(.vc) .sc.scl>.l-oh,html.vl:not(.vc) .sclh>.l-oh{min-width:max-conten
   .ldg .ldl{font-size:.74rem;margin:0}
   .ldg .ldv{font-size:.9rem;line-height:1.35}
   .ldg .ldv .ldn{font-size:.76rem}
+}
+
+/* 2.13.34: lista compacta en tableta (iPad en vertical): «¿Lo oyes?» y «Anunciar» tienen su propio ancho fijo, igual en la
+   cabecera y en cada fila, y nunca se montan sobre las etiquetas; por debajo de 960 px el país va solo con la bandera
+   (el nombre sigue en el desplegable y al pasar por encima) para dejarles sitio */
+@container (min-width:561px) and (max-width:1060px) and (min-width:40em){
+ html.vc.vl .sclh.sclh.sclh.sclh.sclh,html.vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:9ch 9.6ch 6ch 5ch 9ch 14ch 7ch 5ch 7rem minmax(0,1fr) 1.1em!important}
+ html.vc.vl .sc.scl.scl.scl.scl.scl.scl>.l-oh{min-width:0;overflow:hidden;justify-self:start}
+}
+@container (min-width:561px) and (max-width:960px) and (min-width:40em){
+ html.vc.vl .sclh.sclh.sclh.sclh.sclh,html.vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:9ch 9.6ch 6ch 5ch 9ch 2.2em 7ch 5ch 7rem minmax(0,1fr) 1.1em!important}
+ html.vc.vl .sclh.sclh.sclh.sclh.sclh>.l-cty{font-size:0!important}
+ html.vc.vl .sc.scl.scl.scl.scl.scl.scl>.l-cty{font-size:0!important;gap:0!important}
 }

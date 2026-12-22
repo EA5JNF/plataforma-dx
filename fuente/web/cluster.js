@@ -621,6 +621,9 @@ let LH=null;let CLALL=false,CLOPEN=false;try{CLALL=localStorage.getItem("acracb_
 /* 2.11.287: un solo listado con botones arriba: Para ti, Todos, Activaciones y Diplomas ACRACB (antes, DX y activaciones
    iban en dos listados seguidos y en el móvil había que desplazarse sin parar) */
 let CLVIEW="you";try{const v=localStorage.getItem("acracb_clview");CLVIEW=["you","all","act","acr"].includes(v)?v:(CLALL?"all":"you")}catch(_){}
+/* 2.13.34: orden de la lista y las tarjetas: lo más reciente arriba (como siempre) o lo más probable arriba */
+let CLSORT="age";try{CLSORT=localStorage.getItem("acracb_clsort")==="prob"?"prob":"age"}catch(_){}
+document.addEventListener("click",ev=>{const so=ev.target.closest&&ev.target.closest("[data-clsort]");if(so){const nv=so.dataset.clsort;if(nv===CLSORT)return;CLSORT=nv;try{localStorage.setItem("acracb_clsort",nv)}catch(_){}so.parentElement.querySelectorAll("[data-clsort]").forEach(x=>x.setAttribute("aria-pressed",String(x===so)));requestAnimationFrame(()=>setTimeout(render,0));return}},true);
 document.addEventListener("click",ev=>{const f=ev.target.closest&&ev.target.closest("[data-clfor]");if(f){const nv=f.dataset.clfor;if(nv===CLVIEW)return;CLVIEW=nv;CLALL=nv!=="you";CLOPEN=false;try{localStorage.setItem("acracb_clview",nv);localStorage.setItem("acracb_clall",CLALL?"1":"")}catch(_){}/* 2.11.272: el botón cambia al instante y la lista en el fotograma siguiente */f.parentElement.querySelectorAll("[data-clfor]").forEach(x=>x.setAttribute("aria-pressed",String(x===f)));requestAnimationFrame(()=>setTimeout(render,0));return}
   const m=ev.target.closest&&ev.target.closest("[data-clmore]");if(m){CLOPEN=true;render()}});
 /* un spot con referencia de programa es una activación: va en su categoría, no en DX */
@@ -829,9 +832,11 @@ function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS
     all:T("<b>Todos:</b> todas las estaciones del clúster con tus filtros de modo y banda, DX y activaciones juntos, aunque ahora no te lleguen.","<b>All:</b> every station on the cluster with your mode and band filters, DX and activations together, even if it does not reach you now."),
     act:T("<b>Activaciones:</b> POTA, SOTA, WWFF, IOTA, LLOTA y otros programas de todo el mundo en la última hora.","<b>Activations:</b> POTA, SOTA, WWFF, IOTA, LLOTA and other programs worldwide in the last hour."),
     acr:T("<b>Diplomas ACRACB:</b> activaciones de DCE, DEFE y DMVE en la última hora.","<b>ACRACB awards:</b> DCE, DEFE and DMVE activations in the last hour.")};
-  h+=`<p class="note clfn">${VN[CLVIEW]}${st.mode==="contest"&&CLVIEW==="you"?" "+T("En modo concursos pide más señal, porque tienen que copiarte a la primera.","In contest mode it asks for more signal, because they must copy you first time."):""} <span class="clnew">${T("Lo más reciente, arriba.","Newest first.")}</span></p>`;
+  h+=`<p class="note clfn">${VN[CLVIEW]}${st.mode==="contest"&&CLVIEW==="you"?" "+T("En modo concursos pide más señal, porque tienen que copiarte a la primera.","In contest mode it asks for more signal, because they must copy you first time."):""}</p>`;
+  {const sb=(k,es,en)=>`<button type="button" data-clsort="${k}" aria-pressed="${CLSORT===k}">${T(es,en)}</button>`;
+   h+=`<div class="seg clfor clsort" role="group" aria-label="${T("Orden","Order")}"><span class="clsortl">${T("Ordenar:","Sort:")}</span>${sb("age","Más recientes","Newest")}${sb("prob","Más probables","Most likely")}</div>`}
   /* lo más reciente arriba; a igual hora, lo más probable */
-  const sel=V[CLVIEW].slice().sort((u,v)=>(u.age-v.age)||(v.pp-u.pp));
+  const sel=V[CLVIEW].slice().sort(CLSORT==="prob"?(u,v)=>(v.pp-u.pp)||(u.age-v.age):(u,v)=>(u.age-v.age)||(v.pp-u.pp));
   const N=20,open=CLOPEN||sel.length<=N+3,shown=open?sel:sel.slice(0,N);
   const cards=shown.map(it=>it.k==="dx"?one(it.g):progRow(it.x.o));
   h+=sel.length?(VL?ACRACB_listHead():"")+cards.join("")+(open?"":`<button type="button" class="btn llmore" data-clmore>${T(`Ver las ${sel.length-N} restantes`,`Show the other ${sel.length-N}`)}</button>`)

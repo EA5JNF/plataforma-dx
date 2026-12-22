@@ -23,7 +23,12 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   const k=KEYS.find(x=>x[0].toLowerCase()===String(e.key).toLowerCase());if(!k)return;e.preventDefault();k[1]()});
 /* --- novedades para socios: lo último, en lenguaje llano, solo una vez por versión --- */
 /* 2.11.170: novedades cortas y sin tecnicismos: como mucho cuatro, en una línea cada una */
-const NEWS=[["2.13.33",T("Novedades","What's new"),[
+const NEWS=[["2.13.34",T("Novedades","What's new"),[
+  T("La previsión ya no va una hora tarde en invierno (en Canarias eran dos): cada hora local lee los datos de su hora UTC.","The forecast no longer runs an hour late in winter (two in the Canary Islands): each local hour reads the data for its UTC hour."),
+  T("Clúster: botón «Ordenar» para ver arriba las estaciones más probables o las más recientes, en lista y en tarjetas.","Cluster: «Sort» button to put the most likely or the newest stations first, in list and card views."),
+  T("Bz se ve igual en toda la web: con un decimal y el mismo color.","Bz looks the same everywhere: one decimal and the same colour."),
+  T("«Raras en el aire» muestra todas las DXpediciones con spots, y marca las que te faltan.","«Rare ones on air» shows every DXpedition with spots, and marks the ones you need.")]],
+ ["2.13.33",T("Novedades","What's new"),[
   T("«Rumbo abierto» ahora avisa solo de lo que importa: la previsión da la estación casi cerrada, pero se oyen estaciones en tu mismo rumbo y a distancia parecida. Puede que llegue.","«Heading open» now only flags what matters: the forecast gives the station almost closed, but stations on your heading and at a similar distance are being heard. It may get through."),
   T("Si tu locator está en Canarias, las horas van en hora canaria.","If your locator is in the Canary Islands, times are shown in Canary time.")]],
  ["2.13.31",T("Previsión con muy pocas manchas","Forecast with very few sunspots"),[

@@ -316,6 +316,7 @@ function txtVhf(sp){const v=sp.filter(s=>s.kind==="vhf"),b6=v.filter(s=>s.band==
 
 /* ================= CLÚSTER: unir, cotejar y clasificar ================= */
 const BEAC=new Set(["4U1UN","VE8AT","W6WX","KH6RS","ZL6B","VK6RBP","JA2IGY","RR9O","VR2B","4S7B","ZS6DN","5Z4B","4X6TU","OH2B","CS3B","LU4AA","OA4B","YV5B"]);
+/* gancho de prueba */window.ACRACB_bcl=(...a)=>buildCluster(...a);
 function buildCluster(prev,res,dxcalls){const t0=Date.now(),raw=[],ok=[];for(const n in res)if(Array.isArray(res[n])&&res[n].length>3000)res[n]=res[n].slice(0,3000);const ACT=new Map(),DXO=new Map(),DXT=[];
   (dxcalls||[]).forEach(c=>String(c).toUpperCase().split(/[\s,;]+/).map(clean).filter(x=>x.length>=3).forEach(x=>DXT.push([x,c])));
   const dxOf=call=>{for(const [x,c] of DXT)if(call===x||(x.includes("/")?false:(call.startsWith(x+"/")||call.endsWith("/"+x))))return c;return null};for(const [n,v] of Object.entries(res))if(Array.isArray(v)&&v.length){ok.push(n);raw.push(...v)}
@@ -396,6 +397,10 @@ function buildCluster(prev,res,dxcalls){const t0=Date.now(),raw=[],ok=[];for(con
     const sn=src==="RBN"?"RBN":"clúster";if(!h.src.includes(sn))h.src.push(sn);if(iso(tt)>h.last)h.last=iso(tt)}
   const hm=t=>new Date(t).toISOString().slice(11,16);const bm=new Map();beac.forEach(b=>{if(!bm.has(b.call+b.f))bm.set(b.call+b.f,b)});
   const acts=[...ACT.values()].filter(o=>o.dx).sort((a,b)=>b._t-a._t).slice(0,300);acts.forEach(o=>delete o._t);
+  /* 2.13.34: se conservan los spots de DXpediciones de la actualización anterior hasta 6 h (el clúster solo trae la última hora y
+     «Últimos spots» / «Sin spots en las últimas 6 h» se quedaban vacíos al poco) */
+  {const dc=new Set(DXT.map(x=>x[1]));if(prev&&prev.dxon&&typeof prev.dxon==="object")for(const [c,arr] of Object.entries(prev.dxon)){if(!dc.has(c)||!Array.isArray(arr))continue;
+    for(const o of arr){const tt=ptime(o.utc);if(!tt||t0-tt>6*36e5)continue;const k=c+"|"+o.band+"|"+o.mode;if(!DXO.has(k))DXO.set(k,Object.assign({},o,{_t:+tt}))}}}
   const dxon={};[...DXO.values()].sort((a,b)=>b._t-a._t).forEach(o=>{const a=dxon[o.call]=dxon[o.call]||[];if(a.length<8){delete o._t;a.push(o)}});
   return {acts,dxon,ok,reports:raw.length,spots,heard:[...heard.values()].sort((a,b)=>a.last<b.last?1:-1).slice(0,150),beacons:[...bm.values()].slice(0,40),spotsNew:nn,
     spotsSrc:ok.length?`${nn} nuevos, ${cf} confirmados en 2+ fuentes · ${joinEs(ok)}${newest?` · ${hm(oldest)}–${hm(newest)} UTC`:""}`:"Ninguna fuente de clúster respondió",
