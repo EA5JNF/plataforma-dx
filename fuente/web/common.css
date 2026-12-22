@@ -3906,8 +3906,8 @@ html.vl:not(.vc) .sc.scl>.l-oh,html.vl:not(.vc) .sclh>.l-oh{min-width:max-conten
 .ldpb>i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--ok)}
 .ldpb>b{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--text,#fff);border-radius:1px}
 .ezviz .evract2{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px;font-size:.84rem}
-.ezviz .evract2 li{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;gap:8px;align-items:baseline}
-.ezviz .evract2 li span{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ezviz .evract2 li{display:grid;grid-template-columns:minmax(5.5em,auto) minmax(0,1fr) auto;gap:8px;align-items:baseline}
+.ezviz .evract2 li span{color:var(--muted);min-width:0;overflow-wrap:anywhere}
 .ezviz .evract2 li em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--ok)}
 .ezviz .evract2 li.off{opacity:.55}.ezviz .evract2 li.off em{color:var(--muted)}
 /* 2.13.42: tableta: las etiquetas del comentario nunca se parten dentro de su cajita (antes «POTA NL-» / «0329»); si no caben, «…» */

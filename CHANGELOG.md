@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.43
+
+- «Raras en el aire» en el móvil con letra grande: la lista nueva cortaba los nombres con «…» («Mozambique», «Camboya»); ahora pasan a la línea siguiente.
+
+---
+
+- «Rare ones on air» on phones with large text: the new list cut names with «…»; they now wrap to the next line.
+
 ## 2.13.42
 
 - Menos texto y más visual:
