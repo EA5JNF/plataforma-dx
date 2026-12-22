@@ -23,7 +23,10 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   const k=KEYS.find(x=>x[0].toLowerCase()===String(e.key).toLowerCase());if(!k)return;e.preventDefault();k[1]()});
 /* --- novedades para socios: lo último, en lenguaje llano, solo una vez por versión --- */
 /* 2.11.170: novedades cortas y sin tecnicismos: como mucho cuatro, en una línea cada una */
-const NEWS=[["2.13.31",T("Previsión con muy pocas manchas","Forecast with very few sunspots"),[
+const NEWS=[["2.13.33",T("Novedades","What's new"),[
+  T("«Rumbo abierto» ahora avisa solo de lo que importa: la previsión da la estación casi cerrada, pero se oyen estaciones en tu mismo rumbo y a distancia parecida. Puede que llegue.","«Heading open» now only flags what matters: the forecast gives the station almost closed, but stations on your heading and at a similar distance are being heard. It may get through."),
+  T("Si tu locator está en Canarias, las horas van en hora canaria.","If your locator is in the Canary Islands, times are shown in Canary time.")]],
+ ["2.13.31",T("Previsión con muy pocas manchas","Forecast with very few sunspots"),[
   T("Las tablas de VOACAP llegaban solo hasta 20 manchas solares: por debajo, la previsión salía como si hubiera 20, demasiado optimista. Ahora hay también 0 y 10 manchas, para las 132 zonas, los 12 meses y las 24 horas.","The VOACAP tables only went down to 20 sunspots: below that, the forecast came out as if there were 20, too optimistic. There are now also 0 and 10 sunspots, for the 132 zones, the 12 months and the 24 hours."),
   T("Ejemplo, de Alicante al noreste de EE. UU. en diciembre a las 18 UTC: MUF de 15,75 MHz con 20 manchas, 14,25 con 10 y 12,75 con 0.","Example, from Alicante to the US northeast in December at 18 UTC: MUF 15.75 MHz with 20 sunspots, 14.25 with 10 and 12.75 with 0.")]],
  ["2.13.29",T("Novedades en el clúster","What's new in the cluster"),[

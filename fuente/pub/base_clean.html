@@ -1206,7 +1206,7 @@ function ionoSrc(){if(L.iono&&L.iono.fof2&&Date.now()-Date.parse(L.iono.time)<6*
 function ionoK(lh){return memo("iK"+lh,()=>{const v=ionoK0(lh);if(!$("ionoon")||!$("ionoon").checked||window.ACRACB_NOLIVE||!window.ACRACB_calK||ionoSrc()==="ionosonda")return v;let c=1;try{c=ACRACB_calK().k}catch(_){}return Math.max(v,c)})}
 function ionoK0(lh){if(!$("ionoon")||!$("ionoon").checked)return 1;if(!L.iono||!L.iono.fof2||isNaN(Date.parse(L.iono.time))||Date.now()-Date.parse(L.iono.time)>6*3600e3){const sk=spotK();if(sk.k<=1)return 1;let dh=Math.abs(lh-localNow());dh=Math.min(dh,24-dh);const w=Math.max(0,1-dh/3);return 1+(sk.k-1)*w}
   if(!L.iono||!L.iono.fof2)return 1;const mt=Date.parse(L.iono.time);if(isNaN(mt)||Date.now()-mt>6*3600e3)return 1;
-  const mlh=parseInt(new Date(mt).toLocaleString("en-GB",{timeZone:"Europe/Madrid",hour:"2-digit",hour12:false}),10)%24;let dh=Math.abs(lh-mlh);dh=Math.min(dh,24-dh);const w=Math.max(0,1-dh/4);if(!w)return 1;
+  const mlh=parseInt(new Date(mt).toLocaleString("en-GB",{timeZone:(window.ACRACB_TZ?ACRACB_TZ():"Europe/Madrid"),hour:"2-digit",hour12:false}),10)%24;let dh=Math.abs(lh-mlh);dh=Math.min(dh,24-dh);const w=Math.max(0,1-dh/4);if(!w)return 1;
   const pred=foF2est(mlh,true);if(!pred)return 1;const k=Math.max(.7,Math.min(1.3,L.iono.fof2/pred));return 1+(k-1)*w}
 /* geometría desde tu QTH: VOACAP se calculó desde Alicante; si tu locator está en otro sitio,
    cada camino cambia de longitud y de número de saltos: pérdida por distancia (20·log d), 2 dB por
@@ -1280,7 +1280,7 @@ function siteAdj(t){return 0}
 function siteText(){const h=$("altin")?+$("altin").value:0;return `${fk(h)} metros sobre el nivel del mar: en HF la altitud por sí sola no cambia la propagación (lo que cuenta es el horizonte libre, que se elige aparte); en 2 m y 70 cm alarga el horizonte radioeléctrico`}
 function kpAt(lh){return memo("kp"+lh,()=>kpAt0(lh))}
 function kpAt0(lh){if(!$("kpauto")||!$("kpauto").checked||!L.kpfc)return +$("kp").value;
-  const loc=new Date().toLocaleDateString("en-CA",{timeZone:"Europe/Madrid"});const d0=Math.round((Date.parse(loc)-Date.parse(L.kpfc.base))/864e5);
+  const loc=new Date().toLocaleDateString("en-CA",{timeZone:(window.ACRACB_TZ?ACRACB_TZ():"Europe/Madrid")});const d0=Math.round((Date.parse(loc)-Date.parse(L.kpfc.base))/864e5);
   const ut=utOf(lh),d=d0-(lh===0?1:0),bk=Math.floor(ut/3);
   const n=new Date(),nd=Math.round((Date.parse(n.toISOString().slice(0,10))-Date.parse(L.kpfc.base))/864e5),nb=Math.floor(n.getUTCHours()/3);
   if(d<0||d<nd||(d===nd&&bk<=nb))return L.kp;const B=L.kpfc.blocks[Math.min(d,L.kpfc.blocks.length-1)];return Math.round(B[bk])}
@@ -1376,7 +1376,7 @@ function drapNote(){const D=L.drap;if(!D||!(D.max>0)||!drapOn(localNow()))return
   const here=drapAt(TXP[1],TXP[0]),hb=BI0().filter(b=>b<=10&&MHZ[b]<here).sort((a,b)=>MHZ[a]-MHZ[b]);
   const dirs=[];for(let i=0;i<16;i++){if(drapPath(TXP,i*22.5,6000,MHZ[3])>=3)dirs.push(i)}
   if(!hb.length&&!dirs.length)return null;
-  let rec=null;if(D.rec){const r=new Date(D.rec);if(!isNaN(r)&&r>Date.now())rec=r.toLocaleTimeString("es-ES",{timeZone:"Europe/Madrid",hour:"2-digit",minute:"2-digit"})}
+  let rec=null;if(D.rec){const r=new Date(D.rec);if(!isNaN(r)&&r>Date.now())rec=r.toLocaleTimeString("es-ES",{timeZone:(window.ACRACB_TZ?ACRACB_TZ():"Europe/Madrid"),hour:"2-digit",minute:"2-digit"})}
   return {xr,pr,here:Math.round(here*10)/10,max:D.max,bands:hb,dirs,rec}}
 window.ACRACB_drapNote=drapNote;
 window.ACRACB_ssnInfo=()=>{const sf=+$("sfi").value;if(st.sfiManual)return {ssn:ssnFrom(sf),src:"manual",sfi:sf};if(L.essn!=null&&isFinite(+L.essn))return {ssn:+L.essn,src:L.essnSrc||"KC2G",sfi:sf};return {ssn:ssnFrom(sf),src:"sfi",sfi:sf}};
@@ -1582,10 +1582,13 @@ const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","
 const fdate=d=>d.getUTCDate()+" de "+MESES[d.getUTCMonth()]+" de "+d.getUTCFullYear();
 /* ---------- hora y sol ---------- */
 function todayOff(){return memo("tOff",todayOff0)}
-function todayOff0(){const n=new Date();const s=n.toLocaleString("en-GB",{timeZone:"Europe/Madrid",hour:"2-digit",hour12:false});return ((parseInt(s,10)-n.getUTCHours())+24)%24}
-const OFF=()=>{const m=useMonth();return m?([4,5,6,7,8,9,10].includes(m)?2:1):todayOff()};
+function todayOff0(){const n=new Date();const s=n.toLocaleString("en-GB",{timeZone:(window.ACRACB_TZ?ACRACB_TZ():"Europe/Madrid"),hour:"2-digit",hour12:false});return ((parseInt(s,10)-n.getUTCHours())+24)%24}
+/* 2.13.33: la hora local es la de Canarias si tu locator está allí (una hora menos que en la península); si no, la peninsular */
+function canarias(){try{const p=typeof TXP!=="undefined"&&TXP;return !!(p&&p[0]>-18.6&&p[0]<-13.2&&p[1]>27.4&&p[1]<29.6)}catch(_){return false}}
+window.ACRACB_TZ=()=>canarias()?"Atlantic/Canary":"Europe/Madrid";
+const OFF=()=>{const m=useMonth();return m?([4,5,6,7,8,9,10].includes(m)?2:1)-(canarias()?1:0):todayOff()};
 function localNow(){return memo("lNow",localNow0)}
-function localNow0(){return parseInt(new Date().toLocaleString("en-GB",{timeZone:"Europe/Madrid",hour:"2-digit",hour12:false}),10)%24}
+function localNow0(){return parseInt(new Date().toLocaleString("en-GB",{timeZone:(window.ACRACB_TZ?ACRACB_TZ():"Europe/Madrid"),hour:"2-digit",hour12:false}),10)%24}
 const hh=h=>String(((h%24)+24)%24).padStart(2,"0");
 const hm=x=>{x=((x%24)+24)%24;const h=Math.floor(x),m=Math.round((x-h)*60);return m===60?hh(h+1)+":00":hh(h)+":"+String(m).padStart(2,"0")};
 function dayN(){const m=useMonth();if(m){const d=new Date(Date.UTC(2027,m-1,15));return Math.floor((d-Date.UTC(2027,0,1))/864e5)+1}const n=new Date();return Math.floor((Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate())-Date.UTC(n.getUTCFullYear(),0,1))/864e5)+1}
@@ -2539,7 +2542,7 @@ function parseADIF(txt){const recs=txt.split(/<eor>/i);const e={};let n=0,c=0;
     const conf=(f.APP_QRZLOG_STATUS||"").toUpperCase()==="C"||(f.LOTW_QSL_RCVD||"").toUpperCase()==="Y"||(f.QSL_RCVD||"").toUpperCase()==="Y";if(conf)c++;e[dx]=e[dx]||{};if(conf||!e[dx][band])e[dx][band]=conf?"C":(e[dx][band]||"W")}
   return {e,n,c,date:new Date().toISOString()}}
 function renderLog(){if(!$("logbox"))return;{const sl=$("s_log");if(sl)sl.textContent=LOG?`${fk(LOG.n)} QSO · ${Object.keys(LOG.e).length} entidades`:"Sube tu ADIF";}const tot=new Set(V.meta.map(m=>m[2])).size;let conf=0,wk=0;if(LOG)for(const v of Object.values(LOG.e)){if(Object.values(v).includes("C"))conf++;else wk++}
-  $("logbox").innerHTML=(LOG?`<div class="kv"><div class="chip"><div class="k">QSO leídos</div><div class="v">${fk(LOG.n)}</div><div class="t">${fk(LOG.c)} confirmados (QRZ, LoTW o QSL)</div></div><div class="chip"><div class="k">Entidades confirmadas</div><div class="v">${conf}</div><div class="t">${wk} trabajadas sin confirmar</div></div></div><p class="note">Cargado el ${new Date(LOG.date).toLocaleString("es-ES",{timeZone:"Europe/Madrid"})}. Con esto, ★ y «te falta» salen solos en el mapa, las DXpediciones, el clúster, los avisos y «Qué hacer».</p>`+(window.ACRACB_goals?ACRACB_goals():""):`<p>Sube tu log para que la web sepa qué entidades y bandas te faltan. Cuenta como confirmado lo validado en QRZ, LoTW o por QSL en papel.</p>`)+
+  $("logbox").innerHTML=(LOG?`<div class="kv"><div class="chip"><div class="k">QSO leídos</div><div class="v">${fk(LOG.n)}</div><div class="t">${fk(LOG.c)} confirmados (QRZ, LoTW o QSL)</div></div><div class="chip"><div class="k">Entidades confirmadas</div><div class="v">${conf}</div><div class="t">${wk} trabajadas sin confirmar</div></div></div><p class="note">Cargado el ${new Date(LOG.date).toLocaleString("es-ES",{timeZone:(window.ACRACB_TZ?ACRACB_TZ():"Europe/Madrid")})}. Con esto, ★ y «te falta» salen solos en el mapa, las DXpediciones, el clúster, los avisos y «Qué hacer».</p>`+(window.ACRACB_goals?ACRACB_goals():""):`<p>Sube tu log para que la web sepa qué entidades y bandas te faltan. Cuenta como confirmado lo validado en QRZ, LoTW o por QSL en papel.</p>`)+
    `<div class="drop"><b>Sube tu log en ADIF</b> (QRZ: Logbook → Settings → Export; también vale el de LoTW, Club Log o tu programa de log). Se queda solo en este dispositivo<input type="file" id="adif" accept=".adi,.adif,.txt"></div><p class="note" id="adifst"></p>${LOG?'<button class="btn" id="logdel">Quitar el log</button>':""}`;
   $("adif").onchange=async e=>{const f=e.target.files[0];if(!f)return;$("adifst").textContent="Leyendo…";try{const txt=await f.text();const r=parseADIF(txt);if(!r.n){$("adifst").textContent="No he encontrado QSO en ese archivo. ¿Es un ADIF?";return}LOG=r;store.set("db_owner/log",JSON.stringify(r));$("adifst").textContent=`${fk(r.n)} QSO leídos. Guardado solo en este dispositivo: nadie más lo ve.`;CACHE.clear();refresh()}catch(err){$("adifst").textContent="No se pudo leer el archivo."}};
   if($("logdel"))$("logdel").onclick=async()=>{LOG=null;store.set("db_owner/log","");refresh()}}
@@ -2565,7 +2568,7 @@ function renderAlBar(){const el=$("albar");if(!el)return;/* 2.11.269: si están 
   el.hidden=false;el.innerHTML=`<b>Aviso DX (${esc(fmtT(al.at))}):</b> ${its.slice(0,4).map(x=>`<span><b>${CS(x.call)}</b> ${esc(fShow(x.f))} · ${esc(x.t)} UTC</span>`).join(" · ")} <button class="lnk" id="algo">Ver</button> <button class="lnk" id="alx" aria-label="Cerrar aviso">Cerrar</button>`;
   $("algo").onclick=()=>go("dx");$("alx").onclick=()=>{try{sessionStorage.setItem("aloff",al.at)}catch(e){}el.hidden=true}}
 /* ---------- socios ---------- */
-const fmtD=iso=>{const d=new Date(iso);return isNaN(d)?"":d.toLocaleDateString("es-ES",{timeZone:"Europe/Madrid",day:"numeric",month:"short",year:"numeric"})};
+const fmtD=iso=>{const d=new Date(iso);return isNaN(d)?"":d.toLocaleDateString("es-ES",{timeZone:(window.ACRACB_TZ?ACRACB_TZ():"Europe/Madrid"),day:"numeric",month:"short",year:"numeric"})};
 const CALLRE=/^[A-Z0-9]{1,3}[0-9][A-Z0-9]{0,5}(\/[A-Z0-9]{1,4})?$/;
 function renderMembers(){}
 function renderAlerts(){normL();const al=L.alert;renderAlBar();$("alerts").innerHTML=(OWN?`<p class="note">DXpediciones activas y entidades raras de tu modo que aparecen en el clúster. Se revisan solo cuando pulsas Actualizar.</p>`:`<p class="note">DXpediciones activas y entidades raras de tu modo que aparecen en el clúster. Se revisan solo cuando se pulsa Actualizar.</p>`)+
@@ -2808,7 +2811,7 @@ function renderCfg(){renderStSum();if($("cfg").open)renderCal();const P=+$("eq")
 /* ---------- reloj ---------- */
 /* 2.11.164: ahorro de batería: cada segundo solo cambia la hora UTC; la hora local y la altura del sol se calculan una vez por minuto
    (antes, cada segundo, con formateadores de fecha nuevos, que son caros) */
-let TKM=-1;const TKF=new Intl.DateTimeFormat("es-ES",{timeZone:"Europe/Madrid",hour:"2-digit",minute:"2-digit"}),TKH=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",hour:"2-digit",hour12:false});
+let TKM=-1;const TKF=new Intl.DateTimeFormat("es-ES",{timeZone:(window.ACRACB_TZ?ACRACB_TZ():"Europe/Madrid"),hour:"2-digit",minute:"2-digit"}),TKH=new Intl.DateTimeFormat("en-GB",{timeZone:(window.ACRACB_TZ?ACRACB_TZ():"Europe/Madrid"),hour:"2-digit",hour12:false});
 function tick(){const n=new Date();const W=(id,v)=>{const e=$(id);if(e&&e.textContent!==v)e.textContent=v};W("cku",n.toISOString().slice(11,19));
   const mk=Math.floor(n.getTime()/6e4)+"|"+(($("loc")||{}).value||"");if(mk===TKM&&$("cks")&&$("cks").textContent)return;TKM=mk;W("ckl",TKF.format(n));
   const lhf=parseInt(TKH.format(n),10)%24+n.getMinutes()/60;const e=sunElF(TXP,lhf);W("cks",(e>-6&&e<6?"línea gris":e>0?"de día":"de noche")+" · "+(Math.round(e)<0?"−":"")+Math.abs(Math.round(e))+"°");{const tt=`Altura del sol en tu locator: ${Math.abs(Math.round(e))}° ${e>=0?"sobre":"bajo"} el horizonte. Línea gris = entre 6° bajo y 6° sobre el horizonte.`;if($("cks").title!==tt)$("cks").title=tt}}
@@ -2823,7 +2826,7 @@ loadLocal();
 try{localStorage.setItem("tab:ahora","f_easy")}catch(e){}initStart();/* 2.11.272: la dirección guarda la sección (#dx) al moverse, y al recargar o volver a abrir la app se abría ahí. Ahora la #sección solo vale si vienes de un enlace de otra web; si no, siempre Ahora › Resumen */let hpg="";try{const rf=document.referrer;if(rf&&new URL(rf).origin!==location.origin)hpg=(location.hash||"").slice(1)}catch(e){}go(PAGES.includes(hpg)?hpg:"ahora",true);try{selTab("ahora","f_easy")}catch(e){}
 renderBandSeg();syncHdr();setMode(store.get("mode")||"dx",false);tick();
 /* ---------- datos en vivo y botón Actualizar ---------- */
-const fmtT=iso=>{const d=new Date(iso);return isNaN(d)?"":d.toLocaleTimeString("es-ES",{timeZone:"Europe/Madrid",hour:"2-digit",minute:"2-digit"})};
+const fmtT=iso=>{const d=new Date(iso);return isNaN(d)?"":d.toLocaleTimeString("es-ES",{timeZone:(window.ACRACB_TZ?ACRACB_TZ():"Europe/Madrid"),hour:"2-digit",minute:"2-digit"})};
 function updSt(txt,cl){const e=$("updst");e.className="note "+(cl||"");e.textContent=txt;const b=$("updbtn"),r=cl==="updst-run";b.classList.toggle("run",r);b.querySelector(".tx").textContent=r?"Actualizando…":"Actualizar"}
 let RUNNING=null;
 /* botones a clústeres externos: abre en pestaña nueva y, si el visor lo bloquea, ofrece la dirección para copiar o pulsar */

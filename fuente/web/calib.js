@@ -52,7 +52,7 @@
     if(!R.n)return `<p>${T("No hubo datos suficientes: los receptores WSPR cercanos no escucharon o nadie lejano transmitió. Prueba más tarde.","There was not enough data: nearby WSPR receivers were not listening or nobody far away transmitted. Try later.")}</p>`;
     const pc=x=>Math.round(x*100)+" %";const few=R.n<300;
     const skill=R.bss==null?"—":R.bss>0?T(`mejor que la climatología en un ${pc(R.bss)}`,`better than climatology by ${pc(R.bss)}`):T(`peor que la climatología en un ${pc(-R.bss)}`,`worse than climatology by ${pc(-R.bss)}`);
-    const when=new Date(R.at).toLocaleString(window.ACRACB_LANG==="en"?"en-US":"es-ES",{timeZone:"Europe/Madrid",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+    const when=new Date(R.at).toLocaleString(window.ACRACB_LANG==="en"?"en-US":"es-ES",{timeZone:(window.ACRACB_TZ?ACRACB_TZ():"Europe/Madrid"),day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
     return `<p class="acc1"><b>${R.n}</b> ${T("casos de los últimos 3 días","cases from the last 3 days")} · ${T("puntuación de Brier","Brier score")} <b>${nf(R.bm,3)}</b> ${T("frente a","vs")} ${nf(R.bc,3)} ${T("de la climatología","for climatology")}: <b>${skill}</b>.${few?` <span class="acc-few">${T("Son pocos casos: tómalo como orientativo.","Few cases: take it as a rough guide.")}</span>`:""}</p>
     <div class="acct"><div class="acch"><span>${T("El modelo dijo","The model said")}</span><span>${T("media","average")}</span><span>${T("Se oyó","Heard")}</span><span>${T("casos","cases")}</span></div>
     ${R.bins.filter(k=>k.n).map(k=>`<div class="accr"><span>${pc(k.lo)}–${pc(Math.min(1,k.hi))}</span><span>${pc(k.p)}</span><b>${pc(k.o)}</b><span>${k.n}</span></div>`).join("")}</div>

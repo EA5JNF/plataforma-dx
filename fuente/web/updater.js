@@ -63,8 +63,8 @@ const bandOf=f=>{for(const [i,lo,hi] of BR)if(f>=lo&&f<=hi)return i;return null}
 /* 2.12.6: se conserva la décima de kHz (100 Hz) que traen las fuentes (7149.6 → "7.1496"); si es 0, tres decimales */
 const fmtF=f=>{const s=f.toFixed(4);return s.endsWith("0")?f.toFixed(3):s};
 const toMHz=v=>{const f=num(v);if(f==null)return null;return f>1e6?f/1e6:f>1000?f/1000:f};
-const madrid=t=>new Date(t).toLocaleString("es-ES",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false});
-const madParts=t=>{const f=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",weekday:"short",hour12:false}).formatToParts(new Date(t));const o={};f.forEach(p=>o[p.type]=p.value);return o};
+const madrid=t=>new Date(t).toLocaleString("es-ES",{timeZone:(window.ACRACB_TZ?ACRACB_TZ():"Europe/Madrid"),year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false});
+const madParts=t=>{const f=new Intl.DateTimeFormat("en-GB",{timeZone:(window.ACRACB_TZ?ACRACB_TZ():"Europe/Madrid"),year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",weekday:"short",hour12:false}).formatToParts(new Date(t));const o={};f.forEach(p=>o[p.type]=p.value);return o};
 const fmtLocal=t=>{const p=madParts(t),d=new Date(t);const wd=new Date(Date.UTC(+p.year,+p.month-1,+p.day)).getUTCDay();return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute} hora local (${DIA[wd]})`};
 const dm=d=>`${d.getUTCDate()} ${MES[d.getUTCMonth()]}`;
 function ptime(v){if(v==null||v==="")return null;if(typeof v==="number"||/^\d{9,13}(\.\d+)?$/.test(String(v))){let x=+v;if(x>1e12)x/=1000;return new Date(x*1000)}
@@ -502,7 +502,7 @@ async function updateAll(auto,merge){if(BUSY)return;BUSY=true;if(!merge)HTTPF=!a
   renderSrc();setBtn(false);BUSY=false;if(!merge)sched();lateMerge();
   /* 2.11.247: aviso para que el resto de consultas (spots de los socios, esporádica) aprovechen que la radio del móvil ya está despierta */
   if(!merge)try{dispatchEvent(new Event("acracb-upd"))}catch(_){}}
-const hmLocal=t=>new Date(t).toLocaleTimeString("es-ES",{timeZone:"Europe/Madrid",hour:"2-digit",minute:"2-digit"});
+const hmLocal=t=>new Date(t).toLocaleTimeString("es-ES",{timeZone:(window.ACRACB_TZ?ACRACB_TZ():"Europe/Madrid"),hour:"2-digit",minute:"2-digit"});
 
 /* ---------------- interfaz ---------------- */
 function status(t,cl){const e=$("updst");if(!e)return;e.hidden=false;e.className="note "+(cl||"");e.textContent=t}

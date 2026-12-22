@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.33
+
+- «Rumbo abierto» solo sale cuando la previsión da la estación casi cerrada (menos del 20 %) y, aun así, ahora mismo se oyen estaciones en tu mismo rumbo y a distancia parecida. Es el aviso que interesa con poca propagación: puede que llegue aunque la previsión diga que no. Antes salía en cerca del 40 % de los spots en las horas buenas y no aportaba nada. Al abrir la estación, se ve con qué porcentaje la daba la previsión.
+- Hora de Canarias: si tu locator está en Canarias, todas las horas «locales» de la plataforma (Ahora, previsión, concursos, avisos, calendarios) van en hora canaria, una menos que en la península, con su cambio de verano. La previsión sigue cuadrando con la hora UTC. Para el resto, todo sigue en hora peninsular.
+
+- «Heading open» only appears when the forecast gives the station almost closed (under 20 %) and yet stations on your same heading and at a similar distance are being heard right now. It is the useful notice with poor propagation: it may get through even though the forecast says no. Before, it appeared on about 40 % of spots in the good hours and added nothing. Opening the station shows the forecast percentage.
+- Canary Islands time: if your locator is in the Canary Islands, every «local» time in the platform (Now, forecast, contests, alerts, calendars) uses Canary time, one hour behind mainland Spain, with its summer change. The forecast still matches UTC. Everyone else stays on mainland time.
+
 ## 2.13.32
 
 - Espacio: fuera la carpeta con las previsiones VOACAP antiguas de los 12 meses (fuente/voa, 16 MB). Ya no se usaban: la previsión sale de las zonas de Cloudflare desde hace tiempo, la web publicada no las ofrecía y ni la web publicada ni la de pruebas las pedían. Los archivos del proyecto pasan de 31 a 15,7 MB. Las páginas que se publican no cambian: solo el número de versión.

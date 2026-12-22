@@ -21,7 +21,7 @@ const LIST=[
    bands:"160–10 m (SSB)",url:"https://www.arrl.org/sweepstakes"}];
 function span(c,y){const w=fullWk(y,c.m)[c.wk];if(!w)return null;const a=new Date(w.getTime()+c.ini*6e4),b=new Date(w.getTime()+c.fin*6e4+59e3);return {a,b}}
 function next(c){const now=Date.now(),y=new Date().getUTCFullYear();let s=span(c,y);if(!s||s.b.getTime()<now)s=span(c,y+1);return s}
-const fmt=d=>{try{return d.toLocaleString(EN()?"en-GB":"es-ES",{timeZone:"Europe/Madrid",weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}catch(_){return d.toISOString().slice(0,16).replace("T"," ")+" UTC"}};
+const fmt=d=>{try{return d.toLocaleString(EN()?"en-GB":"es-ES",{timeZone:(window.ACRACB_TZ?ACRACB_TZ():"Europe/Madrid"),weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}catch(_){return d.toISOString().slice(0,16).replace("T"," ")+" UTC"}};
 const live=s=>s&&Date.now()>=s.a.getTime()&&Date.now()<=s.b.getTime();
 const MEANS=()=>T("Oirás muchas estaciones de EE. UU. y Canadá llamando «CQ Sweepstakes» o «CQ SS». Un QSO contigo no les cuenta en el concurso y muchas no contestan a estaciones de fuera, pero si alguna te contesta, vale para el DXCC, los estados y tus diplomas.",
   "You will hear many US and Canadian stations calling “CQ Sweepstakes” or “CQ SS”. A QSO with you does not count in their contest and many will not answer stations from abroad, but if one does, it counts for DXCC, states and your awards.");
