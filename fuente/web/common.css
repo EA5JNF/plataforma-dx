@@ -3951,3 +3951,14 @@ html.bigt .clock .ck b{white-space:normal!important;overflow-wrap:anywhere}
    (tableta en Firefox): cada parte va como un bloque que pasa entero a la línea siguiente, como ya se hacía arriba */
 .chip .v .nw,.ezviz .nw{display:inline-block;max-width:100%;vertical-align:top}
 html.bigt .chip .v .nw{white-space:normal;overflow-wrap:anywhere}
+/* 2.13.48: cabecera en el ordenador con el mismo diseño que en el móvil y la tableta: cada hora en su casilla, con la etiqueta
+   centrada encima y una raya fina entre ellas, y los botones con la misma separación entre todos (antes había huecos distintos
+   y las etiquetas iban alineadas a la derecha) */
+@media (min-width:1181px){
+ .brow1 .clock{gap:0!important;align-items:center}
+ .clock .ck{align-items:center!important;text-align:center;padding:0 14px}
+ .clock .ck:first-child{padding-left:0}
+ .clock .ck+.ck{border-left:1px solid var(--line)}
+ .clock .thbtn,.clock .langbtn{margin:0 0 0 8px!important}
+ .clock .ck+.thbtn,.clock .ck+.langbtn{margin-left:18px!important}
+}

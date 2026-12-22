@@ -191,13 +191,13 @@ function ldGroups(rows,o){const K=(es,en)=>T(es,en),G=[[K("¿Llega?","Does it re
   const L={prob:T("Probabilidad","Chance"),sig:T("Señal","Signal"),rx:T("Desde aquí","From here"),fc:T("Previsión","Forecast"),sp:T("Paso corto","Short path"),lp:T("Paso largo","Long path"),dist:T("Distancia","Distance"),grey:T("Línea gris","Grey line"),com:T("Comentario","Comment"),note:T("Nota","Note")};
   let fc=null;for(const r of rows)if(r[0]===L.fc)fc=r[1];
   for(const [l,v] of rows){if(l===L.fc)continue;let gi=3,val=v;
-    if(l===L.prob){gi=0;if(fc&&o.p0!=null&&o.p!=null){const up=o.p>o.p0;/* 2.13.42: menos texto: una barra (ahora) con una marca (previsión sola) y una línea corta */
-      val=`<span class="ldpb" title="${T(`Ahora ${o.p} % · previsión sola ${o.p0} %`,`Now ${o.p} % · forecast alone ${o.p0} %`)}"><i style="width:${Math.max(2,Math.min(100,o.p))}%"></i><b style="left:${Math.max(0,Math.min(100,o.p0))}%"></b></span> ${val}<div class="ldn">${T(`previsión ${o.p0} %`,`forecast ${o.p0} %`)} · ${up?T("sube por lo que se oye en tu rumbo","up: heard on your heading"):T("baja por lo que se oye","down: what is heard now")}</div>`}}
+    if(l===L.prob){gi=0;/* 2.13.48: la barra sale siempre (antes solo si la previsión sola era distinta) */if(o.p!=null&&!(fc&&o.p0!=null))val=`<span class="ldpb" title="${o.p} %"><i style="width:${Math.max(2,Math.min(100,o.p))}%;background:${o.p>=50?"var(--ok)":o.p>=20?"var(--warn)":"var(--bad)"}"></i></span> ${val}`;if(fc&&o.p0!=null&&o.p!=null){const up=o.p>o.p0;/* 2.13.42: menos texto: una barra (ahora) con una marca (previsión sola) y una línea corta */
+      val=`<span class="ldpb" title="${T(`Ahora ${o.p} % · previsión sola ${o.p0} %`,`Now ${o.p} % · forecast alone ${o.p0} %`)}"><i style="width:${Math.max(2,Math.min(100,o.p))}%;background:${o.p>=50?"var(--ok)":o.p>=20?"var(--warn)":"var(--bad)"}"></i><b style="left:${Math.max(0,Math.min(100,o.p0))}%"></b></span> ${val}<div class="ldn">${T(`previsión ${o.p0} %`,`forecast ${o.p0} %`)} · ${up?T("sube por lo que se oye en tu rumbo","up: heard on your heading"):T("baja por lo que se oye","down: what is heard now")}</div>`}}
     else if(l===L.sig)gi=0;else if(l===L.rx){/* lo de «Rumbo abierto» ya lo dice la probabilidad */if(fc&&o.p0!=null&&o.p>o.p0)continue;gi=0}
-    else if(l===L.sp||l===L.lp||l===L.dist||l===L.grey)gi=1;
+    else if(l===L.sp||l===L.dist)continue;/* 2.13.48: siempre «Rumbo» (con la distancia) arriba; paso largo y línea gris debajo */else if(l===L.lp||l===L.grey)gi=1;
     else if(l===(o.byLbl||T("Le oyen","Heard by"))||l===L.com||l===L.note)gi=2;
     G[gi][1].push([l,val])}
-  if(!G[1][1].some(r=>r[0]===L.sp||r[0]===L.lp||r[0]===L.dist)&&o.geo&&o.geo.az!=null)G[1][1].unshift([T("Rumbo","Heading"),`<span class="nw">${o.geo.az}° ${cab(o.geo.az)}</span> · <span class="nw">${fk(o.geo.km)} km</span>`]);
+  if(o.geo&&o.geo.az!=null)G[1][1].unshift([T("Rumbo","Heading"),`<span class="nw">${o.geo.az}° ${cab(o.geo.az)}</span> · <span class="nw">${fk(o.geo.km)} km</span>`]);
   return `<div class="sc-d ld ldg">${G.filter(g=>g[1].length).map(([h,rs])=>`<div class="ldgc"><div class="ldgh">${h}</div>${rs.map(([l,v])=>`<div class="ldi"><span class="ldl">${l}</span><div class="ldv">${v}</div></div>`).join("")}</div>`).join("")}</div>`}
 function listRow(o){const strip0=h=>String(h||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();const g=o.geo,old=o.old||(o.a!=null?!isAct(o.a):!o.t);
   /* 2.10.35: fila alineada como un clúster web (URE): una columna por dato, números a la derecha, lo que no cabe se corta

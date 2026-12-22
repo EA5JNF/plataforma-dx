@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.48
+
+- Cabecera con el mismo diseño en todos los aparatos. En el ordenador cada hora va en su casilla, con la etiqueta centrada encima y una raya fina entre ellas, y los botones están a la misma distancia (antes había huecos distintos y las etiquetas iban a la derecha).
+- Desplegable de cada estación, igual en todas: la probabilidad lleva siempre su barra (antes solo cuando la previsión sola era distinta), con el color según el nivel (verde, ámbar o rojo, como la señal). El rumbo sale siempre igual, «Rumbo: 302° ONO · 6.805 km», y «Paso largo» debajo cuando lo hay (antes unas veces «Rumbo» y otras «Paso corto» y «Distancia» por separado).
+
+---
+
+- Header with the same design on every device. On desktop each time sits in its own cell, with the label centred above and a thin divider, and the buttons are evenly spaced (gaps used to differ and labels were right-aligned).
+- Each station's dropdown, the same for all: the chance always has its bar (only when the forecast alone differed, before), coloured by level (green, amber or red, like the signal). The heading always reads «Heading: 302° WNW · 6,805 km», with «Long path» below when there is one (it used to be «Heading» sometimes and «Short path» and «Distance» separately other times).
+
 ## 2.13.47
 
 - Con letra muy grande, los valores partidos de las casillas («M 10 % · X 1 %» de las llamaradas) se montaban uno encima de otro en tableta (Firefox). Ahora cada parte pasa entera a la línea siguiente.
