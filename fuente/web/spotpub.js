@@ -24,7 +24,14 @@ const ICON=`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" f
 window.ACRACB_spotIcon=ICON;
 /* 2.12.6: también «7.150.5» (MHz.kHz.décima), además de 7150.5, 7150,5 y 7.1505 */
 function khz(v){const k0=window.ACRACB_fParse?ACRACB_fParse(v):(()=>{const n=parseFloat(String(v||"").trim().replace(",","."));return n<1000?n*1000:n})();if(!isFinite(k0)||k0<=0)return null;const k=k0;return k>=1800&&k<=450000?Math.round(k*10)/10:null}
-function check(){const de=$("spde").value.trim().toUpperCase(),dx=$("spdx").value.trim().toUpperCase(),f=khz($("spf").value),info=$("spi").value.trim();
+/* 2.13.55: modo del spot. Los clústeres no tienen un campo de modo: va al principio del comentario («FT8 -12dB»), que es de donde
+   lo leen el intermediario y los demás clústeres. Si el comentario ya lo dice, no se repite; entre los dos, 30 caracteres */
+const SPM=["CW","SSB","FT8","FT4","RTTY","AM","FM","PSK31","JT65","MSK144","Q65","SSTV","DV"];
+const mOf=t=>{const m=String(t||"").toUpperCase().match(/\b(CW|SSB|USB|LSB|AM|FM|FT8|FT4|RTTY|PSK31|PSK|JT65|MSK144|Q65|SSTV|DV)\b/);return m?(m[1]==="USB"||m[1]==="LSB"?"SSB":m[1]==="PSK"?"PSK31":m[1]):""};
+const spMode=()=>{const e=$("spm");return e?e.value:""};
+const infoOf=()=>{const c=$("spi").value.trim(),m=spMode();return ((m&&mOf(c)!==m?m+" ":"")+c).slice(0,30).trim()};
+const spLim=()=>{const m=spMode(),i=$("spi");if(!i)return;const n=m&&mOf(i.value)!==m?30-m.length-1:30;i.maxLength=n;if(i.value.length>n)i.value=i.value.slice(0,n)};
+function check(){const de=$("spde").value.trim().toUpperCase(),dx=$("spdx").value.trim().toUpperCase(),f=khz($("spf").value),info=infoOf();
   if(!CALL.test(de))return {err:T("Revisa tu indicativo.","Check your callsign."),el:"spde"};
   if(!CALL.test(dx))return {err:T("Revisa el indicativo del DX.","Check the DX callsign."),el:"spdx"};
   if(base(dx)===base(de))return {err:T("No se puede anunciar uno mismo.","You cannot spot yourself."),el:"spdx"};
@@ -166,7 +173,8 @@ function dlg(){let d=$("spdlg");if(d)return d;d=document.createElement("dialog")
       <label><span>${T("Tu indicativo","Your call")}</span><input id="spde" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" value="${esc(get(KCALL))}"></label>
       <label><span>DX</span><input id="spdx" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24"></label>
       <label><span>${T("Frecuencia (kHz)","Frequency (kHz)")}</span><input id="spf" inputmode="decimal" autocomplete="off" maxlength="10" placeholder="7150.5"></label>
-      <label><span>${T("Comentario","Comment")}</span><input id="spi" autocomplete="off" maxlength="30" placeholder="CQ, 59, up 2…"></label>
+      <label><span>${T("Modo","Mode")}</span><select id="spm"><option value="">${T("Sin indicar","Not stated")}</option>${SPM.map(m=>`<option value="${m}">${m}</option>`).join("")}</select></label>
+      <label class="spcom"><span>${T("Comentario","Comment")}</span><input id="spi" autocomplete="off" maxlength="30" placeholder="CQ, 59, up 2…"></label>
     </div>
     <div id="spconf" class="spconf" hidden></div>
     <div class="spbtn"><button type="button" class="btn primary" id="sprev">${T("Revisar","Review")}</button></div>
@@ -174,6 +182,10 @@ function dlg(){let d=$("spdlg");if(d)return d;d=document.createElement("dialog")
     <p class="note">${T("El spot es público y lleva tu indicativo: usa solo el tuyo y anuncia solo estaciones que hayas oído tú.","The spot is public and carries your callsign: use only your own, and only spot stations you have heard yourself.")}</p>`;
   document.body.appendChild(d);
   d.querySelector(".spfrm").addEventListener("input",()=>{$("spconf").hidden=true;$("sprev").hidden=false});
+  /* el selector y el comentario dicen siempre el mismo modo */
+  const MRE=/\b(CW|SSB|USB|LSB|AM|FM|FT8|FT4|RTTY|PSK31|PSK|JT65|MSK144|Q65|SSTV|DV)\b/i;
+  $("spm").addEventListener("change",()=>{const i=$("spi"),m=spMode(),c=mOf(i.value);if(c&&c!==m)i.value=m?i.value.replace(MRE,m):i.value.replace(MRE,"").replace(/\s{2,}/g," ").trim();spLim();$("spconf").hidden=true;$("sprev").hidden=false});
+  $("spi").addEventListener("input",()=>{const c=mOf($("spi").value);if(c&&SPM.includes(c)&&c!==spMode())$("spm").value=c;spLim()});
   d.addEventListener("click",e=>{if(e.target===d)d.close()});
   $("sprev").addEventListener("click",()=>{const c=check();const cf=$("spconf");if(c.err){cf.hidden=true;msg(c.err,"warn");$(c.el).focus();return}msg("");
     cf.innerHTML=`<p>${T("Se publicará así:","It will be posted as:")}</p><p class="spline">DX de ${esc(c.de)}: <b>${c.f.toFixed(1)}</b> <b>${esc(c.dx)}</b> ${esc(c.info)}</p><div class="spbtn"><button type="button" class="btn primary" id="spgo">${T("Publicar","Post")}</button><button type="button" class="btn" id="spno">${T("Corregir","Edit")}</button></div>`;
@@ -188,7 +200,9 @@ function nodesHTML(){const el=$("spnodes");if(!el)return;const now=Date.now(),li
     const v=String(r.estado[n]),m=Math.max(1,Math.round((now-r.ts)/6e4)),ago=m<60?T(`hace ${m} min`,`${m} min ago`):T(`hace ${Math.round(m/60)} h`,`${Math.round(m/60)} h ago`);
     const ok=/^(aceptado|enviado)/.test(v);return `${esc(n)}: <span class="${ok?"spnok":"spnko"}">${ok?T("funciona","working"):estTxt(v)}</span> <small>(${ago})</small>`});
   el.innerHTML=`<b>${T("Clústeres externos:","External clusters:")}</b> `+part.join(" · ")}
-function open(call,f,lista){const d=dlg();try{nodesHTML();pullRec().then(()=>{try{nodesHTML()}catch(_){}})}catch(_){}$("spconf").hidden=true;$("sprev").hidden=false;msg("");if(call!=null){$("spdx").value=String(call||"").toUpperCase();const k=khz(f);$("spf").value=k?k.toFixed(1):""}
+function open(call,f,lista,mode){const d=dlg();
+  /* modo: el de la estación si vienes de su botón; si no, tu modo, cuando has elegido uno concreto */
+  {const sel=$("spm");if(sel){let m=mOf(mode);if(!m&&call==null){const ms=document.getElementById("modesel");m=mOf(ms&&ms.value)}sel.value=SPM.includes(m)?m:"";spLim()}}try{nodesHTML();pullRec().then(()=>{try{nodesHTML()}catch(_){}})}catch(_){}$("spconf").hidden=true;$("sprev").hidden=false;msg("");if(call!=null){$("spdx").value=String(call||"").toUpperCase();const k=khz(f);$("spf").value=k?k.toFixed(1):""}
   showMine();try{if(!d.hasAttribute("open"))d.showModal()}catch(_){d.setAttribute("open","")}if(lista){$("spmine").open=true;$("spmines").focus();return}($("spde").value?(call?$("spi"):$("spdx")):$("spde")).focus()}
 window.ACRACB_spotFill=open;
 /* 2.11.283: para el resumen de actividad de «Mi log» */
@@ -206,7 +220,8 @@ function mbtn(){const r=document.querySelector("#srch .srrow");if(!r)return;btn(
   const h=`${T("Mis spots","My spots")}${n?` <b>${n}</b>`:""}`,ti=T("Ver y retirar tus spots de la última hora","See and remove your spots from the last hour");
   if(b.hidden)b.hidden=false;if(b.__h!==h){b.__h=h;b.innerHTML=h}if(b.title!==ti)b.title=ti}
 /* el botón de cada estación (tarjeta o fila) abre la ventana ya rellena */
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-spot]");if(!b)return;e.preventDefault();e.stopPropagation();const fh=b.dataset.spf||((b.closest("[data-f]")||{}).dataset||{}).f||"";open(b.dataset.spot,fh)},true);
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-spot]");if(!b)return;e.preventDefault();e.stopPropagation();const fh=b.dataset.spf||((b.closest("[data-f]")||{}).dataset||{}).f||"";
+  const sc=b.closest(".sc,[data-f]"),mq=sc&&sc.querySelector("[data-mode]"),mt=sc&&sc.querySelector(".l-m,.mb");open(b.dataset.spot,fh,false,b.dataset.mode||(mq&&mq.dataset.mode)||(mt&&mt.textContent)||"")},true);
 /* 2.11.26: también arriba, junto a «Actualizar», para tenerlo a mano desde cualquier pestaña */
 function top(){const r=document.querySelector(".updrow");if(!r)return false;if($("sptop"))return true;
   const b=document.createElement("button");b.type="button";b.id="sptop";b.className="sptop";b.innerHTML=`<span class="ic">${ICON}</span><span class="tx">${T("Anunciar spot","Post spot")}</span>`;b.title=T("Anunciar en el clúster de la plataforma una estación que oyes","Post to the platform cluster a station you hear");b.onclick=()=>open();const u=document.getElementById("updbtn");if(u)u.after(b);else r.appendChild(b);return true}

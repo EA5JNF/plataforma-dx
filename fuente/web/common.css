@@ -4056,3 +4056,6 @@ html.bigt .chip .v .nw{white-space:normal;overflow-wrap:anywhere}
 @container (min-width:561px) and (max-width:1060px) and (min-width:40em){
  html.vl body .sc.scl.scl.scl.scl.scl.scl>.l-tags .tw{white-space:normal}
 }
+/* 2.13.55: ventana «Anunciar un spot»: el modo junto a la frecuencia y el comentario a todo el ancho */
+.spfrm select{font:inherit;font-size:1rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);min-width:0;min-height:42px}
+.spfrm .spcom{grid-column:1/-1}

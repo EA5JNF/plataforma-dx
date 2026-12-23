@@ -1055,8 +1055,11 @@ document.addEventListener("acracb:band",()=>{try{alBar()}catch(e){}});
    en Safari todo lo de debajo subía o bajaba de golpe. Si la barra está fuera de la pantalla por arriba, se compensa el desplazamiento
    (Chrome y Firefox ya lo hacen solos con «overflow-anchor») */
 const ALNOANC=!(window.CSS&&CSS.supports&&CSS.supports("overflow-anchor","auto"));
-function alBar(){const el=$("albar");let h0=null;try{if(ALNOANC&&el&&!el.hidden&&el.getClientRects().length&&el.getBoundingClientRect().bottom<=0)h0=el.getBoundingClientRect().height}catch(_){}
-  try{alBar0()}finally{try{if(h0!=null){const r=el.getClientRects().length&&!el.hidden?el.getBoundingClientRect().height:0,dy=r-h0;if(Math.abs(dy)>=1)window.scrollBy(0,dy)}}catch(_){}}}
+/* 2.13.55: se mide dónde queda lo que hay justo debajo de la barra, antes y después: así cuenta también los márgenes
+   (antes quedaban 6–13 px de salto en Safari al ocultarse el aviso) */
+const alNext=el=>{let n=el&&el.nextElementSibling;while(n&&!n.getClientRects().length)n=n.nextElementSibling;return n};
+function alBar(){const el=$("albar");let an=null,y0=0;try{if(ALNOANC&&el&&!el.hidden&&el.getClientRects().length&&el.getBoundingClientRect().bottom<=0){an=alNext(el);if(an)y0=an.getBoundingClientRect().top}}catch(_){}
+  try{alBar0()}finally{try{if(an&&an.isConnected){const dy=an.getBoundingClientRect().top-y0;if(Math.abs(dy)>=1)window.scrollBy(0,dy)}}catch(_){}}}
 function alBar0(){const el=$("albar");if(!el)return;if(alMuted()){el.hidden=true;muteBanner();return}muteBanner();try{alRefresh()}catch(_){}const al=L.alert;if(!al||!Array.isArray(al.items)){el.hidden=true;return}
   const age=al.at?(Date.now()-Date.parse(al.at))/6e4:1e9;let off=null;try{off=sessionStorage.getItem("aloff")}catch(e){}
   const hb=(typeof HB==="function")?HB():null;const rows=al.items.map(alRow).filter(r=>(!AM.size||AM.has(r.g))&&(!AB.size||(r.band!=null&&AB.has(r.band)))&&(hb==null||r.band===hb));

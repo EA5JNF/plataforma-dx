@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.55
+
+- «Anunciar un spot»: nuevo selector de modo (CW, SSB, FT8, FT4, RTTY…). Si abres la ventana desde el botón de una estación, trae el modo de esa estación; si la abres sin estación, tu modo. Los clústeres no tienen un campo de modo, así que va al principio del comentario («FT8 -12dB»), que es de donde lo leen los demás; si el comentario ya lo dice, no se repite, y selector y comentario se mantienen de acuerdo. Entre los dos, el límite de 30 caracteres de siempre.
+- Safari (iPhone, iPad y Mac): cuando el «Aviso DX» de arriba se ocultaba solo, lo que estabas leyendo daba un salto de 6 a 13 px. Ahora se queda quieto.
+
+---
+
+- «Post a spot»: new mode selector (CW, SSB, FT8, FT4, RTTY…). If you open the window from a station's button, it brings that station's mode; if you open it without a station, your mode. Clusters have no mode field, so it goes at the start of the comment («FT8 -12dB»), which is where the others read it; if the comment already says it, it is not repeated, and selector and comment stay in agreement. Between the two, the usual 30-character limit.
+- Safari (iPhone, iPad and Mac): when the «DX alert» at the top hid itself, what you were reading jumped by 6 to 13 px. It now stays still.
+
 ## 2.13.54
 
 - Tableta: las etiquetas largas del clúster y del aviso DX («modo sin anunciar», «V-UHF a tu alcance · 2 m», «Indicativo especial», «DTMBA I-0570PG») ya no se cortan con «…»: pasan a dos líneas, siempre entre palabras y sin partir ninguna. En inglés, «Do you hear it?» también pasa a dos líneas para dejarles sitio. En el aviso DX, el botón «visto» ya no le quita espacio a las etiquetas. Con letra muy grande en el ordenador, una palabra que no cabe sola en su columna sigue en la línea de abajo en vez de esconderse tras «…». Comprobado de 744 a 1080 px, en español e inglés, en Chrome y Safari.
