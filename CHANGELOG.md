@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.57
+
+- «Bandas ahora» cerrado: cada banda lleva su punto de estado (lleno abierta, medio regular, vacío cerrada) y su número de estaciones. Antes ponía «2 abiertas» al lado de tres bandas: eran dos cuentas distintas y no cuadraban. La cabecera de columnas («estaciones · previsión · estado») solo sale con el bloque abierto, que es donde están esas columnas.
+
+---
+
+- «Bands now» collapsed: each band carries its state dot (full open, half fair, empty closed) and its number of stations. It used to say «2 open» next to three bands: they were two different counts and did not add up. The column header («stations · forecast · state») only shows with the block open, where those columns are.
+
 ## 2.13.56
 
 - 2 m y 70 cm: la probabilidad de cada spot se calcula ahora con la distancia real a la estación. Antes se calculaba hacia el centro de la zona del mapa más cercana: una estación en un parque POTA a 28 km salía con el 35 % porque se medía el camino hasta Argelia. Ahora sale con el 100 %. Afecta al clúster, a los avisos, a «Qué hacer ahora» y a la búsqueda.
