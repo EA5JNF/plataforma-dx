@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.56
+
+- 2 m y 70 cm: la probabilidad de cada spot se calcula ahora con la distancia real a la estación. Antes se calculaba hacia el centro de la zona del mapa más cercana: una estación en un parque POTA a 28 km salía con el 35 % porque se medía el camino hasta Argelia. Ahora sale con el 100 %. Afecta al clúster, a los avisos, a «Qué hacer ahora» y a la búsqueda.
+
+---
+
+- 2 m and 70 cm: each spot's probability is now worked out with the real distance to the station. It used to be worked out towards the centre of the nearest map zone: a station in a POTA park 28 km away showed 35 % because the path to Algeria was measured. It now shows 100 %. This affects the cluster, the alerts, «What to do now» and the search.
+
 ## 2.13.55
 
 - «Anunciar un spot»: nuevo selector de modo (CW, SSB, FT8, FT4, RTTY…). Si abres la ventana desde el botón de una estación, trae el modo de esa estación; si la abres sin estación, tu modo. Los clústeres no tienen un campo de modo, así que va al principio del comentario («FT8 -12dB»), que es de donde lo leen los demás; si el comentario ya lo dice, no se repite, y selector y comentario se mantienen de acuerdo. Entre los dos, el límite de 30 caracteres de siempre.

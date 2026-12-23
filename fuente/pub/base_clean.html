@@ -1660,9 +1660,13 @@ function spotKind(s){const d=dmeDx(s),e=callEnt(s.call),dx=e&&e.dxcc!=null?+e.dx
   if(d!=null&&(dx==null||[281,21,29,32].includes(dx)))return d===281?"near":"dx";if(dx!=null)return dx===281?"near":"dx";return s.kind==="near"?"near":"dx"}
 /* 2.8.38: rumbo, distancia y probabilidad de un spot son SIEMPRE desde tu estación hasta la del indicativo.
    Lo que indica que la oigan lejos (camino abierto hacia el que la oye) va aparte, en spotEvalFar. */
-function spotEval(s,lh){if(!s||!s.dx)return null;const t=tFor(s)||nearestT(s.dx,0);if(!t)return null;const a=prob(t,lh,s.band,false),c=prob(t,lh,s.band,true),lp=c.p>a.p&&c.p>=.05;const az=Math.round(brgJS(TXP,s.dx))%360,km=Math.round(distJS(TXP,s.dx));
+/* 2.13.56: en V-UHF manda la distancia real a la estación (balance de enlace), no la de la zona del mapa más cercana:
+   una estación a 28 km salía con el 35 % porque se calculaba hacia el centro de Argelia */
+function vhfAt(b,km){try{return vhfProbD(Math.max(1,km),b,false)}catch(_){return {p:0}}}
+function spotEval(s,lh){if(!s||!s.dx)return null;const t=tFor(s)||nearestT(s.dx,0);if(!t)return null;const az=Math.round(brgJS(TXP,s.dx))%360,km=Math.round(distJS(TXP,s.dx));
+  const V=VUHF(s.band),a=V?vhfAt(s.band,distJS(TXP,s.dx)):prob(t,lh,s.band,false),c=V?{p:0}:prob(t,lh,s.band,true),lp=c.p>a.p&&c.p>=.05;
   return {t,lp,p:lp?c.p:a.p,pSP:a.p,pLP:c.p,az,km,laz:(az+180)%360,lkm:Math.round(lpKm(TXP,s.dx))}}
-function spotEvalFar(s,lh){const K=spotKind(s);const far=K==="ind"&&s.from&&s.from[0]?s.from[0]:s.dx;const t=K==="ind"?nearestT(far,0):tFor(s);if(!t)return null;const a=prob(t,lh,s.band,false),c=prob(t,lh,s.band,true),lp=c.p>a.p&&c.p>=.05;const p=[far[0],far[1]],az=Math.round(brgJS(TXP,p))%360,km=Math.round(distJS(TXP,p));
+function spotEvalFar(s,lh){const K=spotKind(s);const far=K==="ind"&&s.from&&s.from[0]?s.from[0]:s.dx;const t=K==="ind"?nearestT(far,0):tFor(s);if(!t)return null;const V=VUHF(s.band)&&far,a=V?vhfAt(s.band,distJS(TXP,far)):prob(t,lh,s.band,false),c=V?{p:0}:prob(t,lh,s.band,true),lp=c.p>a.p&&c.p>=.05;const p=[far[0],far[1]],az=Math.round(brgJS(TXP,p))%360,km=Math.round(distJS(TXP,p));
   return {t,lp,p:lp?c.p:a.p,pSP:a.p,pLP:c.p,az,km,laz:(az+180)%360,lkm:Math.round(lpKm(TXP,p))}}
 const MBS=()=>{const s=(st.mbs||[]).filter(b=>BI0().includes(b));return s.length?s:null};
 function bestIn(t,lh,lp,bs){let r={p:0,b:bs[0],muf:0,lp:!!lp};for(const b of bs){const x=prob(t,lh,b,lp);if(x.p>r.p)r={...x,b,lp:!!lp}}return r}
