@@ -4030,3 +4030,7 @@ html.bigt .chip .v .nw{white-space:normal;overflow-wrap:anywhere}
 .xfwrap .srsrc{margin:6px 0}
 @media (max-width:600px){.xfwrap .srsel{grid-template-columns:1fr 1fr}}
 .xfwrap .srsel span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}
+/* 2.13.53: «Filtros» dentro del buscador: recuadro propio y completo, también en el móvil */
+#srch>details.clfilt{grid-column:1/-1!important;margin:8px 0 0!important;border-radius:8px!important;border-top:1px solid var(--line)!important}
+#srch>#srchres{grid-column:1/-1!important}
+#f_cl>details.clfold:first-of-type,#f_cl>.clheat:first-of-type{border-top:1px solid var(--line)!important}

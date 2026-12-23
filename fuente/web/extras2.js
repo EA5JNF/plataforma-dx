@@ -23,7 +23,10 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   const k=KEYS.find(x=>x[0].toLowerCase()===String(e.key).toLowerCase());if(!k)return;e.preventDefault();k[1]()});
 /* --- novedades para socios: lo último, en lenguaje llano, solo una vez por versión --- */
 /* 2.11.170: novedades cortas y sin tecnicismos: como mucho cuatro, en una línea cada una */
-const NEWS=[["2.13.41",T("Novedades","What's new"),[
+const NEWS=[["2.13.53",T("Novedades","What's new"),[
+  T("En «DX» hay un solo bloque «Filtros»: continente, país, oído desde y antigüedad filtran ahora también la lista del clúster.","In «DX» there is a single «Filters» block: continent, country, heard from and age now also filter the cluster list."),
+  T("El iPad y las tabletas se ven mejor: tarjetas iguales en «Ahora», pestañas que caben y el clúster sin cortes.","iPad and tablets look better: matching cards in «Now», tabs that fit and the cluster without cut-offs.")]],
+ ["2.13.41",T("Novedades","What's new"),[
   T("QRP está ahora en «DX», como última pestaña.","QRP is now under «DX», as the last tab.")]],
  ["2.13.38",T("Novedades","What's new"),[
   T("«Bandas ahora» enseña al lado la previsión de cada banda: así ves si va mejor o peor de lo previsto.","«Bands now» shows each band's forecast alongside: so you can see if it is doing better or worse than expected."),

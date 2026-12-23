@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.53
+
+- DX: el bloque «Filtros» pasa al buscador, entre la caja de búsqueda y los resultados. En la 2.13.52 quedaba debajo, en el clúster, y los resultados salían por encima de los filtros. Ahora el orden es buscar, filtrar y, debajo, lo encontrado; la lista del clúster sigue más abajo con los mismos filtros.
+- Aviso de «Novedades» con los cambios de la 2.13.51 (tabletas) y la 2.13.52 (un solo bloque «Filtros»).
+
+---
+
+- DX: the «Filters» block moves into the search box, between the search field and the results. In 2.13.52 it sat below, in the cluster, and the results appeared above the filters. The order is now search, filter and, below, what was found; the cluster list further down uses the same filters.
+- «What's new» notice with the changes in 2.13.51 (tablets) and 2.13.52 (a single «Filters» block).
+
 ## 2.13.52
 
 - DX: un solo bloque «Filtros». Antes había dos con el mismo nombre: uno en el buscador (continente, país, oído desde y antigüedad), que solo afectaba a la búsqueda, y otro en el clúster (modos, tipos y bandas). Ahora todo está en el del clúster, y los cuatro selectores filtran a la vez la lista del clúster, el mapa de actividad y la búsqueda. El resumen del bloque dice qué filtros están puestos.
