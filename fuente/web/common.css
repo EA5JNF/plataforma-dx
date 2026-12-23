@@ -26,7 +26,7 @@ a.btn{color:var(--fg)}
   --bg:#f3f5f8;--panel:#ffffff;--panel2:#eef2f6;--line:#d7dee7;--border:#c3ceda;--grat:#d9e2ec;
   --fg:#16202b;--muted:#4a5a6c;--dim:#6b7b8d;--accent:#b8640b;--accent2:#0d7f92;
   --ocean:#dfeaf4;--land:#f7f4ec;
-  --b160:#4d7c0f;--b80:#047857;--b40:#1d4ed8;--b20:#7e22ce;--b17:#0e7490;--b15:#a16207;--b12:#be185d;--b10:#c2410c;--b60:#15803d;--b30:#4338ca;--b6:#c2410c;--b2:#a21caf;--b70:#334155;
+  --b160:#4d7c0f;--b80:#047857;--b40:#1d4ed8;--b20:#7e22ce;--b17:#0e7490;--b15:#a16207;--b12:#be185d;--b10:#c2410c;--b60:#15803d;--b30:#4338ca;--b6:#c2410c;--b2:#a21caf;--b70:#334155;--b4:#9a3412;--b23:#4c1d95;--bshf:#155e75;
   --ok:#12702f;--warn:#8f5606;--bad:#c62828;
   --q0:#e7ecf2;--q1:#f6d6dc;--q2:#f4e3b5;--q3:#d9ebb0;--q4:#a8dfbd;--q5:#5cc98a}
 :root[data-theme="light"] body{background:var(--bg);color:var(--fg)}
@@ -319,8 +319,8 @@ html.bigz .wrap{max-width:96%!important}
 /* 2.1.16: colores de banda iguales en toda la plataforma y fáciles de distinguir.
    Ordenados como el espectro, de la banda más baja a la más alta: rojo, naranja, ámbar, lima, verde, turquesa,
    celeste, añil, violeta, rosa, marrón, gris claro y gris pizarra. En modo claro, el mismo tono más oscuro para leerse bien. */
-:root,:root[data-theme="dark"],html:not([data-theme="light"]){--b160:#f87171;--b80:#fb923c;--b60:#facc15;--b40:#a3e635;--b30:#4ade80;--b20:#2dd4bf;--b17:#38bdf8;--b15:#818cf8;--b12:#c084fc;--b10:#f472b6;--b6:#d6a27a;--b2:#e2e8f0;--b70:#94a3b8}
-:root[data-theme="light"],html[data-theme="light"]{--b160:#dc2626;--b80:#ea580c;--b60:#ca8a04;--b40:#4d7c0f;--b30:#15803d;--b20:#0f766e;--b17:#0369a1;--b15:#4338ca;--b12:#7e22ce;--b10:#be185d;--b6:#6b3f1d;--b2:#6b7280;--b70:#1e293b}
+:root,:root[data-theme="dark"],html:not([data-theme="light"]){--b160:#f87171;--b80:#fb923c;--b60:#facc15;--b40:#a3e635;--b30:#4ade80;--b20:#2dd4bf;--b17:#38bdf8;--b15:#818cf8;--b12:#c084fc;--b10:#f472b6;--b6:#d6a27a;--b2:#e2e8f0;--b70:#94a3b8;--b4:#ffb4a2;--b23:#a5b4fc;--bshf:#67e8f9}
+:root[data-theme="light"],html[data-theme="light"]{--b160:#dc2626;--b80:#ea580c;--b60:#ca8a04;--b40:#4d7c0f;--b30:#15803d;--b20:#0f766e;--b17:#0369a1;--b15:#4338ca;--b12:#7e22ce;--b10:#be185d;--b6:#6b3f1d;--b2:#6b7280;--b70:#1e293b;--b4:#9a3412;--b23:#4c1d95;--bshf:#155e75}
 /* 2.1.17: etiquetas siempre centradas con el texto que las rodea */
 .alr .alf,.dxof{display:inline-flex;flex-wrap:wrap;align-items:center;column-gap:.4em;row-gap:4px}
 .alr>span:first-child{display:inline-flex;align-items:center}
@@ -4059,3 +4059,10 @@ html.bigt .chip .v .nw{white-space:normal;overflow-wrap:anywhere}
 /* 2.13.55: ventana «Anunciar un spot»: el modo junto a la frecuencia y el comentario a todo el ancho */
 .spfrm select{font:inherit;font-size:1rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);min-width:0;min-height:42px}
 .spfrm .spcom{grid-column:1/-1}
+/* 2.13.57: «Bandas ahora» cerrado: el punto de estado va junto a cada banda; las columnas, solo con el bloque abierto */
+.ezviz.ezviz .evbsum .evbi>i.evdot{margin-right:5px;vertical-align:middle}
+.ezviz.ezviz .evbsum i.evdot.evst-ok{color:var(--ok);background:currentColor}
+.ezviz.ezviz .evbsum i.evdot.evst-mx{color:var(--warn);background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.ezviz.ezviz .evbsum i.evdot.evst-cl{color:var(--muted);background:transparent}
+.ezviz.ezviz .evbsum .evbu{color:var(--muted);font-family:var(--f-b,sans-serif)}
+.ezviz.ezviz .evbandsd:not([open])>.evbsumm>.evh>.evmut{display:none}

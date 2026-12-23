@@ -4,7 +4,7 @@
 const EN=()=>window.ACRACB_LANG==="en";
 const T=(es,en)=>EN()?en:es;
 const S={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const ORD=[0,1,8,2,9,3,4,5,6,7,10,11,12];
+const ORD=[0,1,8,2,9,3,4,5,6,7,10,13,11,12,14,15];
 const PROGS=["POTA","SOTA","WWFF","IOTA","LLOTA","OTROS"];
 /* 2.10.18: una sola clasificación en toda la plataforma: DX, POTA, SOTA, WWFF, IOTA y OTROS (GMA, castillos, faros,
    diplomas españoles…). Sale de los propios clústeres: referencia del spot o de su comentario. */
@@ -69,10 +69,15 @@ function bar(counts,bcounts){
 function wire(box){
   /* cada botón se marca o se desmarca; siempre queda al menos un tipo */
   box.querySelectorAll("[data-clt]").forEach(b=>b.onclick=()=>{/* 2.7.1: como las bandas: «Todos» es la selección vacía; tocar un tipo con «Todos» activo deja solo ese; quitar el último vuelve a «Todos» */
-  const k=b.dataset.clt,ALL=["dx"].concat(PROGS),all=ALL.every(x=>TYPES.has(x));if(k==="*")ALL.forEach(x=>TYPES.add(x));else if(all){TYPES.clear();TYPES.add(k)}else{if(TYPES.has(k))TYPES.delete(k);else TYPES.add(k);if(!TYPES.size)ALL.forEach(x=>TYPES.add(x))}S.set("acracb_cltypes",JSON.stringify([...TYPES]));render();catChanged()});
+  const k=b.dataset.clt,ALL=["dx"].concat(PROGS),all=ALL.every(x=>TYPES.has(x));if(k==="*")ALL.forEach(x=>TYPES.add(x));else if(all){TYPES.clear();TYPES.add(k)}else{if(TYPES.has(k))TYPES.delete(k);else TYPES.add(k);if(!TYPES.size)ALL.forEach(x=>TYPES.add(x))}S.set("acracb_cltypes",JSON.stringify([...TYPES]));
+    /* 2.13.58: el botón se marca al instante y la lista se redibuja justo después (antes el toque no se veía hasta acabar) */
+    const AL2=["dx"].concat(PROGS).every(x=>TYPES.has(x));box.querySelectorAll("[data-clt]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.clt==="*"?AL2:!AL2&&TYPES.has(x.dataset.clt))));
+    clSoon(()=>{render();catChanged()})});
   /* «Todas» quita la selección; marcar todas las bandas equivale a «Todas» */
   box.querySelectorAll("[data-clb]").forEach(b=>b.onclick=()=>{const v=b.dataset.clb;if(v==="")BSEL.clear();else{const n=+v;if(BSEL.has(n))BSEL.delete(n);else BSEL.add(n);const all=ORD.filter(x=>bandsOK().has(x));if(all.every(x=>BSEL.has(x)))BSEL.clear()}
-    saveB();render()})}
+    saveB();box.querySelectorAll("[data-clb]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.clb===""?!BSEL.size:BSEL.has(+x.dataset.clb))));clSoon(render)})}
+/* 2.13.58: el trabajo pesado, después de pintar el botón; varios toques seguidos, un solo redibujado */
+let CLSN=0;function clSoon(f){const k=++CLSN;requestAnimationFrame(()=>setTimeout(()=>{if(k===CLSN)f()},0))}
 
 /* ---------- filas: tarjeta de estación por secciones ----------
    cabecera: indicativo · bandera · país ........ hora
@@ -177,7 +182,7 @@ function card(o){
   const ohd=o.oh&&o.oh.b!=null&&o.oh.b<10?` data-ohc="1" data-t="${e2(o.oh.t)}" data-b="${o.oh.b}" data-call="${e2(o.oh.call)}" data-mode="${e2(o.oh.mode||"")}" data-f="${e2(o.f||"")}"`:"";
   const acc=o.call?`${ohd?"":` data-mode="${e2(o.mode||"")}" data-f="${e2(o.f||"")}"`}`:"";
   const sck=o.call?SK(o.call)+"|"+(o.band!=null?o.band:""):"";
-  return `<div class="sc${o.old||(o.call&&(o.a!=null?!isAct(o.a):!o.t))?" old":""}${o.call?" ohc":""}${sck&&SCMORE.has(sck)?" scopen":""}"${sck?` data-sck="${e2(sck)}"`:""}${ohd}${acc}>${h}${f}<dl class="sc-d">${D.map(([l,v,x])=>sec(l,v,l===T("Probabilidad","Chance")||l===T("Señal","Signal"),x)).join("")}</dl>${D.some(r=>r[2])?`<button type="button" class="scmore scmx" data-scmore aria-expanded="${sck&&SCMORE.has(sck)?"true":"false"}"><span class="o">${T("Ver más datos","Show more data")}</span><span class="c">${T("Ver menos","Show less")}</span></button>`:""}${window.ACRACB_ohBox&&o.call&&(o.a!=null?o.a<=(o.band!=null&&o.band>=10?120:ACTIVE):!!o.t)?ACRACB_ohBox(o.oh||{call:SK(o.call),b:o.band!=null&&o.band<=12?o.band:null,mode:o.mode||""}):""}</div>`}
+  return `<div class="sc${o.old||(o.call&&(o.a!=null?!isAct(o.a):!o.t))?" old":""}${o.call?" ohc":""}${sck&&SCMORE.has(sck)?" scopen":""}"${sck?` data-sck="${e2(sck)}"`:""}${ohd}${acc}>${h}${f}<dl class="sc-d">${D.map(([l,v,x])=>sec(l,v,l===T("Probabilidad","Chance")||l===T("Señal","Signal"),x)).join("")}</dl>${D.some(r=>r[2])?`<button type="button" class="scmore scmx" data-scmore aria-expanded="${sck&&SCMORE.has(sck)?"true":"false"}"><span class="o">${T("Ver más datos","Show more data")}</span><span class="c">${T("Ver menos","Show less")}</span></button>`:""}${window.ACRACB_ohBox&&o.call&&(o.a!=null?o.a<=(o.band!=null&&o.band>=10?120:ACTIVE):!!o.t)?ACRACB_ohBox(o.oh||{call:SK(o.call),b:o.band!=null&&o.band<=15?o.band:null,mode:o.mode||""}):""}</div>`}
 window.ACRACB_card=o=>card(o);
 /* 2.11.108: en el teléfono, las tarjetas de «Qué hacer ahora» muestran solo lo esencial (fiabilidad y señal); el resto, al tocar «Ver detalles» */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-scmore]");if(!b)return;e.preventDefault();e.stopPropagation();const c=b.closest(".sc");if(c){const on=c.classList.toggle("scopen");b.setAttribute("aria-expanded",String(on));const k=c.dataset.sck;if(k){if(on)SCMORE.add(k);else SCMORE.delete(k)}}},true);
@@ -204,7 +209,7 @@ function listRow(o){const strip0=h=>String(h||"").replace(/<[^>]+>/g," ").replac
      con «…» y se ve entero al desplegar la fila (y al pasar el ratón por encima) */
   const ohd=o.oh&&o.oh.b!=null&&o.oh.b<10?` data-ohc="1" data-t="${e2(o.oh.t)}" data-b="${o.oh.b}" data-call="${e2(o.oh.call)}" data-mode="${e2(o.oh.mode||"")}" data-f="${e2(o.f||"")}"`:` data-mode="${e2(o.mode||"")}" data-f="${e2(o.f||"")}"`;
   let rumbo="",dist="";if(g){rumbo=`<span class="nw">${T("corto","short")} ${g.az}° ${cab(g.az)}<span class="sc-sep">·</span></span> <span class="nw">${T("largo","long")} ${g.laz}° ${cab(g.laz)}</span>`;dist=`<span class="nw">${T("corto","short")} ${fk(g.km)} km<span class="sc-sep">·</span></span> <span class="nw">${T("largo","long")} ${fk(g.lkm!=null?g.lkm:Math.max(0,40030-g.km))} km</span>`}
-  const oh=window.ACRACB_ohBox&&(o.a!=null?o.a<=(o.band!=null&&o.band>=10?120:ACTIVE):!!o.t)?ACRACB_ohBox(o.oh||{call:SK(o.call),b:o.band!=null&&o.band<=12?o.band:null,mode:o.mode||""}):"";
+  const oh=window.ACRACB_ohBox&&(o.a!=null?o.a<=(o.band!=null&&o.band>=10?120:ACTIVE):!!o.t)?ACRACB_ohBox(o.oh||{call:SK(o.call),b:o.band!=null&&o.band<=15?o.band:null,mode:o.mode||""}):"";
   let en=null;try{en=callEnt(o.call)}catch(_){}
   const cty=en?(en.mm?T("móvil marítimo","maritime mobile"):en.name):"",fu=en&&!en.mm&&en.cc?flagURL(en.cc):"";
   const sa=String(ago(o.a)||"").replace(/^hace\s+/,"").replace(/\s+ago$/,"").replace(/^más de un día$/,T("+1 día","1 d+")).replace(/^over a day$/,"1 d+");
@@ -317,7 +322,7 @@ function dlgHTML(d,inl){const last=lastOwn(d.call,d.b),tx=lastOwn(d.call,d.b,"tx
   const h=last&&last.h,n=last&&!last.h,th=tx&&tx.h,tn=tx&&!tx.h,dxp=isDxp(d.call);
   let x=(inl?"":`<div class="ohd-h"><div><div class="ohd-t">${T("¿Oyes a","Do you hear")} <b>${e2(d.call)}</b>?</div><div class="ohd-s">${[d.f,d.mode,BANDS[d.b]].filter(Boolean).map(e2).join(" · ")}</div></div><button type="button" class="ohd-x" data-ohx aria-label="${T("Cerrar","Close")}">×</button></div>`)+`   <div class="ohd-b"><button type="button" class="ohbig y" data-oh="1" aria-pressed="${!!h}">${ico.y}<span>${T("Lo oigo","I hear it")}</span></button><button type="button" class="ohbig n" data-oh="0" aria-pressed="${!!n}">${ico.n}<span>${T("No lo oigo","I don't hear it")}</span></button></div>`;
   if(h)x+=repHTML(last,voice,cw);
-  if(d.b!=null&&d.b>=10)x+=`<p class="note ohd-n">${T("En 6 m, 2 m y 70 cm tu escucha se apunta y sale en tu archivo ADIF de escuchas, pero no cambia la previsión.","On 6 m, 2 m and 70 cm your report is logged and goes into your ADIF listening file, but it does not change the forecast.")}</p>`;
+  if(d.b!=null&&d.b>=10)x+=`<p class="note ohd-n">${T("De 6 m a SHF, tu escucha se apunta y sale en tu archivo ADIF de escuchas, pero no cambia la previsión.","From 6 m to SHF your report is logged and goes into your ADIF listening file, but it does not change the forecast.")}</p>`;
   /* 2.6.7: «¿Te ha oído?», el otro sentido del camino (tu transmisión) */
   x+=`<div class="ohd-sec"><div class="ohd-st">${T("¿Te ha oído?","Did it hear you?")}</div>
    <div class="ohd-b"><button type="button" class="ohbig y sm" data-tx="1" aria-pressed="${!!th}">${ico.y}<span>${T("Me oyen","They hear me")}</span></button><button type="button" class="ohbig n sm" data-tx="0" aria-pressed="${!!tn}">${ico.n}<span>${T("No me oyen","They don't hear me")}</span></button></div>`;
@@ -338,7 +343,7 @@ window.ACRACB_dlgRedraw=redraw;
    No son QSO: solo las estaciones que marcaste como oídas, con banda, fecha y hora UTC, modo y RS si los anotaste. */
 window.ACRACB_obsAdif=()=>{const F=(k,v)=>{v=String(v);return v?`<${k}:${v.length}>${v} `:""},MM={SSB:["SSB"],USB:["SSB"],LSB:["SSB"],CW:["CW"],FT8:["FT8"],FT4:["MFSK","FT4"],RTTY:["RTTY"],PSK31:["PSK","PSK31"],JS8:["MFSK","JS8"],FM:["FM"],AM:["AM"],MSK144:["MSK144"],Q65:["MFSK","Q65"],FST4:["MFSK","FST4"],FST4W:["MFSK","FST4W"],JT65:["JT65"],JT9:["JT9"],JT4:["JT4"],FSK441:["FSK441"],ISCAT:["ISCAT"],JT6M:["JT6M"]};
   const rows=(OBS||[]).filter(o=>o&&o.call&&o.h&&(o.dir||"rx")==="rx"&&o.at&&o.b!=null&&BANDS[o.b]).map(o=>{const d=new Date(o.at),z=n=>String(n).padStart(2,"0");const m=MM[o.md]||null;
-    return F("CALL",String(o.call).toUpperCase())+F("QSO_DATE",d.getUTCFullYear()+z(d.getUTCMonth()+1)+z(d.getUTCDate()))+F("TIME_ON",z(d.getUTCHours())+z(d.getUTCMinutes()))+F("BAND",String(BANDS[o.b]).replace(/\s+/g,"").toLowerCase())+(m?F("MODE",m[0])+(m[1]?F("SUBMODE",m[1]):""):"")+(o.r!=null&&o.s!=null?F("RST_RCVD",""+o.r+o.s):"")+F("SWL","Y")+(o.se&&o.se.loc?F("MY_GRIDSQUARE",o.se.loc):"")+F("COMMENT","ACRACB DX")+"<EOR>"});
+    return F("CALL",String(o.call).toUpperCase())+F("QSO_DATE",d.getUTCFullYear()+z(d.getUTCMonth()+1)+z(d.getUTCDate()))+F("TIME_ON",z(d.getUTCHours())+z(d.getUTCMinutes()))+(o.b===15?(()=>{/* 2.13.58: «SHF» no es una banda ADIF: se saca de la frecuencia */const m=parseFloat(o.f)>1000?parseFloat(o.f):parseFloat(o.f)*1000,k=m>=2300&&m<=2450?"13cm":m>=5725&&m<=5850?"6cm":m>=10000&&m<=10500?"3cm":m>=24000&&m<=24250?"1.25cm":"";return k?F("BAND",k):""})():F("BAND",String(BANDS[o.b]).replace(/\s+/g,"").toLowerCase()))+(m?F("MODE",m[0])+(m[1]?F("SUBMODE",m[1]):""):"")+(o.r!=null&&o.s!=null?F("RST_RCVD",""+o.r+o.s):"")+F("SWL","Y")+(o.se&&o.se.loc?F("MY_GRIDSQUARE",o.se.loc):"")+F("COMMENT","ACRACB DX")+"<EOR>"});
   return {n:rows.length,txt:`ACRACB DX: escuchas (SWL) / listening reports\n${"<ADIF_VER:5>3.1.4 <PROGRAMID:9>ACRACB DX "}<EOH>\n`+rows.join("\n")+"\n"}};
 function seNow(){const o={};try{o.loc=String($("loc").value||"").slice(0,6).toUpperCase()}catch(_){}try{const w=+$("eq").value;if(w)o.w=w}catch(_){}try{const a=$("antsel"),op=a&&a.selectedOptions&&a.selectedOptions[0];if(op)o.a=op.textContent.trim()}catch(_){}return o}
 function addOwn(tid,b,call,mode,heard,dir){dir=dir||"rx";const RX=dir==="rx";
@@ -471,10 +476,17 @@ function busyNear(b){spotIndex();const k=SIXK+"|"+TXP.join(",");if(k!==BZK){BZ=n
   for(const x of spotIndex()){if(x.band!==b)continue;for(const fr of x.from){try{if(distS(TXP,fr)<1500){n+=x.wA;break}}catch(_){}}}
   const r=1-Math.exp(-n/8);BZ.set(b,r);return r}
 function pathSim(fr,dx,myMid,myLen){try{const L2=distS(fr,dx),ms=distS(mid(fr,dx),myMid),dl=(L2-myLen)/Math.max(800,.3*myLen);const q=ms/1200;return Math.exp(-q*q)*Math.exp(-dl*dl)}catch(_){return 0}}
-function spotProb(s,e,a){let lh=null;try{lh=localNow()}catch(_){}
+/* 2.13.58: cada fila se calcula una vez por minuto (antes, en cada redibujado: con varios por toque, era lo que más tardaba).
+   La caché se vacía sola cada minuto y al cambiar la estación (CACHE.clear) */
+function spotProb(s,e,a){let k="";try{let ob=0;try{ob=(typeof OBS!=="undefined"&&OBS?OBS.length:0)}catch(_){}const H=window.ACRACB_heardList&&ACRACB_heardList();
+    k="spP|"+s.call+"|"+s.f+"|"+s.band+"|"+(s.dx||"")+"|"+(a==null?"":Math.round(a))+"|"+(s.mode||"")+"|"+(e.pSP||0).toFixed(3)+"|"+(e.t?e.t.id:"")+"|"+SIXK+"|"+ob+"|"+(H?H.at:"")+"|"+((s.from||[]).length)}catch(_){k=""}
+  return k&&typeof memo==="function"?memo(k,()=>spotProb0(s,e,a)):spotProb0(s,e,a)}
+function spotProb0(s,e,a){let lh=null;try{lh=localNow()}catch(_){}
   let k="ssb";try{k=spotMode(s)}catch(_){}let ex=0;try{ex=(MODES[k]?MODES[k].adj:0)-MD().adj}catch(_){}
   let pS=e.pSP||0,pL=e.t&&e.t.l?(e.pLP||0):0;
-  if(e.t&&lh!=null){window.ACRACB_NOLIVE=true;try{pS=prob(e.t,lh,s.band,false,ex).p;pL=e.t.l?prob(e.t,lh,s.band,true,ex).p:0}catch(_){}finally{window.ACRACB_NOLIVE=false}}
+  /* 2.13.58: de 2 m hacia arriba vale la de la distancia real (spotEval), no la de la zona del mapa */
+  const VU=typeof VUHF==="function"&&VUHF(s.band);
+  if(VU){pS=e.pSP||0;pL=0}else if(e.t&&lh!=null){window.ACRACB_NOLIVE=true;try{pS=prob(e.t,lh,s.band,false,ex).p;pL=e.t.l?prob(e.t,lh,s.band,true,ex).p:0}catch(_){}finally{window.ACRACB_NOLIVE=false}}
   const lp=pL>pS&&pL>=.05;const p0=lp?pL:pS;let p=p0;
   let E=0,fsW=0,wSum=0,self=false;
   if(s.dx&&s.dx[0]!=null&&!lp){const myMid=mid(TXP,s.dx),myLen=distS(TXP,s.dx);let miss=1;
@@ -664,7 +676,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
    elijas (por defecto el tuyo). Se dibuja una vez en un canvas cuando cambian los datos o el tamaño (nada de animaciones,
    por la batería). Encima, una rejilla de casillas invisibles: al pasar o enfocar sale la cifra, y al tocar se buscan esas
    estaciones. A la derecha (debajo en el móvil): de dónde se oye, lo más activo y la leyenda */
-const HBALL=[12,11,10,7,6,5,4,3,9,2,8,1,0],HBDEF=[10,7,6,5,4,3,9,2,8,1,0],HC=["EU","NA","SA","AS","AF","OC"];
+const HBALL=[15,14,12,11,13,10,7,6,5,4,3,9,2,8,1,0],HBDEF=[10,7,6,5,4,3,9,2,8,1,0],HC=["EU","NA","SA","AS","AF","OC"];
 let HFROM="",HOPEN=true,HRO=null,HLAST=null,HSEL="",HPOP=null,HVIEW="all";
 function heatRes(scroll){const w=$("clheat"),r=w&&w.querySelector(".hres"),d=HLAST;if(!r||!d)return;
   w.querySelectorAll(".hcell.sel,.htop button.sel").forEach(e=>e.classList.remove("sel"));
@@ -970,7 +982,7 @@ function buildAlerts(){let lh=null;try{lh=localNow()}catch(_){}if(lh==null)lh=st
   const best=new Map();
   for(const s of (typeof SPOTS==="function"?SPOTS():(L.spots||[]))){
     /* 2.11.283: 2 m y 70 cm también avisan, si está encendido «V-UHF a tu alcance» */
-    const VU=s.band===11||s.band===12;if(s.band==null||(s.band>10&&!(VU&&alX().vu))||(BSEL.size&&!BSEL.has(s.band)))continue;let K="";try{K=spotKind(s)}catch(_){}
+    const VU=s.band>=11;if(s.band==null||(s.band>10&&!(VU&&alX().vu))||(BSEL.size&&!BSEL.has(s.band)))continue;let K="";try{K=spotKind(s)}catch(_){}
     /* 2.11.65: un indicativo extranjero con una referencia DME española en el comentario está mal copiado: no avisa */
     try{if(window.ACRACB_dmeDx&&ACRACB_dmeDx(s)!=null){const ce=callEnt(s.call);if(ce&&ce.dxcc!=null&&![281,21,29,32].includes(+ce.dxcc))continue}}catch(_){}
     const X0=alX(),isSoc=!!(s.src&&String(s.src).includes("ACRACB")),hasRef=!!String(s.ref||"").trim();
@@ -1142,8 +1154,8 @@ const QT=x=>(window.ACRACB_LANG==="en"?"\u201c":"\u00ab")+x+(window.ACRACB_LANG=
 const NOACC=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase();
 const MODEW={SSB:"SSB",LSB:"SSB",USB:"SSB",FONIA:"SSB",PHONE:"SSB",VOZ:"SSB",VOICE:"SSB",CW:"CW",MORSE:"CW",TELEGRAFIA:"CW",FT8:"FT8",FT4:"FT4",RTTY:"RTTY",PSK:"PSK",PSK31:"PSK",PSK63:"PSK",JS8:"JS8",AM:"AM",FM:"FM",SSTV:"SSTV",MSK144:"MSK144",Q65:"Q65",JT65:"JT65",FST4:"FST4",OLIVIA:"OLIVIA",DIGI:"DIGI",DIGITAL:"DIGI",DIGITALES:"DIGI",DATA:"DIGI",DV:"DV",DMR:"DV",DSTAR:"DV","D-STAR":"DV",C4FM:"DV",FREEDV:"DV"};
 const DIGIS=new Set(["FT8","FT4","RTTY","PSK","JS8","MSK144","Q65","JT65","FST4","OLIVIA","SSTV","DIGI"]);
-const BANDW={"160":0,"80":1,"75":1,"60":8,"40":2,"30":9,"20":3,"17":4,"15":5,"12":6,"10":7,"6":10,"2":11,"70CM":12,"70":12};
-const FREQB=[[1800,2000,0],[3500,4000,1],[5250,5450,8],[7000,7300,2],[10100,10150,9],[14000,14350,3],[18068,18168,4],[21000,21450,5],[24890,24990,6],[28000,29700,7],[50000,54000,10],[144000,148000,11],[430000,440000,12]];
+const BANDW={"160":0,"80":1,"75":1,"60":8,"40":2,"30":9,"20":3,"17":4,"15":5,"12":6,"10":7,"6":10,"4":13,"2":11,"70CM":12,"70":12,"23CM":14,"23":14,"13CM":15,"9CM":15,"6CM":15,"3CM":15,"SHF":15};
+const FREQB=[[1800,2000,0],[3500,4000,1],[5250,5450,8],[7000,7300,2],[10100,10150,9],[14000,14350,3],[18068,18168,4],[21000,21450,5],[24890,24990,6],[28000,29700,7],[50000,54000,10],[69900,71500,13],[144000,148000,11],[430000,440000,12],[1240000,1300000,14],[2300000,2450000,15],[5725000,5850000,15],[10000000,10500000,15],[24000000,24250000,15],[47000000,47200000,15],[76000000,81000000,15],[134000000,141000000,15],[241000000,250000000,15]];
 function bandOfK(k){const r=FREQB.find(x=>k>=x[0]&&k<=x[1]);return r?r[2]:null}
 function qParse(q){const raw=String(q||"").trim();const Q={bands:new Set(),modes:new Set(),progs:new Set(),f:null,calls:[],words:[],chips:[],cont:null,age:null};
   const toks=NOACC(raw).replace(/,/g,".").replace(/(\d)\s+(M|CM|MHZ|KHZ)\b/g,"$1$2").split(/[\s;]+/).filter(Boolean);
@@ -1301,9 +1313,11 @@ document.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target&&ev.targ
 /* 2.11.290: en el móvil, la fila de botones del clúster se difumina por la derecha mientras quedan botones por ver */
 (()=>{const upd=v=>{if(v)v.classList.toggle("more",v.scrollWidth>v.clientWidth+2&&v.scrollLeft+v.clientWidth<v.scrollWidth-4)};
   document.addEventListener("scroll",e=>{const v=e.target&&e.target.classList&&e.target.classList.contains("clview")?e.target:null;if(v)upd(v)},true);
-  (window.ACRACB_afterDraw=window.ACRACB_afterDraw||[]).push(()=>document.querySelectorAll("#spots .clview").forEach(upd));
-  const sp=document.getElementById("spots");if(sp)new MutationObserver(()=>sp.querySelectorAll(".clview").forEach(upd)).observe(sp,{childList:true});
-  addEventListener("resize",()=>document.querySelectorAll("#spots .clview").forEach(upd))})();
+  /* 2.13.58: una sola medida por fotograma (antes, una por cada cambio de la lista: obligaba a recolocar la página varias veces) */
+  let q=0;const all=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;if(innerWidth>720)return;document.querySelectorAll("#spots .clview").forEach(upd)})};
+  (window.ACRACB_afterDraw=window.ACRACB_afterDraw||[]).push(all);
+  const sp=document.getElementById("spots");if(sp)new MutationObserver(all).observe(sp,{childList:true});
+  addEventListener("resize",all)})();
 /* 2.13.54: en tableta, una etiqueta larga («modo sin anunciar», «DTMBA I-0570PG») pasa a dos líneas solo entre palabras,
    nunca por dentro de una (ni por el guion de «NL-0329»): cada palabra va en su propia pieza que no se parte */
 (()=>{const SEL=".scl>.l-tags :is(.xtag,.tag,.nwb,.nsb)";

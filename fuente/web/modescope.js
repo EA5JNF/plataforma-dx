@@ -21,8 +21,15 @@
   /* 2.11.267: solo se repinta lo de la sección donde se ha tocado. Antes, «Mi modo / Todos» en Ahora repintaba también
      el clúster entero (otra sección, con su propia elección) y el aviso de arriba (que va siempre con el modo de arriba):
      medio segundo en un ordenador y varios en un móvil */
-  const after=()=>{const s=scope();try{CACHE.clear()}catch(_){}if(s==="g"){try{renderAlBar()}catch(_){}}try{renderBandSeg()}catch(_){}try{renderSide()}catch(_){}
-    try{if(window.ACRACB_clrender&&(s==="g"||st.page==="dx"))ACRACB_clrender()}catch(_){}try{if(st.page==="mapa")drawMap()}catch(_){}};
+  /* 2.13.58: más rápido. La previsión solo depende del modo de arriba: los modos del clúster o del mapa no la cambian y ya no
+     se borra (había que recalcularla entera en cada toque). Y en DX el clúster se pintaba dos veces: aquí y otra vez desde
+     renderSide, que ya lo pinta en su turno */
+  let AFT=0;
+  const after=()=>{const s=scope(),k=++AFT;
+    /* 2.13.58: los botones de modo cambian al instante; lo pesado va después de pintarlos (y una sola vez si se tocan varios seguidos) */
+    try{if(s!=="g"){const m=st.page==="mapa"?$("mapmodes"):$("dxmodes");if(m)renderModeChips(m,st.page==="mapa")}}catch(_){}
+    requestAnimationFrame(()=>setTimeout(()=>{if(k!==AFT)return;if(s==="g"){try{CACHE.clear()}catch(_){}try{renderAlBar()}catch(_){}}try{renderBandSeg()}catch(_){}try{renderSide()}catch(_){}
+    try{if(window.ACRACB_clrender&&s==="g"&&st.page!=="dx")ACRACB_clrender()}catch(_){}try{if(st.page==="mapa")drawMap()}catch(_){}},0))};
   /* tocar un modo en el mapa o en DX ya no cambia el modo de arriba */
   window.toggleCM=toggleCM=function(k){const AL=Object.keys(MODES);let s=CMS().slice();
     if(s.length===AL.length)s=[k];else if(s.includes(k)){s=s.filter(x=>x!==k);if(!s.length)s=all()}else s.push(k);

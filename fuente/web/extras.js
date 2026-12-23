@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id);
 const S={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const ART=!!window.claude;
 const PROXY="https://acracb-dx.ea5jnf.workers.dev/?u=";
-const BR=[[0,1.8,2],[1,3.5,4],[8,5.25,5.45],[2,7,7.3],[9,10.1,10.15],[3,14,14.35],[4,18.068,18.168],[5,21,21.45],[6,24.89,24.99],[7,28,29.7],[10,50,54],[11,144,146],[12,430,440]];
+const BR=[[0,1.8,2],[1,3.5,4],[8,5.25,5.45],[2,7,7.3],[9,10.1,10.15],[3,14,14.35],[4,18.068,18.168],[5,21,21.45],[6,24.89,24.99],[7,28,29.7],[10,50,54],[13,69.9,71.5],[11,144,146],[12,430,440],[14,1240,1300],[15,2300,2450],[15,5725,5850],[15,10000,10500],[15,24000,24250],[15,47000,47200],[15,76000,81000],[15,134000,141000],[15,241000,250000]];
 const bandOf=f=>{for(const [i,lo,hi] of BR)if(f>=lo&&f<=hi)return i;return null};
 const base=c=>String(c||"").toUpperCase().trim().replace(/-\d+(-#)?$|-#$/,"").split("/").sort((a,b)=>b.length-a.length)[0]||"";
 async function get(url,type,ms){const ac=new AbortController();const t=setTimeout(()=>ac.abort(),ms||12000);
@@ -17,7 +17,10 @@ window.ACRACB_split=function(c){c=String(c||"");const m=c.match(/\b(?:UP|QSX)\s*
   const v=parseFloat(m[1].replace(",",".")),d=(m[1].split(/[.,]/)[1]||"").length;
   if(v>=1000)return {abs:(v/1000).toFixed(3)};if(v>=1.8&&d===3)return {abs:v.toFixed(3)};
   if(v>60)return null;const w=m[2]?parseFloat(m[2].replace(",",".")):null;return {rel:String(+v.toFixed(1)),rel2:w!=null&&w>v&&w<=60?String(+w.toFixed(1)):null}};
-window.ACRACB_tags=function(s,inline){/* 2.13.17: también los comentarios de todos los que la han anunciado (s.ce), no solo el primero: si un socio anuncia una activación sin poner la referencia, no se pierde la del activador */const c=String((s&&s.c)||"")+(s&&s.ce?" "+s.ce:"");if(!c)return "";const out=[];
+window.ACRACB_tags=function(s,inline){/* 2.13.17: también los comentarios de todos los que la han anunciado (s.ce), no solo el primero: si un socio anuncia una activación sin poner la referencia, no se pierde la del activador */const c=String((s&&s.c)||"")+(s&&s.ce?" "+s.ce:"");
+  /* 2.13.58: en 4 m, España solo autoriza 70.150–70.200 MHz (secundario): fuera de ahí se ve, pero se avisa de que aquí no se puede transmitir */
+  let leg="";try{const EN=window.ACRACB_LANG==="en",fm=parseFloat(s&&s.f);if(s&&s.band===13&&isFinite(fm)&&(fm<70.15||fm>70.2))leg=`<span class="xtag xq" title="${EN?"In Spain, 4 m is only allowed between 70.150 and 70.200 MHz":"En España, 4 m solo está autorizado entre 70.150 y 70.200 MHz"}">${EN?"Not allowed in Spain":"No autorizada en España"}</span>`}catch(_){}
+  if(!c)return leg;const out=leg?[leg]:[];
   let m=null;const sp=ACRACB_split(c);
   if(sp&&sp.abs)out.push(`<span class="xtag xs" title="Opera en split: transmite en su frecuencia y escucha en otra"><span class="xsl">Split · escucha en ${esc2(sp.abs)}</span><span class="xss">Split → ${esc2(sp.abs)}</span></span>`);
   else if(sp)out.push(`<span class="xtag xs" title="Opera en split: transmite en su frecuencia y escucha más arriba"><span class="xsl">Split · escucha +${esc2(sp.rel)}${sp.rel2?"–"+esc2(sp.rel2):""} kHz</span><span class="xss">Split +${esc2(sp.rel)}${sp.rel2?"–"+esc2(sp.rel2):""}</span></span>`);

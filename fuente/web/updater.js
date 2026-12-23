@@ -58,11 +58,12 @@ const MESN={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,
 const esn=(x,d)=>x==null?"—":x.toFixed(d||0).replace(".",",");
 const joinEs=a=>{a=a.filter(Boolean);return a.length<2?(a[0]||""):a.slice(0,-1).join(", ")+" y "+a[a.length-1]};
 const BN={0:"160\u00a0m",1:"80\u00a0m",2:"40\u00a0m",3:"20\u00a0m",4:"17\u00a0m",5:"15\u00a0m",6:"12\u00a0m",7:"10\u00a0m",8:"60\u00a0m",9:"30\u00a0m",10:"6\u00a0m",11:"2\u00a0m",12:"70\u00a0cm"};
-const BR=[[0,1.8,2],[1,3.5,4],[8,5.25,5.45],[2,7,7.3],[9,10.1,10.15],[3,14,14.35],[4,18.068,18.168],[5,21,21.45],[6,24.89,24.99],[7,28,29.7],[10,50,54],[11,144,146],[12,430,440]];
+const BR=[[0,1.8,2],[1,3.5,4],[8,5.25,5.45],[2,7,7.3],[9,10.1,10.15],[3,14,14.35],[4,18.068,18.168],[5,21,21.45],[6,24.89,24.99],[7,28,29.7],[10,50,54],[13,69.9,71.5],[11,144,146],[12,430,440],[14,1240,1300],[15,2300,2450],[15,5725,5850],[15,10000,10500],[15,24000,24250],[15,47000,47200],[15,76000,81000],[15,134000,141000],[15,241000,250000]];
 const bandOf=f=>{for(const [i,lo,hi] of BR)if(f>=lo&&f<=hi)return i;return null};
 /* 2.12.6: se conserva la décima de kHz (100 Hz) que traen las fuentes (7149.6 → "7.1496"); si es 0, tres decimales */
 const fmtF=f=>{const s=f.toFixed(4);return s.endsWith("0")?f.toFixed(3):s};
-const toMHz=v=>{const f=num(v);if(f==null)return null;return f>1e6?f/1e6:f>1000?f/1000:f};
+/* 2.13.58: con 23 cm y SHF, «1296.2» o «10368.2» pueden ser MHz: se toma la lectura que cae en una banda (primero la de siempre) */
+const toMHz=v=>{const f=num(v);if(f==null)return null;const c=f>1e6?[f/1e6,f/1000]:f>1000?[f/1000,f]:[f];for(const x of c)if(bandOf(x)!=null)return x;return c[0]};
 const madrid=t=>new Date(t).toLocaleString("es-ES",{timeZone:(window.ACRACB_TZ?ACRACB_TZ():"Europe/Madrid"),year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false});
 const madParts=t=>{const f=new Intl.DateTimeFormat("en-GB",{timeZone:(window.ACRACB_TZ?ACRACB_TZ():"Europe/Madrid"),year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",weekday:"short",hour12:false}).formatToParts(new Date(t));const o={};f.forEach(p=>o[p.type]=p.value);return o};
 const fmtLocal=t=>{const p=madParts(t),d=new Date(t);const wd=new Date(Date.UTC(+p.year,+p.month-1,+p.day)).getUTCDay();return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute} hora local (${DIA[wd]})`};

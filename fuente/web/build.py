@@ -150,7 +150,7 @@ function clCard(now){const EN=window.ACRACB_LANG==="en";const L0=clBands();
    <p class="ezwho">${ents.slice(0,3).map(x=>esc(x[0])).join(" · ")}</p>
    <details class="ezd ezd0"><summary class="ezsm">${EN?`See the ${o.n} station${o.n===1?"":"s"}`:`Ver ${o.n===1?"la estación":`las ${o.n} estaciones`}`}</summary>${clList(o,now)}</details>
    ${rest.length?`<div class="ezalt ezab"><span class="ezl">${EN?"Other bands · stations":"Otras bandas · estaciones"}</span>${rest.map(x=>`<details class="ezd ezbd"><summary class="ezbr ezt2">${ezTI(x.b,x.n,Math.max(4,Math.round(x.n/mx*100)),ezNe(x.ne))}<span class="ezbs"></span></summary>${clList(x,now)}</details>`).join("")}</div>`:""}${clVU(now)}</div>`}
-function ezVHF(){return [10,11,12].map(b=>{const [lv,t]=vhfStatus(b);return `<span class="ezv"><b style="color:${BC[b]}">${BANDS[b]}</b> <span class="lv-${lv}" style="background:none;border:0;padding:0">${t}</span></span>`}).join("")}
+function ezVHF(){return (typeof VBL!=="undefined"?VBL:[10,11,12]).map(b=>{const [lv,t]=vhfStatus(b);return `<span class="ezv"><b style="color:${BC[b]}">${BANDS[b]}</b> <span class="lv-${lv}" style="background:none;border:0;padding:0">${t}</span></span>`}).join("")}
 function renderEasyS(now,full){/* 2.13.6: con «En el aire» solo, «De un vistazo» hace de tarjeta (la antigua no se calcula); con «Previsión», la tarjeta de previsión de siempre */if(window.ACRACB_evOn&&!EZV.voa){$("easy").innerHTML=`<div class="ezg"></div><details class="why"><summary>Términos y expresiones que conviene saber</summary><div class="ez ezg2" id="glos"></div></details>`;return}if(!EZV.voa)return renderEasyCl(now);const CL=EZV.cl;const e0=easyAt(now);
   /* 2.11.85: tarjeta «Ahora» rediseñada: la banda en grande con su calidad y sus destinos, los datos en una rejilla
      (con quién, fiabilidad, rumbo) y las otras bandas abiertas como barras comparables, en vez de líneas de texto sueltas */
@@ -281,8 +281,8 @@ R('<li><b>Mira el resultado:</b> <button class="lnk" data-go="ahora">Ahora</butt
 R('Empieza en 2 pasos','Empieza en 3 pasos')
 # bandas con espacio fijo: «12 m» nunca se parte en dos líneas
 s = s.replace('.replace(" m","")', '.replace(/\\s+m$/,"")').replace('.replace(" cm","")', '.replace(/\\s+cm$/,"")')
-R('const BANDS=["160 m","80 m","40 m","20 m","17 m","15 m","12 m","10 m","60 m","30 m","6 m","2 m","70 cm"]',
-  'const BANDS=["160\\u00a0m","80\\u00a0m","40\\u00a0m","20\\u00a0m","17\\u00a0m","15\\u00a0m","12\\u00a0m","10\\u00a0m","60\\u00a0m","30\\u00a0m","6\\u00a0m","2\\u00a0m","70\\u00a0cm"]')
+R('const BANDS=["160 m","80 m","40 m","20 m","17 m","15 m","12 m","10 m","60 m","30 m","6 m","2 m","70 cm","4 m","23 cm","SHF"]',
+  'const BANDS=["160\\u00a0m","80\\u00a0m","40\\u00a0m","20\\u00a0m","17\\u00a0m","15\\u00a0m","12\\u00a0m","10\\u00a0m","60\\u00a0m","30\\u00a0m","6\\u00a0m","2\\u00a0m","70\\u00a0cm","4\\u00a0m","23\\u00a0cm","SHF"]')
 # ---------------- 1.1.0: ¿me oyen?, split/QSL, intercambio, QRP ----------------
 R('const SPOTS=','let SPOTS=')
 R('<div class="dxl dxlw" id="dxl"></div></details>',

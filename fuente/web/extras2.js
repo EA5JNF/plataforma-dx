@@ -23,7 +23,10 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   const k=KEYS.find(x=>x[0].toLowerCase()===String(e.key).toLowerCase());if(!k)return;e.preventDefault();k[1]()});
 /* --- novedades para socios: lo último, en lenguaje llano, solo una vez por versión --- */
 /* 2.11.170: novedades cortas y sin tecnicismos: como mucho cuatro, en una línea cada una */
-const NEWS=[["2.13.55",T("Novedades","What's new"),[
+const NEWS=[["2.13.58",T("Novedades","What's new"),[
+  T("Nuevas bandas: 4 m, 23 cm y SHF (13 cm y superiores, con el QO-100), en el clúster, los filtros, el mapa, la búsqueda, V-UHF y tu log.","New bands: 4 m, 23 cm and SHF (13 cm and up, including QO-100), in the cluster, filters, map, search, V-UHF and your log."),
+  T("Los botones de modo, banda y tipo del clúster responden al instante.","The cluster mode, band and type buttons respond instantly.")]],
+ ["2.13.55",T("Novedades","What's new"),[
   T("Al anunciar un spot puedes elegir el modo; si vienes del botón de una estación, ya viene puesto.","When posting a spot you can choose the mode; if you come from a station's button, it is already set.")]],
  ["2.13.53",T("Novedades","What's new"),[
   T("En «DX» hay un solo bloque «Filtros»: continente, país, oído desde y antigüedad filtran ahora también la lista del clúster.","In «DX» there is a single «Filters» block: continent, country, heard from and age now also filter the cluster list."),

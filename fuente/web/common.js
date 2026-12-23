@@ -31,7 +31,7 @@ function setTheme(t,save){document.documentElement.setAttribute("data-theme",t);
   const m=document.querySelector('meta[name="theme-color"]');if(m){const c=t==="light"?"#ffffff":"#0a0e13";if(document.documentElement.classList.contains("redn"))m.dataset.rn=c;else m.setAttribute("content",c)}
   /* 2.11.125: los colores de banda se leen siempre SIN el modo rojo (antes, si cambiaba el tema con el modo rojo puesto,
      se quedaban en rojo para siempre hasta recargar) */
-  try{if(typeof BC!=="undefined"&&Array.isArray(BC)){const OLD=BC.slice();const rs=document.getElementById("rednsty");const was=rs?rs.disabled:false;if(rs)rs.disabled=true;let cs;try{cs=getComputedStyle(document.documentElement);const v=["--b160","--b80","--b40","--b20","--b17","--b15","--b12","--b10","--b60","--b30","--b6","--b2","--b70"].map(x=>cs.getPropertyValue(x).trim());if(v[0]&&!/^rgba?\(\d+,\s*0,\s*0/.test(v[0]))BC.splice(0,BC.length,...v)}finally{if(rs)rs.disabled=was}
+  try{if(typeof BC!=="undefined"&&Array.isArray(BC)){const OLD=BC.slice();const rs=document.getElementById("rednsty");const was=rs?rs.disabled:false;if(rs)rs.disabled=true;let cs;try{cs=getComputedStyle(document.documentElement);const v=["--b160","--b80","--b40","--b20","--b17","--b15","--b12","--b10","--b60","--b30","--b6","--b2","--b70","--b4","--b23","--bshf"].map(x=>cs.getPropertyValue(x).trim());if(v[0]&&!/^rgba?\(\d+,\s*0,\s*0/.test(v[0]))BC.splice(0,BC.length,...v)}finally{if(rs)rs.disabled=was}
     /* 2.11.126: cambio instantáneo de los colores de banda: se sustituye cada color del tema anterior por el del nuevo
        directamente en lo ya dibujado (antes había que esperar a redibujar la página) */
     try{const M=new Map();OLD.forEach((o,i)=>{const n=BC[i];if(o&&n&&o.toLowerCase()!==n.toLowerCase())M.set(o.toLowerCase(),n)});
@@ -303,8 +303,13 @@ window.ACRACB_afterDraw=window.ACRACB_afterDraw||[];
     let w=0,tx=0;probe.querySelectorAll("button").forEach(b=>{const r=b.getBoundingClientRect().width,cs=getComputedStyle(b);w=Math.max(w,r);tx=Math.max(tx,r-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))});probe.remove();return {w,tx}}
   function apply(rows,m,avail,n){let w=m.w;if(w*n>avail)w=Math.max(Math.floor(avail/n),m.tx+16);const px=Math.ceil(w)+"px";
     rows.forEach(r=>{if(r.style.getPropertyValue("--eqw")!==px)r.style.setProperty("--eqw",px);if(!r.classList.contains("eqw"))r.classList.add("eqw")})}
+  /* 2.13.58: solo se vuelve a medir si cambia algo que influye (ancho, letra, vista, textos); antes medía en cada clic de la
+     página, dos veces, creando copias invisibles de todos los botones */
+  let SIG="";
   function all(){const nav=document.querySelector(".nav");if(!nav)return;const av=nav.clientWidth;if(!av)return;
     const nb=[...nav.querySelectorAll(":scope > button")].filter(vis);
+    {const rs=[...document.querySelectorAll(".ptabs")];const sg=av+"|"+getComputedStyle(document.documentElement).fontSize+"|"+document.documentElement.className+"|"+nb.map(b=>b.innerHTML).join("¦")+"|"+rs.map(r=>[...r.querySelectorAll(":scope > button")].filter(vis).map(b=>b.textContent).join("¦")).join("‖");
+      if(sg===SIG)return;SIG=sg}
     if(nb.length)apply([nav],natural(nb.map(b=>b.innerHTML),"nav"),av,nb.length);
     const rows=[...document.querySelectorAll(".ptabs")];const tb=rows.flatMap(r=>[...r.querySelectorAll(":scope > button")].filter(vis));
     if(tb.length){const most=Math.max(...rows.map(r=>[...r.querySelectorAll(":scope > button")].filter(vis).length));apply(rows,natural(tb.map(b=>b.innerHTML),"ptabs"),av-8,most)}}
@@ -421,7 +426,7 @@ window.ACRACB_afterDraw=window.ACRACB_afterDraw||[];
   function actHTML(){let sp=[],ob=[];try{sp=window.ACRACB_spotHist?ACRACB_spotHist().filter(x=>!x.ret&&x.b!=null):[]}catch(e){}
     try{ob=(typeof OBS!=="undefined"&&Array.isArray(OBS)?OBS:[]).filter(o=>o&&o.b!=null&&o.at)}catch(e){}
     if(!sp.length&&!ob.length)return "";
-    const BN=["160 m","80 m","40 m","20 m","17 m","15 m","12 m","10 m","60 m","30 m","6 m","2 m","70 cm"],ORD=[0,1,8,2,9,3,4,5,6,7,10,11,12];
+    const BN=["160 m","80 m","40 m","20 m","17 m","15 m","12 m","10 m","60 m","30 m","6 m","2 m","70 cm","4 m","23 cm","SHF"],ORD=[0,1,8,2,9,3,4,5,6,7,10,13,11,12,14,15];
     const rows=ORD.map(b=>{const s=sp.filter(x=>x.b===b).length,rx=ob.filter(o=>o.b===b&&(o.dir||"rx")==="rx"),tx=ob.filter(o=>o.b===b&&o.dir==="tx");
       if(!s&&!rx.length&&!tx.length)return "";return `<div class="actr" role="row"><span role="rowheader">${BN[b]}</span><span role="cell">${s||"–"}</span><span role="cell">${rx.length?rx.filter(o=>o.h).length+" / "+rx.length:"–"}</span><span role="cell">${tx.length?tx.filter(o=>o.h).length+" / "+tx.length:"–"}</span></div>`}).join("");
     const loc=window.ACRACB_LANG==="en"?"en-GB":"es-ES",now=new Date(),mk=d=>d.getUTCFullYear()*12+d.getUTCMonth(),m0=mk(now);

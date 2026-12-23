@@ -25,7 +25,7 @@ const nzM=kp=>kp==null?"—":kp<2?"S0–S1":kp<3?"S1–S2":kp<4?"S2–S3":kp<5?"
 function bandN(b,lh){return memo("stbn|"+b+"|"+lh+"|"+MOD()+"|"+st.mode,()=>{let n=0;for(const t of TG().filter(inMode)){const p=Math.max(prob(t,lh,b,false).p,prob(t,lh,b,true).p);if(p>=.3)n++}return n})}
 function lvN(n){return n>=40?["g",T(`${n} zonas`,`${n} zones`)]:n>=10?["y",T(`${n} zonas`,`${n} zones`)]:n>0?["o",T(`${n} zona${n===1?"":"s"}`,`${n} zone${n===1?"":"s"}`)]:["r",T("cerrada","closed")]}
 /* 2.11.86: hf(true) da todas las bandas del modo, también 6 m, 2 m y 70 cm, para el detalle por banda */
-function hf(all){const out=[];try{let now=12;try{now=localNow()}catch(_){}const bs=(all?BI0().filter(b=>b<=12):BI().filter(b=>b<10)).sort((a,b)=>MHZ[a]-MHZ[b]);
+function hf(all){const out=[];try{let now=12;try{now=localNow()}catch(_){}const bs=(all?BI0():BI().filter(b=>b<10)).sort((a,b)=>MHZ[a]-MHZ[b]);
   for(const b of bs)out.push([BANDS[b],lvN(bandN(b,now)),lvN(bandN(b,13)),lvN(bandN(b,1)),bandN(b,now),b,bandN(b,13),bandN(b,1)])}catch(e){}return out}
 function vhf(){try{const s=window.ACRACB_vuhf&&ACRACB_vuhf.state();if(!s)return [];const es6=s.es.cl.find(([b,c])=>b==="6"&&c.you)||(s.es.obsB||[]).includes("6 m"),es2=s.es.cl.find(([b,c])=>b==="2"&&c.you)||(s.es.obsB||[]).includes("2 m");
   const L3=(l,o,n,c)=>l==="g"?["g",o]:l==="y"?["y",n]:["r",c];
@@ -59,7 +59,7 @@ function head(){if(typeof L==="undefined"||!L)return `<span class="sth-main"><sp
   /* 2.11.90: la ficha dice qué bandas (6 m, 2 m, 70 cm) y, debajo, por qué fenómeno */
   /* 2.11.92: la ficha V-UHF dice exactamente lo mismo que las líneas de 6 m, 2 m y 70 cm de Ahora → V-UHF y de Bandas
      (misma función, vhfStatus): primero lo abierto; si no hay nada abierto, lo posible; si no, cerrado */
-  let VS=[];try{VS=[10,11,12].map(b=>[b,vhfStatus(b)]).filter(x=>x[1])}catch(_){}
+  let VS=[];try{VS=(typeof VBL!=="undefined"?VBL:[10,11,12]).map(b=>[b,vhfStatus(b)]).filter(x=>x[1])}catch(_){}
   const pickL=VS.some(x=>x[1][0]==="g")?"g":VS.some(x=>x[1][0]==="y")?"y":null,sel=pickL?VS.filter(x=>x[1][0]===pickL):[];
   const bn=sel.map(x=>BANDS[x[0]]),bl=bn.length>1?bn.slice(0,-1).join(", ")+T(" y "," and ")+bn[bn.length-1]:bn[0]||"";
   const sub=sel.length===1?String(sel[0][1][1]):pickL==="g"?T(`${sel.length} bandas abiertas`,`${sel.length} bands open`):T(`${sel.length} bandas posibles`,`${sel.length} bands possible`);

@@ -23,7 +23,9 @@ const base=c=>String(c||"").toUpperCase().split("/").sort((a,b)=>b.length-a.leng
 const ICON=`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a3 3 0 0 1 0 6"/><path d="M19 6a7 7 0 0 1 0 12"/></svg>`;
 window.ACRACB_spotIcon=ICON;
 /* 2.12.6: también «7.150.5» (MHz.kHz.décima), además de 7150.5, 7150,5 y 7.1505 */
-function khz(v){const k0=window.ACRACB_fParse?ACRACB_fParse(v):(()=>{const n=parseFloat(String(v||"").trim().replace(",","."));return n<1000?n*1000:n})();if(!isFinite(k0)||k0<=0)return null;const k=k0;return k>=1800&&k<=450000?Math.round(k*10)/10:null}
+/* 2.13.58: hasta SHF. «10368.2» se lee como MHz si en kHz no cae en ninguna banda (en kHz sería 10,368 MHz) */
+const inBK=k=>BRK.some(r=>k>=r[1]&&k<=r[2]);
+function khz(v){const k0=window.ACRACB_fParse?ACRACB_fParse(v):(()=>{const n=parseFloat(String(v||"").trim().replace(",","."));return n<1000?n*1000:n})();if(!isFinite(k0)||k0<=0)return null;let k=k0;if(!inBK(k)&&inBK(k*1000))k*=1000;return k>=1800&&k<=250000000?Math.round(k*10)/10:null}
 /* 2.13.55: modo del spot. Los clústeres no tienen un campo de modo: va al principio del comentario («FT8 -12dB»), que es de donde
    lo leen el intermediario y los demás clústeres. Si el comentario ya lo dice, no se repite; entre los dos, 30 caracteres */
 const SPM=["CW","SSB","FT8","FT4","RTTY","AM","FM","PSK31","JT65","MSK144","Q65","SSTV","DV"];
@@ -43,7 +45,7 @@ const manual=s=>T(`Si quieres, puedes anunciarlo tú mismo en <a href="${WEB}" t
 
 /* ---- spots de los socios: llegan del intermediario cada 15 s (con la página a la vista) y entran en el clúster de la
    plataforma marcados como «comunicados por un socio»; los tuyos salen al momento en tu dispositivo ---- */
-const BRK=[[0,1800,2000],[1,3500,4000],[8,5250,5450],[2,7000,7300],[9,10100,10150],[3,14000,14350],[4,18068,18168],[5,21000,21450],[6,24890,24990],[7,28000,29700],[10,50000,54000],[11,144000,146000],[12,430000,440000]];
+const BRK=[[0,1800,2000],[1,3500,4000],[8,5250,5450],[2,7000,7300],[9,10100,10150],[3,14000,14350],[4,18068,18168],[5,21000,21450],[6,24890,24990],[7,28000,29700],[10,50000,54000],[13,69900,71500],[11,144000,146000],[12,430000,440000],[14,1240000,1300000],[15,2300000,2450000],[15,5725000,5850000],[15,10000000,10500000],[15,24000000,24250000],[15,47000000,47200000],[15,76000000,81000000],[15,134000000,141000000],[15,241000000,250000000]];
 try{localStorage.removeItem("acracb_sociocod")}catch(_){}
 let MYI={t:0,s:new Set()};function myIds(){if(Date.now()-MYI.t>1000)MYI={t:Date.now(),s:new Set(mineAll().map(x=>x.id).filter(Boolean))};return MYI.s}
 function mineAll(){try{return (JSON.parse(get(KMINE)||"[]")||[]).filter(x=>Date.now()-x.ts<36e5)}catch(_){return []}}
