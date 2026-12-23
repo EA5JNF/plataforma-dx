@@ -1301,3 +1301,11 @@ document.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target&&ev.targ
   (window.ACRACB_afterDraw=window.ACRACB_afterDraw||[]).push(()=>document.querySelectorAll("#spots .clview").forEach(upd));
   const sp=document.getElementById("spots");if(sp)new MutationObserver(()=>sp.querySelectorAll(".clview").forEach(upd)).observe(sp,{childList:true});
   addEventListener("resize",()=>document.querySelectorAll("#spots .clview").forEach(upd))})();
+/* 2.13.54: en tableta, una etiqueta larga («modo sin anunciar», «DTMBA I-0570PG») pasa a dos líneas solo entre palabras,
+   nunca por dentro de una (ni por el guion de «NL-0329»): cada palabra va en su propia pieza que no se parte */
+(()=>{const SEL=".scl>.l-tags :is(.xtag,.tag,.nwb,.nsb)";
+  const wrapTag=t=>{if(t.dataset.tw)return;t.dataset.tw="1";const walk=n=>{for(const c of [...n.childNodes]){if(c.nodeType===3){const v=c.nodeValue;if(!/\S\s+\S/.test(v))continue;
+        const f=document.createDocumentFragment();v.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p))f.appendChild(document.createTextNode(" "));else{const s=document.createElement("span");s.className="tw";s.textContent=p;f.appendChild(s)}});c.replaceWith(f)}
+      else if(c.nodeType===1&&!c.classList.contains("tw")&&c.tagName!=="IMG")walk(c)}};walk(t)};
+  const run=root=>{try{(root.matches&&root.matches(SEL)?[root]:[]).concat([...(root.querySelectorAll?root.querySelectorAll(SEL):[])]).forEach(wrapTag)}catch(_){}};
+  run(document);try{new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1)run(n)}).observe(document.documentElement,{childList:true,subtree:true})}catch(_){}})();

@@ -3880,10 +3880,10 @@ html.vl:not(.vc) .sc.scl>.l-oh,html.vl:not(.vc) .sclh>.l-oh{min-width:max-conten
 
 /* 2.13.36: en inglés «Do you hear it?» es más largo: un poco más de columna para que no se corte ni pise nada */
 @container (min-width:561px) and (max-width:1060px) and (min-width:40em){
- html:lang(en).vc.vl .sclh.sclh.sclh.sclh.sclh,html:lang(en).vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch 8.8ch 6ch 5ch 12.5ch 14ch 7ch 5ch 8.8rem minmax(0,1fr) 1.1em!important}
+ html:lang(en).vc.vl .sclh.sclh.sclh.sclh.sclh,html:lang(en).vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch 8.8ch 6ch 5ch 12.5ch 14ch 7ch 5ch 6.8rem minmax(0,1fr) 1.1em!important}
 }
 @container (min-width:561px) and (max-width:960px) and (min-width:40em){
- html:lang(en).vc.vl .sclh.sclh.sclh.sclh.sclh,html:lang(en).vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch 8.8ch 6ch 5ch 11ch 2.2em 7ch 5ch 8.8rem minmax(0,1fr) 1.1em!important}
+ html:lang(en).vc.vl .sclh.sclh.sclh.sclh.sclh,html:lang(en).vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch 8.8ch 6ch 5ch 11ch 2.2em 7ch 5ch 6.8rem minmax(0,1fr) 1.1em!important}
 }
 /* 2.13.36: en listas anchas (ordenador) un indicativo de 11 o más caracteres («OK/SP6WBL/P») salía cortado con «…»: se encoge la
    letra solo lo justo, como ya se hacía en las estrechas */
@@ -4002,7 +4002,7 @@ html.bigt .chip .v .nw{white-space:normal;overflow-wrap:anywhere}
    «¿Quién la anuncia?»), para que las etiquetas no se queden sin sitio */
 @container (min-width:561px) and (max-width:719px) and (min-width:40em){
  html.vc.vl .sclh.sclh.sclh.sclh.sclh,html.vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch 8.8ch 6ch 5ch 12.5ch 2.2em 5ch 6.6rem minmax(0,1fr) 1.1em!important}
- html:lang(en).vc.vl .sclh.sclh.sclh.sclh.sclh,html:lang(en).vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch 8.8ch 6ch 5ch 11ch 2.2em 5ch 8.8rem minmax(0,1fr) 1.1em!important}
+ html:lang(en).vc.vl .sclh.sclh.sclh.sclh.sclh,html:lang(en).vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch 8.8ch 6ch 5ch 11ch 2.2em 5ch 6.8rem minmax(0,1fr) 1.1em!important}
  html.vc.vl .sclh.sclh.sclh.sclh.sclh>.l-by,html.vc.vl .sc.scl.scl.scl.scl.scl.scl>.l-by{display:none!important}
  html.vc.vl .sclh.sclh.sclh.sclh.sclh>.l-p,html.vc.vl .sc.scl.scl.scl.scl.scl.scl>.l-p{grid-column:7!important}
  html.vc.vl .sclh.sclh.sclh.sclh.sclh>.l-oh,html.vc.vl .sc.scl.scl.scl.scl.scl.scl>.l-oh{grid-column:8!important}
@@ -4034,3 +4034,25 @@ html.bigt .chip .v .nw{white-space:normal;overflow-wrap:anywhere}
 #srch>details.clfilt{grid-column:1/-1!important;margin:8px 0 0!important;border-radius:8px!important;border-top:1px solid var(--line)!important}
 #srch>#srchres{grid-column:1/-1!important}
 #f_cl>details.clfold:first-of-type,#f_cl>.clheat:first-of-type{border-top:1px solid var(--line)!important}
+/* 2.13.54: tableta: la etiqueta larga pasa a dos líneas entre palabras en vez de cortarse con «…» */
+@container (min-width:561px) and (max-width:1060px) and (min-width:40em){
+ html.vl body .sc.scl.scl.scl.scl.scl.scl>.l-tags :is(.xtag,.nwb,.nsb,.tag){white-space:normal!important;text-overflow:clip!important;overflow:visible!important;line-height:1.25;text-align:left}
+ html.vl body .sc.scl.scl.scl.scl.scl.scl>.l-tags .tw{white-space:nowrap}
+ html.vl body .sc.scl.scl.scl.scl.scl.scl>.l-tags{overflow:visible!important;row-gap:3px}
+}
+/* 2.13.54: tableta en inglés: «Do you hear it?» pasa a dos líneas y deja sitio a las etiquetas (antes se quedaban en 29 px) */
+@container (min-width:561px) and (max-width:1060px) and (min-width:40em){
+ html:lang(en).vc.vl body .sc.scl.scl.scl.scl.scl.scl>.l-oh .ohq{white-space:normal!important;text-align:left;line-height:1.2;min-width:0;max-width:calc(100% - 2.8rem);flex:0 1 auto!important}
+ html:lang(en).vc.vl body .sc.scl.scl.scl.scl.scl.scl>.l-oh .ohr{min-width:0;flex-wrap:nowrap}
+}
+/* 2.13.54: tableta: en el aviso DX, el botón «visto» y el desplegable van en su segunda línea, a la derecha (como ya se veían),
+   sin crear columnas ocultas que le quitaban unos 45 px a las etiquetas */
+@container (min-width:561px) and (max-width:1060px) and (min-width:40em){
+ html.vc.vl body .sc.scl.scl.scl.scl.scl.scl>.l-hx{grid-column:1/-1!important;grid-row:2!important;justify-self:end}
+}
+/* 2.13.54: cada palabra de una etiqueta es una pieza entera (no se parte por el guion); solo si una palabra no cabe sola en su
+   columna (letra muy grande) sigue en la línea de abajo en vez de esconderse tras «…» */
+.scl>.l-tags .tw{display:inline-block;max-width:100%;overflow-wrap:anywhere;white-space:inherit;vertical-align:top}
+@container (min-width:561px) and (max-width:1060px) and (min-width:40em){
+ html.vl body .sc.scl.scl.scl.scl.scl.scl>.l-tags .tw{white-space:normal}
+}

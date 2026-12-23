@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.54
+
+- Tableta: las etiquetas largas del clúster y del aviso DX («modo sin anunciar», «V-UHF a tu alcance · 2 m», «Indicativo especial», «DTMBA I-0570PG») ya no se cortan con «…»: pasan a dos líneas, siempre entre palabras y sin partir ninguna. En inglés, «Do you hear it?» también pasa a dos líneas para dejarles sitio. En el aviso DX, el botón «visto» ya no le quita espacio a las etiquetas. Con letra muy grande en el ordenador, una palabra que no cabe sola en su columna sigue en la línea de abajo en vez de esconderse tras «…». Comprobado de 744 a 1080 px, en español e inglés, en Chrome y Safari.
+
+---
+
+- Tablets: long tags in the cluster and the DX alert («mode not announced», «V-UHF in reach · 2 m», «Special event call», «DTMBA I-0570PG») are no longer cut with «…»: they go onto two lines, always between words and without splitting any. In English, «Do you hear it?» also goes onto two lines to make room. In the DX alert, the «seen» button no longer takes space from the tags. With very large text on desktop, a word that does not fit its column on its own continues on the next line instead of hiding behind «…». Checked from 744 to 1080 px, in Spanish and English, in Chrome and Safari.
+
 ## 2.13.53
 
 - DX: el bloque «Filtros» pasa al buscador, entre la caja de búsqueda y los resultados. En la 2.13.52 quedaba debajo, en el clúster, y los resultados salían por encima de los filtros. Ahora el orden es buscar, filtrar y, debajo, lo encontrado; la lista del clúster sigue más abajo con los mismos filtros.
