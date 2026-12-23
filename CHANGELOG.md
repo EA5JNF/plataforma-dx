@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.52
+
+- DX: un solo bloque «Filtros». Antes había dos con el mismo nombre: uno en el buscador (continente, país, oído desde y antigüedad), que solo afectaba a la búsqueda, y otro en el clúster (modos, tipos y bandas). Ahora todo está en el del clúster, y los cuatro selectores filtran a la vez la lista del clúster, el mapa de actividad y la búsqueda. El resumen del bloque dice qué filtros están puestos.
+
+---
+
+- DX: a single «Filters» block. There used to be two with the same name: one in the search box (continent, country, heard from and age), which only affected the search, and another in the cluster (modes, types and bands). Everything is now in the cluster one, and the four selectors filter the cluster list, the activity map and the search at the same time. The block summary says which filters are on.
+
 ## 2.13.51
 
 - Tableta (iPad y similares), repaso completo: en «Resumen ahora», «Bandas ahora» y «Raras en el aire» ya no van dentro de un segundo recuadro, y todas las tarjetas se ven iguales. Las barras de páginas y pestañas caben enteras («Cómo funciona», «¿Me oyen?», «QRP»). En el clúster, columnas y etiquetas ajustadas para que el lado derecho no se corte; en el iPad mini, «Qué hacer ahora» oculta la columna «Publica» para que quepa todo. Rejilla del Sol sin franja sobrante a la derecha. Comprobado en 10 tamaños de iPad, vertical y horizontal, en español e inglés, en Chrome y Safari.

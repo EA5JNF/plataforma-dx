@@ -773,15 +773,25 @@ function ezHeatUpd(){try{if(typeof st==="undefined"||st.page!=="ahora")return;co
 /* también al arrancar (el primer dibujo es anterior a esta parte) y al volver a Ahora */
 setTimeout(()=>{window.requestIdleCallback?requestIdleCallback(ezHeatUpd,{timeout:3000}):ezHeatUpd()},800);
 document.addEventListener("click",ev=>{if(ev.target.closest&&ev.target.closest(".nav button"))setTimeout(ezHeatUpd,80)});
+function xfQ(){const g=id=>{const e=$(id);return e?e.value:""};const X={cont:g("srdx"),ent:g("srent"),scont:g("srcs"),age:+g("sra")||0,chips:[]};
+  if(X.cont)X.chips.push(T("DX en ","DX in ")+contName(X.cont));if(X.ent)X.chips.push(X.ent);if(X.scont)X.chips.push(T("spotter en ","spotter in ")+contName(X.scont));if(X.age)X.chips.push(T(`últimos ${X.age} min`,`last ${X.age} min`));X.n=X.chips.length;return X}
+function xfEnt(c){try{return (callEnt(c)||{}).name||""}catch(_){return ""}}
+function xfSpot(X,s,e,a){if(X.age&&!(a!=null&&a<=X.age))return false;if(X.ent&&xfEnt(s.call)!==X.ent)return false;
+  if(X.cont&&(s.cont||contLL(s.dx||(window.ACRACB_areaPos&&ACRACB_areaPos(s.call)))||(e&&e.t&&e.t.cont))!==X.cont)return false;
+  if(X.scont){const fp=Array.isArray(s.from)&&s.from[0]?s.from[0]:null;const by0=(Array.isArray(s.by)?s.by:[s.by])[0];if(contLL(fp||(by0&&window.ACRACB_areaPos&&ACRACB_areaPos(by0)))!==X.scont)return false}return true}
+function xfProg(X,o){if(X.scont)return false;if(X.age&&!(o.a!=null&&o.a<=X.age))return false;if(X.ent&&xfEnt(o.call)!==X.ent)return false;
+  if(X.cont&&(contOf(o.call,o.dx,o.band)||contLL(o.dx||(window.ACRACB_areaPos&&ACRACB_areaPos(o.call))))!==X.cont)return false;return true}
 function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS!=="function")return;if(LH==null)LH=st.mhour;try{clubStrip()}catch(e){console.error(e)}
-  let bx=$("clbar");if(!bx){bx=document.createElement("div");bx.id="clbar";const cf=$("clfilt");if(cf)cf.appendChild(bx);else box.parentNode.insertBefore(bx,box)}
+  let bx=$("clbar");if(!bx){bx=document.createElement("div");bx.id="clbar";const cf=$("clfilt"),dm=$("dxmodes");if(cf&&dm&&dm.parentNode===cf)dm.after(bx);else if(cf)cf.appendChild(bx);else box.parentNode.insertBefore(bx,box)}
   const bs=bandsOK();
   /* DX */
   const sp=SPOTS().filter(s=>!isActSpot(s)).map(s=>({s,e:spotEval(s,LH),a:spotAge(s)})).filter(x=>x.e&&(spotKind(x.s)==="dx"||spotKind(x.s)==="ind"));
   sp.sort((x,y)=>(spotKind(x.s)==="dx")-(spotKind(y.s)==="dx")||0);
   const dxs=sp.filter(x=>spotKind(x.s)==="dx").sort((a,b)=>b.e.p-a.e.p).concat(sp.filter(x=>spotKind(x.s)==="ind"));
   /* programas */
-  const pa=progAll().filter(o=>bs.has(o.band)&&modeOK(o)&&(o.a==null||o.a<=60));
+  let pa=progAll().filter(o=>bs.has(o.band)&&modeOK(o)&&(o.a==null||o.a<=60));
+  /* 2.13.52: un solo bloque de filtros: continente, país, oído desde y antigüedad filtran también esta lista (antes, solo la búsqueda) */
+  {const X=xfQ();if(X.n){const keep=dxs.filter(x=>xfSpot(X,x.s,x.e,x.a));dxs.length=0;dxs.push(...keep);pa=pa.filter(o=>xfProg(X,o))}}
   const counts={dx:dxs.length};PROGS.forEach(p=>counts[p]=pa.filter(o=>catOf(o)===p).length);
   /* 2.11.268: el mapa de actividad, con las mismas estaciones que esta lista */
   HPOP=buildHPOP(dxs,pa);
@@ -791,7 +801,7 @@ function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS
   bx.innerHTML=bar(counts,bcounts)+legend();wire(bx);
   /* 2.10.0: los filtros van plegados; el resumen dice qué se está mostrando */
   {const fs=$("clfs");if(fs){const ty=["dx"].concat(PROGS).filter(t=>TYPES.has(t)).map(CATN);const bsl2=ORD.filter(b=>BSEL.has(b)).map(b=>BANDS[b]);
-    fs.textContent=[CMSTXT(),bsl2.length?bsl2.join(", "):T("todas las bandas","all bands"),ty.length&&ty.length<1+PROGS.length?ty.join(", "):T("DX y actividades","DX and activations")].join(" · ")}}
+    fs.textContent=[CMSTXT(),bsl2.length?bsl2.join(", "):T("todas las bandas","all bands"),ty.length&&ty.length<1+PROGS.length?ty.join(", "):T("DX y actividades","DX and activations")].concat(xfQ().chips).join(" · ")}}
   const inB=b=>!BSEL.size||BSEL.has(b),bsl=ORD.filter(b=>BSEL.has(b)).map(b=>BANDS[b]);
   const bl=bsl.length?" "+T("en","on")+" "+(bsl.length>1?bsl.slice(0,-1).join(", ")+T(" y "," and ")+bsl[bsl.length-1]:bsl[0]):"";
   let h="";const srcs=[];const VL=document.documentElement.classList.contains("vl");
@@ -1195,7 +1205,7 @@ function contLL(p){if(!p||!isFinite(p[0])||!isFinite(p[1]))return null;let [lon,
   if(lon>=95&&lat<=7&&!(lon<104.5&&lat>1))return "OC";if(lon>=116&&lon<=127&&lat>4.5&&lat<=21)return "OC";if(lon>=130&&lat<24)return "OC";return "AS"}
 window.ACRACB_cont=contLL;
 function contOf(call,dx,band){try{const e=spotEval({call,dx:dx||(window.ACRACB_areaPos&&ACRACB_areaPos(call)),band:band!=null?band:3,kind:"dx",from:[]},st.mhour);return e&&e.t?e.t.cont:null}catch(_){return null}}
-function srchRun(){const box=$("srchres"),inp=$("srchq");if(!box||!inp)return;const Q=selQ();{const n=["srb","srm","srdx","srent","srcs","srt","sra"].filter(id=>$(id)&&$(id).value).length,fn=$("srfn");if(fn)fn.textContent=n?`(${n} ${n===1?T("activo","active"):T("activos","active")})`:""}const clr=$("srchx");if(clr)clr.hidden=!Q;if(!Q){box.hidden=true;box.innerHTML="";return}
+function srchRun(){const box=$("srchres"),inp=$("srchq");if(!box||!inp)return;const Q=selQ();{}const clr=$("srchx");if(clr)clr.hidden=!Q;if(!Q){box.hidden=true;box.innerHTML="";return}
   const lh=st.mhour;const out=[];
   for(const s of (L.spots||[])){const ent=(s.dxcc||"")+" "+(()=>{try{return (callEnt(s.call)||{}).name||""}catch(_){return ""}})();
     if(!sMatch(Q,{call:s.call,f:s.f,band:s.band,mode:modeOf(s),prog:null,ent}))continue;if(Q.entn&&(()=>{try{return (callEnt(s.call)||{}).name}catch(_){return ""}})()!==Q.entn)continue;const a=spotAge(s);if(Q.age&&!(a!=null&&a<=Q.age))continue;const e=spotEval(s,lh);if(Q.cont&&(s.cont||contLL(s.dx||(window.ACRACB_areaPos&&ACRACB_areaPos(s.call)))||(e&&e.t&&e.t.cont))!==Q.cont)continue;
@@ -1214,7 +1224,10 @@ function srchRun(){const box=$("srchres"),inp=$("srchq");if(!box||!inp)return;co
   box.innerHTML=h;box.hidden=false;const pb=box.querySelector("[data-srcall]");if(pb)pb.onclick=()=>{try{openCall(pb.dataset.srcall)}catch(_){}}}
 function srchInit(){const sec=document.querySelector('section[data-pg="dx"]');if(!sec||$("srch"))return;const w=document.createElement("div");w.id="srch";w.className="card srch";
   w.innerHTML=`<label class="srl" for="srchq">${T("Buscar en los clústeres","Search the clusters")}</label><div class="srrow"><input id="srchq" type="search" aria-label="${T("Buscar en los clústeres","Search the clusters")}" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="60" placeholder="${T("Indicativo, frecuencia o país","Callsign, frequency or country")}"><button type="button" class="btn" id="srchx" hidden>${T("Borrar","Clear")}</button></div>
-    <details class="srf" id="srf"><summary>${T("Filtros","Filters")} <span class="srfh">${T("país, continente y antigüedad","country, continent and age")}</span>${""} <span class="srfn" id="srfn"></span></summary><div class="srsel">
+    <div id="srchres" hidden aria-live="polite"></div>`;
+  {const pt=sec.querySelector(":scope>.ptabs");if(pt)pt.after(w);else sec.insertBefore(w,sec.firstElementChild)}
+  /* 2.13.52: los selectores van dentro del único bloque «Filtros» del clúster (antes había dos bloques con el mismo nombre) */
+  {const cf=$("clfilt"),fx=document.createElement("div");fx.className="xfwrap";fx.innerHTML=`<div class="srsel">
 
 
       <label><span>${T("Continente DX","DX continent")}</span><select id="srdx"><option value="">${T("Todos","All")}</option>${CONTS.map(x=>`<option value="${x[0]}">${T(x[1],x[2])} (${x[0]})</option>`).join("")}</select></label>
@@ -1222,10 +1235,8 @@ function srchInit(){const sec=document.querySelector('section[data-pg="dx"]');if
       <label><span>${T("Oído desde","Heard from")}</span><select id="srcs"><option value="">${T("Todos","All")}</option>${CONTS.map(x=>`<option value="${x[0]}">${T(x[1],x[2])} (${x[0]})</option>`).join("")}</select></label>
 
       <label><span>${T("Antigüedad","Age")}</span><select id="sra"><option value="">${T("Todas","All")}</option><option value="15">${T("Últimos 15 min","Last 15 min")}</option><option value="30">${T("Últimos 30 min","Last 30 min")}</option><option value="60">${T("Última hora","Last hour")}</option></select></label>
-    </div><p class="note srsrc">${T("Busca en los spots recientes del clúster DX y el RBN, en POTA, SOTA, WWFF, IOTA, LLOTA y otros programas (diplomas gestionados por ACRACB: DCE, DEFE y DMVE; GMA, faros…) y en las DXpediciones anunciadas. Usa el mismo modo, las mismas bandas y los mismos tipos (DX, POTA…) que el clúster y el mapa, salvo que escribas otros en la búsqueda. En el texto, el asterisco * vale por cualquier cosa (EA8/* o */MM) y también puedes escribir banda o modo (20m FT8).","Searches recent DX cluster and RBN spots, POTA, SOTA, WWFF, IOTA, LLOTA and other programs (awards managed by ACRACB: DCE, DEFE and DMVE; GMA, lighthouses…) and announced DXpeditions. It uses the same mode, bands and types (DX, POTA…) as the cluster and the map, unless you type others in the search. In the text box the asterisk * matches anything (EA8/* or */MM) and you can also type a band or mode (20m FT8).")}</p></details>
-    <div id="srchres" hidden aria-live="polite"></div>`;
-  {const pt=sec.querySelector(":scope>.ptabs");if(pt)pt.after(w);else sec.insertBefore(w,sec.firstElementChild)}let tm=0;const inp=$("srchq"),x=$("srchx");
-  inp.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(srchRun,220)});x.onclick=()=>{inp.value="";w.querySelectorAll("select").forEach(s=>s.value="");srchRun();inp.focus()};w.querySelectorAll("select").forEach(s=>s.addEventListener("change",srchRun));
+    </div><p class="note srsrc">${T("Busca en los spots recientes del clúster DX y el RBN, en POTA, SOTA, WWFF, IOTA, LLOTA y otros programas (diplomas gestionados por ACRACB: DCE, DEFE y DMVE; GMA, faros…) y en las DXpediciones anunciadas. Usa el mismo modo, las mismas bandas y los mismos tipos (DX, POTA…) que el clúster y el mapa, salvo que escribas otros en la búsqueda. En el texto, el asterisco * vale por cualquier cosa (EA8/* o */MM) y también puedes escribir banda o modo (20m FT8).","Searches recent DX cluster and RBN spots, POTA, SOTA, WWFF, IOTA, LLOTA and other programs (awards managed by ACRACB: DCE, DEFE and DMVE; GMA, lighthouses…) and announced DXpeditions. It uses the same mode, bands and types (DX, POTA…) as the cluster and the map, unless you type others in the search. In the text box the asterisk * matches anything (EA8/* or */MM) and you can also type a band or mode (20m FT8).")}</p>`;if(cf)cf.appendChild(fx);else w.appendChild(fx)}let tm=0;const inp=$("srchq"),x=$("srchx");
+  inp.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(srchRun,220)});x.onclick=()=>{inp.value="";srchRun();inp.focus()};document.querySelectorAll(".xfwrap select").forEach(s=>s.addEventListener("change",()=>{srchRun();try{render()}catch(e){console.error(e)}}));
   /* 2.10.31: la lista de países se rellena con los que hay ahora en los clústeres, con cuántos spots */
   const fe=()=>{const sel=$("srent");if(!sel)return;const c=new Map();const add=call=>{let n="";try{n=(callEnt(call)||{}).name||""}catch(_){}if(n)c.set(n,(c.get(n)||0)+1)};/* mismos filtros de modo y banda que el resto: el número es lo que vas a ver */(typeof SPOTS==="function"?SPOTS():(L.spots||[])).forEach(z=>add(z.call));try{progAll().filter(o=>modeOK(o)&&(o.a==null||o.a<=60)).forEach(o=>add(o.call))}catch(_){}
     const v=sel.value,h=`<option value="">${T("Todos","All")}</option>`+[...c.entries()].sort((a,b)=>a[0].localeCompare(b[0],EN()?"en":"es")).map(([n,k])=>`<option value="${e2(n)}">${e2(n)} (${k})</option>`).join("");if(sel.dataset.h!==h){sel.innerHTML=h;sel.dataset.h=h;sel.value=v}};
