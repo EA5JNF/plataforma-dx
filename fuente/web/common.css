@@ -3869,21 +3869,21 @@ html.vl:not(.vc) .sc.scl>.l-oh,html.vl:not(.vc) .sclh>.l-oh{min-width:max-conten
    cabecera y en cada fila, y nunca se montan sobre las etiquetas; por debajo de 960 px el país va solo con la bandera
    (el nombre sigue en el desplegable y al pasar por encima) para dejarles sitio */
 @container (min-width:561px) and (max-width:1060px) and (min-width:40em){
- html.vc.vl .sclh.sclh.sclh.sclh.sclh,html.vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:9ch 9.6ch 6ch 5ch 12.5ch 14ch 7ch 5ch 7rem minmax(0,1fr) 1.1em!important}
+ html.vc.vl .sclh.sclh.sclh.sclh.sclh,html.vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch 8.8ch 6ch 5ch 12.5ch 14ch 7ch 5ch 6.6rem minmax(0,1fr) 1.1em!important}
  html.vc.vl .sc.scl.scl.scl.scl.scl.scl>.l-oh{min-width:0;overflow:hidden;justify-self:start}
 }
 @container (min-width:561px) and (max-width:960px) and (min-width:40em){
- html.vc.vl .sclh.sclh.sclh.sclh.sclh,html.vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:9ch 9.6ch 6ch 5ch 12.5ch 2.2em 7ch 5ch 7rem minmax(0,1fr) 1.1em!important}
+ html.vc.vl .sclh.sclh.sclh.sclh.sclh,html.vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch 8.8ch 6ch 5ch 12.5ch 2.2em 7ch 5ch 6.6rem minmax(0,1fr) 1.1em!important}
  html.vc.vl .sclh.sclh.sclh.sclh.sclh>.l-cty{font-size:0!important}
  html.vc.vl .sc.scl.scl.scl.scl.scl.scl>.l-cty{font-size:0!important;gap:0!important}
 }
 
 /* 2.13.36: en inglés «Do you hear it?» es más largo: un poco más de columna para que no se corte ni pise nada */
 @container (min-width:561px) and (max-width:1060px) and (min-width:40em){
- html:lang(en).vc.vl .sclh.sclh.sclh.sclh.sclh,html:lang(en).vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:9ch 9.6ch 6ch 5ch 12.5ch 14ch 7ch 5ch 8.8rem minmax(0,1fr) 1.1em!important}
+ html:lang(en).vc.vl .sclh.sclh.sclh.sclh.sclh,html:lang(en).vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch 8.8ch 6ch 5ch 12.5ch 14ch 7ch 5ch 8.8rem minmax(0,1fr) 1.1em!important}
 }
 @container (min-width:561px) and (max-width:960px) and (min-width:40em){
- html:lang(en).vc.vl .sclh.sclh.sclh.sclh.sclh,html:lang(en).vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:9ch 9.6ch 6ch 5ch 11ch 2.2em 7ch 5ch 8.8rem minmax(0,1fr) 1.1em!important}
+ html:lang(en).vc.vl .sclh.sclh.sclh.sclh.sclh,html:lang(en).vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch 8.8ch 6ch 5ch 11ch 2.2em 7ch 5ch 8.8rem minmax(0,1fr) 1.1em!important}
 }
 /* 2.13.36: en listas anchas (ordenador) un indicativo de 11 o más caracteres («OK/SP6WBL/P») salía cortado con «…»: se encoge la
    letra solo lo justo, como ya se hacía en las estrechas */
@@ -3980,4 +3980,43 @@ html.bigt .chip .v .nw{white-space:normal;overflow-wrap:anywhere}
  .clock .thbtn svg{width:24px!important;height:24px!important}
  .clock .langbtn>*{transform:scale(1.25)}
  .clock .thbtn{font-size:1.05rem!important;gap:8px}
+}
+/* 2.13.51: tableta (iPad y similares). «Bandas ahora» y «Raras en el aire» sin el recuadro interior de los desplegables abiertos
+   (parecía una tarjeta pegada dentro de otra): el contenido va directamente sobre la tarjeta, como en las demás */
+@media (min-width:641px) and (max-width:1180px){
+ #ezviz details.evbandsd[open],#ezviz details.evrared[open]{border-left:0!important;background:none!important;padding:0!important;border-radius:0!important}
+}
+/* clúster en tableta: «Hace» más estrecha y las etiquetas del comentario con letra algo menor, para que quepan enteras */
+@container (min-width:561px) and (max-width:1060px) and (min-width:40em){
+ html.vl body .sc.scl.scl.scl.scl.scl.scl>.l-tags .xtag,html.vl body .sc.scl.scl.scl.scl.scl.scl>.l-tags .nwb,html.vl body .sc.scl.scl.scl.scl.scl.scl>.l-tags .nsb{font-size:.66rem!important;padding:1px 5px!important;letter-spacing:0!important}
+}
+/* 2.13.51: tableta en vertical (iPad mini a iPad Pro 11"): las barras de páginas y de pestañas igualaban el ancho al de la
+   pestaña más larga y no cabían («Cómo funciona», «¿Me oyen?» y «QRP» cortadas o fuera). Cada pestaña ocupa lo que necesita
+   su nombre y el sobrante se reparte; en el ordenador sigue igual */
+@media (min-width:641px) and (max-width:1023px){
+ .nav.eqw button,.nav button{flex:1 1 auto!important;min-width:max-content!important;padding-left:8px!important;padding-right:8px!important;letter-spacing:.04em!important}
+ .ptabs.eqw button,.ptabs button{flex:1 1 auto!important;min-width:max-content!important;padding-left:8px!important;padding-right:8px!important;letter-spacing:0!important}
+ .ptabs.eqw,.ptabs{width:100%!important}
+}
+/* listas estrechas de tableta (p. ej. «Qué hacer ahora» en el iPad mini): sin la columna «Publica» (sigue en el desplegable,
+   «¿Quién la anuncia?»), para que las etiquetas no se queden sin sitio */
+@container (min-width:561px) and (max-width:719px) and (min-width:40em){
+ html.vc.vl .sclh.sclh.sclh.sclh.sclh,html.vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch 8.8ch 6ch 5ch 12.5ch 2.2em 5ch 6.6rem minmax(0,1fr) 1.1em!important}
+ html:lang(en).vc.vl .sclh.sclh.sclh.sclh.sclh,html:lang(en).vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch 8.8ch 6ch 5ch 11ch 2.2em 5ch 8.8rem minmax(0,1fr) 1.1em!important}
+ html.vc.vl .sclh.sclh.sclh.sclh.sclh>.l-by,html.vc.vl .sc.scl.scl.scl.scl.scl.scl>.l-by{display:none!important}
+ html.vc.vl .sclh.sclh.sclh.sclh.sclh>.l-p,html.vc.vl .sc.scl.scl.scl.scl.scl.scl>.l-p{grid-column:7!important}
+ html.vc.vl .sclh.sclh.sclh.sclh.sclh>.l-oh,html.vc.vl .sc.scl.scl.scl.scl.scl.scl>.l-oh{grid-column:8!important}
+ html.vc.vl .sclh.sclh.sclh.sclh.sclh>.l-tags,html.vc.vl .sc.scl.scl.scl.scl.scl.scl>.l-tags{grid-column:9!important}
+ html.vc.vl .sclh.sclh.sclh.sclh.sclh>.l-x,html.vc.vl .sc.scl.scl.scl.scl.scl.scl>.l-x{grid-column:10!important}
+}
+/* rejilla de valores del Sol en tableta (4 columnas): la última columna sin raya a la derecha ni margen sobrante (asomaba
+   una franja tras «Kp» y «Tormentas») */
+@media (min-width:641px) and (max-width:1180px){
+ #sw.sw{padding-right:0!important}
+ #sw.sw>:nth-child(4n){border-right:0!important;box-shadow:none!important}
+}
+/* listas estrechas de tableta (iPad mini y similares): 2 px menos entre columnas para que la etiqueta (Clúster,
+   DXpedición) quepa entera también en inglés */
+@container (min-width:561px) and (max-width:780px) and (min-width:40em){
+ html.vc.vl .sclh.sclh.sclh.sclh.sclh,html.vc.vl .sc.scl.scl.scl.scl.scl.scl{column-gap:5px!important}
 }

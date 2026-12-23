@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.51
+
+- Tableta (iPad y similares), repaso completo: en «Resumen ahora», «Bandas ahora» y «Raras en el aire» ya no van dentro de un segundo recuadro, y todas las tarjetas se ven iguales. Las barras de páginas y pestañas caben enteras («Cómo funciona», «¿Me oyen?», «QRP»). En el clúster, columnas y etiquetas ajustadas para que el lado derecho no se corte; en el iPad mini, «Qué hacer ahora» oculta la columna «Publica» para que quepa todo. Rejilla del Sol sin franja sobrante a la derecha. Comprobado en 10 tamaños de iPad, vertical y horizontal, en español e inglés, en Chrome y Safari.
+
+---
+
+- Tablets (iPad and similar), full pass: in «Summary now», «Bands now» and «Rare ones on air» no longer sit inside a second box, and all cards look alike. Page and tab bars fit completely («How it works», «Do you hear me?», «QRP»). In the cluster, columns and tags adjusted so the right side is not cut; on the iPad mini, «What to do now» hides the «Spotter» column so everything fits. Sun grid without a spare strip on the right. Checked on 10 iPad sizes, portrait and landscape, in Spanish and English, in Chrome and Safari.
+
 ## 2.13.50
 
 - Cabecera en tableta como en el móvil, a mayor escala: números y etiquetas más grandes y botones más altos con iconos más grandes, para que las dos barras no se vean vacías en una pantalla ancha. En el ordenador sigue como en la 2.13.48. Comprobado con los textos más largos, en español e inglés, de 320 a 1920 px.
