@@ -72,10 +72,12 @@ function reglas(){const R={v:2,lang:window.ACRACB_LANG==="en"?"en":"es",b:[],m:[
   /* 2.11.284: «V-UHF a tu alcance» también con la plataforma cerrada: el aparato calcula hasta dónde llega tu estación en 2 m y 70 cm
      (distancia a la que la probabilidad baja al 10 %, la misma regla que los avisos con la plataforma abierta) y el Worker solo compara distancias */
   try{if(R.X.vu&&typeof vhfProbD==="function"&&typeof vhfEIRPgain==="function"&&typeof TXP!=="undefined"&&TXP){const cb=typeof CMBANDS==="function"?CMBANDS():null,vu={};
-    for(const b of [11,12]){if(cb&&!cb.has(b))continue;if(typeof BSEL!=="undefined"&&BSEL.size&&!BSEL.has(b))continue;if(vhfEIRPgain(b)<=-40)continue;
+    for(const b of [13,11,12,14,15]){if(cb&&!cb.has(b))continue;if(typeof BSEL!=="undefined"&&BSEL.size&&!BSEL.has(b))continue;if(vhfEIRPgain(b)<=-40)continue;
       let lo=1,hi=3000;for(let i=0;i<25;i++){const m=(lo+hi)/2;if(vhfProbD(m,b,false).p>=.1)lo=m;else hi=m}if(lo>5){vu[lab(b)]=Math.round(lo);R.b.push(lab(b))}}
     if(Object.keys(vu).length)R.vu=vu}}catch(_){}
   try{if(typeof TXP!=="undefined"&&TXP&&isFinite(TXP[0])&&isFinite(TXP[1]))R.loc=[Math.round(TXP[1]),Math.round(TXP[0])]}catch(_){}
+  /* 2.13.62: los avisos, solo de spots oídos desde donde dice «Spots oídos desde» (vacío = todo el mundo) */
+  try{R.hf=(window.ACRACB_HF&&ACRACB_HF())||""}catch(_){}
   try{const tk=new Set(),now=Date.now();for(const d of (L.dx||[])){if(d.end&&Date.parse(d.end)<now-864e5)continue;const st=String(d.start||"").replace(/-/g,"");
       for(const t of String(d.call||"").toUpperCase().split(/[\s,;]+/)){if(!(/\d/.test(t)&&/[A-Z]/.test(t)&&t.length<=12))continue;const c=t.replace(/[^A-Z0-9/]/g,"");
         const wk=typeof LOG!=="undefined"&&LOG&&LOG.calls?LOG.calls[c]:null;if(wk&&(!st||wk>=st))continue;tk.add(c)}}R.d=[...tk].slice(0,300)}catch(_){}

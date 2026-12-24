@@ -5,6 +5,24 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.62
+
+Mejoras tras la revisión.
+
+- Más spots de tu continente: además de lo último del clúster mundial, la plataforma pide aparte los anuncios de la última hora oídos desde tu continente (o desde el que elijas en «Oído desde»). Antes, de noche, los spots de América tapaban a los de Europa.
+- «Qué hacer ahora»: si no hay nada anunciado desde tu continente, lo dice, cuenta cuántos hay en el resto del mundo y ofrece un botón «Ver lo de todo el mundo».
+- Avisos al móvil (servidor de avisos 10.8): incluyen 4 m, 23 cm y SHF con los márgenes legales en España, y respetan «Oído desde». Para que funcione hay que actualizar el servidor de avisos; sin actualizarlo, todo sigue como antes.
+- Descartado guardar la previsión entre visitas: se calcula en unos 30 ms y no se notaría.
+
+---
+
+Improvements after the review.
+
+- More spots from your continent: besides the latest from the worldwide cluster, the platform separately asks for last-hour spots heard from your continent (or the one chosen in «Heard from»). Before, at night, spots from the Americas crowded out those from Europe.
+- «What to do now»: if nothing is posted from your continent, it says so, tells you how many there are elsewhere in the world and offers a «See the whole world» button.
+- Phone alerts (alert server 10.8): they include 4 m, 23 cm and SHF with the legal ranges in Spain, and follow «Heard from». The alert server must be updated for this; without the update everything works as before.
+- Keeping the forecast between visits was dropped: it takes about 30 ms to work out, so it would not be noticed.
+
 ## 2.13.61
 
 Revisión a fondo de errores e incoherencias, y optimización.

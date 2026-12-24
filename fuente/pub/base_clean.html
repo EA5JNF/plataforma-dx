@@ -1716,7 +1716,7 @@ let HFBUSY=0;function hfSet(v){try{localStorage.setItem(HFK,v);localStorage.remo
   /* sin rehacer la previsión (no depende de quién oye los spots): solo se vuelve a pintar lo que se ve */
   const k=++HFBUSY;requestAnimationFrame(()=>setTimeout(()=>{if(k!==HFBUSY)return;try{renderTop()}catch(_){}try{renderAlBar()}catch(_){}try{renderPage()}catch(_){}try{if(window.ACRACB_afterHF)ACRACB_afterHF()}catch(_){}try{if(st.page==="mapa")drawMap()}catch(_){}},0))}
 window.ACRACB_HF=HF;window.ACRACB_hfRaw=hfRaw;window.ACRACB_hfSet=hfSet;window.ACRACB_hfOK=hfOK;
-const SPOTS=()=>{const ms=CMS(),bs=CMBANDS(),all=ms.length>=Object.keys(MODES).length;return (L.spots||[]).filter(s=>{if(!bs.has(s.band))return false;if(!hfOK(s))return false;const m=spotMode(s);return ms.includes(m)||(all&&m==="otro")})};
+const SPOTS=(noHF)=>{const ms=CMS(),bs=CMBANDS(),all=ms.length>=Object.keys(MODES).length;return (L.spots||[]).filter(s=>{if(!bs.has(s.band))return false;if(!noHF&&!hfOK(s))return false;const m=spotMode(s);return ms.includes(m)||(all&&m==="otro")})};
 
 /* ---------- balizas NCDXF/IARU ---------- */
 const BCN=[["4U1UN","Nueva York (ONU)",-73.97,40.75],["VE8AT","Eureka, Canadá",-85.9,79.99],["W6WX","California",-121.9,37.15],["KH6RS","Maui, Hawái",-156.0,20.77],["ZL6B","Masterton, N. Zelanda",175.6,-41.06],["VK6RBP","Perth, Australia",116.0,-32.1],["JA2IGY","Mie, Japón",136.8,34.45],["RR9O","Novosibirsk",82.9,54.98],["VR2B","Hong Kong",114.17,22.28],["4S7B","Colombo, Sri Lanka",79.9,6.9],["ZS6DN","Pretoria, Sudáfrica",28.3,-25.9],["5Z4B","Kikuyu, Kenia",36.67,-1.25],["4X6TU","Tel Aviv, Israel",34.8,32.1],["OH2B","Lohja, Finlandia",24.4,60.3],["CS3B","Madeira",-17.0,32.8],["LU4AA","Buenos Aires",-58.4,-34.6],["OA4B","Lima, Perú",-76.9,-12.1],["YV5B","Caracas, Venezuela",-67.8,9.1]];
@@ -1929,7 +1929,11 @@ function renderSide(){
   const sp=SPOTS().map(s=>({s,e:spotEval(s,lh),a:spotAge(s)})).filter(x=>x.e);
     const dxs=sp.filter(x=>spotKind(x.s)==="dx").map(x=>(x.r=needRank(x.s.call,x.e.t,x.s.band),x)).sort((a,b)=>b.r-a.r||b.e.p-a.e.p),ind=sp.filter(x=>spotKind(x.s)==="ind"),bcnH=(L.beacons||[]);
   let h="<div><h3>Lo que dice el clúster</h3>";
-  if(!sp.length)h+=`<p>No hay spots de fonía útiles en las bandas de este modo. ${L.spotsSrc?"(Leídos: "+esc(L.spotsSrc)+".)":""}</p>`;
+  /* 2.13.62: sin nada oído desde tu continente, se dice así, con cuántas hay en el resto del mundo y un botón para verlas
+     (antes decía «spots de fonía» aunque tu modo fuera CW o digital) */
+  const hfC=HF(),hfN=window.ACRACB_contName&&hfC?ACRACB_contName(hfC):"",wN=hfC?SPOTS(true).filter(s=>spotKind(s)==="dx").length:0;
+  const hfBtn=`<button type="button" class="hfgo" data-hf="">${TT("Ver lo de todo el mundo","See the whole world")}</button>`;
+  if(!sp.length)h+=hfC&&wN?`<p>${TT(`Nada anunciado desde ${hfN} en la última hora en ${esc(CMSTXT())} y en tus bandas. En el resto del mundo hay ${wN}.`,`Nothing posted from ${hfN} in the last hour on ${esc(CMSTXT())} and your bands. There are ${wN} elsewhere in the world.`)} ${hfBtn}</p>`:`<p>${TT(`No hay spots útiles de la última hora en ${esc(CMSTXT())} y en tus bandas.`,`No useful spots from the last hour on ${esc(CMSTXT())} and your bands.`)} ${L.spotsSrc?"(Leídos: "+esc(L.spotsSrc)+".)":""}</p>`;
   dxs.slice(0,6).forEach(x=>{const {s,e,a}=x;const nb=bandNeed(e.t,s.band);const v=e.p>=.3?"Merece la pena ir ya":e.p>=.1?"Posible con paciencia: llama cuando baje el pile-up":"Poco según el modelo, pero el spot dice que hoy la banda va mejor: escucha un par de minutos";
     h+=`<p>◆ <b>${CS(s.call)}</b> en <b>${esc(fShow(s.f))}</b> (${BANDS[s.band]}), ${ageTxt(a)}: lo copian ${CSL(s.by," y ")}${nb===true?' <span class="need">· te falta en esta banda</span>':""}. Para ti, por ${e.lp?"paso largo":"paso corto"}: <b>${Math.round(e.p*100)} %</b> (rumbo ${e.lp?e.laz:e.az}° ${cab(e.lp?e.laz:e.az)}). ${v}.</p><details class="why"><summary>Por qué</summary><p>${explain(e.t,s.band,lh,e.lp,e.km)}</p></details>`});
   ind.slice(0,3).forEach(({s,a})=>{const e=spotEvalFar(s,lh);if(!e)return;h+=`<p><b>Indicador</b> ${ageTxt(a)}: ${esc(s.c)} (${esc(fShow(s.f))}). ${BANDS[s.band]} está abierta ahora en esa dirección. Tu modelo hacia ${esc(e.t.name)}: <b>${Math.round(e.p*100)} %</b>.</p>`});
@@ -1945,7 +1949,8 @@ function renderSide(){
   ;
   h+="</div><div><h3 class=\"rqh\">Qué hacer</h3>";const steps=[];const goNow=dxs.filter(x=>x.e.p>=.1);
   if(st.mode==="contest"){if(top)steps.push(`Quédate en <b>${BANDS[top.b]}</b>. Si llamar CQ no da ritmo, recorre la banda.`);if(goNow.length)steps.push(`Multiplicador en el clúster: <b>${esc(goNow[0].s.call)}</b> en ${esc(goNow[0].s.f)} (${Math.round(goNow[0].e.p*100)} %).`)}
-  else{goNow.slice(0,3).forEach(x=>steps.push(`Ve a <b>${esc(x.s.f)}</b> y busca a <b>${esc(x.s.call)}</b>${/up|arriba|split/i.test(x.s.c)?" (escucha arriba: trabaja en split)":""}, ${x.e.lp?"por paso largo":"por paso corto"} (${Math.round(x.e.p*100)} %).`));
+  else{if(!goNow.length&&hfC&&wN&&!dxs.length)steps.push(`${TT(`Nada anunciado desde ${hfN} ahora.`,`Nothing posted from ${hfN} now.`)} ${hfBtn}`);
+    goNow.slice(0,3).forEach(x=>steps.push(`Ve a <b>${esc(x.s.f)}</b> y busca a <b>${esc(x.s.call)}</b>${/up|arriba|split/i.test(x.s.c)?" (escucha arriba: trabaja en split)":""}, ${x.e.lp?"por paso largo":"por paso corto"} (${Math.round(x.e.p*100)} %).`));
     dxNow.filter(x=>!goNow.some(g=>x.d.call.includes(g.s.call))).slice(0,3).forEach(x=>steps.push(`DXpedición al alcance: <b>${CS(x.d.call)}</b> (${esc(x.d.ent)}) en ${BANDS[x.b]} por ${x.lp?"paso largo":"paso corto"} (${Math.round(x.p*100)} %)${x.d.qsx?", en "+esc(x.d.qsx):""}.`));
     if(LOG&&needZ.length)steps.push(`Te faltan y están abiertas: ${needZ.slice(0,4).map(z=>`<b>${esc(z.t.name.split(" (")[0])}</b> en ${BANDS[z.b]} (${Math.round(z.p*100)} %)`).join(", ")}.`);
     /* 2.10.30: el destino sugerido es el mejor de esa misma banda (antes podía decir «recorre 12 m hacia» un destino que era de 20 m) */

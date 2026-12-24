@@ -278,9 +278,14 @@ SP["Spothole"]=async()=>{
   const one=async(src,ages,lim)=>{let le=null;for(const ma of ages){const u=B+"source="+encodeURIComponent(src)+"&max_age="+ma+(SHNL?"":"&limit="+lim);
       try{const r=await req(u,"json",9000);return Array.isArray(r)?r:(r&&(r.spots||r.data||r.items))||[]}
       catch(e){le=e;if(e&&e.name==="AbortError")break;if(!SHNL&&/^HTTP 4\d\d/.test(String(e.message||""))){SHNL=true;try{const r=await req(B+"source="+encodeURIComponent(src)+"&max_age="+ma,"json",9000);return Array.isArray(r)?r:[]}catch(e2){le=e2}}}}throw le||new Error("sin datos")};
-  const [h,r]=await Promise.allSettled([one(HUM,[1800,600,300],600),one(RBN,[300,120],200)]);
-  if(h.status!=="fulfilled"&&r.status!=="fulfilled")throw h.reason||r.reason||new Error("sin datos");
+  /* 2.13.62: además, la última hora de lo oído desde tu continente (el de «Oído desde»), aparte: en la consulta de todo el
+     mundo, a ciertas horas lo europeo quedaba en minoría y se perdía por el tope (de madrugada, casi solo llegaba América) */
+  let HC="";try{HC=(window.ACRACB_HF&&ACRACB_HF())||(window.ACRACB_myCont&&ACRACB_myCont())||""}catch(_){}if(!/^(EU|NA|SA|AS|AF|OC|AN)$/.test(HC))HC="";
+  const oneC=async()=>{if(!HC)return [];const u=B+"source="+encodeURIComponent(HUM)+"&de_continent="+HC+"&max_age=3600"+(SHNL?"":"&limit=500");const x=await req(u,"json",9000);return Array.isArray(x)?x:(x&&(x.spots||x.data||x.items))||[]};
+  const [h,r,c]=await Promise.allSettled([one(HUM,[1800,600,300],600),one(RBN,[300,120],200),oneC()]);
+  if(h.status!=="fulfilled"&&r.status!=="fulfilled"&&c.status!=="fulfilled")throw h.reason||r.reason||new Error("sin datos");
   let j=[].concat(h.status==="fulfilled"?h.value:[],r.status==="fulfilled"?r.value:[]);
+  if(c.status==="fulfilled"&&c.value.length){const seen=new Set(j.map(x=>x&&x.id).filter(Boolean));for(const x of c.value)if(x&&!(x.id&&seen.has(x.id)))j.push(x)}
   j=j.filter(s=>!/PSK/i.test(String(s&&s.source||"")));
   return j.map(s=>{const src=String(s.source||"");const RR=s.activity_refs||s.sig_refs,refs=RR?[].concat(RR).map(x=>typeof x==="string"?x:(x&&x.id)||"").join(" "):"",SG=(Array.isArray(s.activities)&&s.activities[0])||s.sig||"";
     return {call:pick(s,"dx_call","dx","callsign"),f:toMHz(pick(s,"freq","frequency")),mode:/band/i.test(String(s.mode_source||""))?"":s.mode,t:ptime(pick(s,"time","time_iso","spot_time")),by:pick(s,"de_call","spotter","de"),c:pick(s,"comment","info")||"",

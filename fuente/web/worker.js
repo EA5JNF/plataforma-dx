@@ -1,4 +1,6 @@
-// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 10.7
+// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 10.8
+// 10.8: avisos al móvil también en 4 m, 23 cm y SHF (tramos atribuidos en España), y solo de spots oídos desde el continente
+//       que elijas en la plataforma («Spots oídos desde»; por defecto, el de tu locator).
 import { connect } from "cloudflare:sockets";
 // Dos funciones, separadas:
 //  1) Recepción: lee las webs públicas de la lista PERMITIDAS y se las pasa a la plataforma (solo GET, ver abajo).
@@ -88,7 +90,8 @@ function valida(u) {
 // 10.1: también indicativos sin cifras (NEPM, balizas y especiales): basta una parte de 3 o más con alguna letra.
 const INDICATIVO = { test: s => { s = String(s || ""); if (s.length < 3 || s.length > 24 || !/^[A-Z0-9]{1,16}(\/[A-Z0-9]{1,16}){0,2}$/.test(s)) return false; return s.split("/").some(p => p.length >= 3 && /[A-Z]/.test(p)); } };
 const json = (o, status, origen) => { const h = cabeceras(origen); h.set("Content-Type", "application/json; charset=utf-8"); h.set("Cache-Control", "no-store"); return new Response(JSON.stringify(o), { status, headers: h }); };
-const BANDAS = [[1800, 2000, "160m"], [3500, 4000, "80m"], [5250, 5450, "60m"], [7000, 7300, "40m"], [10100, 10150, "30m"], [14000, 14350, "20m"], [18068, 18168, "17m"], [21000, 21450, "15m"], [24890, 24990, "12m"], [28000, 29700, "10m"], [50000, 54000, "6m"], [70000, 70500, "4m"], [144000, 148000, "2m"], [430000, 440000, "70cm"]];
+const BANDAS = [[1800, 2000, "160m"], [3500, 4000, "80m"], [5250, 5450, "60m"], [7000, 7300, "40m"], [10100, 10150, "30m"], [14000, 14350, "20m"], [18068, 18168, "17m"], [21000, 21450, "15m"], [24890, 24990, "12m"], [28000, 29700, "10m"], [50000, 54000, "6m"], [70000, 70500, "4m"], [144000, 148000, "2m"], [430000, 440000, "70cm"], [1240000, 1300000, "23cm"],
+  [2300000, 2450000, "SHF"], [5725000, 5850000, "SHF"], [10000000, 10500000, "SHF"], [24000000, 24250000, "SHF"], [47000000, 47200000, "SHF"], [76000000, 81000000, "SHF"], [134000000, 141000000, "SHF"], [241000000, 250000000, "SHF"]];
 const bandaDe = f => { const b = BANDAS.find(x => f >= x[0] && f <= x[1]); return b ? b[2] : null; };
 const modoDe = t => { const m = String(t || "").toUpperCase().match(/\b(CW|SSB|USB|LSB|AM|FM|FT8|FT4|RTTY|PSK31|PSK|JT65|MSK144|Q65|SSTV|DV)\b/); return m ? (m[1] === "USB" || m[1] === "LSB" ? "SSB" : m[1]) : null; };
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
@@ -454,7 +457,7 @@ function criterio(R, s, dxp, base) {
   const dx = entDe(R, s.call);
   // 10.7: 2 m y 70 cm solo avisan si está encendido «V-UHF a tu alcance» y la estación cae dentro del alcance que calculó
   // el aparato (R.vu, en km); la distancia se mide desde el centro de tu cuadro de 1°
-  const VU = s.banda === "2m" || s.banda === "70cm";
+  const VU = ["4m", "2m", "70cm", "23cm", "SHF"].includes(s.banda);
   if (VU && !(X.vu && R.vu && R.vu[s.banda] && R.loc && s.pos && km(R.loc, s.pos) <= +R.vu[s.banda])) return ["", 0];
   // como en la plataforma: las estaciones de España solo avisan si son de un socio o una activación (con su interruptor)
   const cerca = dx === 281 && !VU;
@@ -501,7 +504,8 @@ async function avisos(env) {
     for (const s of j) {
       if (/PSK/i.test(String(s.source || ""))) continue;
       const call = String(s.dx_call || s.dx || s.callsign || "").toUpperCase().replace(/[^A-Z0-9/]/g, ""); if (!call) continue;
-      let f = +(s.freq ?? s.frequency); if (!(f > 0)) continue; f = f > 1e6 ? f / 1000 : f < 1000 ? f * 1000 : f; // a kHz
+      let f = +(s.freq ?? s.frequency); if (!(f > 0)) continue; f = f > 1e6 ? f / 1000 : f < 1000 ? f * 1000 : f; // a kHz (Spothole da Hz)
+      if (f > 1e6 && !bandaDe(f)) f = f / 1000; // 10.8: por si acaso, una frecuencia en Hz de SHF
       let t = s.time ?? s.time_iso ?? s.spot_time; t = typeof t === "number" ? (t < 1e12 ? t * 1000 : t) : Date.parse(t);
       if (t && ahora - t > 5 * 60000) continue;
       const banda = bandaDe(f); if (!banda) continue;
@@ -509,7 +513,7 @@ async function avisos(env) {
       const RR = s.activity_refs || s.sig_refs, SG = (Array.isArray(s.activities) && s.activities[0]) || s.sig || "";
       const refs = RR ? [].concat(RR).map(x => typeof x === "string" ? x : (x && x.id) || "").filter(Boolean).join(" ") : "";
       spots.push({ call, f: Math.round(f * 10) / 10, banda, mg: grupoModo(s.mode, f), modo: String(s.mode || ""), de: String(s.de_call || s.spotter || ""),
-        pos: isFinite(la) && isFinite(lo) && (la || lo) ? [la, lo] : null, act: refs ? ((SG ? SG + " " : "") + refs).trim() : "", soc: false });
+        pos: isFinite(la) && isFinite(lo) && (la || lo) ? [la, lo] : null, act: refs ? ((SG ? SG + " " : "") + refs).trim() : "", soc: false, dc: String(s.de_continent || "") });
     }
   } catch (e) { console.warn("avisos: Spothole", String(e)); D.err = "Spothole: " + String(e && e.message || e).slice(0, 80); await guarda(); return; }
   // 10.5: también los spots que comunican los socios desde la plataforma (clúster interno, últimos 5 minutos)
@@ -526,6 +530,8 @@ async function avisos(env) {
     for (const s of spots) {
       if (bs.size && !bs.has(s.banda)) continue;
       if (ms.size && s.mg && !ms.has(s.mg)) continue;
+      // 10.8: solo lo oído desde el continente elegido (los spots de los socios y las activaciones no se filtran)
+      if (R.hf && s.dc && !s.soc && !s.act && s.dc !== R.hf) continue;
       const k = s.call + "|" + s.banda; if (E[k] && Date.now() - E[k] < 6 * 3600e3) continue;
       const base = parteCall(s.call);
       let por = "", rk = 0;

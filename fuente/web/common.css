@@ -4080,3 +4080,6 @@ html.bigt .chip .v .nw{white-space:normal;overflow-wrap:anywhere}
 @media (max-width:480px){.hfc select.hfo{flex:1 1 100%;width:100%!important}}
 /* 2.13.60: el «Oído desde» de la actividad por banda es el mismo que el de debajo: no se repite */
 #clheat label.hfrom{display:none!important}
+/* 2.13.62: botón «Ver lo de todo el mundo» en «Qué hacer ahora» */
+.hfgo{font:inherit;font-size:.9rem;margin-left:6px;padding:4px 10px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;min-height:34px}
+.hfgo:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
