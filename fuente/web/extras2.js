@@ -23,7 +23,10 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   const k=KEYS.find(x=>x[0].toLowerCase()===String(e.key).toLowerCase());if(!k)return;e.preventDefault();k[1]()});
 /* --- novedades para socios: lo último, en lenguaje llano, solo una vez por versión --- */
 /* 2.11.170: novedades cortas y sin tecnicismos: como mucho cuatro, en una línea cada una */
-const NEWS=[["2.13.60",T("Novedades","What's new"),[
+const NEWS=[["2.14.0",T("Novedades","What's new"),[
+  T("Libro de guardia, en «Países y log»: apunta tus QSO a mano o desde un spot del clúster con «Apuntar», y edítalos o bórralos cuando quieras.","Logbook, in «Countries & log»: log your QSOs by hand or from a cluster spot with «Log it», and edit or delete them whenever you like."),
+  T("Importa el ADIF de QRZ sin duplicar (se completan las confirmaciones) y expórtalo en ADIF para subirlo a QRZ, LoTW o Club Log. Todo se queda solo en tu dispositivo.","Import your QRZ ADIF without duplicates (confirmations are filled in) and export it as ADIF to upload to QRZ, LoTW or Club Log. Everything stays only on your device.")]],
+ ["2.13.60",T("Novedades","What's new"),[
   T("«Spots oídos desde»: toda la plataforma (clúster, «Qué hacer ahora», «Bandas ahora», rumbos, mapa, avisos y V-UHF) usa por defecto lo que se oye desde tu continente, el de tu locator.","«Spots heard from»: the whole platform (cluster, «What to do now», «Bands now», headings, map, alerts and V-UHF) uses by default what is heard from your continent, your locator's."),
   T("Con un toque, «Todo el mundo» u otro continente, para comparar lo que oyen allí con lo que oímos aquí. Cambia en todas las secciones a la vez y se recuerda.","With one tap, «Whole world» or another continent, to compare what they hear there with what we hear here. It changes in every section at once and is remembered.")]],
  ["2.13.58",T("Novedades","What's new"),[

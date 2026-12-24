@@ -4083,3 +4083,40 @@ html.bigt .chip .v .nw{white-space:normal;overflow-wrap:anywhere}
 /* 2.13.62: botón «Ver lo de todo el mundo» en «Qué hacer ahora» */
 .hfgo{font:inherit;font-size:.9rem;margin-left:6px;padding:4px 10px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;min-height:34px}
 .hfgo:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+/* 2.14.0: libro de guardia */
+.ohr .ohsp.ohlg,html body .sc .ohr .ohsp.ohlg,html.vc .sc.ohc .ohsp.ohlg{margin-left:6px!important;padding:2px 10px!important}
+.l-r2 .r2lg{margin-left:6px}
+.libro .lbfrm{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin:8px 0 2px}
+.libro .lbfrm input.lbnc{text-transform:none}
+.libro .lbfrm .lbcall input{font-weight:700;letter-spacing:.02em}
+.libro .lbfrm .lbcom{grid-column:1/-1}
+.libro .lbfrm input[type=date],.libro .lbfrm input[type=time]{min-height:42px;text-transform:none}
+.libro .lbact{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.libro .lbact .lbsave{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+.libro .lbmsg{min-height:1.2em;margin:4px 0 8px}
+.libro .lbmsg.lbbad{color:var(--bad,#dc2626)}
+.libro .lbtools{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin:6px 0 8px}
+.libro .lbsrch{display:flex;flex-direction:column;gap:3px;font-size:.8rem;color:var(--muted);flex:1 1 180px;min-width:0}
+.libro .lbsrch input{font:inherit;font-size:1rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);text-transform:uppercase;min-width:0}
+.libro .lbtools .btn{min-height:42px}
+.libro .lbcnt{margin:4px 0;font-size:.85rem;color:var(--muted)}
+.libro .lbrows{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.libro .lbr{display:grid;grid-template-columns:9.5em 7.5em 7em 6.5em 4.5em 6.5em minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;padding:6px 2px;border-bottom:1px solid var(--line);font-size:.9rem;min-width:0}
+.libro .lbr>*{min-width:0;overflow-wrap:anywhere}
+.libro .lbdt,.libro .lbfx,.libro .lbrst{font-family:var(--f-m);font-size:.82rem;color:var(--muted);white-space:nowrap}
+.libro .lbcs{font-family:var(--f-m);font-size:.95rem}
+.libro .lbq{font-size:.75rem;color:var(--muted)}
+.libro .lbq.y{color:var(--good,#16a34a);font-weight:600}
+.libro .lbex{color:var(--muted);font-size:.82rem}
+.libro .lbbt{display:flex;gap:12px;justify-self:end;white-space:nowrap}
+.libro .lbbt .lnk,.libro .lbfoot .lnk{min-height:32px;padding:0 2px}
+.libro .lbdel.lbsure{color:var(--bad,#dc2626);font-weight:700}
+.libro .lbpg{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0;flex-wrap:wrap}
+.libro .lbfoot{margin:14px 0 2px;text-align:right}
+@container (max-width:760px){.libro .lbr{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:.88rem}.libro .lbr::after{content:"";order:25;flex-basis:100%;height:0}.libro .lbdt{order:10;flex:1 1 auto}.libro .lbbt{order:20}.libro .lbcs{order:30}.libro .lbbm{order:40}.libro .lbfx{order:50}.libro .lbrst{order:60}.libro .lbq{order:70;margin-left:auto}.libro .lbex{order:80;flex-basis:100%}.libro .lbex:empty,.libro .lbfx:empty,.libro .lbrst:empty,.libro .lbq:empty{display:none}}
+@media (max-width:760px){.libro .lbr{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:.88rem}.libro .lbr::after{content:"";order:25;flex-basis:100%;height:0}.libro .lbdt{order:10;flex:1 1 auto}.libro .lbbt{order:20}.libro .lbcs{order:30}.libro .lbbm{order:40}.libro .lbfx{order:50}.libro .lbrst{order:60}.libro .lbq{order:70;margin-left:auto}.libro .lbex{order:80;flex-basis:100%}.libro .lbex:empty,.libro .lbfx:empty,.libro .lbrst:empty,.libro .lbq:empty{display:none}.libro .lbfrm{grid-template-columns:1fr 1fr}}
+/* «Apuntar» en la lista ancha: la columna de iconos solo tiene sitio para «Anunciar»; al desplegar la fila sale «Apuntar QSO en el libro» */
+html body .sc.scl.scl.scl.scl.scl.scl.scl>.l-oh .ohsp.ohlg{display:none!important}
+.scl .ld .l-lgx{grid-column:1/-1;display:flex;justify-content:flex-end}
+html body .sc.scl.scl.scl.scl.scl.scl.scl>.l-ohx .ohsp.ohlg{display:none!important}
+html.vl .sc.scl.scl.scl.scx>.l-r2 .r2lg{visibility:hidden}

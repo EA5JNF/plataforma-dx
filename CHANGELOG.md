@@ -5,6 +5,32 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.14.0
+
+Libro de guardia.
+
+- Nueva pestaña «Libro de guardia» en «Países y log». Apunta cada QSO con indicativo, fecha y hora UTC (se ponen solas), frecuencia, banda, modo, RST, nombre, locator y notas. La banda sale sola de la frecuencia, y el RST se propone según el modo (59 en fonía, 599 en CW). Avisa si la frecuencia no es de la banda elegida, si el indicativo no es válido o si ese QSO ya está apuntado.
+- «Apuntar» en los spots del clúster: abre el libro con el indicativo, la banda, la frecuencia y el modo del spot y la hora de ahora. En el móvil y la tableta está en la propia fila; en el ordenador, al desplegar la fila.
+- Editar y borrar cada QSO, buscar por indicativo y pasar páginas (50 por página). Borrar pide confirmación con un segundo toque.
+- Importar el ADIF de QRZ (o de LoTW, Club Log o tu programa) uniendo sin duplicar. Un QSO repetido es el mismo indicativo, banda y modo con menos de 3 minutos de diferencia: se guarda una vez y se completa con lo nuevo, como la confirmación de QRZ o LoTW. El botón de siempre de «Mi log» también llena el libro.
+- Exportar en ADIF para subirlo a QRZ, LoTW o Club Log.
+- De aquí salen «Mi log», las ★ y «te falta» en toda la plataforma. Si ya tenías subido un ADIF, se conserva y se suma a lo que apuntes.
+- Todo se guarda solo en este dispositivo, en la base de datos del navegador. Cabe un log entero de QRZ: 50.000 QSO se importan en unos 7 segundos.
+- Comprobado en Chrome, Safari (WebKit) y Firefox, en español e inglés, móvil, tableta y ordenador, incluido que un ADIF con código malicioso no se ejecuta.
+
+---
+
+Logbook.
+
+- New «Logbook» tab in «Countries & log». Log each QSO with callsign, UTC date and time (filled in for you), frequency, band, mode, RST, name, locator and notes. The band follows the frequency, and the RST is suggested by mode (59 on phone, 599 on CW). It warns if the frequency is not in the chosen band, if the callsign is not valid or if that QSO is already logged.
+- «Log it» on cluster spots: opens the logbook with the spot's callsign, band, frequency and mode and the current time. On phone and tablet it is on the row itself; on desktop, when the row is expanded.
+- Edit and delete each QSO, search by callsign and page through (50 per page). Deleting asks for confirmation with a second tap.
+- Import your QRZ ADIF (or from LoTW, Club Log or your logging program) merging without duplicates. A repeated QSO is the same callsign, band and mode less than 3 minutes apart: it is stored once and filled in with the new data, such as the QRZ or LoTW confirmation. The usual button in «My log» also fills the logbook.
+- Export as ADIF to upload to QRZ, LoTW or Club Log.
+- «My log», the ★ and «you need it» across the platform come from here. If you had already uploaded an ADIF, it is kept and added to what you log.
+- Everything is stored only on this device, in the browser's database. A whole QRZ log fits: 50,000 QSOs import in about 7 seconds.
+- Checked in Chrome, Safari (WebKit) and Firefox, in Spanish and English, on phone, tablet and desktop, including that an ADIF with malicious code is not run.
+
 ## 2.13.63
 
 Correcciones.

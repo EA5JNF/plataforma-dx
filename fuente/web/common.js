@@ -406,7 +406,7 @@ window.ACRACB_afterDraw=window.ACRACB_afterDraw||[];
   const P=[["res",T("Resumen","Summary")],["pai",T("Países","Countries")],["obj",T("Objetivos","Goals")],["arc",T("Archivo","File")]];
   function tag(box){let g="res";[...box.children].forEach(el=>{if(el.classList.contains("lgtabs"))return;
       const tx=el.tagName==="H3"?el.textContent.trim():"";
-      if(el.classList.contains("drop")||el.id==="adifst"||el.id==="logdel")el.dataset.lp="arc";
+      if(el.classList.contains("drop")||el.id==="adifst"||el.id==="logdel"||el.id==="logdeln")el.dataset.lp="arc";
       else{if(/^(Países|Countries)$/.test(tx))g="pai";else if(/^(Tus objetivos ahora|Your goals now)$/.test(tx))g="obj";el.dataset.lp=g}})}
   function show(box){box.querySelectorAll(":scope>[data-lp]").forEach(el=>{el.hidden=el.dataset.lp!==CUR});
     box.querySelectorAll(".lgtabs button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lgp===CUR)))}
