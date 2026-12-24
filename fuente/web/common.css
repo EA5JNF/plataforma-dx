@@ -4147,3 +4147,14 @@ html.vl .sc.scl.scl.scl.scx>.l-r2 .r2lg{visibility:hidden}
 html body .sc.scl.scl.scl>.l-r2 .r2act{display:none!important}
 /* 2.15.3: al desplegar en el móvil, «Apuntar» va junto a «¿Lo oyes?» y «Anunciar», no suelto abajo */
 @container (max-width:560px){html body .sc.scl.scl.scl.scl.scl.scl.scl.scl>.l-ohx .ohsp.ohlg{display:inline-flex!important}html body .sc.scl.scl.scl.scl.scl.scl.scl.scl .ld .l-lgx{display:none!important}}
+/* 2.15.4: «Oídos desde» y «Ordenar», dos desplegables en una sola fila encima de la lista */
+.cltb{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 12px;margin:6px 0 8px}
+.cltb .hfc{margin:0;display:block}
+.hfsel,.clsel{display:inline-flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 140px;max-width:240px}
+.hfsel .hfl,.clsel .hfl{font:600 .68rem var(--f-m,monospace);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hfsel select,.clsel select{font:inherit;font-size:.9rem;height:36px;padding:2px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);width:100%;min-width:0;box-sizing:border-box}
+.hfsel select.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.cltb .hfc .hfsel{width:100%;max-width:none}
+.cltb>.hfc{flex:1 1 150px;max-width:240px}
+.hfc>.hfsel{max-width:260px}
+.clsum.clsum2{margin:8px 0 4px}

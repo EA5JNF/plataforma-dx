@@ -5,6 +5,26 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.4
+
+Clúster compacto: lo de encima de la lista pasa de casi una pantalla a dos líneas.
+
+- «Oídos desde» es ahora un solo desplegable (tu continente, todo el mundo u otro) y va en la misma fila que «Ordenar», que también es un desplegable. Antes eran un título, dos botones y otro desplegable, más otra fila de botones para ordenar. Es el mismo control en el clúster, el mapa y «Qué hacer ahora», y cambiarlo en uno lo cambia en todos.
+- «Diplomas ACRACB» y «Actividad por banda y continente» van después de la lista.
+- «No salen…» va al final de la lista, junto a «Fuentes».
+- En el móvil, del buscador al primer spot hay ahora unos 280 px (antes, cerca de 1.000).
+- Los comentarios que traían «&» salían como «&amp;» («TU &amp; happy holidays»). Ya no.
+
+---
+
+Compact cluster: what sits above the list goes from almost a full screen to two lines.
+
+- «Heard from» is now a single drop-down (your continent, the whole world or another) on the same row as «Sort», which is also a drop-down. It used to be a heading, two buttons and another drop-down, plus another row of sort buttons. It is the same control in the cluster, the map and «What to do now», and changing it in one changes it in all.
+- «ACRACB awards» and «Activity by band and continent» come after the list.
+- «Not shown…» goes at the end of the list, next to «Sources».
+- On the phone, the first spot is now about 280 px below the search box (it used to be close to 1,000).
+- Comments containing «&» showed as «&amp;» («TU &amp; happy holidays»). Not any more.
+
 ## 2.15.3
 
 Países mal asignados a indicativos con barra (revisados todos los del clúster).
