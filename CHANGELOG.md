@@ -5,6 +5,20 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.6
+
+Coherencia visual.
+
+- «Sol y propagación» plegado tiene el mismo diseño en todas las pantallas y temas: título y flecha pequeña arriba (como el resto de secciones plegables), y debajo cuatro datos cortos en una fila (Ahora, la noche, mañana y V-UHF), cada uno con su banda. Antes tenía tres diseños distintos: en el móvil una frase que se cortaba a mitad con un botón redondo grande, en la tableta el botón caía a otra línea y en el ordenador había cuatro cajas grandes. El detalle sigue al desplegar.
+- Todos los botones son rectangulares, con las mismas esquinas que el resto de la plataforma (la cabecera no se toca): «Previsión / En el aire», «Ver en el mapa», «Ver N estaciones más», «Anunciar spot», «Mis spots», «Anunciar» en cada spot y el icono de aviso, que eran redondos.
+
+---
+
+Visual consistency.
+
+- The folded «Sun and propagation» has the same design on every screen and theme: title and a small arrow on top (like the other folding sections), and below four short items in a row (Now, tonight, tomorrow and V-UHF), each with its band. It used to have three different designs: on the phone a sentence that broke in the middle with a big round button, on the tablet the button dropped to another line, and on desktop there were four big boxes. The details are still there when it is opened.
+- All buttons are rectangular, with the same corners as the rest of the platform (the header is left alone): «Forecast / On the air», «See on the map», «See N more stations», «Post spot», «My spots», «Spot it» on each spot and the alert icon, which were round.
+
 ## 2.15.5
 
 - Las referencias de ermitas (Diploma Ermitas de España) de 4 cifras, como «EBI-0383», no se reconocían cuando iban sin el nombre del diploma: las tapaba la regla que evita confundir las de POTA («EA-0123»). Ahora valen las ermitas y los monumentos de 4 cifras, y siguen fuera «EA-0123», «ES-0123», «ET-0123» y «CA-0012», que son de POTA.
