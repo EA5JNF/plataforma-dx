@@ -23,7 +23,9 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   const k=KEYS.find(x=>x[0].toLowerCase()===String(e.key).toLowerCase());if(!k)return;e.preventDefault();k[1]()});
 /* --- novedades para socios: lo último, en lenguaje llano, solo una vez por versión --- */
 /* 2.11.170: novedades cortas y sin tecnicismos: como mucho cuatro, en una línea cada una */
-const NEWS=[["2.13.58",T("Novedades","What's new"),[
+const NEWS=[["2.13.59",T("Novedades","What's new"),[
+  T("El clúster muestra por defecto lo que se oye desde tu continente (el de tu locator). Para ver todo el mundo: «Filtros» › «Oído desde» › «Todos»; se recuerda.","The cluster now shows by default what is heard from your continent (your locator's). To see the whole world: «Filters» › «Heard from» › «All»; it is remembered.")]],
+ ["2.13.58",T("Novedades","What's new"),[
   T("Nuevas bandas: 4 m, 23 cm y SHF (13 cm y superiores, con el QO-100), en el clúster, los filtros, el mapa, la búsqueda, V-UHF y tu log.","New bands: 4 m, 23 cm and SHF (13 cm and up, including QO-100), in the cluster, filters, map, search, V-UHF and your log."),
   T("Los botones de modo, banda y tipo del clúster responden al instante.","The cluster mode, band and type buttons respond instantly.")]],
  ["2.13.55",T("Novedades","What's new"),[

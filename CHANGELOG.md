@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.59
+
+- Clúster: por defecto muestra los spots oídos desde tu continente, el de tu locator («Filtros» › «Oído desde»). Si cambias de locator, cambia con él. Si eliges otro continente o «Todos», se recuerda tu elección. Las activaciones (POTA, SOTA…) no se filtran por quién las oye, porque llegan de sus propias redes. El recuento de arriba dice cuántos quedan «fuera de tus filtros». El buscador solo muestra resultados cuando escribes algo.
+- Etiquetas de varias palabras («Rumbo abierto», «modo sin anunciar») salían pegadas («Rumboabierto») desde la 2.13.54: vuelven a llevar su espacio.
+
+---
+
+- Cluster: by default it shows spots heard from your continent, your locator's («Filters» › «Heard from»). If you change locator, it follows. If you choose another continent or «All», your choice is remembered. Activations (POTA, SOTA…) are not filtered by who hears them, as they come from their own networks. The count at the top says how many are «outside your filters». The search box only shows results when you type something.
+- Multi-word tags («Heading open», «mode not announced») were run together since 2.13.54: they have their space again.
+
 ## 2.13.58
 
 - Nuevas bandas en toda la plataforma, con lo que permite la ley en España: 4 m (solo 70,150–70,200 MHz, secundario), 23 cm (1240–1300 MHz) y SHF (los tramos atribuidos en España: 2300–2450, 5725–5850 y 10000–10500 MHz, 24, 47, 76–81, 134–141 y 241–250 GHz; el satélite QO-100 incluido). Los spots de 4 m fuera de 70,150–70,200 (por ejemplo, la FM en 70,450 de otros países) se ven, pero con la etiqueta «No autorizada en España». Salen en el clúster, en los filtros de banda, en el mapa, en la búsqueda, en «Actividad por banda y continente», en V-UHF (ahora «De 6 m a SHF», con el estado de cada banda) y en tu log ADIF. Previsión con el mismo balance de enlace que 2 m y 70 cm, con las ganancias de antena típicas de cada banda. En 4 m, las frecuencias autorizadas en España (70.150–70.200 kHz). Al anunciar un spot se aceptan también frecuencias como 1296.2, 10368.2 o 10.368.200.

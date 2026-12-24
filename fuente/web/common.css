@@ -4066,3 +4066,5 @@ html.bigt .chip .v .nw{white-space:normal;overflow-wrap:anywhere}
 .ezviz.ezviz .evbsum i.evdot.evst-cl{color:var(--muted);background:transparent}
 .ezviz.ezviz .evbsum .evbu{color:var(--muted);font-family:var(--f-b,sans-serif)}
 .ezviz.ezviz .evbandsd:not([open])>.evbsumm>.evh>.evmut{display:none}
+/* 2.13.59: separador entre palabras de una etiqueta («Rumbo abierto»): con ancho propio, también dentro de una caja flexible */
+.scl>.l-tags .tws{display:inline-block;width:.3em;white-space:pre}
