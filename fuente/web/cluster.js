@@ -221,7 +221,10 @@ function listRow(o){const strip0=h=>String(h||"").replace(/<[^>]+>/g," ").replac
   /* 2.11.99: lo que dice el sufijo del indicativo (/P, /M, /MM…), como información adicional en una fila «Estación», solo si lo lleva */
   {const st_=sufTag(o.call);if(st_)o=Object.assign({},o,{sufx:`<span class="sfx">${e2(st_[1])}</span>`})}
   const ctyL=String(cty||"").toLowerCase();o=Object.assign({},o,{tags:(o.tags||[]).filter(t=>!ctyL||strip0(t).toLowerCase()!==ctyL)});
-  const com=(o.tags||[]).join("")+(o.xs?`<span class="l-ct">${o.xs}</span>`:"")+((o.noteS||o.note)?`<span class="l-ct">${e2(o.noteS||o.note)}</span>`:"");
+  /* 2.15.2: el texto del comentario no repite lo que ya dice una etiqueta («POTA GB-0401» en la etiqueta y otra vez al lado) */
+  const nt0=String(o.noteS||o.note||"");let ntS=nt0;for(const tg of (o.tags||[])){const tx=strip0(tg).replace(/\s+/g," ").trim();if(tx.length>=4){const i=ntS.toUpperCase().indexOf(tx.toUpperCase());if(i>=0)ntS=ntS.slice(0,i)+ntS.slice(i+tx.length)}}
+  ntS=ntS.replace(/^[\s·,;:|-]+|[\s·,;:|-]+$/g,"").replace(/\s*·\s*·\s*/g," · ");
+  const com=(o.tags||[]).join("")+(o.xs?`<span class="l-ct">${o.xs}</span>`:"")+(ntS?`<span class="l-ct">${e2(ntS)}</span>`:"");
   const comT=[strip((o.tags||[]).join(" · ")),strip(o.xs),o.note||""].filter(Boolean).join(" · ");
   /* 2.11.302: las etiquetas (chips) van en la primera línea; el texto libre del comentario va al desplegable, con entidades decodificadas una sola vez */
   const decE=h=>{const t=document.createElement("textarea");t.innerHTML=h;return t.value};

@@ -5,6 +5,22 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.2
+
+Clúster más limpio en el móvil y la tableta, y dos correcciones.
+
+- En la lista, «¿Lo oyes?», «Anunciar» y «Apuntar» ya no se repiten en cada spot: salen al tocar la fila, en el recuadro que se despliega. En el ordenador, «Anunciar» sigue en su columna.
+- «M/AB1MM» salía como Estados Unidos. Delante del indicativo, «M/», «R/», «E/»… son prefijo de país y no «/M» de móvil, así que ahora sale Inglaterra, con su bandera, probabilidad y distancia.
+- El comentario de un spot ya no repite lo que dice su etiqueta («POTA GB-0401» dos veces).
+
+---
+
+A cleaner cluster on phone and tablet, and two fixes.
+
+- In the list, «Do you hear it?», «Spot it» and «Log it» are no longer repeated on every spot: they appear when you tap the row, in the box that opens. On desktop, «Spot it» stays in its column.
+- «M/AB1MM» showed as the United States. Before the callsign, «M/», «R/», «E/»… are a country prefix, not «/M» for mobile, so it now shows England, with its flag, probability and distance.
+- A spot's comment no longer repeats what its tag says («POTA GB-0401» twice).
+
 ## 2.15.1
 
 Clúster más ordenado, en todas las vistas (compacta y completa, lista y tarjetas; móvil, tableta y ordenador).

@@ -1043,8 +1043,10 @@ function callEnt(call){return memo("ce"+call,()=>{let c=String(call||"").toUpper
   const cand=parts.filter(p=>!SUFX.has(p)&&!/^\d+$/.test(p));if(!cand.length)return null;
   let dx=DXDg().x[c]!=null?DXDg().x[c]:null;
   if(dx==null){/* 2.11.219: una letra suelta al final (LU6HL/H) no es un prefijo de país salvo F, G, I, K, M, N, R o W: se usa el indicativo; y si una parte no da país, se prueban las demás */
-    let base=cand[0];if(cand.length>1){const sh=cand.slice().sort((a,b)=>a.length-b.length)[0];if(sh.length<=4&&(sh.length>1||/^[FGIKMNRW]$/.test(sh))&&lookDx(sh)!=null)base=sh;else base=cand.filter(p=>/\d/.test(p)&&/[A-Z]/.test(p)).sort((a,b)=>b.length-a.length)[0]||cand[0]}
-    dx=lookDx(base);if(dx==null)for(const p of cand){if(p===base||p.length<2)continue;const d=lookDx(p);if(d!=null){dx=d;break}}}
+    /* 2.15.2: delante del indicativo, «M/», «R/», «E/»… son prefijo de país y no «/M» de móvil: M/AB1MM es Inglaterra */
+    const lead=parts.length>1&&SUFX.has(parts[0])&&parts[0].length<=2&&/\d/.test(parts[1])?lookDx(parts[0]):null;
+    let base=cand[0];if(lead!=null)dx=lead;else if(cand.length>1){const sh=cand.slice().sort((a,b)=>a.length-b.length)[0];if(sh.length<=4&&(sh.length>1||/^[FGIKMNRW]$/.test(sh))&&lookDx(sh)!=null)base=sh;else base=cand.filter(p=>/\d/.test(p)&&/[A-Z]/.test(p)).sort((a,b)=>b.length-a.length)[0]||cand[0]}
+    if(dx==null)dx=lookDx(base);if(dx==null)for(const p of cand){if(p===base||p.length<2)continue;const d=lookDx(p);if(d!=null){dx=d;break}}}
   if(dx==null)return null;const e=DXDg().d[dx]||["",""];return {dxcc:dx,cc:e[0],name:dxName(dx)}})}
 let FLAGS=null;const FLURL={};
 function flagURL(cc){if(!cc)return "";if(FLURL[cc]!==undefined)return FLURL[cc];try{FLAGS=DXDg().f;
