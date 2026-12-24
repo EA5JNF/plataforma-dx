@@ -5,6 +5,24 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.3
+
+Países mal asignados a indicativos con barra (revisados todos los del clúster).
+
+- «IU1PZX/POTA» salía como Indonesia, a 11.947 km: «PO», de «POTA», es un prefijo de Indonesia. Un trozo sin números solo cuenta como prefijo si tiene 1 o 2 letras, y POTA, SOTA, WWFF, IOTA, QRO… se tratan como sufijos.
+- Las estaciones «W1AW/estado» del evento de la ARRL salían en otros países: W1AW/4FL como Filipinas, W1AW/9IN como Zambia, W1AW/4VA como Haití, W1AW/4SC como Sri Lanka, W1AW/8MI como Japón, W1AW/4KY como Azerbaiyán y W1AW/9WI como Malasia. Un número con las dos letras de un estado tras un indicativo de EE. UU. indica el estado.
+- Comprobados 30 casos difíciles (EA8/DL1ABC, KH6/W1AW, VP2E/W1AW, HB0/, OH0/, CT3/, 3B8/, VK9X/, R/, SV/…/A, 4X/, /MM…) y todos los indicativos con barra del clúster en ese momento.
+- En el móvil, al desplegar un spot, «Apuntar» va junto a «¿Lo oyes?» y «Anunciar» en vez de suelto abajo.
+
+---
+
+Wrong countries for callsigns with a slash (all of those in the cluster checked).
+
+- «IU1PZX/POTA» showed as Indonesia, 11,947 km away: «PO», from «POTA», is an Indonesian prefix. A part with no digits only counts as a prefix if it has 1 or 2 letters, and POTA, SOTA, WWFF, IOTA, QRO… are treated as suffixes.
+- The «W1AW/state» stations of the ARRL event showed in other countries: W1AW/4FL as the Philippines, W1AW/9IN as Zambia, W1AW/4VA as Haiti, W1AW/4SC as Sri Lanka, W1AW/8MI as Japan, W1AW/4KY as Azerbaijan and W1AW/9WI as Malaysia. A digit plus a state's two letters after a US callsign means the state.
+- Checked 30 tricky cases (EA8/DL1ABC, KH6/W1AW, VP2E/W1AW, HB0/, OH0/, CT3/, 3B8/, VK9X/, R/, SV/…/A, 4X/, /MM…) and every slashed callsign in the cluster at the time.
+- On the phone, when a spot is opened, «Log it» sits next to «Do you hear it?» and «Spot it» instead of on its own at the bottom.
+
 ## 2.15.2
 
 Clúster más limpio en el móvil y la tableta, y dos correcciones.

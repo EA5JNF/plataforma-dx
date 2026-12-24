@@ -4145,3 +4145,5 @@ html.vl .sc.scl.scl.scl.scx>.l-r2 .r2lg{visibility:hidden}
 @media (min-width:481px){.hfc select.hfo{min-height:0;height:36px;padding:2px 8px;font-size:.85rem}}
 /* 2.15.2: en la lista, «¿Lo oyes?», «Anunciar» y «Apuntar» salen al desplegar la fila (en el recuadro de abajo), no en cada spot */
 html body .sc.scl.scl.scl>.l-r2 .r2act{display:none!important}
+/* 2.15.3: al desplegar en el móvil, «Apuntar» va junto a «¿Lo oyes?» y «Anunciar», no suelto abajo */
+@container (max-width:560px){html body .sc.scl.scl.scl.scl.scl.scl.scl.scl>.l-ohx .ohsp.ohlg{display:inline-flex!important}html body .sc.scl.scl.scl.scl.scl.scl.scl.scl .ld .l-lgx{display:none!important}}
