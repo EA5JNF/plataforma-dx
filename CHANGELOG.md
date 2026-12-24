@@ -5,6 +5,22 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.1
+
+Clúster más ordenado, en todas las vistas (compacta y completa, lista y tarjetas; móvil, tableta y ordenador).
+
+- Fuera la línea grande «DX 48 · activaciones 25 · España 6». Contaba spots y no estaciones, y no cuadraba con las pestañas («Todos 72», «Activaciones 23»), que ya dan las cifras buenas.
+- Lo que no sale va en una línea corta y pequeña: «No salen: 276 de otros modos · 12 por continente o filtros (de 418 en el clúster)».
+- «Spots oídos desde»: tu continente, «Todo el mundo» y «Otro…» van en una sola fila también en el móvil, con la misma altura.
+
+---
+
+A tidier cluster, in every view (compact and full, list and cards; phone, tablet and desktop).
+
+- The big «DX 48 · activations 25 · Spain 6» line is gone. It counted spots rather than stations and did not match the tabs («All 72», «Activations 23»), which already give the right figures.
+- What is not shown goes in one short, small line: «Not shown: 276 other modes · 12 by continent or filters (of 418 in the cluster)».
+- «Spots heard from»: your continent, «Whole world» and «Other…» sit on one row on the phone too, at the same height.
+
 ## 2.15.0
 
 Libro de guardia, más completo (siguiendo cómo trabaja el de QRZ.com).

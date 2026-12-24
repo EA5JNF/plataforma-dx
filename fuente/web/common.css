@@ -4139,3 +4139,7 @@ html.vl .sc.scl.scl.scl.scx>.l-r2 .r2lg{visibility:hidden}
 .libro .lbfrm input[type=date]{height:42px;min-height:0;padding:6px 10px;box-sizing:border-box}
 @media (max-width:760px){.libro .lbmg{grid-template-columns:1fr 1fr}}
 @container (max-width:520px){.libro .lbmg{grid-template-columns:1fr 1fr}}
+/* 2.15.1: «Spots oídos desde» en una fila en el móvil; lo que no sale, en una línea pequeña */
+.clsum.clsum2{font-size:.8rem;color:var(--muted);margin:2px 0 8px;line-height:1.4}
+@media (max-width:480px){.hfc{gap:4px 6px}.hfc .hfl{flex:1 1 100%}.hfc .seg.hfs{flex:0 1 auto;display:inline-flex}.hfc .seg.hfs button{padding:6px 9px;font-size:.82rem;min-height:38px}.hfc select.hfo{flex:1 1 72px;width:auto!important;min-width:72px;font-size:.82rem;min-height:38px;padding:4px 6px}}
+@media (min-width:481px){.hfc select.hfo{min-height:0;height:36px;padding:2px 8px;font-size:.85rem}}
