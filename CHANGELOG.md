@@ -5,6 +5,22 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.9
+
+Sencillez y coherencia.
+
+- En la primera vista de cada sección, solo datos. Las explicaciones («cómo se lee», «cómo se mide», leyendas, normas QRP, la intro del libro de guardia…) salen al pulsar «?» junto al título de su sección. No se ha borrado ningún texto. Los créditos y las fuentes de datos siguen a la vista, y «Cómo funciona» no cambia. Los textos explicativos en la primera vista bajan de 128 a 36, y los que quedan son datos.
+- Textos más cortos: «Activa el modo concursos para verlo.» y «Pocos datos todavía: hacen falta 10 estaciones DX oídas desde tu zona.».
+- Tormentas con un solo color en toda la plataforma (escala NOAA): G1–G2, Kp 5–6 e índice A 30–99 en amarillo; G3 o más, Kp 7 o más e índice A 100 o más en rojo. Antes la misma G1 salía en rojo en el titular («tormenta G1»), en amarillo en la tabla y el índice A 44 en rojo.
+
+---
+
+Simplicity and consistency.
+
+- The first view of each section shows only data. The explanations («how to read it», «how it is measured», legends, QRP rules, the logbook intro…) appear when you press «?» next to the section title. No text has been deleted. Credits and data sources stay in view, and «How it works» is unchanged. Explanatory texts in the first view drop from 128 to 36, and the ones left are data.
+- Shorter texts: «Turn on contest mode to see it.» and «Not enough data yet: 10 DX stations heard from your area are needed.».
+- Storms in one colour across the platform (NOAA scale): G1–G2, Kp 5–6 and A index 30–99 in yellow; G3 or more, Kp 7 or more and A index 100 or more in red. The same G1 used to show red in the headline («storm G1»), yellow in the table, and A index 44 in red.
+
 ## 2.15.8
 
 Menos espacio desde «Sol y propagación» hasta el primer spot, en todas las pantallas (en el móvil, de 549 a 446 px).

@@ -23,7 +23,10 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   const k=KEYS.find(x=>x[0].toLowerCase()===String(e.key).toLowerCase());if(!k)return;e.preventDefault();k[1]()});
 /* --- novedades para socios: lo último, en lenguaje llano, solo una vez por versión --- */
 /* 2.11.170: novedades cortas y sin tecnicismos: como mucho cuatro, en una línea cada una */
-const NEWS=[["2.15.0",T("Novedades","What's new"),[
+const NEWS=[["2.15.9",T("Novedades","What's new"),[
+  T("Más sencilla: en cada sección se ven primero los datos. Las explicaciones (cómo se lee, cómo se mide, leyendas) salen al pulsar «?» junto al título.","Simpler: each section shows the data first. The explanations (how to read it, how it is measured, legends) appear when you press «?» next to the title."),
+  T("La tormenta geomagnética tiene el mismo color en toda la plataforma: amarillo para G1 y G2, rojo desde G3 (escala de la NOAA).","The geomagnetic storm has the same colour across the platform: yellow for G1 and G2, red from G3 (NOAA scale).")]],
+ ["2.15.0",T("Novedades","What's new"),[
   T("Libro de guardia más completo: al escribir el indicativo te dice si ya lo trabajaste, si es entidad nueva o banda nueva, y si está confirmado.","A fuller logbook: as you type the callsign it tells you if you worked it before, if it is a new entity or a new band, and if it is confirmed."),
   T("«Más datos»: QTH, potencia, referencia POTA/SOTA/WWFF/IOTA (sale sola desde un spot), propagación, satélite (QO-100) y QSL. Filtros por banda, modo y confirmación, y se exporta lo filtrado.","«More»: QTH, power, POTA/SOTA/WWFF/IOTA reference (filled in from a spot), propagation, satellite (QO-100) and QSL. Filters by band, mode and confirmation, and the filtered list is exported.")]],
  ["2.14.0",T("Novedades","What's new"),[

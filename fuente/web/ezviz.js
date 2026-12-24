@@ -52,7 +52,7 @@ function drapHTML(){let d=null;try{d=window.ACRACB_drapNote&&ACRACB_drapNote()}c
 /* 2.13.21: con cuántas manchas se calcula la previsión, y de dónde sale ese número */
 function ssnHTML(){let s=null;try{s=window.ACRACB_ssnInfo&&ACRACB_ssnInfo()}catch(_){}if(!s||s.ssn==null)return "";const n=Math.round(s.ssn);
   const src=s.src==="manual"?T(`del flujo solar ${s.sfi} que pusiste a mano`,`from the solar flux ${s.sfi} you entered`):s.src==="sfi"?T(`estimadas del flujo solar ${s.sfi}`,`estimated from solar flux ${s.sfi}`):T(`SSN efectivo, ${s.src}`,`effective SSN, ${s.src}`);
-  return `<p class="evlast evssn">${T(`Previsión calculada con ${n} ${n===1?"mancha":"manchas"} (${src}).`,`Forecast calculated with ${n} sunspot${n===1?"":"s"} (${src}).`)}</p>`}
+  return `<p class="xpl evlast evssn">${T(`Previsión calculada con ${n} ${n===1?"mancha":"manchas"} (${src}).`,`Forecast calculated with ${n} sunspot${n===1?"":"s"} (${src}).`)}</p>`}
 function niceMax(v){for(const m of [5,10,15,20,30,40,50,75,100,150,200,300,500])if(v<=m)return m;return Math.ceil(v/100)*100}
 function roseSVG(r){const C=170,R=122,{sec,tot}=r;const sums=sec.map(m=>[...m.values()].reduce((a,b)=>a+b,0));const mx=Math.max(1,...sums),MX=niceMax(mx);
   const rr=v=>R*Math.sqrt(v/MX);const P=(az,q)=>{const a=az*Math.PI/180;return [(C+q*Math.sin(a)).toFixed(1),(C-q*Math.cos(a)).toFixed(1)]};
