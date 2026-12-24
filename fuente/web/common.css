@@ -4180,3 +4180,18 @@ html body .ezviz .recm.seg.ezsw>button,html body .evsw .recm button,html body .e
 html body details.sterr .sthi.sthw{grid-column:1/-1}
 html body details.sterr .sthi b{overflow:visible;text-overflow:clip;white-space:normal}
 html body details.sterr .sthi small{overflow:visible;text-overflow:clip}
+/* 2.15.7: «Sol y propagación» rediseñada: tarjeta lisa como las demás, botón rectangular «Ver previsión» y cuatro casillas con la banda */
+html body section.page>details.sterr,html body details.sterr{background:var(--panel)!important;border:1px solid var(--line)!important;border-left:1px solid var(--line)!important;border-radius:10px!important;box-shadow:none!important}
+html body details.sterr .sth2 .sth-t{font:700 1rem var(--f-b,inherit)!important}
+html body details.sterr .sthbtn{display:inline-flex;align-items:center;gap:8px;flex:none;padding:6px 10px;border:1px solid var(--line);border-radius:7px;background:var(--panel2);font-size:.82rem;font-weight:600;color:var(--fg)}
+html body details.sterr .sthbtn .sthchev{margin:0;width:7px;height:7px;border-color:currentColor}
+html body details.sterr .sth-c2,html body details.sterr[open] .sth-o2{display:none}html body details.sterr[open] .sth-c2{display:inline}
+html body details.sterr>summary:hover .sthbtn{border-color:var(--accent)}
+html body details.sterr .sthx{gap:8px!important;max-width:none!important}
+html body details.sterr .sthi{border:1px solid var(--line);border-radius:7px;background:var(--panel2);padding:6px 8px 7px;border-bottom:3px solid var(--bc,var(--line));gap:2px}
+html body details.sterr .sthi b{font-size:1.1rem;color:var(--bc,var(--fg))}
+html body details.sterr .sthi b.sthz{color:var(--muted);font-size:.9rem}
+html body details.sterr .sthvu2.sthv-g{border-bottom-color:var(--good,var(--ok,#16a34a))}html body details.sterr .sthvu2.sthv-y{border-bottom-color:var(--warn,#d97706)}
+@media (min-width:900px){html body details.sterr .sthx{grid-template-columns:repeat(4,minmax(0,200px))!important}}
+html body #st_ahora,html body section.page>details#st_ahora{background:var(--panel)!important;border-left:1px solid var(--line)!important}
+html body #sw:has(+#st_ahora){border-left:1px solid var(--line)!important}

@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.7
+
+- «Sol y propagación», rediseñada del todo e igual en todas las pantallas: tarjeta lisa como las demás (sin el degradado ni la barra de color de la izquierda), un botón rectangular «Ver previsión» (al abrir, «Cerrar») y cuatro casillas rectangulares (Ahora, Esta noche, Mañana y V-UHF) con la banda en grande y una franja del color de la banda. La franja de arriba (SFI, SSN, Kp…) encaja con ella.
+
+---
+
+- «Sun and propagation», fully redesigned and the same on every screen: a plain card like the others (no gradient or coloured bar on the left), a rectangular «See forecast» button («Close» when open) and four rectangular boxes (Now, Tonight, Tomorrow and V-UHF) with the band in large type and a strip in the band's colour. The strip above it (SFI, SSN, Kp…) matches it.
+
 ## 2.15.6
 
 Coherencia visual.
