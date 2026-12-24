@@ -38,6 +38,8 @@ function legend(){return `<div class="mleg" aria-label="${T("Colores de los modo
 const RX=/\b(POTA|SOTA|WWFF)[ :#-]*([A-Z0-9]{1,4}[\/-][A-Z0-9\/-]{2,10})\b/i;
 
 /* ---------- programas: POTA, SOTA, WWFF ---------- */
+/* 2.13.61: las activaciones de la última hora como spots, para que «Bandas ahora» cuente lo mismo que el clúster */
+window.ACRACB_actSpots=()=>{try{return progAll().filter(o=>o.band!=null&&(o.a==null||o.a<=60)).map(o=>({call:o.call,f:o.f,band:o.band,mode:o.mode||"",c:((o.prog||"")+" "+(o.ref||"")).trim(),t:o.t||o.utc,by:o.by?[o.by]:[],dx:o.dx,act:true}))}catch(_){return []}};
 function progAll(){
   /* 2.11.101: las activaciones de la lista propia y, además, las que salen en el clúster (antes, si la lista propia venía
      vacía o vieja, decía «Ningún activador» aunque el clúster tuviera spots de POTA) */
@@ -649,7 +651,9 @@ let MAPNONE=false;
 function mapSpots(){if(MAPNONE)return [];const ty=TYPES;const out=[];
   if(ty.has("dx"))SPOTS().forEach(s=>{if(!isActSpot(s))out.push(s)});
   let bs=null;try{bs=CMBANDS()}catch(_){}
-  progAll().forEach(o=>{const c=catOf(o);if(!ty.has(c)||!o.dx||o.band==null||(bs&&!bs.has(o.band))||!modeOK(o)||(o.a!=null&&o.a>60))return;
+  /* 2.13.61: cada activación una vez por banda (la misma podía venir de la lista de programas y del clúster, y salía dos veces) */
+  const seenA=new Set();
+  progAll().forEach(o=>{const c=catOf(o);if(!ty.has(c)||!o.dx||o.band==null||(bs&&!bs.has(o.band))||!modeOK(o)||(o.a!=null&&o.a>60))return;const ka=String(o.call||"").toUpperCase()+"|"+o.band;if(seenA.has(ka))return;seenA.add(ka);
     out.push({call:o.call,f:o.f,band:o.band,mode:o.mode,t:o.t,utc:o.utc,by:o.by?[o.by]:[],from:[],dx:o.dx,dxcc:o.dxcc,kind:"dx",c:(o.prog+" "+o.ref+(o.c?" · "+o.c:"")),act:{prog:o.prog,ref:o.ref,cat:c}})});
   return out}
 let MSC=null;window.ACRACB_mapSpots=()=>{const k=[window.ACRACB_HF?ACRACB_HF():"",MAPNONE?1:0,L.updatedUTC,L.actsUTC,(L.spots||[]).length,(L.acts||[]).length,[...TYPES].join(),CMS().join(),(()=>{try{return [...CMBANDS()].join()}catch(_){return ""}})()].join("|");if(MSC&&MSC[0]===k)return MSC[1];const v=mapSpots();MSC=[k,v];return v};
@@ -744,7 +748,7 @@ function heatRender(){const sp=$("spots");if(!sp)return;let w=$("clheat");
   const shown=new Set();N.forEach(m=>m.forEach((_,k)=>shown.add(k)));const NA0=ALLK.size,ND=new Set(POP.filter(x=>x.k==="dx").map(x=>SK(x.call))).size,NAC=new Set(POP.filter(x=>x.k==="act").map(x=>SK(x.call)+"|"+x.band)).size;
   const brk=ND&&NAC?T(` (${ND} DX y ${NAC} ${NAC>1?"activaciones":"activación"})`,` (${ND} DX and ${NAC} activation${NAC>1?"s":""})`):"";
   const HVL={you:T("Para ti","For you"),act:T("Activaciones","Activations"),acr:T("Diplomas ACRACB","ACRACB awards")}[HVIEW],hvs=HVL?T(` · solo «${HVL}»`,` · «${HVL}» only`):"";
-  const hsum0=!NA0?T("el clúster no tiene estaciones ahora con tus filtros","the cluster has no stations now with your filters"):from==="ALL"?T(`${NA0} ${NA0===1?"estación":"estaciones"}, las del clúster${brk}`,`${NA0} station${NA0===1?"":"s"}, those in the cluster${brk}`):T(`${shown.size} de las ${NA0} del clúster, oídas desde ${cn(from)}`,`${shown.size} of the ${NA0} in the cluster, heard from ${cn(from)}`);const hsum=hsum0+(NA0?hvs:"");
+  const hsum0=!NA0?(HVL?T(`ninguna en «${HVL}» con tus filtros`,`none in «${HVL}» with your filters`):T("el clúster no tiene estaciones ahora con tus filtros","the cluster has no stations now with your filters")):from==="ALL"?T(`${NA0} ${NA0===1?"estación":"estaciones"}, las del clúster${brk}`,`${NA0} station${NA0===1?"":"s"}, those in the cluster${brk}`):T(`${shown.size} de las ${NA0} del clúster, oídas desde ${cn(from)}`,`${shown.size} of the ${NA0} in the cluster, heard from ${cn(from)}`);const hsum=hsum0+(NA0?hvs:"");
   const hmiss=(NOC.size?" "+T(`${NOC.size} sin continente conocido no salen en el mapa.`,`${NOC.size} with no known continent are not on the map.`):"")+(NOF.size?" "+T(`${NOF.size} no dicen desde dónde se oyeron.`,`${NOF.size} do not say where they were heard from.`):"");
   w.style.setProperty("--hnr",bands.length);
   w.innerHTML=`<summary><span class="htit">${T("Actividad por banda y continente","Activity by band and continent")}</span> <span class="hsum"><span class="hsf">${hsum}</span><span class="hss">${!NA0?T("sin estaciones","no stations"):from==="ALL"?NA0:T(`${shown.size} de ${NA0}`,`${shown.size} of ${NA0}`)}</span></span></summary>
@@ -827,7 +831,8 @@ function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS
   HPOP=buildHPOP(dxs,pa);
   try{heatRender()}catch(e){console.error(e)}
   const cur=(TYPES.has("dx")?dxs.map(x=>x.s.band):[]).concat(pa.filter(o=>TYPES.has(catOf(o))).map(o=>o.band));
-  const bcounts={};cur.forEach(b=>bcounts[b]=(bcounts[b]||0)+1);
+  /* 2.13.61: estaciones distintas por banda (no spots): lo mismo que «Bandas ahora» */
+  const bcounts={};{const U={};(TYPES.has("dx")?dxs.map(x=>x.s):[]).concat(pa.filter(o=>TYPES.has(catOf(o)))).forEach(o=>{const k=String(o.call||"").toUpperCase();(U[o.band]=U[o.band]||new Set()).add(k)});for(const b in U)bcounts[b]=U[b].size}
   bx.innerHTML=bar(counts,bcounts)+legend();wire(bx);
   /* 2.10.0: los filtros van plegados; el resumen dice qué se está mostrando */
   {const fs=$("clfs");if(fs){const ty=["dx"].concat(PROGS).filter(t=>TYPES.has(t)).map(CATN);const bsl2=ORD.filter(b=>BSEL.has(b)).map(b=>BANDS[b]);
@@ -844,9 +849,13 @@ function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS
         /* 2.13.59: también descuenta los que quitan los filtros de continente, país, oído desde y antigüedad */
         if(XF.n){const az=z.t?(Date.now()-Date.parse(z.t))/6e4:null;if(!xfSpot(XF,z,null,az)){oF++;continue}}dx0++}
       /* 2.11.12: título y recuento en una sola línea: «DX 185 con tu modo y tus bandas», y el resto, en pequeño */
-      const bits=[];if(oM)bits.push(T(`otros modos ${oM}`,`other modes ${oM}`));if(oB)bits.push(T(`otras bandas ${oB}`,`other bands ${oB}`));if(ac)bits.push(T(`activaciones ${ac}`,`activations ${ac}`));if(nr)bits.push(T(`España ${nr}`,`Spain ${nr}`));if(oF)bits.push(T(`fuera de tus filtros ${oF}`,`outside your filters ${oF}`));
+      /* 2.13.61: las activaciones, con la misma cifra que su pestaña (antes «activaciones 37» eran las de todo el mundo y en
+         todos los modos, y la pestaña decía 1); el resto, en pequeño: lo que no sale y por qué */
+      const nAct=new Set(pa.map(o=>String(o.call||"").toUpperCase()+"|"+o.band)).size;
+      const bits=[];if(nAct)bits.push(T(`activaciones ${nAct}`,`activations ${nAct}`));if(nr)bits.push(T(`España ${nr}`,`Spain ${nr}`));
+      const hid=[];if(oM)hid.push(T(`${oM} en otros modos`,`${oM} in other modes`));if(oB)hid.push(T(`${oB} en otras bandas`,`${oB} on other bands`));if(oF)hid.push(T(`${oF} oídos desde otros continentes o fuera de tus filtros`,`${oF} heard from other continents or outside your filters`));
       h+=`<div class="hfc" data-hfc>${window.ACRACB_hfCtl()}</div>`;
-      h+=`<p class="clsum"><b class="clsk">DX</b> <b class="clsn" title="${T("Con tu modo y tus bandas","In your mode and bands")}">${dx0}</b><span class="clsx">/${all.length}${bits.length?" · "+bits.join(" · "):""}</span></p>${st.mode==="contest"?`<p class="note clwhy">`+T("En modo concursos «Para ti» pide más señal, porque tienen que copiarte a la primera.","In contest mode «For you» asks for a stronger signal, because they must copy you first time.")+`</p>`:""}`}catch(_){}
+      h+=`<p class="clsum"><b class="clsk">DX</b> <b class="clsn" title="${T("Con tu modo y tus bandas","In your mode and bands")}">${dx0}</b><span class="clsx">${bits.length?" · "+bits.join(" · "):""}${hid.length?`<br><small>${T(`No salen ${hid.join(", ")} (de ${all.length} en el clúster).`,`Not shown: ${hid.join(", ")} (of ${all.length} in the cluster).`)}</small>`:""}</span></p>${st.mode==="contest"?`<p class="note clwhy">`+T("En modo concursos «Para ti» pide más señal, porque tienen que copiarte a la primera.","In contest mode «For you» asks for a stronger signal, because they must copy you first time.")+`</p>`:""}`}catch(_){}
     const G=new Map();rows.forEach(x=>{let pp=0;try{pp=spotProb(x.s,x.e,x.a).p}catch(_){pp=x.e.p||0}x.pp=pp;const k=SK(x.s.call);if(!G.has(k))G.set(k,[]);G.get(k).push(x)});
     grp=[...G.values()].map(a=>{a.sort((u,v)=>v.pp-u.pp);const best=a[0];return {a,best,nw:a.some(x=>x.s.nw),pp:best.pp,age:Math.min(...a.map(x=>x.a??1e9))}});
     srcs.push(e2(L.spotsSrc||"—"))}

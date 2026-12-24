@@ -5,6 +5,30 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.61
+
+Revisión a fondo de errores e incoherencias, y optimización.
+
+- Las cifras cuadran en todas las secciones. Los botones de banda del clúster, «Bandas ahora», el mapa y la lista cuentan las mismas estaciones: estaciones distintas (no spots repetidos) y con las activaciones incluidas. Antes, con «Oído desde Europa», el botón decía «80 m 2» y «Bandas ahora» decía «Ninguna estación»; con «Todo el mundo», 80 m daba 3 en un sitio y 2 en otro.
+- Resumen del clúster: «DX» y «activaciones» con las mismas cifras que sus pestañas (antes ponía «activaciones 37», las de todo el mundo y en todos los modos, mientras la pestaña decía 1). Debajo, en pequeño, lo que no sale y por qué.
+- El mapa ya no pinta dos veces la misma activación cuando llega por dos vías.
+- «Actividad por banda y continente» decía «el clúster no tiene estaciones» cuando solo estaba vacía la vista «Para ti»; ahora lo dice así.
+- Textos: «1 estación» (no «1 estaciones») en «Bandas ahora»; «1 spot en el mapa»; en inglés, «spots on the map».
+- Más rápido: el balance de enlace de V-UHF se calcula una vez por distancia y banda, no 24 veces (una por hora) leyendo el formulario cada vez; cambiar «Oído desde» ya no rehace toda la previsión. Con un procesador de móvil, la carga inicial baja de 3,1 a 2,8 s de trabajo, aunque hay tres bandas más.
+- Comprobado: 156 combinaciones de páginas y pestañas en español e inglés, en ordenador y móvil, sin errores, sin textos rotos y sin español en la versión inglesa; Chrome completa (75 de 75).
+
+---
+
+In-depth review of errors and inconsistencies, and optimisation.
+
+- The figures add up in every section. The cluster band buttons, «Bands now», the map and the list count the same stations: distinct stations (not repeated spots) and including activations. With «Heard from Europe», the button used to say «80 m 2» while «Bands now» said «No stations»; with «Whole world», 80 m gave 3 in one place and 2 in another.
+- Cluster summary: «DX» and «activations» with the same figures as their tabs (it used to say «activations 37», those worldwide and in all modes, while the tab said 1). Below, in small print, what is not shown and why.
+- The map no longer draws the same activation twice when it arrives by two routes.
+- «Activity by band and continent» said «the cluster has no stations» when only the «For you» view was empty; it now says so.
+- Text: «1 station» (not «1 stations») in «Bands now»; «1 spot on the map»; in English, «spots on the map».
+- Faster: the V-UHF link budget is worked out once per distance and band, not 24 times (once per hour) reading the form each time; changing «Heard from» no longer redoes the whole forecast. With a phone processor, the initial load drops from 3.1 to 2.8 s of work, despite three more bands.
+- Checked: 156 combinations of pages and tabs in Spanish and English, on desktop and phone, with no errors, no broken text and no Spanish in the English version; full Chrome (75 of 75).
+
 ## 2.13.60
 
 - «Spots oídos desde», un solo ajuste para toda la plataforma. Por defecto, tu continente (el de tu locator; si lo cambias, cambia con él). Se aplica a la vez al clúster, a «Qué hacer ahora», a «Bandas ahora» y la rosa de rumbos, al mapa, a los avisos, a V-UHF, a la búsqueda y a la actividad por banda y continente. Un spot anunciado desde otro continente no dice si la estación te llega a ti, y «Qué hacer ahora» recomendaba estaciones que solo oían en América.

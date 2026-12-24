@@ -1337,7 +1337,10 @@ function vhfEIRPgain(b){let v=($("vant")||{}).value||"auto";if(v==="auto"){const
   const L={v:[[gv,"v"]],h:[[gy,"h"]],vh:[[gv,"v"],[gy,"h"]],dv:[[gy,"v"]],dvh:[[gy,"v"],[gy,"h"]]}[v]||[[4,"v"]];
   return Math.max(...L.map(([g,p])=>p===want?g:g-X))}
 function vhfProb(t,b,RXM){return vhfProbD(Math.max(1,distJS(TXP,[t.lon,t.lat])),b,RXM)}
-function vhfProbD(d,b,RXM){const Q=PRM(),f=MHZ[b];
+/* 2.13.61: el balance de enlace no depende de la hora: una vez por distancia, banda y modo (antes, 24 veces por zona y
+   leyendo del formulario cada vez). La caché se vacía al cambiar la estación y cada minuto */
+function vhfProbD(d,b,RXM){return memo("vpd|"+Math.round(d)+"|"+b+"|"+(RXM?1:0)+"|"+MOD(),()=>vhfProbD0(d,b,RXM))}
+function vhfProbD0(d,b,RXM){const Q=PRM(),f=MHZ[b];
   const hA=Math.max(5,+($(ANT[ANTS()[0]]&&ANT[ANTS()[0]].h?ANT[ANTS()[0]].h:"sph")||{value:10}).value||10)+Math.min(300,Math.max(0,+$("altin").value)*0.25),hB=10;
   const dh=4.12*(Math.sqrt(hA)+Math.sqrt(hB));const Lfs=32.45+20*Math.log10(f)+20*Math.log10(d);
   /* pérdida por km más allá del horizonte: crece con la frecuencia */const kx={13:0.11,11:0.13,12:0.17,14:0.21,15:0.28}[b]??0.17;const Lx=d>dh?20+kx*(d-dh):0;
@@ -1710,7 +1713,8 @@ function HF(){const v=hfRaw();if(v!=="auto")return v;try{return (window.ACRACB_m
 function hfOK(s){const c=HF();if(!c||!window.ACRACB_spotFromCont)return true;const k=ACRACB_spotFromCont(s);return !k||k===c}
 let HFBUSY=0;function hfSet(v){try{localStorage.setItem(HFK,v);localStorage.removeItem("acracb_xfscont")}catch(_){}try{MZ.clear()}catch(_){}
   try{document.querySelectorAll("[data-hfc]").forEach(e=>{e.innerHTML=window.ACRACB_hfCtl?ACRACB_hfCtl():""})}catch(_){}
-  const k=++HFBUSY;requestAnimationFrame(()=>setTimeout(()=>{if(k!==HFBUSY)return;try{refresh()}catch(_){}try{if(window.ACRACB_afterHF)ACRACB_afterHF()}catch(_){}try{if(st.page==="mapa")drawMap()}catch(_){}},0))}
+  /* sin rehacer la previsión (no depende de quién oye los spots): solo se vuelve a pintar lo que se ve */
+  const k=++HFBUSY;requestAnimationFrame(()=>setTimeout(()=>{if(k!==HFBUSY)return;try{renderTop()}catch(_){}try{renderAlBar()}catch(_){}try{renderPage()}catch(_){}try{if(window.ACRACB_afterHF)ACRACB_afterHF()}catch(_){}try{if(st.page==="mapa")drawMap()}catch(_){}},0))}
 window.ACRACB_HF=HF;window.ACRACB_hfRaw=hfRaw;window.ACRACB_hfSet=hfSet;window.ACRACB_hfOK=hfOK;
 const SPOTS=()=>{const ms=CMS(),bs=CMBANDS(),all=ms.length>=Object.keys(MODES).length;return (L.spots||[]).filter(s=>{if(!bs.has(s.band))return false;if(!hfOK(s))return false;const m=spotMode(s);return ms.includes(m)||(all&&m==="otro")})};
 
@@ -1766,7 +1770,7 @@ function renderMStats(data,lh){MSD=data;const el=$("mstats");if(!el)return;if(!s
      rows.map(r=>`<tr${best&&r.b===best.b&&r.o?' class="bst"':""}><td><i style="background:${BC[r.b]}"></i>${BANDS[r.b]}</td><td>${r.o}</td><td>${r.p}</td><td>${r.bt&&r.bp>=.15?esc(r.bt.name.split(" (")[0])+" · "+pct(r.bp)+" %":"—"}</td></tr>`).join("")+`</table>`+
      (top.length?`<p class="note">Lo más probable ahora: ${top.map(d=>`<b>${esc(d.t.name.split(" (")[0])}</b> ${pct(d.p)} % (${BANDS[d.b]}${d.lp?", largo":""})`).join(" · ")}</p>`:`<p class="note">Nada abierto con estas opciones a esta hora.</p>`)+`</div>`}
   if(st.ly.spots){const MS=MBS(),sp=MSPOTS().filter(s=>!MS||MS.includes(s.band));const bm={},bb={};sp.forEach(s=>{const m=spotMode(s);bm[m]=(bm[m]||0)+1;bb[s.band]=(bb[s.band]||0)+1});
-    h+=`<div class="mst"><div class="msth">Clúster · ${esc(CMSTXT())}</div><p class="note">${sp.length?`<b>${sp.length}</b> spots en el mapa · `+Object.entries(bm).map(([m,n])=>`<span style="white-space:nowrap">${esc(MODES[m]?MODES[m].s:m)} ${n}</span>`).join(" · ")+"<br>"+Object.keys(bb).map(Number).sort((a,b)=>BALL.indexOf(a)-BALL.indexOf(b)).map(b=>`<span style="white-space:nowrap"><span style="color:${BC[b]}">●</span> ${BANDS[b]} ${bb[b]}</span>`).join(" · "):"Sin spots útiles de estos modos y bandas ahora mismo."}</p></div>`}
+    h+=`<div class="mst"><div class="msth">Clúster · ${esc(CMSTXT())}</div><p class="note">${sp.length?`<b>${sp.length}</b> ${sp.length===1?TT("spot en el mapa","spot on the map"):TT("spots en el mapa","spots on the map")} · `+Object.entries(bm).map(([m,n])=>`<span style="white-space:nowrap">${esc(MODES[m]?MODES[m].s:m)} ${n}</span>`).join(" · ")+"<br>"+Object.keys(bb).map(Number).sort((a,b)=>BALL.indexOf(a)-BALL.indexOf(b)).map(b=>`<span style="white-space:nowrap"><span style="color:${BC[b]}">●</span> ${BANDS[b]} ${bb[b]}</span>`).join(" · "):"Sin spots útiles de estos modos y bandas ahora mismo."}</p></div>`}
   if(st.ly.bcn){const {slot,left}=bcnNow();const lhN=localNow();h+=`<div class="mst"><div class="msth">Balizas NCDXF/IARU · ahora (cambian en ${left} s)</div><p class="note">`+BFQ.map(([f,bi],k)=>{const b=BCN[(slot-k+18)%18],t=nearestT([b[2],b[3]],0),q=t?prob(t,lhN,bi,false):{p:0};return `${f}: <b>${b[0]}</b> ${q.na?"—":pct(q.p)+" %"}`}).join(" · ")+`</p></div>`}
   el.innerHTML=h;el.hidden=!h}
 function zoomBy(f){if(!ZM||!ZSVG)return;const t=ZSVG.transition().duration(250);if(!f)t.call(ZM.transform,d3.zoomIdentity);else t.call(ZM.scaleBy,f)}
