@@ -4231,3 +4231,11 @@ html body :is(.card,details.fold,section,.fin) :is(.xpl,.tlintro,.qrpdef,.vxk sm
 .hlpb{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-left:8px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--muted);font:700 .8rem var(--f-m,monospace);cursor:pointer;vertical-align:middle;flex:none;padding:0}
 .hlpon>summary .hlpb,.hlpb[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
 html body #tl .tlintro:not(.hlpon *),html body .tl2 .tlintro:not(.hlpon *){display:none!important}
+/* 2.15.10: «Más del clúster» */
+#clmore{margin:8px 0 0}
+#clmore .cmsum{color:var(--muted);font-weight:400;font-size:.85rem}
+#clmore .cmb{display:flex;flex-direction:column;gap:8px;padding:6px 0 2px}
+#clmore .cmb>details{margin:0!important}
+#clmore #clmoreinfo .clsum2{margin:0 0 4px!important}
+@media (max-width:520px){#clmore .cmsum{display:none}}
+html body #clmore .clheat .hlay{grid-template-columns:repeat(auto-fit,minmax(min(100%,24em),1fr))!important}

@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.10
+
+- Clúster: lo que iba debajo de la lista («No salen…», «Fuentes», «Actividad por banda y continente» y «Diplomas ACRACB») va junto en un solo desplegable, «Más del clúster». Tras la lista queda una sola línea. La pestaña «Diplomas ACRACB» de arriba sigue mostrando cuántos hay en el aire.
+- La explicación del mapa de actividad pasa a «?», como las demás.
+
+---
+
+- Cluster: what sat under the list («Not shown…», «Sources», «Activity by band and continent» and «ACRACB awards») now sits together in a single fold, «More from the cluster». After the list there is a single line. The «ACRACB awards» tab at the top still shows how many are on the air.
+- The activity map's explanation moves behind «?», like the rest.
+
 ## 2.15.9
 
 Sencillez y coherencia.

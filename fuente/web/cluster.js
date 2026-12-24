@@ -614,12 +614,20 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
   b.parentElement.querySelectorAll("[data-cbview]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
   document.querySelectorAll("#club .cblist>[data-cbd]").forEach(x=>x.classList.toggle("ghid",v==="dip"&&x.dataset.cbd!=="1"||v==="soc"&&x.dataset.cbm!=="1"))});
 /* 2.11.255: activaciones de los tres diplomas de ACRACB (DCE, DEFE y DMVE) que hay ahora en el clúster */
+/* 2.15.10: lo de debajo de la lista (lo que no sale, fuentes, actividad por banda y continente, diplomas ACRACB) va junto
+   en un solo desplegable, «Más del clúster»: tras la lista, una sola línea */
+function clMore(){const sp=$("spots");if(!sp)return null;let w=$("clmore");
+  if(!w){w=document.createElement("details");w.id="clmore";w.className="clfold clmore";
+    w.innerHTML=`<summary><span class="clft">${T("Más del clúster","More from the cluster")}</span> <span class="cmsum">${T("actividad, diplomas ACRACB y fuentes","activity, ACRACB awards and sources")}</span></summary><div class="cmb"><div id="clmoreinfo"></div></div>`;
+    sp.parentNode.insertBefore(w,sp.nextSibling);let o=false;try{o=localStorage.getItem("acracb_clmore")==="1"}catch(_){}w.open=o;
+    w.addEventListener("toggle",()=>{try{localStorage.setItem("acracb_clmore",w.open?"1":"0")}catch(_){}})}
+  return w.querySelector(".cmb")}
 /* 2.11.262: franja con los tres diplomas de ACRACB en «Clúster», para que se vean sin buscarlos; lleva a «Club» */
 function clubStrip(){const sp=$("spots"),lg=window.ACRACB_eaclub;if(!sp||!lg)return;let w=$("cdstrip");
   /* 2.11.289: desplegable con el mismo aspecto que «Filtros»: la línea dice cuántos hay en el aire y, al abrirla,
      salen las tres tarjetas y las activaciones (lo mismo que en DX › Club) */
   if(w&&w.tagName!=="DETAILS"){w.remove();w=null}
-  if(!w){w=document.createElement("details");w.id="cdstrip";w.className="clfold cdfold";const h=$("clheat");/* 2.15.4: después de la lista */sp.parentNode.insertBefore(w,h||sp.nextSibling);
+  if(!w){w=document.createElement("details");w.id="cdstrip";w.className="clfold cdfold";const cm=clMore();if(cm)cm.appendChild(w);else sp.parentNode.insertBefore(w,sp.nextSibling);
     let o=false;try{o=localStorage.getItem("acracb_cdopen")==="1"}catch(_){}w.open=o;
     w.addEventListener("toggle",()=>{try{localStorage.setItem("acracb_cdopen",w.open?"1":"0")}catch(_){}})}
   const cd=clubDip(),n=cd.n;w.classList.toggle("on",!!n);
@@ -720,7 +728,7 @@ function heatDraw(){const w=$("clheat"),cv=w&&w.querySelector("canvas.hcv"),d=HL
   g.strokeStyle=red?"rgba(255,60,60,.16)":"rgba(150,170,210,.16)";g.lineWidth=Math.max(1,dpr);g.beginPath();
   for(let k=1;k<nc;k++){const x=Math.round(k*cw)+.5;g.moveTo(x,0);g.lineTo(x,ph)}for(let r=1;r<nr;r++){const y=Math.round(r*ch)+.5;g.moveTo(0,y);g.lineTo(pw,y)}g.stroke()}
 function heatRender(){const sp=$("spots");if(!sp)return;let w=$("clheat");
-  if(!w){w=document.createElement("details");w.id="clheat";w.className="clheat";/* 2.15.4: después de la lista */sp.parentNode.insertBefore(w,sp.nextSibling);
+  if(!w){w=document.createElement("details");w.id="clheat";w.className="clheat";const cm=clMore();const cd=$("cdstrip");if(cm){if(cd&&cd.parentNode===cm)cm.insertBefore(w,cd);else cm.appendChild(w)}else sp.parentNode.insertBefore(w,sp.nextSibling);
     w.addEventListener("toggle",()=>{HOPEN=w.open;try{localStorage.setItem("acracb_heatopen",HOPEN?"1":"0")}catch(_){}if(w.open)heatRender()});
     /* 2.13.60: el «Oído desde» de aquí es el de toda la plataforma */w.addEventListener("change",ev=>{if(ev.target&&ev.target.id==="hfrom"&&window.ACRACB_hfSet){const v=ev.target.value;ACRACB_hfSet(v==="ALL"?"":v===contLL(typeof TXP!=="undefined"?TXP:null)?"auto":v)}});
     /* 2.11.265: al tocar una casilla, sus estaciones salen justo debajo del mapa (antes se iba al buscador, arriba del todo) */
@@ -764,7 +772,7 @@ function heatRender(){const sp=$("spots");if(!sp)return;let w=$("clheat");
 <div class="hside"><label class="hfrom">${T("Oído desde","Heard from")} <select id="hfrom">${opts}</select></label>
 ${top.length?`<div class="htop"><b>${T("Lo más activo","Busiest")}</b><ol>${top.slice(0,3).map(([b,c,v])=>`<li><button type="button" data-hb="${b}" data-hc="${c}" data-hm="${from}"><span>${e2(BANDS[b])} · ${e2(cn(c))}</span><em>${est(v)}</em></button></li>`).join("")}</ol></div>`:`<p class="htop0">${from==="ALL"?T("El clúster no tiene ahora estaciones con tu modo, tus bandas y tus tipos.","The cluster has no stations now with your mode, bands and types."):T(`Ninguna de las estaciones del clúster se ha oído desde ${cn(from)}.`,`None of the cluster stations has been heard from ${cn(from)}.`)}</p>`}
 <div class="hleg2"><span class="hgbar2" style="background:${hGrad()}"></span><span class="hgw"><span>${T("Sin actividad","No activity")}</span><span>${T("Mucha actividad","Very busy")}</span></span></div>
-<p class="note hnote">${T("Las mismas estaciones de la lista del clúster de debajo, con tus filtros (modo, bandas, DX y activaciones), por banda y por el continente donde están. Pasa por encima de una casilla para ver la cifra; tócala para ver esas estaciones aquí debajo.","The same stations as in the cluster list below, with your filters (mode, bands, DX and activations), by band and by the continent they are in. Hover over a box to see the figure; tap it to see those stations just below.")}${hmiss}</p></div></div>
+<p class="xpl note hnote">${T("Las mismas estaciones de la lista del clúster, con tus filtros (modo, bandas, DX y activaciones), por banda y por el continente donde están. Pasa por encima de una casilla para ver la cifra; tócala para ver esas estaciones aquí debajo.","The same stations as in the cluster list, with your filters (mode, bands, DX and activations), by band and by the continent they are in. Hover over a box to see the figure; tap it to see those stations just below.")}${hmiss}</p></div></div>
 <div class="hres" hidden></div>`;
   requestAnimationFrame(heatDraw);heatRes(false);try{heatAhora(top,cn)}catch(_){}}
 /* 2.11.271: en Ahora › Resumen, una sola línea con lo más activo del mapa de calor del clúster, que lleva a él (sin repetir el mapa) */
@@ -907,8 +915,8 @@ function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS
       :CLVIEW==="acr"?T(`Ninguna activación de DCE, DEFE ni DMVE en ${CMSTXT()}${bl} en la última hora.`,`No DCE, DEFE or DMVE activations in ${CMSTXT()}${bl} in the last hour.`)
       :CLVIEW==="act"?T(`Ningún activador en ${CMSTXT()}${bl} en la última hora.`,`No activators in ${CMSTXT()}${bl} in the last hour.`)
       :T(`Sin spots de ${CMSTXT()} útiles${bl} ahora.`,`No useful ${CMSTXT()} spots${bl} right now.`)}</div>`;
-  h+=HIDL;h+=`<details class="srcd"><summary>${T("Fuentes","Sources")}</summary>${srcs.map(x=>`<p class="note">${x}</p>`).join("")}</details>`;
-  box.innerHTML=h;try{srchInit();if($("srchq")&&$("srchq").value)srchRun()}catch(_){}}
+  const MI=HIDL+`<details class="srcd"><summary>${T("Fuentes","Sources")}</summary>${srcs.map(x=>`<p class="note">${x}</p>`).join("")}</details>`;
+  box.innerHTML=h;try{const cm=clMore(),mi=$("clmoreinfo");if(mi&&mi.innerHTML!==MI)mi.innerHTML=MI;void cm}catch(_){}try{srchInit();if($("srchq")&&$("srchq").value)srchRun()}catch(_){}}
 window.ACRACB_clrender=render;
 
 /* ---------- DXpediciones: dónde están operando ahora ---------- */
