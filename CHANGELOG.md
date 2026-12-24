@@ -5,6 +5,22 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.63
+
+Correcciones.
+
+- «Qué hacer ahora»: cuando no hay nada oído desde tu continente, la cifra del resto del mundo cuenta estaciones distintas y útiles para ti, como el resto de la plataforma, y lo dice («39 estaciones»). Antes contaba spots repetidos y ponía solo el número.
+- Si el ajuste «Oído desde» guardado en el aparato estaba dañado, la plataforma filtraba por un continente que no existe: no salía ningún spot y aparecía «Nada anunciado desde ahora». Ahora vuelve solo a «automático».
+- Comprobado: Chrome completa (75 de 75), pruebas de fallos ya arreglados (22 de 22) y prueba de seguridad contra código inyectado, sin problemas.
+
+---
+
+Fixes.
+
+- «What to do now»: when nothing is heard from your continent, the figure for the rest of the world counts distinct stations useful to you, like the rest of the platform, and says so («39 stations»). It used to count repeated spots and show just the number.
+- If the «Heard from» setting saved on the device was damaged, the platform filtered by a continent that does not exist: no spots were shown and it said «Nothing posted from now». It now falls back to «automatic».
+- Checked: full Chrome (75 of 75), tests for bugs already fixed (22 of 22) and a security test against injected code, with no problems.
+
 ## 2.13.62
 
 Mejoras tras la revisión.

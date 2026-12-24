@@ -1708,10 +1708,10 @@ const MSPOTS=()=>{try{return window.ACRACB_mapSpots?ACRACB_mapSpots():SPOTS()}ca
 /* 2.13.60: «Oído desde», uno para toda la plataforma. Por defecto, tu continente (el de tu locator, y cambia con él);
    también «Todo el mundo» u otro continente, para comparar lo que se oye allí con lo que se oye aquí. Se recuerda */
 const HFK="acracb_hf";
-function hfRaw(){let v=null;try{v=localStorage.getItem(HFK);if(v==null){const o=localStorage.getItem("acracb_xfscont");if(o!=null)v=o}}catch(_){}return v==null?"auto":v}
+function hfRaw(){let v=null;try{v=localStorage.getItem(HFK);if(v==null){const o=localStorage.getItem("acracb_xfscont");if(o!=null)v=o}}catch(_){}return v==null||!/^(auto|EU|NA|SA|AS|AF|OC|AN)?$/.test(v)?"auto":v}
 function HF(){const v=hfRaw();if(v!=="auto")return v;try{return (window.ACRACB_myCont&&ACRACB_myCont())||""}catch(_){return ""}}
 function hfOK(s){const c=HF();if(!c||!window.ACRACB_spotFromCont)return true;const k=ACRACB_spotFromCont(s);return !k||k===c}
-let HFBUSY=0;function hfSet(v){try{localStorage.setItem(HFK,v);localStorage.removeItem("acracb_xfscont")}catch(_){}try{MZ.clear()}catch(_){}
+let HFBUSY=0;function hfSet(v){if(!/^(auto|EU|NA|SA|AS|AF|OC|AN)?$/.test(v=String(v??"auto")))v="auto";try{localStorage.setItem(HFK,v);localStorage.removeItem("acracb_xfscont")}catch(_){}try{MZ.clear()}catch(_){}
   try{document.querySelectorAll("[data-hfc]").forEach(e=>{e.innerHTML=window.ACRACB_hfCtl?ACRACB_hfCtl():""})}catch(_){}
   /* sin rehacer la previsión (no depende de quién oye los spots): solo se vuelve a pintar lo que se ve */
   const k=++HFBUSY;requestAnimationFrame(()=>setTimeout(()=>{if(k!==HFBUSY)return;try{renderTop()}catch(_){}try{renderAlBar()}catch(_){}try{renderPage()}catch(_){}try{if(window.ACRACB_afterHF)ACRACB_afterHF()}catch(_){}try{if(st.page==="mapa")drawMap()}catch(_){}},0))}
@@ -1931,9 +1931,9 @@ function renderSide(){
   let h="<div><h3>Lo que dice el clúster</h3>";
   /* 2.13.62: sin nada oído desde tu continente, se dice así, con cuántas hay en el resto del mundo y un botón para verlas
      (antes decía «spots de fonía» aunque tu modo fuera CW o digital) */
-  const hfC=HF(),hfN=window.ACRACB_contName&&hfC?ACRACB_contName(hfC):"",wN=hfC?SPOTS(true).filter(s=>spotKind(s)==="dx").length:0;
+  const hfC=HF(),hfN=window.ACRACB_contName&&hfC?ACRACB_contName(hfC):"",wN=hfC?new Set(SPOTS(true).filter(s=>spotKind(s)==="dx"&&spotEval(s,lh)).map(s=>s.call)).size:0;
   const hfBtn=`<button type="button" class="hfgo" data-hf="">${TT("Ver lo de todo el mundo","See the whole world")}</button>`;
-  if(!sp.length)h+=hfC&&wN?`<p>${TT(`Nada anunciado desde ${hfN} en la última hora en ${esc(CMSTXT())} y en tus bandas. En el resto del mundo hay ${wN}.`,`Nothing posted from ${hfN} in the last hour on ${esc(CMSTXT())} and your bands. There are ${wN} elsewhere in the world.`)} ${hfBtn}</p>`:`<p>${TT(`No hay spots útiles de la última hora en ${esc(CMSTXT())} y en tus bandas.`,`No useful spots from the last hour on ${esc(CMSTXT())} and your bands.`)} ${L.spotsSrc?"(Leídos: "+esc(L.spotsSrc)+".)":""}</p>`;
+  if(!sp.length)h+=hfC&&wN?`<p>${TT(`Nada anunciado desde ${hfN} en la última hora en ${esc(CMSTXT())} y en tus bandas. En el resto del mundo, ${wN===1?"1 estación":wN+" estaciones"}.`,`Nothing posted from ${hfN} in the last hour on ${esc(CMSTXT())} and your bands. Elsewhere in the world: ${wN===1?"1 station":wN+" stations"}.`)} ${hfBtn}</p>`:`<p>${TT(`No hay spots útiles de la última hora en ${esc(CMSTXT())} y en tus bandas.`,`No useful spots from the last hour on ${esc(CMSTXT())} and your bands.`)} ${L.spotsSrc?"(Leídos: "+esc(L.spotsSrc)+".)":""}</p>`;
   dxs.slice(0,6).forEach(x=>{const {s,e,a}=x;const nb=bandNeed(e.t,s.band);const v=e.p>=.3?"Merece la pena ir ya":e.p>=.1?"Posible con paciencia: llama cuando baje el pile-up":"Poco según el modelo, pero el spot dice que hoy la banda va mejor: escucha un par de minutos";
     h+=`<p>◆ <b>${CS(s.call)}</b> en <b>${esc(fShow(s.f))}</b> (${BANDS[s.band]}), ${ageTxt(a)}: lo copian ${CSL(s.by," y ")}${nb===true?' <span class="need">· te falta en esta banda</span>':""}. Para ti, por ${e.lp?"paso largo":"paso corto"}: <b>${Math.round(e.p*100)} %</b> (rumbo ${e.lp?e.laz:e.az}° ${cab(e.lp?e.laz:e.az)}). ${v}.</p><details class="why"><summary>Por qué</summary><p>${explain(e.t,s.band,lh,e.lp,e.km)}</p></details>`});
   ind.slice(0,3).forEach(({s,a})=>{const e=spotEvalFar(s,lh);if(!e)return;h+=`<p><b>Indicador</b> ${ageTxt(a)}: ${esc(s.c)} (${esc(fShow(s.f))}). ${BANDS[s.band]} está abierta ahora en esa dirección. Tu modelo hacia ${esc(e.t.name)}: <b>${Math.round(e.p*100)} %</b>.</p>`});
