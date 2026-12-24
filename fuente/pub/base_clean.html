@@ -1718,7 +1718,7 @@ function hfRaw(){let v=null;try{v=localStorage.getItem(HFK);if(v==null){const o=
 function HF(){const v=hfRaw();if(v!=="auto")return v;try{return (window.ACRACB_myCont&&ACRACB_myCont())||""}catch(_){return ""}}
 function hfOK(s){const c=HF();if(!c||!window.ACRACB_spotFromCont)return true;const k=ACRACB_spotFromCont(s);return !k||k===c}
 let HFBUSY=0;function hfSet(v){if(!/^(auto|EU|NA|SA|AS|AF|OC|AN)?$/.test(v=String(v??"auto")))v="auto";try{localStorage.setItem(HFK,v);localStorage.removeItem("acracb_xfscont")}catch(_){}try{MZ.clear()}catch(_){}
-  try{document.querySelectorAll("[data-hfc]").forEach(e=>{e.innerHTML=window.ACRACB_hfCtl?ACRACB_hfCtl():""})}catch(_){}
+  try{document.querySelectorAll("[data-hfc]").forEach(e=>{e.innerHTML=window.ACRACB_hfCtl?ACRACB_hfCtl(!!e.closest(".cltb")):""})}catch(_){}
   /* sin rehacer la previsión (no depende de quién oye los spots): solo se vuelve a pintar lo que se ve */
   const k=++HFBUSY;requestAnimationFrame(()=>setTimeout(()=>{if(k!==HFBUSY)return;try{renderTop()}catch(_){}try{renderAlBar()}catch(_){}try{renderPage()}catch(_){}try{if(window.ACRACB_afterHF)ACRACB_afterHF()}catch(_){}try{if(st.page==="mapa")drawMap()}catch(_){}},0))}
 window.ACRACB_HF=HF;window.ACRACB_hfRaw=hfRaw;window.ACRACB_hfSet=hfSet;window.ACRACB_hfOK=hfOK;

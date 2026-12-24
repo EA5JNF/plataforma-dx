@@ -4195,3 +4195,34 @@ html body details.sterr .sthvu2.sthv-g{border-bottom-color:var(--good,var(--ok,#
 @media (min-width:900px){html body details.sterr .sthx{grid-template-columns:repeat(4,minmax(0,200px))!important}}
 html body #st_ahora,html body section.page>details#st_ahora{background:var(--panel)!important;border-left:1px solid var(--line)!important}
 html body #sw:has(+#st_ahora){border-left:1px solid var(--line)!important}
+/* 2.15.8: menos alto. Barra del clúster sin títulos encima (van dentro del desplegable) */
+.cltb .hfl{display:none!important}
+.cltb{margin:4px 0 6px!important;align-items:center!important}
+.cltb .hfsel select,.cltb .clsel select{height:34px}
+/* «Sol y propagación» más baja: casillas finas */
+html body details.sterr>summary{gap:6px!important;padding:8px 12px 10px!important}
+html body details.sterr .sthbtn{padding:3px 8px;font-size:.76rem;gap:6px}
+html body details.sterr .sthi{padding:3px 8px 4px;gap:0}
+html body details.sterr .sthi small{font-size:.6rem}
+html body details.sterr .sthi b{font-size:.98rem;line-height:1.2}
+/* en pantallas anchas, todo en una fila: título, casillas y botón */
+@media (min-width:900px){html body details.sterr>summary{flex-direction:row!important;align-items:center!important;gap:14px!important}
+ html body details.sterr .sth-main.sth2{display:contents!important}
+ html body details.sterr .sth2 .sth-t{order:1;flex:none}html body details.sterr .sthx{order:2;flex:1 1 auto;width:auto!important}html body details.sterr .sthbtn{order:3;margin-left:auto}}
+/* 2.15.8: menos huecos entre el buscador y la lista */
+html body section.page #f_cl.card.fold.intab{padding-top:4px!important}
+html body #f_cl.intab>summary{margin:0!important}
+html body #f_cl .clview{margin-top:0!important;margin-bottom:4px!important}
+html body #f_cl .clview>button{min-height:38px!important;padding-top:4px!important;padding-bottom:4px!important}
+html body .ptabs{margin-bottom:8px!important}
+html body #clfilt>summary{padding-top:8px!important;padding-bottom:8px!important}
+html body #srch.card{padding-top:6px!important;padding-bottom:6px!important}
+html body .cltb{flex-wrap:nowrap!important;gap:8px!important}
+html body .cltb>.hfc,html body .cltb>.clsel{flex:1 1 0!important;min-width:0!important;max-width:240px}
+html body .cltb select{font-size:.85rem;padding:2px 6px}
+html body .cltb>.clsel{flex:0 1 auto!important;width:auto!important}
+html body .cltb>.clsel select{width:auto;max-width:100%}
+html body .cltb>.hfc{flex:1 1 auto!important}
+/* 2.15.8: el estado de la actualización, dentro de «Fuentes de esta actualización» */
+#srcrep>#updst.updin{display:block!important;margin:6px 0 8px!important;white-space:normal!important;min-height:0!important}
+#srcrep .ssttime.sterr{color:var(--bad)}

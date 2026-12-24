@@ -806,10 +806,10 @@ function xfSync(){const cs=$("srcs");if(cs){const r=window.ACRACB_hfRaw?ACRACB_h
 /* 2.13.60: el mismo control en el clúster, el mapa y «Qué hacer ahora»: tu continente · todo el mundo · otro */
 window.ACRACB_contName=k=>contName(k);
 window.ACRACB_afterHF=()=>{MSC=null;try{if(window.ACRACB_ezviz)ACRACB_ezviz()}catch(_){}try{render()}catch(_){}try{heatRender()}catch(_){}try{mapCat()}catch(_){}try{srchRun()}catch(_){}};
-window.ACRACB_hfCtl=()=>{const raw=window.ACRACB_hfRaw?ACRACB_hfRaw():"auto",my=xfAuto(),cur=window.ACRACB_HF?ACRACB_HF():"";const isMy=raw==="auto"||(my&&raw===my),isAll=raw==="";
+window.ACRACB_hfCtl=(cmp)=>{const pre=cmp?T("Oídos: ","Heard: "):"";const raw=window.ACRACB_hfRaw?ACRACB_hfRaw():"auto",my=xfAuto(),cur=window.ACRACB_HF?ACRACB_HF():"";const isMy=raw==="auto"||(my&&raw===my),isAll=raw==="";
   const oth=CONTS.filter(x=>x[0]!==my),other=!isMy&&!isAll?raw:"";
   /* 2.15.4: un solo desplegable compacto (antes título, dos botones y otro desplegable: tres líneas en el móvil) */
-  return `<label class="hfsel"><span class="hfl">${T("Oídos desde","Heard from")}</span><select class="hfo2${isAll||other?" on":""}" aria-label="${T("Spots oídos desde","Spots heard from")}"><option value="auto"${isMy?" selected":""}>${my?contName(my)+T(" (tú)"," (you)"):T("Tu continente","Your continent")}</option><option value=""${isAll?" selected":""}>${T("Todo el mundo","Whole world")}</option>${oth.map(x=>`<option value="${x[0]}"${other===x[0]?" selected":""}>${T(x[1],x[2])}</option>`).join("")}</select></label>`};
+  return `<label class="hfsel"><span class="hfl">${T("Oídos desde","Heard from")}</span><select class="hfo2${isAll||other?" on":""}" aria-label="${T("Spots oídos desde","Spots heard from")}"><option value="auto"${isMy?" selected":""}>${pre}${my?contName(my)+T(" (tú)"," (you)"):T("Tu continente","Your continent")}</option><option value=""${isAll?" selected":""}>${pre}${pre?T("todo el mundo","whole world"):T("Todo el mundo","Whole world")}</option>${oth.map(x=>`<option value="${x[0]}"${other===x[0]?" selected":""}>${pre}${T(x[1],x[2])}</option>`).join("")}</select></label>`};
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-hf]");if(!b||!window.ACRACB_hfSet)return;e.preventDefault();ACRACB_hfSet(b.dataset.hf)});
 document.addEventListener("change",e=>{const t=e.target;if(!t||!window.ACRACB_hfSet)return;if(t.classList&&t.classList.contains("hfo2")){ACRACB_hfSet(t.value)}else if(t.classList&&t.classList.contains("hfo")){if(t.value)ACRACB_hfSet(t.value)}else if(t.id==="srcs"){ACRACB_hfSet(t.value)}});
 function xfQ(){xfSync();const g=id=>{const e=$(id);return e?e.value:""};const X={cont:g("srdx"),ent:g("srent"),scont:window.ACRACB_HF?ACRACB_HF():"",age:+g("sra")||0,chips:[]};
@@ -842,7 +842,8 @@ function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS
   bx.innerHTML=bar(counts,bcounts)+legend();wire(bx);
   /* 2.10.0: los filtros van plegados; el resumen dice qué se está mostrando */
   {const fs=$("clfs");if(fs){const ty=["dx"].concat(PROGS).filter(t=>TYPES.has(t)).map(CATN);const bsl2=ORD.filter(b=>BSEL.has(b)).map(b=>BANDS[b]);
-    fs.textContent=[CMSTXT(),bsl2.length?bsl2.join(", "):T("todas las bandas","all bands"),ty.length&&ty.length<1+PROGS.length?ty.join(", "):T("DX y actividades","DX and activations")].concat(xfQ().chips).join(" · ")}}
+    /* 2.15.8: una sola línea: sin «spotter en…» (está en «Oídos desde») ni «DX y actividades» cuando es lo de siempre */
+    const spT=T("spotter en ","spotter in ");fs.textContent=[CMSTXT(),bsl2.length?bsl2.join(", "):T("todas las bandas","all bands")].concat(ty.length&&ty.length<1+PROGS.length?[ty.join(", ")]:[]).concat(xfQ().chips.filter(c=>String(c).indexOf(spT)!==0)).join(" · ")}}
   const inB=b=>!BSEL.size||BSEL.has(b),bsl=ORD.filter(b=>BSEL.has(b)).map(b=>BANDS[b]);
   const bl=bsl.length?" "+T("en","on")+" "+(bsl.length>1?bsl.slice(0,-1).join(", ")+T(" y "," and ")+bsl[bsl.length-1]:bsl[0]):"";
   let h="",HIDL="";const srcs=[];const VL=document.documentElement.classList.contains("vl");
@@ -895,7 +896,7 @@ function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS
     acr:T("<b>Diplomas ACRACB:</b> activaciones de DCE, DEFE y DMVE en la última hora.","<b>ACRACB awards:</b> DCE, DEFE and DMVE activations in the last hour.")};
   h+=`<p class="note clfn">${VN[CLVIEW]}${st.mode==="contest"&&CLVIEW==="you"?" "+T("En modo concursos pide más señal, porque tienen que copiarte a la primera.","In contest mode it asks for more signal, because they must copy you first time."):""}</p>`;
   {const sb=(k,es,en)=>`<button type="button" data-clsort="${k}" aria-pressed="${CLSORT===k}">${T(es,en)}</button>`;
-   h+=`<div class="cltb"><div class="hfc" data-hfc>${window.ACRACB_hfCtl()}</div><label class="clsel"><span class="hfl">${T("Ordenar","Sort")}</span><select data-clsortsel aria-label="${T("Orden","Order")}"><option value="age"${CLSORT==="age"?" selected":""}>${T("Más recientes","Newest")}</option><option value="prob"${CLSORT==="prob"?" selected":""}>${T("Más probables","Most likely")}</option></select></label></div>`;
+   h+=`<div class="cltb"><div class="hfc" data-hfc>${window.ACRACB_hfCtl(1)}</div><label class="clsel"><span class="hfl">${T("Ordenar","Sort")}</span><select data-clsortsel aria-label="${T("Orden","Order")}"><option value="age"${CLSORT==="age"?" selected":""}>${T("Orden: recientes","Sort: newest")}</option><option value="prob"${CLSORT==="prob"?" selected":""}>${T("Orden: probables","Sort: likely")}</option></select></label></div>`;
    if(0)h+=`<div class="seg clfor clsort" role="group" aria-label="${T("Orden","Order")}"><span class="clsortl">${T("Ordenar:","Sort:")}</span>${sb("age","Más recientes","Newest")}${sb("prob","Más probables","Most likely")}</div>`}
   /* lo más reciente arriba; a igual hora, lo más probable */
   const sel=V[CLVIEW].slice().sort(CLSORT==="prob"?(u,v)=>(v.pp-u.pp)||(u.age-v.age):(u,v)=>(u.age-v.age)||(v.pp-u.pp));

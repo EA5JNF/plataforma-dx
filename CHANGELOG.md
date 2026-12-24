@@ -5,6 +5,26 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.8
+
+Menos espacio desde «Sol y propagación» hasta el primer spot, en todas las pantallas (en el móvil, de 549 a 446 px).
+
+- «Sol y propagación» más baja: casillas más finas y botón más pequeño. En pantallas anchas, título, casillas y botón van en una sola fila.
+- «Filtros» en una línea: ya no repite «spotter en Europa» (está en «Oídos desde») ni «DX y actividades» cuando es lo de siempre.
+- Los desplegables del clúster llevan el nombre dentro («Oídos: Europa (tú)», «Orden: recientes»), sin título encima, y siempre en una fila.
+- Menos huecos entre el buscador y la lista, debajo de las pestañas y en «Filtros». Las pestañas «Para ti / Todos…» tienen la misma altura que el resto de botones.
+- El texto largo de debajo de «Actualizar» («Actualización automática a las… · 25 de 25 fuentes al día · 520 spots…») va dentro de «Fuentes de esta actualización». Plegado, solo se ve la hora: «22:02 · 25 actuales».
+
+---
+
+Less space from «Sun and propagation» to the first spot, on every screen (on the phone, from 549 to 446 px).
+
+- «Sun and propagation» is shorter: slimmer boxes and a smaller button. On wide screens the title, boxes and button sit on one row.
+- «Filters» on one line: it no longer repeats «spotter in Europe» (it is in «Heard from») or «DX and activations» when that is the usual setting.
+- The cluster drop-downs carry their name inside («Heard: Europe (you)», «Sort: newest»), with no heading above, and always on one row.
+- Smaller gaps between the search box and the list, under the tabs and in «Filters». The «For you / All…» tabs are the same height as the other buttons.
+- The long text under «Update» («Automatic update at… · 25 of 25 sources up to date · 520 spots…») goes inside «Sources for this update». Folded, only the time shows: «22:02 · 25 current».
+
 ## 2.15.7
 
 - «Sol y propagación», rediseñada del todo e igual en todas las pantallas: tarjeta lisa como las demás (sin el degradado ni la barra de color de la izquierda), un botón rectangular «Ver previsión» (al abrir, «Cerrar») y cuatro casillas rectangulares (Ahora, Esta noche, Mañana y V-UHF) con la banda en grande y una franja del color de la banda. La franja de arriba (SFI, SSN, Kp…) encaja con ella.
