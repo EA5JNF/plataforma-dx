@@ -65,7 +65,8 @@ function EALIST(t,call){t=String(t||"").toUpperCase();const out=[],seen=new Set(
   t=t.replace(/\b(DCE|DEE|DEFE|DMVE|DVGE|DIE|DFE|FEA|DPAE|DRE|DPEE|DERESP|DCIB|WCA)[ :#-]*([A-Z]{1,4}-?\d{2,6})\b/g,(z,p,r)=>{add(p,r,pvOf(p,r));return " "});
   /* las referencias POTA de España («EA-0123», cuatro cifras) no son ermitas: fuera antes de buscar las que van sin nombre */
   t=t.replace(/\b(POTA|WWFF|SOTA|IOTA|GMA|LLOTA)[ :#-]*\S+/g," ");
-  if(es)t.replace(EABARE,(z,pre,pv,n)=>{if(n.length===4&&pre!=="MV")return z;add(EAPRE2[pre],pre+pv+"-"+n,EAPV[pv]);return z});
+  /* 2.15.5: con 4 cifras valen las ermitas («EBI-0383») y los monumentos («MVBI-0379»); no «EA-0123», «ES-0123», «ET-0123» ni «CA-0012», que son de POTA */
+  if(es)t.replace(EABARE,(z,pre,pv,n)=>{if(n.length===4&&!(pre==="MV"||(pre==="E"&&pv!=="A"&&pv!=="S"&&pv!=="T")))return z;add(EAPRE2[pre],pre+pv+"-"+n,EAPV[pv]);return z});
   if(dme)add("DME",dme,EAINE[+dme.slice(0,2)]||"");
   return out}
 const EATAG=x=>{const n=EADIP[x.p]||["Diploma español","Spanish award"],en=window.ACRACB_LANG==="en",cl=EACLUB[x.p];

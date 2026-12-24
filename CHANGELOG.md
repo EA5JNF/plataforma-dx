@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.5
+
+- Las referencias de ermitas (Diploma Ermitas de España) de 4 cifras, como «EBI-0383», no se reconocían cuando iban sin el nombre del diploma: las tapaba la regla que evita confundir las de POTA («EA-0123»). Ahora valen las ermitas y los monumentos de 4 cifras, y siguen fuera «EA-0123», «ES-0123», «ET-0123» y «CA-0012», que son de POTA.
+- Comprobado con un spot igual que el de EC2AG («HOTA ES-H1243 EBI-0383 MVBI-0379»): sale en Para ti, Todos, Activaciones, Diplomas ACRACB y DX › Club.
+
+---
+
+- 4-digit hermitage references (Hermitages of Spain award), like «EBI-0383», were not recognised when written without the award's name: the rule that avoids mistaking POTA ones («EA-0123») was hiding them. Now 4-digit hermitages and monuments count, and «EA-0123», «ES-0123», «ET-0123» and «CA-0012», which are POTA, are still left out.
+- Checked with a spot like EC2AG's («HOTA ES-H1243 EBI-0383 MVBI-0379»): it shows in For you, All, Activations, ACRACB awards and DX › Club.
+
 ## 2.15.4
 
 Clúster compacto: lo de encima de la lista pasa de casi una pantalla a dos líneas.
