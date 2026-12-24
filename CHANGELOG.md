@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.13.60
+
+- «Spots oídos desde», un solo ajuste para toda la plataforma. Por defecto, tu continente (el de tu locator; si lo cambias, cambia con él). Se aplica a la vez al clúster, a «Qué hacer ahora», a «Bandas ahora» y la rosa de rumbos, al mapa, a los avisos, a V-UHF, a la búsqueda y a la actividad por banda y continente. Un spot anunciado desde otro continente no dice si la estación te llega a ti, y «Qué hacer ahora» recomendaba estaciones que solo oían en América.
+- Para comparar: el mismo control (tu continente · Todo el mundo · Otro continente…) en el clúster, en el mapa y en «Qué hacer ahora». Cambiarlo en una sección lo cambia en todas, y se recuerda. En «Filtros» y en la actividad por banda es el mismo ajuste (en la actividad ya no hay un selector aparte).
+
+---
+
+- «Spots heard from», a single setting for the whole platform. By default, your continent (your locator's; if you change it, it follows). It applies at once to the cluster, «What to do now», «Bands now» and the heading rose, the map, the alerts, V-UHF, the search and the activity by band and continent. A spot posted from another continent does not tell whether the station reaches you, and «What to do now» was recommending stations only heard in America.
+- To compare: the same control (your continent · Whole world · Other continent…) in the cluster, on the map and in «What to do now». Changing it in one section changes it in all, and it is remembered. In «Filters» and in the activity by band it is the same setting (the activity no longer has a separate selector).
+
 ## 2.13.59
 
 - Clúster: por defecto muestra los spots oídos desde tu continente, el de tu locator («Filtros» › «Oído desde»). Si cambias de locator, cambia con él. Si eliges otro continente o «Todos», se recuerda tu elección. Las activaciones (POTA, SOTA…) no se filtran por quién las oye, porque llegan de sus propias redes. El recuento de arriba dice cuántos quedan «fuera de tus filtros». El buscador solo muestra resultados cuando escribes algo.

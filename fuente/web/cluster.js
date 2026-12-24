@@ -652,7 +652,7 @@ function mapSpots(){if(MAPNONE)return [];const ty=TYPES;const out=[];
   progAll().forEach(o=>{const c=catOf(o);if(!ty.has(c)||!o.dx||o.band==null||(bs&&!bs.has(o.band))||!modeOK(o)||(o.a!=null&&o.a>60))return;
     out.push({call:o.call,f:o.f,band:o.band,mode:o.mode,t:o.t,utc:o.utc,by:o.by?[o.by]:[],from:[],dx:o.dx,dxcc:o.dxcc,kind:"dx",c:(o.prog+" "+o.ref+(o.c?" · "+o.c:"")),act:{prog:o.prog,ref:o.ref,cat:c}})});
   return out}
-let MSC=null;window.ACRACB_mapSpots=()=>{const k=[MAPNONE?1:0,L.updatedUTC,L.actsUTC,(L.spots||[]).length,(L.acts||[]).length,[...TYPES].join(),CMS().join(),(()=>{try{return [...CMBANDS()].join()}catch(_){return ""}})()].join("|");if(MSC&&MSC[0]===k)return MSC[1];const v=mapSpots();MSC=[k,v];return v};
+let MSC=null;window.ACRACB_mapSpots=()=>{const k=[window.ACRACB_HF?ACRACB_HF():"",MAPNONE?1:0,L.updatedUTC,L.actsUTC,(L.spots||[]).length,(L.acts||[]).length,[...TYPES].join(),CMS().join(),(()=>{try{return [...CMBANDS()].join()}catch(_){return ""}})()].join("|");if(MSC&&MSC[0]===k)return MSC[1];const v=mapSpots();MSC=[k,v];return v};
 window.ACRACB_cat={types:()=>new Set(TYPES),label:CATN,list:()=>["dx"].concat(PROGS)};
 function catChanged(){MSC=null;try{if(typeof st!=="undefined"&&st.page==="mapa")drawMap()}catch(_){}try{mapCat()}catch(_){}try{document.dispatchEvent(new Event("acracb:cat"))}catch(_){}}
 /* selector en el mapa, el mismo que en el clúster */
@@ -661,7 +661,10 @@ function mapCat(){const sw=document.getElementById("mapsw");if(!sw)return;const 
   const on=typeof st!=="undefined"&&st.mapOn&&st.ly&&st.ly.spots;r.hidden=!on;if(!on)return;
   const ms=window.ACRACB_mapSpots(),cnt={};ms.forEach(s=>{const c=s.act?s.act.cat:"dx";cnt[c]=(cnt[c]||0)+1});const ALL=["dx"].concat(PROGS),all=ALL.every(x=>TYPES.has(x));
   const h=`<div class="mrt">${T("Clúster","Cluster")}</div><div class="seg" role="group" aria-label="${T("Qué spots ver","Which spots to show")}"><button type="button" data-mct="*" aria-pressed="${all&&!MAPNONE}">${T("Todos","All")}</button>${ALL.map(k=>`<button type="button" data-mct="${k}" aria-pressed="${!MAPNONE&&TYPES.has(k)&&!all}">${CATN(k)}${cnt[k]?` <small>${cnt[k]}</small>`:""}</button>`).join("")}</div>`;
-  if(r.innerHTML!==h)r.innerHTML=h}
+  if(r.innerHTML!==h)r.innerHTML=h;
+  /* 2.13.60: en el mapa, también «Spots oídos desde» */
+  let q=document.getElementById("mhfrow");if(!q){q=document.createElement("div");q.className="mrow";q.id="mhfrow";r.insertAdjacentElement("afterend",q)}
+  q.hidden=!on;const hq=`<div class="hfc" data-hfc>${window.ACRACB_hfCtl()}</div>`;if(q.innerHTML!==hq)q.innerHTML=hq}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-mct]");if(!b)return;const k=b.dataset.mct,ALL=["dx"].concat(PROGS),all=ALL.every(x=>TYPES.has(x));
   if(k==="*"){if(all&&!MAPNONE)MAPNONE=true;else{MAPNONE=false;ALL.forEach(x=>TYPES.add(x))}}
   else if(MAPNONE){MAPNONE=false;TYPES.clear();TYPES.add(k)}
@@ -710,12 +713,12 @@ function heatDraw(){const w=$("clheat"),cv=w&&w.querySelector("canvas.hcv"),d=HL
 function heatRender(){const sp=$("spots");if(!sp)return;let w=$("clheat");
   if(!w){w=document.createElement("details");w.id="clheat";w.className="clheat";sp.parentNode.insertBefore(w,sp);
     w.addEventListener("toggle",()=>{HOPEN=w.open;try{localStorage.setItem("acracb_heatopen",HOPEN?"1":"0")}catch(_){}if(w.open)heatRender()});
-    w.addEventListener("change",ev=>{if(ev.target&&ev.target.id==="hfrom"){HFROM=ev.target.value;try{localStorage.setItem("acracb_heatfrom2",HFROM)}catch(_){}heatRender()}});
+    /* 2.13.60: el «Oído desde» de aquí es el de toda la plataforma */w.addEventListener("change",ev=>{if(ev.target&&ev.target.id==="hfrom"&&window.ACRACB_hfSet){const v=ev.target.value;ACRACB_hfSet(v==="ALL"?"":v===contLL(typeof TXP!=="undefined"?TXP:null)?"auto":v)}});
     /* 2.11.265: al tocar una casilla, sus estaciones salen justo debajo del mapa (antes se iba al buscador, arriba del todo) */
     w.addEventListener("click",ev=>{const x=ev.target.closest&&ev.target.closest("[data-hclose]");if(x){ev.preventDefault();HSEL="";heatRes(true);return}
       const t=ev.target.closest&&ev.target.closest("[data-hc]");if(!t||!t.dataset.hb)return;ev.preventDefault();const k=t.dataset.hb+"|"+t.dataset.hc;HSEL=HSEL===k?"":k;heatRes(true)});
     try{let lw=0;HRO=new ResizeObserver(()=>{const nw=w.clientWidth;if(nw!==lw){lw=nw;heatDraw()}});HRO.observe(w)}catch(_){}}
-  w.open=HOPEN;const me=contLL(typeof TXP!=="undefined"?TXP:null)||"EU",from=HFROM==="ALL"?"ALL":(HC.includes(HFROM)?HFROM:me);const N=new Map();
+  w.open=HOPEN;const me=contLL(typeof TXP!=="undefined"?TXP:null)||"EU";HFROM=(window.ACRACB_HF?ACRACB_HF():"")||"ALL";const from=HFROM==="ALL"?"ALL":(HC.includes(HFROM)?HFROM:me);const N=new Map();
   /* 2.11.268: el mapa cuenta EXACTAMENTE las estaciones de la lista del clúster de debajo (mismo modo, mismas bandas, mismos
      tipos DX/activaciones, misma ventana de tiempo): las da render() en HPOP. Antes contaba por su cuenta (solo la última
      hora y solo las oídas desde tu continente, y se perdía las que no traen de dónde es quien las oye) y no cuadraba */
@@ -737,7 +740,7 @@ function heatRender(){const sp=$("spots");if(!sp)return;let w=$("clheat");
   const top=[];for(const b of bands)for(const c of HC){const v=n(b,c);if(v)top.push([b,c,v])}top.sort((x,y)=>y[2]-x[2]);
   const est=v=>T(`${v} ${v>1?"estaciones":"estación"}`,`${v} station${v>1?"s":""}`);
   const cells=bands.map(b=>HC.map(c=>{const v=n(b,c);return `<button type="button" class="hcell${v?"":" h0"}" data-hb="${b}" data-hc="${c}" data-hm="${from}" ${v?"":'tabindex="-1" '}title="${e2(v?T(`${BANDS[b]} · ${cn(c)}: ${est(v)}. Toca para verlas.`,`${BANDS[b]} · ${cn(c)}: ${est(v)}. Tap to see them.`):`${BANDS[b]} · ${cn(c)}: 0`)}" aria-label="${e2(`${BANDS[b]} ${cn(c)}: ${v}`)}"><span>${v||""}</span></button>`}).join("")).join("");
-  const opts=HC.map(c=>`<option value="${c}"${from===c?" selected":""}>${e2(cn(c))}${c===me?T(" (el tuyo)"," (yours)"):""}</option>`).join("")+`<option value="ALL"${from==="ALL"?" selected":""}>${T("Todo el mundo (como el clúster)","Anywhere (as in the cluster)")}</option>`;
+  const opts=HC.map(c=>`<option value="${c}"${from===c?" selected":""}>${e2(cn(c))}${c===me?T(" (el tuyo)"," (yours)"):""}</option>`).join("")+`<option value="ALL"${from==="ALL"?" selected":""}>${T("Todo el mundo","Whole world")}</option>`;
   const shown=new Set();N.forEach(m=>m.forEach((_,k)=>shown.add(k)));const NA0=ALLK.size,ND=new Set(POP.filter(x=>x.k==="dx").map(x=>SK(x.call))).size,NAC=new Set(POP.filter(x=>x.k==="act").map(x=>SK(x.call)+"|"+x.band)).size;
   const brk=ND&&NAC?T(` (${ND} DX y ${NAC} ${NAC>1?"activaciones":"activación"})`,` (${ND} DX and ${NAC} activation${NAC>1?"s":""})`):"";
   const HVL={you:T("Para ti","For you"),act:T("Activaciones","Activations"),acr:T("Diplomas ACRACB","ACRACB awards")}[HVIEW],hvs=HVL?T(` · solo «${HVL}»`,` · «${HVL}» only`):"";
@@ -785,13 +788,28 @@ function ezHeatUpd(){try{if(typeof st==="undefined"||st.page!=="ahora")return;co
 /* también al arrancar (el primer dibujo es anterior a esta parte) y al volver a Ahora */
 setTimeout(()=>{window.requestIdleCallback?requestIdleCallback(ezHeatUpd,{timeout:3000}):ezHeatUpd()},800);
 document.addEventListener("click",ev=>{if(ev.target.closest&&ev.target.closest(".nav button"))setTimeout(ezHeatUpd,80)});
-function xfQ(){const g=id=>{const e=$(id);return e?e.value:""};const X={cont:g("srdx"),ent:g("srent"),scont:g("srcs"),age:+g("sra")||0,chips:[]};
+/* 2.13.59: «Oído desde» sigue al continente de tu locator mientras no lo cambies a mano (entonces se recuerda tu elección) */
+const xfAuto=()=>{try{return contLL(TXP)||""}catch(_){return ""}};
+/* 2.13.60: para «Qué hacer ahora»: continente de quien anuncia un spot y continente de tu locator */
+window.ACRACB_spotFromCont=s=>{try{const fp=Array.isArray(s.from)&&s.from[0]?s.from[0]:null;const by0=(Array.isArray(s.by)?s.by:[s.by])[0];return contLL(fp||(by0&&window.ACRACB_areaPos&&ACRACB_areaPos(by0)))||""}catch(_){return ""}};
+window.ACRACB_myCont=()=>xfAuto();
+function xfSync(){const cs=$("srcs");if(cs){const r=window.ACRACB_hfRaw?ACRACB_hfRaw():"auto";if(cs.value!==r&&[...cs.options].some(o=>o.value===r))cs.value=r;const o=cs.querySelector('option[value="auto"]');if(o){const my=xfAuto();o.textContent=T("Tu continente","Your continent")+(my?" ("+contName(my)+")":"")}}}
+/* 2.13.60: el mismo control en el clúster, el mapa y «Qué hacer ahora»: tu continente · todo el mundo · otro */
+window.ACRACB_contName=k=>contName(k);
+window.ACRACB_afterHF=()=>{MSC=null;try{if(window.ACRACB_ezviz)ACRACB_ezviz()}catch(_){}try{render()}catch(_){}try{heatRender()}catch(_){}try{mapCat()}catch(_){}try{srchRun()}catch(_){}};
+window.ACRACB_hfCtl=()=>{const raw=window.ACRACB_hfRaw?ACRACB_hfRaw():"auto",my=xfAuto(),cur=window.ACRACB_HF?ACRACB_HF():"";const isMy=raw==="auto"||(my&&raw===my),isAll=raw==="";
+  const oth=CONTS.filter(x=>x[0]!==my),other=!isMy&&!isAll?raw:"";
+  return `<span class="hfl">${T("Spots oídos desde","Spots heard from")}</span><span class="seg hfs" role="group" aria-label="${T("Spots oídos desde","Spots heard from")}"><button type="button" data-hf="auto" aria-pressed="${isMy}">${my?contName(my):T("Tu continente","Your continent")} <small>${T("tú","you")}</small></button><button type="button" data-hf="" aria-pressed="${isAll}">${T("Todo el mundo","Whole world")}</button></span><select class="hfo${other?" on":""}" aria-label="${T("Otro continente","Another continent")}"><option value="">${T("Otro continente…","Other continent…")}</option>${oth.map(x=>`<option value="${x[0]}"${other===x[0]?" selected":""}>${T(x[1],x[2])}</option>`).join("")}</select>`};
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-hf]");if(!b||!window.ACRACB_hfSet)return;e.preventDefault();ACRACB_hfSet(b.dataset.hf)});
+document.addEventListener("change",e=>{const t=e.target;if(!t||!window.ACRACB_hfSet)return;if(t.classList&&t.classList.contains("hfo")){if(t.value)ACRACB_hfSet(t.value)}else if(t.id==="srcs"){ACRACB_hfSet(t.value)}});
+function xfQ(){xfSync();const g=id=>{const e=$(id);return e?e.value:""};const X={cont:g("srdx"),ent:g("srent"),scont:window.ACRACB_HF?ACRACB_HF():"",age:+g("sra")||0,chips:[]};
   if(X.cont)X.chips.push(T("DX en ","DX in ")+contName(X.cont));if(X.ent)X.chips.push(X.ent);if(X.scont)X.chips.push(T("spotter en ","spotter in ")+contName(X.scont));if(X.age)X.chips.push(T(`últimos ${X.age} min`,`last ${X.age} min`));X.n=X.chips.length;return X}
 function xfEnt(c){try{return (callEnt(c)||{}).name||""}catch(_){return ""}}
 function xfSpot(X,s,e,a){if(X.age&&!(a!=null&&a<=X.age))return false;if(X.ent&&xfEnt(s.call)!==X.ent)return false;
   if(X.cont&&(s.cont||contLL(s.dx||(window.ACRACB_areaPos&&ACRACB_areaPos(s.call)))||(e&&e.t&&e.t.cont))!==X.cont)return false;
   if(X.scont){const fp=Array.isArray(s.from)&&s.from[0]?s.from[0]:null;const by0=(Array.isArray(s.by)?s.by:[s.by])[0];if(contLL(fp||(by0&&window.ACRACB_areaPos&&ACRACB_areaPos(by0)))!==X.scont)return false}return true}
-function xfProg(X,o){if(X.scont)return false;if(X.age&&!(o.a!=null&&o.a<=X.age))return false;if(X.ent&&xfEnt(o.call)!==X.ent)return false;
+/* las activaciones llegan de sus propias redes (POTA, SOTA…): no se filtran por quién las oye */
+function xfProg(X,o){if(X.age&&!(o.a!=null&&o.a<=X.age))return false;if(X.ent&&xfEnt(o.call)!==X.ent)return false;
   if(X.cont&&(contOf(o.call,o.dx,o.band)||contLL(o.dx||(window.ACRACB_areaPos&&ACRACB_areaPos(o.call))))!==X.cont)return false;return true}
 function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS!=="function")return;if(LH==null)LH=st.mhour;try{clubStrip()}catch(e){console.error(e)}
   let bx=$("clbar");if(!bx){bx=document.createElement("div");bx.id="clbar";const cf=$("clfilt"),dm=$("dxmodes");if(cf&&dm&&dm.parentNode===cf)dm.after(bx);else if(cf)cf.appendChild(bx);else box.parentNode.insertBefore(bx,box)}
@@ -821,10 +839,13 @@ function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS
   let grp=[];
   if(TYPES.has("dx")){const rows=dxs.filter(x=>inB(x.s.band));
     /* 2.10.24: de dónde salen (y por qué faltan) los DX: el recuento de todos los spots del clúster */
-    try{const all=L.spots||[];let oM=0,oB=0,ac=0,nr=0,dx0=0;const bsx=CMBANDS(),ms=CMS();
-      for(const z of all){if(isActSpot(z)){ac++;continue}if(!ms.includes(spotMode(z))){oM++;continue}if(!bsx.has(z.band)||!inB(z.band)){oB++;continue}const k=spotKind(z);if(k!=="dx"&&k!=="ind"){nr++;continue}dx0++}
+    try{const all=L.spots||[];let oM=0,oB=0,ac=0,nr=0,dx0=0,oF=0;const bsx=CMBANDS(),ms=CMS(),XF=xfQ();
+      for(const z of all){if(isActSpot(z)){ac++;continue}if(!ms.includes(spotMode(z))){oM++;continue}if(!bsx.has(z.band)||!inB(z.band)){oB++;continue}const k=spotKind(z);if(k!=="dx"&&k!=="ind"){nr++;continue}
+        /* 2.13.59: también descuenta los que quitan los filtros de continente, país, oído desde y antigüedad */
+        if(XF.n){const az=z.t?(Date.now()-Date.parse(z.t))/6e4:null;if(!xfSpot(XF,z,null,az)){oF++;continue}}dx0++}
       /* 2.11.12: título y recuento en una sola línea: «DX 185 con tu modo y tus bandas», y el resto, en pequeño */
-      const bits=[];if(oM)bits.push(T(`otros modos ${oM}`,`other modes ${oM}`));if(oB)bits.push(T(`otras bandas ${oB}`,`other bands ${oB}`));if(ac)bits.push(T(`activaciones ${ac}`,`activations ${ac}`));if(nr)bits.push(T(`España ${nr}`,`Spain ${nr}`));
+      const bits=[];if(oM)bits.push(T(`otros modos ${oM}`,`other modes ${oM}`));if(oB)bits.push(T(`otras bandas ${oB}`,`other bands ${oB}`));if(ac)bits.push(T(`activaciones ${ac}`,`activations ${ac}`));if(nr)bits.push(T(`España ${nr}`,`Spain ${nr}`));if(oF)bits.push(T(`fuera de tus filtros ${oF}`,`outside your filters ${oF}`));
+      h+=`<div class="hfc" data-hfc>${window.ACRACB_hfCtl()}</div>`;
       h+=`<p class="clsum"><b class="clsk">DX</b> <b class="clsn" title="${T("Con tu modo y tus bandas","In your mode and bands")}">${dx0}</b><span class="clsx">/${all.length}${bits.length?" · "+bits.join(" · "):""}</span></p>${st.mode==="contest"?`<p class="note clwhy">`+T("En modo concursos «Para ti» pide más señal, porque tienen que copiarte a la primera.","In contest mode «For you» asks for a stronger signal, because they must copy you first time.")+`</p>`:""}`}catch(_){}
     const G=new Map();rows.forEach(x=>{let pp=0;try{pp=spotProb(x.s,x.e,x.a).p}catch(_){pp=x.e.p||0}x.pp=pp;const k=SK(x.s.call);if(!G.has(k))G.set(k,[]);G.get(k).push(x)});
     grp=[...G.values()].map(a=>{a.sort((u,v)=>v.pp-u.pp);const best=a[0];return {a,best,nw:a.some(x=>x.s.nw),pp:best.pp,age:Math.min(...a.map(x=>x.a??1e9))}});
@@ -1190,12 +1211,13 @@ function sMatch(Q,o){if(Q.bands.size&&!Q.bands.has(o.band))return false;if(!mOK(
   return cMatch(Q,o.call,o.ref,o.ent)}
 const CONTS=[["EU","Europa","Europe"],["AF","África","Africa"],["AS","Asia","Asia"],["NA","Norteamérica","North America"],["SA","Sudamérica","South America"],["OC","Oceanía","Oceania"],["AN","Antártida","Antarctica"]];
 const contName=k=>{const n=CONTS.find(x=>x[0]===k);return n?T(n[1],n[2]):k};
-function selQ(){const g=id=>{const e=$(id);return e?e.value:""};const Q=qParse($("srchq")?$("srchq").value:"")||{bands:new Set(),modes:new Set(),progs:new Set(),f:null,calls:[],words:[],chips:[],cont:null,age:null};
+/* 2.13.59: el buscador solo busca cuando escribes algo; los filtros de abajo ya filtran la lista del clúster */
+function selQ(){xfSync();if(!($("srchq")&&$("srchq").value.trim()))return null;const g=id=>{const e=$(id);return e?e.value:""};const Q=qParse($("srchq")?$("srchq").value:"")||{bands:new Set(),modes:new Set(),progs:new Set(),f:null,calls:[],words:[],chips:[],cont:null,age:null};
   const b=g("srb"),m=g("srm"),t=g("srt"),k=g("srdx"),ks=g("srcs"),a=g("sra"),en=g("srent");if(en){Q.entn=en;Q.chips.push(en)}
   if(b!==""){Q.bands=new Set([+b]);Q.chips=Q.chips.filter(x=>!/^(banda|band) /.test(x));Q.chips.push(T("banda ","band ")+BANDS[+b])}
   if(m){Q.modes=new Set([m]);Q.chips=Q.chips.filter(x=>!/^(modo|mode) /.test(x));Q.chips.push(T("modo ","mode ")+(m==="DIGI"?T("digitales","digital"):m==="PHONE"?T("fonía","phone"):m))}
   if(t){Q.progs=new Set([t]);Q.chips.push(t==="dx"?"DX":t)}
-  if(k){Q.cont=k;Q.chips.push(T("DX en ","DX in ")+contName(k))}if(ks){Q.scont=ks;Q.chips.push(T("spotter en ","spotter in ")+contName(ks))}
+  if(k){Q.cont=k;Q.chips.push(T("DX en ","DX in ")+contName(k))}{const hk=window.ACRACB_HF?ACRACB_HF():"";if(hk){Q.scont=hk;Q.chips.push(T("spotter en ","spotter in ")+contName(hk))}}
   if(a){Q.age=+a;Q.chips.push(T(`últimos ${a} min`,`last ${a} min`))}
   const any=Q.bands.size||Q.modes.size||Q.progs.size||Q.f||Q.calls.length||Q.words.length||Q.cont||Q.scont||Q.age||Q.entn;if(!any)return null;
   /* 2.10.20: el buscador ya no tiene sus propios selectores de banda, modo y tipo: usa el filtro común (estación, clúster y mapa),
@@ -1225,7 +1247,7 @@ function srchRun(){const box=$("srchres"),inp=$("srchq");if(!box||!inp)return;co
   for(const s of (L.spots||[])){const ent=(s.dxcc||"")+" "+(()=>{try{return (callEnt(s.call)||{}).name||""}catch(_){return ""}})();
     if(!sMatch(Q,{call:s.call,f:s.f,band:s.band,mode:modeOf(s),prog:null,ent}))continue;if(Q.entn&&(()=>{try{return (callEnt(s.call)||{}).name}catch(_){return ""}})()!==Q.entn)continue;const a=spotAge(s);if(Q.age&&!(a!=null&&a<=Q.age))continue;const e=spotEval(s,lh);if(Q.cont&&(s.cont||contLL(s.dx||(window.ACRACB_areaPos&&ACRACB_areaPos(s.call)))||(e&&e.t&&e.t.cont))!==Q.cont)continue;
     if(Q.scont){const fp=Array.isArray(s.from)&&s.from[0]?s.from[0]:null;const by0=(Array.isArray(s.by)?s.by:[s.by])[0];if(contLL(fp||(by0&&window.ACRACB_areaPos&&ACRACB_areaPos(by0)))!==Q.scont)continue}out.push({a,h:spotKind(s)==="near"||!e?nearRow(s,a):dxRow(s,e,a)})}
-  try{for(const o of progAll()){let ent="";try{ent=(callEnt(o.call)||{}).name||""}catch(_){}if(!sMatch(Q,{call:o.call,f:o.f,band:o.band,mode:o.mode,prog:o.prog,ref:o.ref,ent}))continue;if(Q.entn&&ent!==Q.entn)continue;if(Q.age&&!(o.a!=null&&o.a<=Q.age))continue;if(Q.cont&&(contOf(o.call,o.dx,o.band)||contLL(o.dx||(window.ACRACB_areaPos&&ACRACB_areaPos(o.call))))!==Q.cont)continue;if(Q.scont)continue;out.push({a:o.a,h:progRow(o)})}}catch(_){}
+  try{for(const o of progAll()){let ent="";try{ent=(callEnt(o.call)||{}).name||""}catch(_){}if(!sMatch(Q,{call:o.call,f:o.f,band:o.band,mode:o.mode,prog:o.prog,ref:o.ref,ent}))continue;if(Q.entn&&ent!==Q.entn)continue;if(Q.age&&!(o.a!=null&&o.a<=Q.age))continue;if(Q.cont&&(contOf(o.call,o.dx,o.band)||contLL(o.dx||(window.ACRACB_areaPos&&ACRACB_areaPos(o.call))))!==Q.cont)continue;out.push({a:o.a,h:progRow(o)})}}catch(_){}
   out.sort((x,y)=>(x.a??1e9)-(y.a??1e9));
   const onlyCall=Q.calls.filter(x=>x.c).map(x=>x.c);
   const by=onlyCall.length?(L.spots||[]).filter(s=>(Array.isArray(s.by)?s.by:[s.by]).some(b=>onlyCall.some(c=>String(b||"").toUpperCase().includes(c)))):[];
@@ -1247,13 +1269,14 @@ function srchInit(){const sec=document.querySelector('section[data-pg="dx"]');if
 
       <label><span>${T("Continente DX","DX continent")}</span><select id="srdx"><option value="">${T("Todos","All")}</option>${CONTS.map(x=>`<option value="${x[0]}">${T(x[1],x[2])} (${x[0]})</option>`).join("")}</select></label>
       <label><span>${T("País DX","DX country")}</span><select id="srent"><option value="">${T("Todos","All")}</option></select></label>
-      <label><span>${T("Oído desde","Heard from")}</span><select id="srcs"><option value="">${T("Todos","All")}</option>${CONTS.map(x=>`<option value="${x[0]}">${T(x[1],x[2])} (${x[0]})</option>`).join("")}</select></label>
+      <label><span>${T("Oído desde","Heard from")}</span><select id="srcs"><option value="auto">${T("Tu continente","Your continent")}</option><option value="">${T("Todo el mundo","Whole world")}</option>${CONTS.map(x=>`<option value="${x[0]}">${T(x[1],x[2])} (${x[0]})</option>`).join("")}</select></label>
 
       <label><span>${T("Antigüedad","Age")}</span><select id="sra"><option value="">${T("Todas","All")}</option><option value="15">${T("Últimos 15 min","Last 15 min")}</option><option value="30">${T("Últimos 30 min","Last 30 min")}</option><option value="60">${T("Última hora","Last hour")}</option></select></label>
     </div><p class="note srsrc">${T("Busca en los spots recientes del clúster DX y el RBN, en POTA, SOTA, WWFF, IOTA, LLOTA y otros programas (diplomas gestionados por ACRACB: DCE, DEFE y DMVE; GMA, faros…) y en las DXpediciones anunciadas. Usa el mismo modo, las mismas bandas y los mismos tipos (DX, POTA…) que el clúster y el mapa, salvo que escribas otros en la búsqueda. En el texto, el asterisco * vale por cualquier cosa (EA8/* o */MM) y también puedes escribir banda o modo (20m FT8).","Searches recent DX cluster and RBN spots, POTA, SOTA, WWFF, IOTA, LLOTA and other programs (awards managed by ACRACB: DCE, DEFE and DMVE; GMA, lighthouses…) and announced DXpeditions. It uses the same mode, bands and types (DX, POTA…) as the cluster and the map, unless you type others in the search. In the text box the asterisk * matches anything (EA8/* or */MM) and you can also type a band or mode (20m FT8).")}</p>`;if(cf)cf.appendChild(fx);else w.appendChild(fx);
    /* 2.13.53: el bloque «Filtros» va en el buscador, entre la caja y los resultados: buscas, filtras y debajo sale lo encontrado */
    if(cf)w.insertBefore(cf,$("srchres"))}let tm=0;const inp=$("srchq"),x=$("srchx");
-  inp.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(srchRun,220)});x.onclick=()=>{inp.value="";srchRun();inp.focus()};document.querySelectorAll(".xfwrap select").forEach(s=>s.addEventListener("change",()=>{srchRun();try{render()}catch(e){console.error(e)}}));
+  inp.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(srchRun,220)});x.onclick=()=>{inp.value="";srchRun();inp.focus()};{xfSync();try{clSoon(render)}catch(_){}}
+  document.querySelectorAll(".xfwrap select").forEach(s=>{if(s.id!=="srcs")s.addEventListener("change",()=>{srchRun();try{render()}catch(e){console.error(e)}})});
   /* 2.10.31: la lista de países se rellena con los que hay ahora en los clústeres, con cuántos spots */
   const fe=()=>{const sel=$("srent");if(!sel)return;const c=new Map();const add=call=>{let n="";try{n=(callEnt(call)||{}).name||""}catch(_){}if(n)c.set(n,(c.get(n)||0)+1)};/* mismos filtros de modo y banda que el resto: el número es lo que vas a ver */(typeof SPOTS==="function"?SPOTS():(L.spots||[])).forEach(z=>add(z.call));try{progAll().filter(o=>modeOK(o)&&(o.a==null||o.a<=60)).forEach(o=>add(o.call))}catch(_){}
     const v=sel.value,h=`<option value="">${T("Todos","All")}</option>`+[...c.entries()].sort((a,b)=>a[0].localeCompare(b[0],EN()?"en":"es")).map(([n,k])=>`<option value="${e2(n)}">${e2(n)} (${k})</option>`).join("");if(sel.dataset.h!==h){sel.innerHTML=h;sel.dataset.h=h;sel.value=v}};
@@ -1322,7 +1345,7 @@ document.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target&&ev.targ
    nunca por dentro de una (ni por el guion de «NL-0329»): cada palabra va en su propia pieza que no se parte */
 (()=>{const SEL=".scl>.l-tags :is(.xtag,.tag,.nwb,.nsb)";
   const wrapTag=t=>{if(t.dataset.tw)return;t.dataset.tw="1";const walk=n=>{for(const c of [...n.childNodes]){if(c.nodeType===3){const v=c.nodeValue;if(!/\S\s+\S/.test(v))continue;
-        const f=document.createDocumentFragment();v.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p))f.appendChild(document.createTextNode(" "));else{const s=document.createElement("span");s.className="tw";s.textContent=p;f.appendChild(s)}});c.replaceWith(f)}
+        const f=document.createDocumentFragment();v.split(/(\s+)/).forEach(p=>{if(!p)return;/* 2.13.59: el espacio va en su propia pieza con ancho: dentro de una etiqueta flexible, un espacio suelto desaparecía («Rumboabierto») */if(/^\s+$/.test(p)){const g=document.createElement("span");g.className="tws";g.textContent=" ";f.appendChild(g)}else{const s=document.createElement("span");s.className="tw";s.textContent=p;f.appendChild(s)}});c.replaceWith(f)}
       else if(c.nodeType===1&&!c.classList.contains("tw")&&c.tagName!=="IMG")walk(c)}};walk(t)};
   const run=root=>{try{(root.matches&&root.matches(SEL)?[root]:[]).concat([...(root.querySelectorAll?root.querySelectorAll(SEL):[])]).forEach(wrapTag)}catch(_){}};
   run(document);try{new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1)run(n)}).observe(document.documentElement,{childList:true,subtree:true})}catch(_){}})();

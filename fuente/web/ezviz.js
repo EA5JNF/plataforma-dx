@@ -29,7 +29,7 @@ let RC={k:"",v:null};
    siguen en «Bandas ahora» y en la sección V-UHF */
 const HFB=b=>b!=null&&b<11;
 function rose(h){let bands=[];try{bands=clBands().concat(clBands(true)).filter(x=>HFB(x.b))}catch(_){return null}
-  const k=(L.spots||[]).length+"|"+h+"|"+bands.map(x=>x.b+":"+x.n).join(",");if(RC.k===k)return RC.v;
+  const k=(L.spots||[]).length+"|"+h+"|"+(window.ACRACB_HF?ACRACB_HF():"")+"|"+bands.map(x=>x.b+":"+x.n).join(",");if(RC.k===k)return RC.v;
   const sec=Array.from({length:16},()=>new Map()),ent=Array.from({length:16},()=>new Map()),secL=Array.from({length:16},()=>new Map()),secS=Array.from({length:16},()=>[]);let tot=0,nlp=0;
   for(const x of bands)for(const [en,a] of x.by.entries())for(const s of a){let e=null;try{e=spotEval(s,h)}catch(_){}if(!e)continue;const az=e.lp?e.laz:e.az;if(!isFinite(az))continue;
     const i=Math.round((((az%360)+360)%360)/22.5)%16;sec[i].set(x.b,(sec[i].get(x.b)||0)+1);ent[i].set(en,(ent[i].get(en)||0)+1);if(e.lp){secL[i].set(x.b,(secL[i].get(x.b)||0)+1);nlp++}secS[i].push({s,b:x.b,en,lp:!!e.lp});tot++}

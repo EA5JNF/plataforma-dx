@@ -4068,3 +4068,15 @@ html.bigt .chip .v .nw{white-space:normal;overflow-wrap:anywhere}
 .ezviz.ezviz .evbandsd:not([open])>.evbsumm>.evh>.evmut{display:none}
 /* 2.13.59: separador entre palabras de una etiqueta («Rumbo abierto»): con ancho propio, también dentro de una caja flexible */
 .scl>.l-tags .tws{display:inline-block;width:.3em;white-space:pre}
+/* 2.13.60: «Spots oídos desde»: tu continente · todo el mundo · otro continente (clúster, mapa, «Qué hacer ahora») */
+.hfc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:4px 0 10px}
+.hfc .hfl{font:600 .72rem var(--f-m,monospace);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hfc .seg{margin:0}
+.hfc .seg button small{color:var(--muted);font-weight:400;margin-left:2px}
+.hfc .hfo{font:inherit;font-size:.9rem;min-height:38px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);max-width:100%}
+.hfc .hfo.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+#mhfrow .hfc{margin:0}
+.hfc select.hfo{width:auto!important;flex:0 1 auto;display:inline-block}
+@media (max-width:480px){.hfc select.hfo{flex:1 1 100%;width:100%!important}}
+/* 2.13.60: el «Oído desde» de la actividad por banda es el mismo que el de debajo: no se repite */
+#clheat label.hfrom{display:none!important}

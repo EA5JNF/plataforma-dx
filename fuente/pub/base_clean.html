@@ -1700,9 +1700,19 @@ const bandPct=(b,h)=>memo("BPCT|"+b+"|"+h,()=>{/* 2.13.42: igual en todas las ba
   for(const t of T0){const r=prob(t,h,b,false,x);if(!r.na)na=false;const p=Math.max(r.p,t.l?prob(t,h,b,true,x).p:0);if(p>=.3)c++}return na?null:Math.round(c/N*100)});
 window.ACRACB_bandPct=bandPct;
 /* 2.10.18: el mapa dibuja lo mismo que el clúster (DX y activaciones POTA, SOTA, WWFF y otras, con el mismo filtro) */
-const MSPOTS=()=>{try{return window.ACRACB_mapSpots?ACRACB_mapSpots():SPOTS()}catch(e){return SPOTS()}};
+const MSPOTS=()=>{try{return window.ACRACB_mapSpots?ACRACB_mapSpots():SPOTS()}catch(e){return SPOTS()}};/* el mapa usa SPOTS(), que ya filtra por «Oído desde» */
 /* 2.11.279: con «Todos los modos», también los modos que no tienen previsión propia (MSK144, Q65, FSK441, FST4…); antes no salían nunca */
-const SPOTS=()=>{const ms=CMS(),bs=CMBANDS(),all=ms.length>=Object.keys(MODES).length;return (L.spots||[]).filter(s=>{if(!bs.has(s.band))return false;const m=spotMode(s);return ms.includes(m)||(all&&m==="otro")})};
+/* 2.13.60: «Oído desde», uno para toda la plataforma. Por defecto, tu continente (el de tu locator, y cambia con él);
+   también «Todo el mundo» u otro continente, para comparar lo que se oye allí con lo que se oye aquí. Se recuerda */
+const HFK="acracb_hf";
+function hfRaw(){let v=null;try{v=localStorage.getItem(HFK);if(v==null){const o=localStorage.getItem("acracb_xfscont");if(o!=null)v=o}}catch(_){}return v==null?"auto":v}
+function HF(){const v=hfRaw();if(v!=="auto")return v;try{return (window.ACRACB_myCont&&ACRACB_myCont())||""}catch(_){return ""}}
+function hfOK(s){const c=HF();if(!c||!window.ACRACB_spotFromCont)return true;const k=ACRACB_spotFromCont(s);return !k||k===c}
+let HFBUSY=0;function hfSet(v){try{localStorage.setItem(HFK,v);localStorage.removeItem("acracb_xfscont")}catch(_){}try{MZ.clear()}catch(_){}
+  try{document.querySelectorAll("[data-hfc]").forEach(e=>{e.innerHTML=window.ACRACB_hfCtl?ACRACB_hfCtl():""})}catch(_){}
+  const k=++HFBUSY;requestAnimationFrame(()=>setTimeout(()=>{if(k!==HFBUSY)return;try{refresh()}catch(_){}try{if(window.ACRACB_afterHF)ACRACB_afterHF()}catch(_){}try{if(st.page==="mapa")drawMap()}catch(_){}},0))}
+window.ACRACB_HF=HF;window.ACRACB_hfRaw=hfRaw;window.ACRACB_hfSet=hfSet;window.ACRACB_hfOK=hfOK;
+const SPOTS=()=>{const ms=CMS(),bs=CMBANDS(),all=ms.length>=Object.keys(MODES).length;return (L.spots||[]).filter(s=>{if(!bs.has(s.band))return false;if(!hfOK(s))return false;const m=spotMode(s);return ms.includes(m)||(all&&m==="otro")})};
 
 /* ---------- balizas NCDXF/IARU ---------- */
 const BCN=[["4U1UN","Nueva York (ONU)",-73.97,40.75],["VE8AT","Eureka, Canadá",-85.9,79.99],["W6WX","California",-121.9,37.15],["KH6RS","Maui, Hawái",-156.0,20.77],["ZL6B","Masterton, N. Zelanda",175.6,-41.06],["VK6RBP","Perth, Australia",116.0,-32.1],["JA2IGY","Mie, Japón",136.8,34.45],["RR9O","Novosibirsk",82.9,54.98],["VR2B","Hong Kong",114.17,22.28],["4S7B","Colombo, Sri Lanka",79.9,6.9],["ZS6DN","Pretoria, Sudáfrica",28.3,-25.9],["5Z4B","Kikuyu, Kenia",36.67,-1.25],["4X6TU","Tel Aviv, Israel",34.8,32.1],["OH2B","Lohja, Finlandia",24.4,60.3],["CS3B","Madeira",-17.0,32.8],["LU4AA","Buenos Aires",-58.4,-34.6],["OA4B","Lima, Perú",-76.9,-12.1],["YV5B","Caracas, Venezuela",-67.8,9.1]];
@@ -1913,7 +1923,7 @@ function renderSide(){
   const dxNow=L.dx.filter(dxNew).map(d=>{const t=tFor(d);return t?{d,t,...bestAny(t,lh)}:null}).filter(x=>x&&x.p>=.1).sort((a,b)=>b.p-a.p);
   const isNow=lh===now,when=isNow?"Ahora":"A las "+hh(lh)+":00";
   const sp=SPOTS().map(s=>({s,e:spotEval(s,lh),a:spotAge(s)})).filter(x=>x.e);
-  const dxs=sp.filter(x=>spotKind(x.s)==="dx").map(x=>(x.r=needRank(x.s.call,x.e.t,x.s.band),x)).sort((a,b)=>b.r-a.r||b.e.p-a.e.p),ind=sp.filter(x=>spotKind(x.s)==="ind"),bcnH=(L.beacons||[]);
+    const dxs=sp.filter(x=>spotKind(x.s)==="dx").map(x=>(x.r=needRank(x.s.call,x.e.t,x.s.band),x)).sort((a,b)=>b.r-a.r||b.e.p-a.e.p),ind=sp.filter(x=>spotKind(x.s)==="ind"),bcnH=(L.beacons||[]);
   let h="<div><h3>Lo que dice el clúster</h3>";
   if(!sp.length)h+=`<p>No hay spots de fonía útiles en las bandas de este modo. ${L.spotsSrc?"(Leídos: "+esc(L.spotsSrc)+".)":""}</p>`;
   dxs.slice(0,6).forEach(x=>{const {s,e,a}=x;const nb=bandNeed(e.t,s.band);const v=e.p>=.3?"Merece la pena ir ya":e.p>=.1?"Posible con paciencia: llama cuando baje el pile-up":"Poco según el modelo, pero el spot dice que hoy la banda va mejor: escucha un par de minutos";
@@ -1939,7 +1949,7 @@ function renderSide(){
   h+=steps.length?"<ol style='margin:4px 0 0;padding-left:20px'>"+steps.map(x=>`<li>${x}</li>`).join("")+"</ol>":"<p>Nada útil a esta hora.</p>";
   const k=kpAt(lh);if(k>=4)h+=`<p class="note" style="color:#ff8a80">Kp ${k}: caminos polares penalizados; los del sur aguantan.</p>`;
   if(sunEl(TXP,lh)>0&&L.radio)h+=`<p class="note">Apagón por llamarada: ${L.radio.r12} % (si todo se calla, espera 15–60 min).</p>`;
-  {const R=$("rec")||(window.ACRACB_recEl&&ACRACB_recEl());if(R){R.innerHTML=`<div class="rec">${h}</div></div>`;/* 2.10.30: siempre con el mismo orden: primero qué hacer, el porqué plegado */try{tidyRec()}catch(e){}}}const RH=$("rech")||(window.ACRACB_recEl&&ACRACB_recEl()?.parentNode?.querySelector("#rech"))||{};RH.textContent=isNow?"Qué hacer ahora":"Qué hacer a las "+hh(lh)+":00";
+  {const R=$("rec")||(window.ACRACB_recEl&&ACRACB_recEl());if(R){R.innerHTML=`<div class="hfc" data-hfc>${window.ACRACB_hfCtl?ACRACB_hfCtl():""}</div><div class="rec">${h}</div></div>`;/* 2.10.30: siempre con el mismo orden: primero qué hacer, el porqué plegado */try{tidyRec()}catch(e){}}}const RH=$("rech")||(window.ACRACB_recEl&&ACRACB_recEl()?.parentNode?.querySelector("#rech"))||{};RH.textContent=isNow?"Qué hacer ahora":"Qué hacer a las "+hh(lh)+":00";
   // DX
   $("dxl").innerHTML=L.dx.map((d,i)=>{const t=tFor(d);if(!t)return "";const p=[d.lon,d.lat],az=Math.round(brgJS(TXP,p)),km=Math.round(distJS(TXP,p));let bh={p:0,h:0,b:0,lp:false};for(let x=0;x<24;x++){const r=bestAny(t,x);if(r.p>bh.p)bh={...r,h:x}}
     const n=bestAny(t,lh),onc=SPOTS().find(s=>d.call.includes(s.call)),nw=dxNew(d);
@@ -1978,7 +1988,7 @@ const ESMES=[.05,.05,.08,.2,.55,.9,.85,.6,.2,.08,.05,.15];
 const SATF=f=>{const m=parseFloat(f);return isFinite(m)&&((m>=145.8&&m<=146)||(m>=435&&m<=438)||(m>=2400&&m<=2450)||(m>=10489&&m<=10490.5))};
 /* ni la dispersión meteórica ni el rebote lunar (MSK144, Q65, JT65) dicen nada de E esporádica o tropo */
 const MSEME=x=>/^(MSK144|Q65|JT65|FSK441|JT6M|ISCAT|JT4)$/i.test(String(x.mode||""))||/<MS>|\bEME\b/i.test(String(x.c||""));
-function vhfSpots(b){return (L.spots||[]).filter(x=>x.band===b&&!SATF(x.f)&&!MSEME(x)).map(x=>{const a=spotAge(x);const d=Math.max(0,...(x.from||[]).map(fr=>x.dx?distJS(fr,x.dx):0));return {x,a,d}}).filter(o=>o.a==null||o.a<=150).sort((p,q)=>q.d-p.d)}
+function vhfSpots(b){return (L.spots||[]).filter(x=>x.band===b&&!SATF(x.f)&&!MSEME(x)&&hfOK(x)).map(x=>{const a=spotAge(x);const d=Math.max(0,...(x.from||[]).map(fr=>x.dx?distJS(fr,x.dx):0));return {x,a,d}}).filter(o=>o.a==null||o.a<=150).sort((p,q)=>q.d-p.d)}
 function vhfStatus(b){const mo=new Date().getUTCMonth(),es=ESMES[mo],sp=vhfSpots(b),top=sp[0],lh=localNow();const R=MOD()==="fm"||b!==10?vhfRange(b===10?11:b):0;
   const sTxt=o=>`${CS(o.x.call)} en ${esc(o.x.f)} (${esc(o.x.mode||"SSB")}), oído a ${fk(Math.round(o.d))} km por ${esc((o.x.by||[]).slice(0,2).join(", "))}${o.a!=null?", "+ageTxt(o.a):""}`;
   if(b===10){let f2=0,ft=null;for(const t of TG()){const p=prob(t,lh,10,false).p;if(p>f2){f2=p;ft=t}}
