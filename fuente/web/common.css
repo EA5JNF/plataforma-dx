@@ -4120,3 +4120,22 @@ html body .sc.scl.scl.scl.scl.scl.scl.scl>.l-oh .ohsp.ohlg{display:none!importan
 .scl .ld .l-lgx{grid-column:1/-1;display:flex;justify-content:flex-end}
 html body .sc.scl.scl.scl.scl.scl.scl.scl>.l-ohx .ohsp.ohlg{display:none!important}
 html.vl .sc.scl.scl.scl.scx>.l-r2 .r2lg{visibility:hidden}
+.libro .lbwb{grid-column:1/-1;margin:0;font-size:.85rem;color:var(--muted);min-height:0}
+.libro .lbwb[hidden]{display:none}
+.libro .lbwb .lbnew{color:var(--accent)}
+.libro .lbmore{grid-column:1/-1;border:1px solid var(--line);border-radius:8px;padding:0 10px}
+.libro .lbmore>summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:.85rem;color:var(--muted)}
+.libro .lbmore[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.libro .lbmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding-bottom:10px}
+.libro .lbmg label{display:flex;flex-direction:column;gap:3px;font-size:.8rem;color:var(--muted);min-width:0}
+.libro .lbmg input:not([type=checkbox]),.libro .lbmg select{font:inherit;font-size:1rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);min-width:0;min-height:42px;text-transform:uppercase;box-sizing:border-box}
+.libro .lbmg input.lbnc{text-transform:none}
+.libro .lbmg .lbck{flex-direction:row;align-items:center;gap:8px;font-size:.9rem;color:var(--fg);min-height:42px}
+.libro .lbmg .lbck input{width:20px;height:20px;margin:0}
+.libro .lbflt{display:flex;flex-direction:column;gap:3px;font-size:.8rem;color:var(--muted);flex:0 1 auto;min-width:0}
+.libro .lbflt select{font:inherit;font-size:.95rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);min-height:42px;max-width:100%}
+.libro .lbsafe{margin-top:10px}
+.libro .lbsafe .lbold{color:var(--warn,#b45309);font-weight:600}
+.libro .lbfrm input[type=date]{height:42px;min-height:0;padding:6px 10px;box-sizing:border-box}
+@media (max-width:760px){.libro .lbmg{grid-template-columns:1fr 1fr}}
+@container (max-width:520px){.libro .lbmg{grid-template-columns:1fr 1fr}}

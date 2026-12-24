@@ -23,7 +23,10 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   const k=KEYS.find(x=>x[0].toLowerCase()===String(e.key).toLowerCase());if(!k)return;e.preventDefault();k[1]()});
 /* --- novedades para socios: lo último, en lenguaje llano, solo una vez por versión --- */
 /* 2.11.170: novedades cortas y sin tecnicismos: como mucho cuatro, en una línea cada una */
-const NEWS=[["2.14.0",T("Novedades","What's new"),[
+const NEWS=[["2.15.0",T("Novedades","What's new"),[
+  T("Libro de guardia más completo: al escribir el indicativo te dice si ya lo trabajaste, si es entidad nueva o banda nueva, y si está confirmado.","A fuller logbook: as you type the callsign it tells you if you worked it before, if it is a new entity or a new band, and if it is confirmed."),
+  T("«Más datos»: QTH, potencia, referencia POTA/SOTA/WWFF/IOTA (sale sola desde un spot), propagación, satélite (QO-100) y QSL. Filtros por banda, modo y confirmación, y se exporta lo filtrado.","«More»: QTH, power, POTA/SOTA/WWFF/IOTA reference (filled in from a spot), propagation, satellite (QO-100) and QSL. Filters by band, mode and confirmation, and the filtered list is exported.")]],
+ ["2.14.0",T("Novedades","What's new"),[
   T("Libro de guardia, en «Países y log»: apunta tus QSO a mano o desde un spot del clúster con «Apuntar», y edítalos o bórralos cuando quieras.","Logbook, in «Countries & log»: log your QSOs by hand or from a cluster spot with «Log it», and edit or delete them whenever you like."),
   T("Importa el ADIF de QRZ sin duplicar (se completan las confirmaciones) y expórtalo en ADIF para subirlo a QRZ, LoTW o Club Log. Todo se queda solo en tu dispositivo.","Import your QRZ ADIF without duplicates (confirmations are filled in) and export it as ADIF to upload to QRZ, LoTW or Club Log. Everything stays only on your device.")]],
  ["2.13.60",T("Novedades","What's new"),[

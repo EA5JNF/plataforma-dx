@@ -2604,7 +2604,7 @@ function loadLocal(){LOG=null;try{const b=store.get("db_owner/cal");if(b)OBS=JSO
 const normN=s=>String(s||"").toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Z]/g,"");
 let ALIAS=null;function aliasMap(){if(ALIAS)return ALIAS;ALIAS={};V.meta.forEach(m=>{(m[3]||"").split("|").filter(Boolean).forEach(a=>ALIAS[normN(a)]=m[2])});return ALIAS}
 function parseADIF(txt){const recs=txt.split(/<eor>/i);const e={};let n=0,c=0;
-  for(const r of recs){const f={};const re=/<([A-Za-z0-9_]+):(\d+)(?::[A-Za-z])?>/g;let m;while((m=re.exec(r))){const k=m[1].toUpperCase(),len=+m[2];f[k]=r.substr(m.index+m[0].length,len)}
+  for(const r of recs){const f={};const re=/<([A-Za-z0-9_]+):(\d+)(?::[A-Za-z])?>/g;let m;while((m=re.exec(r))){const k=m[1].toUpperCase(),len=+m[2];let v=r.substr(m.index+m[0].length,len);const cut=v.indexOf("<");f[k]=(cut>=0?v.slice(0,cut):v).trim()}
     if(!f.BAND&&!f.FREQ)continue;let band=(f.BAND||"").toUpperCase();if(!band&&f.FREQ){const i=bandOfMHz(+f.FREQ);band=i!=null?BKEY[i]:""}
     /* 2.13.58: 13 cm, 6 cm, 3 cm, 1,25 cm y milimétricas (las atribuidas en España) van juntas en «SHF» */if(/^(13|6|3|1\.25)CM$|^[\d.]+MM$/.test(band))band="SHF";
     let dx=+f.DXCC||aliasMap()[normN(f.COUNTRY)]||0;if(!dx||!band)continue;n++;

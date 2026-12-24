@@ -12,28 +12,34 @@ const EN=()=>window.ACRACB_LANG==="en",T=(es,en)=>EN()?en:es;
 const $=id=>document.getElementById(id);
 const e2=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fk=n=>Number(n||0).toLocaleString(EN()?"en-GB":"es-ES");
-const KF="acracb_libro_imp",KB="acracb_libro_base",DBN="acracb_libro",ST="qso",TOL=3*60e3,PG=50;
+const KF="acracb_libro_imp",KB="acracb_libro_base",KX="acracb_libro_exp",DBN="acracb_libro",ST="qso",TOL=30*60e3,PG=50;
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
 
 /* ---------- base de datos ---------- */
 let dbp=null,NOIDB=false;
-function db(){if(dbp)return dbp;dbp=new Promise((res,rej)=>{let r;try{r=indexedDB.open(DBN,1)}catch(e){NOIDB=true;return rej(e)}
-  r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains(ST)){const s=d.createObjectStore(ST,{keyPath:"id",autoIncrement:true});s.createIndex("ts","ts");s.createIndex("k","k");s.createIndex("tsc",["ts","c"])}};
-  r.onsuccess=()=>{const d=r.result;d.onversionchange=()=>{try{d.close()}catch(_){}dbp=null};res(d)};r.onerror=()=>{NOIDB=true;rej(r.error)};r.onblocked=()=>rej(new Error("blocked"))});
+function db(){if(dbp)return dbp;dbp=new Promise((res,rej)=>{let r;try{r=indexedDB.open(DBN,2)}catch(e){NOIDB=true;return rej(e)}
+  r.onupgradeneeded=ev=>{const d=r.result;let s;if(!d.objectStoreNames.contains(ST)){s=d.createObjectStore(ST,{keyPath:"id",autoIncrement:true});s.createIndex("ts","ts");s.createIndex("k","k");s.createIndex("tsc",["ts","c"])}else s=r.transaction.objectStore(ST);
+    /* 2.14.1: banda, modo y confirmación en el índice, para filtrar al momento; los QSO ya guardados se completan aquí */
+    if(!s.indexNames.contains("lite"))s.createIndex("lite",["ts","c","bk","mk","cf"]);
+    if((ev.oldVersion||0)>=1&&(ev.oldVersion||0)<2){const q=s.openCursor();q.onsuccess=()=>{const c=q.result;if(!c)return;const v=c.value;try{c.update(liteOf(v))}catch(e){}c.continue()}}};
+  r.onsuccess=()=>{const d=r.result;d.onversionchange=()=>{try{d.close()}catch(_){}dbp=null};res(d)};r.onerror=()=>{NOIDB=true;rej(r.error)};/* otra pestaña con la versión anterior abierta: se espera a que la suelte, como mucho 15 s */r.onblocked=()=>{setTimeout(()=>rej(new Error("blocked")),15e3)}});
   dbp.catch(()=>{dbp=null});return dbp}
 const P=q=>new Promise((res,rej)=>{q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
-const done=t=>new Promise((res,rej)=>{t.oncomplete=()=>res();t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||new Error("abort"))});
+/* si el navegador no termina una escritura en 30 s, se cancela y se avisa (nunca se queda en «Guardando…») */
+const done=t=>new Promise((res,rej)=>{const w=setTimeout(()=>{try{t.abort()}catch(e){}rej(new Error("timeout"))},30e3);t.oncomplete=()=>{clearTimeout(w);res()};t.onerror=()=>{clearTimeout(w);rej(t.error)};t.onabort=()=>{clearTimeout(w);rej(t.error||new Error("abort"))}});
 async function os(mode){const d=await db();const t=d.transaction(ST,mode);return {t,s:t.objectStore(ST)}}
 async function count(){try{const {s}=await os("readonly");return await P(s.count())}catch(e){return 0}}
 async function each(fn,idx,dir){const {t,s}=await os("readonly");const src=idx?s.index(idx):s;await new Promise((res,rej)=>{const q=src.openCursor(null,dir||"next");
   q.onsuccess=()=>{const c=q.result;if(!c)return res();if(fn(c.value)===false)return res();c.continue()};q.onerror=()=>rej(q.error)});return t}
 
+function liteOf(r){r.c=callOf(r.f);r.bk=bandKey(r.f)||"";r.mk=modeKey(r.f)||"";r.cf=confOf(r.f)?1:0;return r}
+const mkRec=(f,ts,id)=>{const r={k:keyOf(f),ts,f};if(id!=null)r.id=id;return liteOf(r)};
 /* índice ligero en memoria (id, fecha, indicativo), del más reciente al más antiguo: buscar y pasar página sin leer cada QSO entero */
 let MEM=null,MEMP=null;
 function memBuild(){if(MEM)return Promise.resolve(MEM);if(MEMP)return MEMP;MEMP=(async()=>{const {s}=await os("readonly");const a=[];
-  await new Promise((res,rej)=>{const q=s.index("tsc").openKeyCursor(null,"prev");q.onsuccess=()=>{const c=q.result;if(!c)return res();a.push({id:c.primaryKey,ts:c.key[0],c:c.key[1]});c.continue()};q.onerror=()=>rej(q.error)});
+  await new Promise((res,rej)=>{const q=s.index("lite").openKeyCursor(null,"prev");q.onsuccess=()=>{const c=q.result;if(!c)return res();const k=c.key;a.push({id:c.primaryKey,ts:k[0],c:k[1],bk:k[2],mk:k[3],cf:k[4]});c.continue()};q.onerror=()=>rej(q.error)});
   MEM=a;MEMP=null;return a})();MEMP.catch(()=>{MEMP=null});return MEMP}
-function memPut(e){if(!MEM)return;const i0=MEM.findIndex(x=>x.id===e.id);if(i0>=0)MEM.splice(i0,1);let i=MEM.findIndex(x=>x.ts<e.ts||(x.ts===e.ts&&x.id<e.id));if(i<0)i=MEM.length;MEM.splice(i,0,e)}
+function memPut(e){if(!MEM)return;e={id:e.id,ts:e.ts,c:e.c,bk:e.bk,mk:e.mk,cf:e.cf};const i0=MEM.findIndex(x=>x.id===e.id);if(i0>=0)MEM.splice(i0,1);let i=MEM.findIndex(x=>x.ts<e.ts||(x.ts===e.ts&&x.id<e.id));if(i<0)i=MEM.length;MEM.splice(i,0,e)}
 function memDel(id){if(!MEM)return;const i=MEM.findIndex(x=>x.id===id);if(i>=0)MEM.splice(i,1)}
 
 /* ---------- campos ADIF ---------- */
@@ -55,17 +61,18 @@ const keyOf=f=>callOf(f)+"|"+bandKey(f)+"|"+modeKey(f);
 function dxOf(f){let dx=+f.DXCC||0;try{if(!dx&&f.COUNTRY&&typeof aliasMap==="function"&&typeof normN==="function")dx=aliasMap()[normN(f.COUNTRY)]||0}catch(e){}
   try{if(!dx&&typeof callEnt==="function"){const c=callEnt(callOf(f));if(c&&c.dxcc)dx=c.dxcc}}catch(e){}return dx}
 const confOf=f=>String(f.APP_QRZLOG_STATUS||"").toUpperCase()==="C"||String(f.LOTW_QSL_RCVD||"").toUpperCase()==="Y"||String(f.QSL_RCVD||"").toUpperCase()==="Y";
-/* lee un ADIF: campos en mayúsculas. Si el archivo cuenta bytes (UTF-8) y no letras, el valor no se come la etiqueta siguiente */
+/* lee un ADIF: campos en mayúsculas. QRZ cuenta la longitud en bytes (UTF-8: «é» son 2) y otros programas en letras:
+   se lee por letras y el valor se corta donde empieza la etiqueta siguiente, así valen los dos */
 function parse(txt){const out=[];const h=txt.search(/<eoh>/i);if(h>=0)txt=txt.slice(h+5);
   for(const r of txt.split(/<eor>/i)){const f={};const re=/<([A-Za-z0-9_]+):(\d+)(?::[A-Za-z])?>/g;let m;
-    while((m=re.exec(r))){const k=m[1].toUpperCase(),len=+m[2];let v=r.substr(m.index+m[0].length,len);const cut=v.search(/<[A-Za-z0-9_]+:\d+/);if(cut>=0)v=v.slice(0,cut);v=v.trim();if(v)f[k]=v}
+    while((m=re.exec(r))){const k=m[1].toUpperCase(),len=+m[2];let v=r.substr(m.index+m[0].length,len);const cut=v.indexOf("<");if(cut>=0)v=v.slice(0,cut);v=v.trim();if(v)f[k]=v}
     if(callOf(f)&&bandKey(f))out.push(f)}
   return out}
-/* ADIF de salida: solo ASCII (así la longitud de cada campo vale igual en bytes y en letras) */
-const asc=s=>String(s==null?"":s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\x20-\x7e]/g,"");
+/* ADIF de salida en UTF-8, con la longitud en bytes como el de QRZ (así se conservan las tildes: «José», «Móstoles») */
+const asc=s=>String(s==null?"":s).replace(/[\u0000-\u001f\u007f<>]/g," ").trim();const blen=s=>new TextEncoder().encode(s).length;
 function adifRec(f){const ks=Object.keys(f).filter(k=>/^[A-Z0-9_]+$/.test(k)&&f[k]!=null&&String(f[k])!=="");
   const first=["CALL","QSO_DATE","TIME_ON","BAND","FREQ","MODE","SUBMODE","RST_SENT","RST_RCVD"];ks.sort((a,b)=>{const ia=first.indexOf(a),ib=first.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)||a.localeCompare(b)});
-  return ks.map(k=>{const v=asc(f[k]);return v?`<${k}:${v.length}>${v} `:""}).join("")+"<EOR>\n"}
+  return ks.map(k=>{const v=asc(f[k]);return v?`<${k}:${blen(v)}>${v} `:""}).join("")+"<EOR>\n"}
 
 /* ---------- resumen para «Mi log» (mismo formato de siempre: entidad → banda → C/W) ---------- */
 function addSum(S,f){const band=bandKey(f),dx=dxOf(f);if(!band||!dx)return;S.n++;const c=confOf(f);if(c)S.c++;
@@ -89,15 +96,17 @@ function merge(o,n){let ch=false;const f=Object.assign({},o);for(const [k,v] of 
     if(ov==null||ov===""){f[k]=v;ch=true}else if(QSLK.test(k)&&ov!==v){const good=x=>/^[YC]$/i.test(String(x));if(!(good(ov)&&!good(v))){f[k]=v;ch=true}}}
   return ch?f:null}
 async function importTxt(txt,stEl){const recs=parse(txt);if(!recs.length)return {n:0,add:0,mrg:0,same:0};
-  const idx=new Map();await each(r=>{const a=idx.get(r.k)||[];a.push({id:r.id,ts:r.ts,f:r.f});idx.set(r.k,a)});
+  const idx=new Map();await each(r=>{const a=idx.get(r.k)||[];a.push({id:r.id,ts:r.ts,f:r.f,old:1});idx.set(r.k,a)});
   /* primero se decide todo en memoria (también los repetidos dentro del mismo archivo) y luego se escribe de una vez */
   let add=0,mrg=0;const upd=new Map(),nw=[],seen=new Set();
-  for(const f of recs){const k=keyOf(f),ts=tsOf(f),a=idx.get(k)||[];const hit=a.find(x=>Math.abs(x.ts-ts)<TOL);
+  const used=new Set();
+  for(const f of recs){const k=keyOf(f),ts=tsOf(f),a=idx.get(k)||[];let hit=null,bd=1e15;
+    for(const x of a){const dd=Math.abs(x.ts-ts);if(x.old?(dd<TOL&&!(used.has(x.id)&&dd>=60e3)):dd<60e3){if(dd<bd){bd=dd;hit=x}}}if(hit&&hit.old)used.add(hit.id);
     if(hit){const nf=merge(hit.f,f);if(nf){hit.f=nf;if(hit.id!=null){if(!upd.has(hit.id))mrg++;upd.set(hit.id,hit)}else if(hit.rec)hit.rec.f=nf}else if(hit.id!=null)seen.add(hit.id)}
-    else{const rec={k,ts,c:callOf(f),f};nw.push(rec);a.push({id:null,ts,f,rec});idx.set(k,a);add++}}
+    else{const rec={k,ts,f};nw.push(rec);a.push({id:null,ts,f,rec});idx.set(k,a);add++}}
   if(stEl)stEl.textContent=T(`Guardando ${fk(add+mrg)} QSO…`,`Saving ${fk(add+mrg)} QSOs…`);
-  const {t,s}=await os("readwrite");for(const h of upd.values())s.put({id:h.id,k:keyOf(h.f),ts:h.ts,c:callOf(h.f),f:h.f});for(const r of nw){r.c=callOf(r.f);s.add(r)}
-  await done(t);MEM=null;ls.set(KF,"1");ls.set(KB,null);await resum();let same=0;for(const id of seen)if(!upd.has(id))same++;return {n:recs.length,add,mrg,same}}
+  const {t,s}=await os("readwrite");for(const h of upd.values())s.put(mkRec(h.f,h.ts,h.id));for(const r of nw)s.add(mkRec(r.f,r.ts));
+  await done(t);MEM=null;keepSafe();ls.set(KF,"1");ls.set(KB,null);await resum();let same=0;for(const id of seen)if(!upd.has(id))same++;return {n:recs.length,add,mrg,same}}
 const impMsg=r=>!r.n?T("No he encontrado QSO en ese archivo. ¿Es un ADIF?","No QSOs found in that file. Is it an ADIF?"):
   T(`Libro de guardia: ${fk(r.add)} ${r.add===1?"QSO nuevo":"QSO nuevos"}`,`Logbook: ${fk(r.add)} new ${r.add===1?"QSO":"QSOs"}`)+(r.mrg?T(`, ${fk(r.mrg)} ${r.mrg===1?"completado":"completados"} (confirmaciones u otros datos)`,`, ${fk(r.mrg)} updated (confirmations or other data)`):"")+(r.same?T(`, ${fk(r.same)} ya ${r.same===1?"estaba":"estaban"}`,`, ${fk(r.same)} already there`):"")+".";
 /* el botón de siempre («Elegir archivo ADIF», en «Mi log») también llena el libro */
@@ -107,6 +116,9 @@ window.ACRACB_libroImport=async txt=>{try{const r=await importTxt(txt);window.AD
 let EDIT=null,PAGE=0,Q="";
 const z2=n=>String(n).padStart(2,"0");
 function nowF(){const d=new Date();return {d:`${d.getUTCFullYear()}-${z2(d.getUTCMonth()+1)}-${z2(d.getUTCDate())}`,t:`${z2(d.getUTCHours())}:${z2(d.getUTCMinutes())}`}}
+const PROPS=[["ES","E esporádica","Sporadic E"],["TR","Tropo","Tropo"],["F2","F2","F2"],["TEP","TEP (transecuatorial)","TEP (trans-equatorial)"],["MS","Meteor scatter","Meteor scatter"],["EME","Rebote lunar (EME)","Moonbounce (EME)"],["SAT","Satélite","Satellite"],["AUR","Aurora","Aurora"],["FAI","FAI","FAI"],["RS","Rain scatter","Rain scatter"],["RPT","Repetidor","Repeater"]];
+const REFK={POTA:"POTA_REF",SOTA:"SOTA_REF",WWFF:"WWFF_REF",IOTA:"IOTA"};
+const MORE=["QTH","TIME_OFF","TX_PWR","POTA_REF","SOTA_REF","WWFF_REF","IOTA","SIG","SIG_INFO","PROP_MODE","SAT_NAME","QSL_VIA"];
 const PHONE=/^(SSB|FM|AM)$/,CWL=/^(CW|RTTY|PSK31)$/;
 function rstDef(m){return PHONE.test(m)?"59":CWL.test(m)?"599":""}
 function fShowK(mhz){mhz=+mhz;const v=mhz<1000?mhz.toFixed(4):String(+mhz.toFixed(6));try{if(typeof fShow==="function")return fShow(v)}catch(e){}return v}
@@ -126,16 +138,32 @@ function formHTML(){const bo=ORD.map(i=>`<option value="${i}">${e2(BNAME(i))}</o
   <label>${T("Nombre","Name")}<input id="lbn" maxlength="40" class="lbnc"></label>
   <label>${T("Locator","Locator")}<input id="lbg" maxlength="8" spellcheck="false"></label>
   <label class="lbcom">${T("Notas","Notes")}<input id="lbc" maxlength="120" class="lbnc"></label>
+  <p class="lbwb" id="lbwb" aria-live="polite"></p>
+  <details class="lbmore" id="lbmore"><summary>${T("Más datos: QTH, potencia, referencia POTA/SOTA, propagación, QSL","More: QTH, power, POTA/SOTA reference, propagation, QSL")}</summary><div class="lbmg">
+   <label>QTH<input id="lbqth" maxlength="60" class="lbnc"></label>
+   <label>${T("Hora fin (UTC)","End time (UTC)")}<input id="lbto" inputmode="numeric" maxlength="5" placeholder="HH:MM" spellcheck="false"></label>
+   <label>${T("Potencia (W)","Power (W)")}<input id="lbpw" inputmode="decimal" maxlength="7" spellcheck="false"></label>
+   <label>${T("Referencia","Reference")}<select id="lbrt"><option value="">—</option><option>POTA</option><option>SOTA</option><option>WWFF</option><option>IOTA</option><option>WWBOTA</option><option value="SIG">${T("Otra","Other")}</option></select></label>
+   <label>${T("Código","Code")}<input id="lbrf" maxlength="40" spellcheck="false" placeholder="EA-0123"></label>
+   <label>${T("Propagación","Propagation")}<select id="lbpm"><option value="">—</option>${PROPS.map(x=>`<option value="${x[0]}">${e2(T(x[1],x[2]))}</option>`).join("")}</select></label>
+   <label>${T("Satélite","Satellite")}<input id="lbsat" maxlength="20" spellcheck="false" placeholder="QO-100"></label>
+   <label>${T("QSL vía","QSL via")}<input id="lbvia" maxlength="30" spellcheck="false" class="lbnc" placeholder="bureau"></label>
+   <label class="lbck"><input type="checkbox" id="lbqs"> ${T("QSL enviada","QSL sent")}</label>
+   <label class="lbck"><input type="checkbox" id="lbqr"> ${T("QSL recibida (papel)","QSL received (paper)")}</label>
+  </div></details>
   <div class="lbact"><button type="submit" class="btn lbsave" id="lbsave">${T("Apuntar QSO","Log QSO")}</button><button type="button" class="btn" id="lbnow">${T("Hora de ahora","Time now")}</button><button type="button" class="btn" id="lbcan" hidden>${T("Cancelar","Cancel")}</button></div>
   </form><p class="note lbmsg" id="lbmsg" role="status" aria-live="polite"></p>`}
 function setNow(force){const n=nowF();for(const [id,v] of [["lbd",n.d],["lbt",n.t]]){const el=$(id);if(el&&(force||el.dataset.auto==="1")){el.value=v;if(force)el.dataset.auto="1"}}}
 function setRst(){const m=$("lbm").value,d=rstDef(m);for(const id of ["lbrs","lbrr"]){const el=$(id);if(el.dataset.auto==="1")el.value=d;el.placeholder=d||(m==="CW"?"599":"-10")}}
 function selMode(v){const s=$("lbm");v=String(v||"").toUpperCase();if(v==="USB"||v==="LSB")v="SSB";if(!v)return;if(![...s.options].some(o=>o.value===v)){const o=document.createElement("option");o.value=v;o.textContent=v;s.appendChild(o)}s.value=v}
 function msg(t,bad){const m=$("lbmsg");if(m){m.textContent=t;m.classList.toggle("lbbad",!!bad)}}
-function clearForm(){EDIT=null;const f=$("lbf");if(!f)return;for(const id of ["lbcall","lbfq","lbn","lbg","lbc"])$(id).value="";for(const id of ["lbrs","lbrr","lbd","lbt"])$(id).dataset.auto="1";
+function clearForm(){EDIT=null;FORCE=null;OLDF=null;const f=$("lbf");if(!f)return;for(const id of ["lbcall","lbfq","lbn","lbg","lbc","lbqth","lbto","lbpw","lbrt","lbrf","lbpm","lbsat","lbvia"])$(id).value="";$("lbqs").checked=false;$("lbqr").checked=false;$("lbmore").open=false;wbSet("");for(const id of ["lbrs","lbrr","lbd","lbt"])$(id).dataset.auto="1";
   $("lbsave").textContent=T("Apuntar QSO","Log QSO");$("lbcan").hidden=true;setNow(true);setRst()}
-function fill(o){/* o: {call,b,mode,mhz} */const f=$("lbf");if(!f)return;clearForm();$("lbcall").value=String(o.call||"").toUpperCase();
-  if(o.b!=null&&o.b!==""&&BK()[+o.b])$("lbb").value=String(+o.b);if(o.mhz)$("lbfq").value=fShowK(o.mhz);if(o.mode)selMode(o.mode);setRst()}
+function fill(o){/* o: {call,b,mode,mhz,rt,rf} */const f=$("lbf");if(!f)return;clearForm();$("lbcall").value=String(o.call||"").toUpperCase();
+  if(o.b!=null&&o.b!==""&&BK()[+o.b])$("lbb").value=String(+o.b);if(o.mhz)$("lbfq").value=fShowK(o.mhz);if(o.mode)selMode(o.mode);setRst();
+  if(o.rt){$("lbrt").value=o.rt;$("lbrf").value=o.rf||"";$("lbmore").open=true}
+  /* QO-100: bajada en 10489,5–10490 MHz */if(o.mhz>=10489.4&&o.mhz<=10490.1){$("lbpm").value="SAT";$("lbsat").value="QO-100";$("lbmore").open=true}
+  wbSoon()}
 function readForm(){const call=$("lbcall").value.toUpperCase().replace(/\s+/g,"");
   if(!/^[A-Z0-9/]{3,20}$/.test(call)||!/\d/.test(call)||!/[A-Z]/.test(call))return {err:T("Escribe un indicativo válido.","Enter a valid callsign.")};
   if($("lbd").dataset.auto==="1"&&$("lbt").dataset.auto==="1"&&!EDIT)setNow(true);
@@ -153,18 +181,25 @@ function readForm(){const call=$("lbcall").value.toUpperCase().replace(/\s+/g,""
   if(mhz)f.FREQ=String(+mhz.toFixed(6));
   const put=(k,id,up)=>{let v=$(id).value.trim();if(up)v=v.toUpperCase();if(v)f[k]=v};put("RST_SENT","lbrs");put("RST_RCVD","lbrr");put("NAME","lbn");put("GRIDSQUARE","lbg",true);put("COMMENT","lbc");
   if(f.GRIDSQUARE&&!/^[A-R]{2}\d{2}([A-X]{2}(\d{2})?)?$/.test(f.GRIDSQUARE))return {err:T("El locator no es válido (ejemplo: IM98PP).","Invalid locator (example: IM98PP).")};
+  put("QTH","lbqth");const to=$("lbto").value.trim();if(to){const m=to.match(/^(\d{1,2})[:.h]?(\d{2})$/);if(!m||+m[1]>23||+m[2]>59)return {err:T("La hora de fin no es válida (24 h, por ejemplo 18:20).","Invalid end time (24-hour, for example 18:20).")};f.TIME_OFF=z2(+m[1])+m[2]}
+  const pw=$("lbpw").value.trim().replace(",",".");if(pw){if(!/^\d+(\.\d+)?$/.test(pw)||+pw<=0||+pw>2000)return {err:T("La potencia va en vatios (por ejemplo 100).","Power goes in watts (for example 100).")};f.TX_PWR=String(+pw)}
+  const rt=$("lbrt").value,rf=$("lbrf").value.trim().toUpperCase();if(rf){if(!rt)return {err:T("Elige qué tipo de referencia es (POTA, SOTA…).","Choose the reference type (POTA, SOTA…).")};if(REFK[rt])f[REFK[rt]]=rf;else{if(rt!=="SIG")f.SIG=rt;f.SIG_INFO=rf}}
+  const pm=$("lbpm").value;if(pm)f.PROP_MODE=pm;put("SAT_NAME","lbsat",true);if(f.SAT_NAME&&!f.PROP_MODE)f.PROP_MODE="SAT";put("QSL_VIA","lbvia");
   return {f,ts}}
-let ADDED=null;async function save(ev){ev.preventDefault();ADDED=null;const r=readForm();if(r.err){msg(r.err,true);return}const f=r.f;
+let ADDED=null,FORCE=null,OLDF=null;async function save(ev){ev.preventDefault();ADDED=null;const r=readForm();if(r.err){msg(r.err,true);FORCE=null;return}const f=r.f;
+  const qsl=(k,on,old)=>{if(on)f[k]="Y";else if(old&&String(old[k]||"").toUpperCase()==="Y")f[k]="N";else if(old&&old[k])f[k]=old[k]};
   try{if(EDIT){const {t,s}=await os("readwrite");const old=await P(s.get(EDIT));const keep=Object.assign({},old?old.f:{});
-      for(const k of ["FREQ","SUBMODE","RST_SENT","RST_RCVD","NAME","GRIDSQUARE","COMMENT"])delete keep[k];const nf=Object.assign(keep,f);
+      qsl("QSL_SENT",$("lbqs").checked,keep);qsl("QSL_RCVD",$("lbqr").checked,keep);
+      for(const k of ["FREQ","SUBMODE","RST_SENT","RST_RCVD","NAME","GRIDSQUARE","COMMENT","QSL_SENT","QSL_RCVD",...MORE])delete keep[k];const nf=Object.assign(keep,f);
       if(old&&callOf(old.f)!==callOf(nf)){delete nf.DXCC;delete nf.COUNTRY}if(!nf.DXCC){const dx=dxOf(nf);if(dx)nf.DXCC=String(dx)}
-      s.put({id:EDIT,k:keyOf(nf),ts:r.ts,c:callOf(nf),f:nf});await done(t);memPut({id:EDIT,ts:r.ts,c:callOf(nf)});msg(T(`Cambios guardados en ${callOf(nf)}.`,`Changes saved for ${callOf(nf)}.`))}
-    else{const dx=dxOf(f);if(dx)f.DXCC=String(dx);let my="";try{my=(localStorage.getItem("acracb_mycall")||"").toUpperCase().trim()}catch(e){}
+      const rec=mkRec(nf,r.ts,EDIT);s.put(rec);await done(t);memPut(rec);msg(T(`Cambios guardados en ${callOf(nf)}.`,`Changes saved for ${callOf(nf)}.`))}
+    else{qsl("QSL_SENT",$("lbqs").checked,null);qsl("QSL_RCVD",$("lbqr").checked,null);const dx=dxOf(f);if(dx)f.DXCC=String(dx);let my="";try{my=(localStorage.getItem("acracb_mycall")||"").toUpperCase().trim()}catch(e){}
       if(/^[A-Z0-9/]{3,20}$/.test(my))f.STATION_CALLSIGN=my;try{const l=($("loc")&&$("loc").value||"").toUpperCase().trim();if(/^[A-R]{2}\d{2}([A-X]{2}(\d{2})?)?$/.test(l))f.MY_GRIDSQUARE=l}catch(e){}
-      /* repetido: mismo indicativo, banda y modo en menos de 3 minutos */
-      const k=keyOf(f);let dup=null;const {s:s0}=await os("readonly");const same=await P(s0.index("k").getAll(k));dup=same.find(x=>Math.abs(x.ts-r.ts)<TOL);
-      if(dup){msg(T(`${callOf(f)} ya está apuntado a esa hora en esa banda y modo.`,`${callOf(f)} is already logged at that time on that band and mode.`),true);return}
-      keepBase();const {t,s}=await os("readwrite");const aq=s.add({k,ts:r.ts,c:callOf(f),f});await done(t);memPut({id:aq.result,ts:r.ts,c:callOf(f)});ADDED=f;
+      /* repetido, como en QRZ: mismo indicativo, banda y modo a menos de 30 minutos. Un segundo toque lo apunta igualmente */
+      const k=keyOf(f),sig=k+"|"+r.ts;const {s:s0}=await os("readonly");const same=await P(s0.index("k").getAll(k));const dup=same.find(x=>Math.abs(x.ts-r.ts)<TOL);
+      if(dup&&FORCE!==sig){FORCE=sig;const dd=new Date(dup.ts);$("lbsave").textContent=T("Apuntar igualmente","Log it anyway");
+        msg(T(`${callOf(f)} ya está apuntado en ${BNAME(+$("lbb").value)} ${$("lbm").value} a las ${z2(dd.getUTCHours())}:${z2(dd.getUTCMinutes())} UTC. Si es otro QSO, pulsa «Apuntar igualmente».`,`${callOf(f)} is already logged on ${BNAME(+$("lbb").value)} ${$("lbm").value} at ${z2(dd.getUTCHours())}:${z2(dd.getUTCMinutes())} UTC. If it is another QSO, press «Log it anyway».`),true);return}
+      FORCE=null;keepBase();const {t,s}=await os("readwrite");const rec=mkRec(f,r.ts);const aq=s.add(rec);await done(t);rec.id=aq.result;memPut(rec);ADDED=f;keepSafe();
       msg(T(`Apuntado: ${callOf(f)}, ${BNAME(+$("lbb").value)} ${$("lbm").value}, ${f.TIME_ON.slice(0,2)}:${f.TIME_ON.slice(2)} UTC.`,`Logged: ${callOf(f)}, ${BNAME(+$("lbb").value)} ${$("lbm").value}, ${f.TIME_ON.slice(0,2)}:${f.TIME_ON.slice(2)} UTC.`))}
     const wasEdit=!!EDIT,keepB=$("lbb").value,keepM=$("lbm").value,keepF=EDIT?"":$("lbfq").value;clearForm();$("lbb").value=keepB;selMode(keepM);$("lbfq").value=keepF;setRst();
     PAGE=0;if(ADDED&&!wasEdit)await addOne(ADDED);else await resum();await list();try{$("lbcall").focus({preventScroll:true})}catch(e){}}
@@ -174,38 +209,79 @@ async function edit(id){const {s}=await os("readonly");const r=await P(s.get(id)
   for(const id2 of ["lbd","lbt","lbrs","lbrr"])$(id2).dataset.auto="0";
   const bk=bandKey(f),bi=BK().indexOf(bk);if(bi>=0)$("lbb").value=String(bi);$("lbfq").value=f.FREQ?fShowK(+f.FREQ):"";selMode(f.SUBMODE&&MODEL.some(m=>m[0]===String(f.SUBMODE).toUpperCase())?f.SUBMODE:f.MODE);
   $("lbrs").value=f.RST_SENT||"";$("lbrr").value=f.RST_RCVD||"";$("lbn").value=f.NAME||"";$("lbg").value=f.GRIDSQUARE||"";$("lbc").value=f.COMMENT||"";
-  $("lbsave").textContent=T("Guardar cambios","Save changes");$("lbcan").hidden=false;msg(T(`Editando ${callOf(f)}. Cambia lo que quieras y pulsa «Guardar cambios».`,`Editing ${callOf(f)}. Change what you need and press «Save changes».`));
+  $("lbqth").value=f.QTH||"";$("lbto").value=f.TIME_OFF?String(f.TIME_OFF).slice(0,2)+":"+String(f.TIME_OFF).slice(2,4):"";$("lbpw").value=f.TX_PWR||"";
+  const rk=Object.keys(REFK).find(x=>f[REFK[x]]);if(rk){$("lbrt").value=rk;$("lbrf").value=f[REFK[rk]]}else if(f.SIG_INFO){const sg=String(f.SIG||"").toUpperCase();$("lbrt").value=sg==="WWBOTA"?"WWBOTA":"SIG";$("lbrf").value=f.SIG_INFO}
+  $("lbpm").value=PROPS.some(x=>x[0]===String(f.PROP_MODE||"").toUpperCase())?String(f.PROP_MODE).toUpperCase():"";$("lbsat").value=f.SAT_NAME||"";$("lbvia").value=f.QSL_VIA||"";
+  $("lbqs").checked=String(f.QSL_SENT||"").toUpperCase()==="Y";$("lbqr").checked=String(f.QSL_RCVD||"").toUpperCase()==="Y";
+  $("lbmore").open=MORE.some(k=>f[k])||$("lbqs").checked||$("lbqr").checked;
+  $("lbsave").textContent=T("Guardar cambios","Save changes");$("lbcan").hidden=false;
+  msg(confOf(f)?T(`Editando ${callOf(f)}. Está confirmado (${cfBy(f).join(", ")}): si cambias indicativo, banda, modo, fecha u hora, puede dejar de coincidir con el del otro.`,`Editing ${callOf(f)}. It is confirmed (${cfBy(f).join(", ")}): if you change callsign, band, mode, date or time, it may no longer match the other station's.`):
+    T(`Editando ${callOf(f)}. Cambia lo que quieras y pulsa «Guardar cambios».`,`Editing ${callOf(f)}. Change what you need and press «Save changes».`));wbSoon();
   try{$("lbf").scrollIntoView({block:"nearest",behavior:"smooth"});$("lbcall").focus({preventScroll:true})}catch(e){}}
 async function del(id){const {t,s}=await os("readwrite");s.delete(id);await done(t);memDel(id);if(EDIT===id)clearForm();await resum();await list()}
+
+/* de dónde viene la confirmación */
+function cfBy(f){const u=k=>String(f[k]||"").toUpperCase(),o=[];if(u("APP_QRZLOG_STATUS")==="C")o.push("QRZ");if(u("LOTW_QSL_RCVD")==="Y")o.push("LoTW");if(u("QSL_RCVD")==="Y")o.push("QSL");if(u("EQSL_QSL_RCVD")==="Y")o.push("eQSL");return o}
+/* ---------- «ya trabajado» al escribir el indicativo ---------- */
+function wbSet(h){const el=$("lbwb");if(el){el.innerHTML=h;el.hidden=!h}}
+let WBT=0;function wbSoon(){clearTimeout(WBT);WBT=setTimeout(()=>{wb().catch(()=>{})},250)}
+async function wb(){const el=$("lbwb");if(!el)return;const call=$("lbcall").value.toUpperCase().replace(/\s+/g,"");if(call.length<3||!/\d/.test(call)){wbSet("");return}
+  const b=+$("lbb").value,bk=BK()[b],bn=BNAME(b);const parts=[];
+  let dx=0,nm="";try{const c=callEnt(call);if(c&&c.dxcc){dx=c.dxcc;nm=c.name||""}}catch(e){}
+  if(dx){const e=(typeof LOG!=="undefined"&&LOG&&LOG.e&&LOG.e[dx])||null;
+    if(!e)parts.push(`<b class="lbnew">${T("Entidad nueva","New entity")}</b>: ${e2(nm)}`);
+    else if(!e[bk])parts.push(`<b class="lbnew">${T("Banda nueva","New band")}</b>: ${e2(nm)} ${T("en","on")} ${e2(bn)}`+(Object.values(e).includes("C")?T(" (ya confirmada en otras bandas)"," (already confirmed on other bands)"):""));
+    else parts.push(e[bk]==="C"?T(`${e2(nm)} ya confirmada en ${e2(bn)}`,`${e2(nm)} already confirmed on ${e2(bn)}`):T(`${e2(nm)} trabajada en ${e2(bn)}, sin confirmar`,`${e2(nm)} worked on ${e2(bn)}, not confirmed`))}
+  try{const M=await memBuild();const mine=M.filter(x=>x.c===call&&x.id!==EDIT);if(call!==$("lbcall").value.toUpperCase().replace(/\s+/g,""))return;
+    if(mine.length){const last=mine[0],d=new Date(last.ts),loc=EN()?"en-GB":"es-ES";const lb=BK().indexOf(last.bk);
+      parts.push(T(`Ya trabajado ${mine.length===1?"1 vez":mine.length+" veces"}`,`Worked ${mine.length===1?"once":mine.length+" times"} before`)+`: ${T("último","last")} ${e2(d.toLocaleDateString(loc,{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}))}, ${e2(lb>=0?BNAME(lb):last.bk)} ${e2(last.mk)}`+(mine.some(x=>x.cf)?` · ${T("confirmado","confirmed")}`:""));
+      const sb=mine.filter(x=>x.bk===bk&&x.mk===modeKey({MODE:(MODEL.find(m=>m[0]===$("lbm").value)||[])[1]||$("lbm").value,SUBMODE:(MODEL.find(m=>m[0]===$("lbm").value)||[])[2]||""}));if(sb.length)parts.push(T(`ya en ${e2(bn)} ${e2($("lbm").value)}`,`already on ${e2(bn)} ${e2($("lbm").value)}`))}
+    else if(dx)parts.push(T("primer QSO con esta estación","first QSO with this station"))}catch(e){}
+  wbSet(parts.join(" · "))}
+/* ---------- que el navegador no lo borre, y copias ---------- */
+let PERS=null;async function keepSafe(){try{if(navigator.storage&&navigator.storage.persisted){PERS=await navigator.storage.persisted();if(!PERS&&navigator.storage.persist)PERS=await navigator.storage.persist()}}catch(e){}safeTxt()}
+function safeTxt(){const el=$("lbsafe");if(!el)return;if(!NQ){el.innerHTML="";return}const x=+ls.get(KX)||0,days=x?Math.floor((Date.now()-x)/864e5):null;
+  const bk=x?(days<1?T("hoy","today"):T(`hace ${days} ${days===1?"día":"días"}`,`${days} ${days===1?"day":"days"} ago`)):"";
+  const old=!x||days>30;
+  el.innerHTML=(PERS?T("Protegido: el navegador no lo borrará para liberar espacio. ","Protected: the browser will not delete it to free up space. "):
+    T("El navegador puede borrar los datos de una web que no usas en un tiempo (Safari, tras 7 días sin abrirla; en iPhone y iPad no pasa si añades la plataforma a la pantalla de inicio). ","The browser may delete a website's data if you do not use it for a while (Safari, after 7 days without opening it; on iPhone and iPad this does not happen if you add the platform to the home screen). "))+
+    `<span class="${old?"lbold":""}">${x?T(`Última copia en ADIF: ${bk}.`,`Last ADIF backup: ${bk}.`):T("Aún no has exportado ninguna copia: pulsa «Exportar ADIF» y guárdala.","You have not exported a backup yet: press «Export ADIF» and keep it.")}</span>`}
 
 /* ---------- lista ---------- */
 function rowHTML(r){const f=r.f,d=new Date(r.ts||0),loc=EN()?"en-GB":"es-ES";
   const dt=r.ts?d.toLocaleDateString(loc,{day:"numeric",month:"short",year:"2-digit",timeZone:"UTC"})+" "+z2(d.getUTCHours())+":"+z2(d.getUTCMinutes()):"—";
   const bk=bandKey(f),bi=BK().indexOf(bk),bn=bk==="SHF"&&f.BAND?String(f.BAND).toLowerCase().replace(/(\d)(c?m)$/,"$1 $2"):bi>=0?BNAME(bi):bk;
   const m=String(f.SUBMODE||f.MODE||"").toUpperCase(),rst=(f.RST_SENT||f.RST_RCVD)?`${e2(f.RST_SENT||"–")}/${e2(f.RST_RCVD||"–")}`:"";
-  const fq=f.FREQ?fShowK(+f.FREQ):"",cf=confOf(f);let ent="";try{const dx=dxOf(f);if(dx&&typeof dxName==="function")ent=dxName(dx)||""}catch(e){}
-  const extra=[f.NAME,ent].filter(Boolean).map(e2).join(" · ");
+  const fq=f.FREQ?fShowK(+f.FREQ):"",cb=cfBy(f),cf=confOf(f);let ent="";try{const dx=dxOf(f);if(dx&&typeof dxName==="function")ent=dxName(dx)||""}catch(e){}
+  const ref=f.POTA_REF?"POTA "+f.POTA_REF:f.SOTA_REF?"SOTA "+f.SOTA_REF:f.WWFF_REF?"WWFF "+f.WWFF_REF:f.IOTA?"IOTA "+f.IOTA:f.SIG_INFO?((f.SIG?f.SIG+" ":"")+f.SIG_INFO):"";
+  const pr=f.SAT_NAME?T("vía ","via ")+f.SAT_NAME:f.PROP_MODE&&PROPS.find(x=>x[0]===String(f.PROP_MODE).toUpperCase())?T(...PROPS.find(x=>x[0]===String(f.PROP_MODE).toUpperCase()).slice(1)):"";
+  const extra=[f.NAME,f.QTH,ent,ref,pr].filter(Boolean).map(e2).join(" · ");
   return `<div class="lbr" data-id="${r.id}"><span class="lbdt">${e2(dt)}</span><b class="lbcs">${e2(callOf(f))}</b><span class="lbbm">${e2(bn)} ${e2(m)}</span><span class="lbfx">${e2(fq)}</span><span class="lbrst">${rst}</span>`+
-    `<span class="lbq ${cf?"y":""}">${cf?T("Confirmado","Confirmed"):""}</span><span class="lbex">${extra}${f.COMMENT?` <i>${e2(f.COMMENT)}</i>`:""}</span>`+
+    `<span class="lbq ${cf?"y":""}" title="${e2(cb.join(", "))}">${cf?T("Confirmado","Confirmed")+" · "+e2(cb.filter(x=>x!=="eQSL").join(", ")):cb.length?"eQSL":""}</span><span class="lbex">${extra}${f.COMMENT?` <i>${e2(f.COMMENT)}</i>`:""}</span>`+
     `<span class="lbbt"><button type="button" class="lnk" data-lbe="${r.id}" aria-label="${T("Editar","Edit")} ${e2(callOf(f))}">${T("Editar","Edit")}</button><button type="button" class="lnk lbdel" data-lbd="${r.id}" aria-label="${T("Borrar","Delete")} ${e2(callOf(f))}">${T("Borrar","Delete")}</button></span></div>`}
+let FB="",FM="",FS="";const filt=()=>!!(Q.trim()||FB||FM||FS);
+function sel(M){const q=Q.toUpperCase().replace(/\s+/g,"");return M.filter(x=>(!q||(x.c||"").includes(q))&&(!FB||x.bk===FB)&&(!FM||x.mk===FM)&&(!FS||(FS==="c"?x.cf:!x.cf)))}
 let LQ=0;async function list(){const box=$("lblist");if(!box)return;const my=++LQ;const rows=[];let tot=0;const q=Q.toUpperCase().replace(/\s+/g,"");const from=PAGE*PG;
-  try{const M=await memBuild();const hit=q?M.filter(x=>(x.c||"").includes(q)):M;tot=hit.length;const ids=hit.slice(from,from+PG).map(x=>x.id);
+  try{const M=await memBuild();const hit=filt()?sel(M):M;tot=hit.length;const ids=hit.slice(from,from+PG).map(x=>x.id);
     if(ids.length){const {s}=await os("readonly");const got=await Promise.all(ids.map(id=>P(s.get(id))));got.forEach(r=>{if(r)rows.push(r)})}}catch(e){box.innerHTML=`<p class="note">${T("Este navegador no deja guardar el libro (quizá el modo privado). Prueba en una ventana normal.","This browser does not allow saving the logbook (maybe private mode). Try a normal window.")}</p>`;return}
   if(my!==LQ)return;
   const pages=Math.max(1,Math.ceil(tot/PG));if(PAGE>=pages&&PAGE>0){PAGE=pages-1;return list()}
-  const head=tot?`<p class="lbcnt">${q?T(`${fk(tot)} QSO con «${e2(q)}»`,`${fk(tot)} ${tot===1?"QSO":"QSOs"} matching «${e2(q)}»`):T(`${fk(tot)} QSO, el más reciente primero`,`${fk(tot)} ${tot===1?"QSO":"QSOs"}, newest first`)}</p>`:
-    `<p class="note">${q?T(`Ningún QSO con «${e2(q)}».`,`No QSOs matching «${e2(q)}».`):T("Todavía no hay QSO. Apunta el primero arriba, pulsa «Apuntar» en un spot del clúster o importa tu ADIF de QRZ.","No QSOs yet. Log the first one above, press «Log» on a cluster spot or import your QRZ ADIF.")}</p>`;
+  let st="";try{if(!filt()&&typeof LOG!=="undefined"&&LOG&&LOG.e){const E=Object.values(LOG.e),cf=E.filter(v=>Object.values(v).includes("C")).length;st=T(` · ${fk(E.length)} entidades, ${fk(cf)} confirmadas`,` · ${fk(E.length)} entities, ${fk(cf)} confirmed`)}}catch(e){}
+  const head=tot?`<p class="lbcnt">${filt()?T(`${fk(tot)} QSO con este filtro`,`${fk(tot)} ${tot===1?"QSO":"QSOs"} with this filter`):T(`${fk(tot)} QSO, el más reciente primero`,`${fk(tot)} ${tot===1?"QSO":"QSOs"}, newest first`)+st}</p>`:
+    `<p class="note">${filt()?T("Ningún QSO con este filtro.","No QSOs with this filter."):T("Todavía no hay QSO. Apunta el primero arriba, pulsa «Apuntar» en un spot del clúster o importa tu ADIF de QRZ.","No QSOs yet. Log the first one above, press «Log» on a cluster spot or import your QRZ ADIF.")}</p>`;
   const pg=pages>1?`<div class="lbpg"><button type="button" class="btn" data-lbp="-1" ${PAGE?"":"disabled"}>${T("Más recientes","Newer")}</button><span>${T(`Página ${PAGE+1} de ${pages}`,`Page ${PAGE+1} of ${pages}`)}</span><button type="button" class="btn" data-lbp="1" ${PAGE<pages-1?"":"disabled"}>${T("Anteriores","Older")}</button></div>`:"";
-  box.innerHTML=head+`<div class="lbrows">${rows.map(rowHTML).join("")}</div>`+pg}
+  box.innerHTML=head+`<div class="lbrows">${rows.map(rowHTML).join("")}</div>`+pg;const ex=$("lbexp");if(ex)ex.textContent=filt()&&tot?T(`Exportar ADIF (${fk(tot)})`,`Export ADIF (${fk(tot)})`):T("Exportar ADIF","Export ADIF");safeTxt()}
 
 /* ---------- exportar y borrar todo ---------- */
 async function exportADIF(){const parts=[];let n=0;const d=new Date(),ver="";
-  parts.push(`ACRACB Plataforma DX - libro de guardia\n<ADIF_VER:5>3.1.4 <PROGRAMID:6>ACRACB ${ver?`<PROGRAMVERSION:${asc(ver).length}>${asc(ver)} `:""}<CREATED_TIMESTAMP:15>${d.getUTCFullYear()}${z2(d.getUTCMonth()+1)}${z2(d.getUTCDate())} ${z2(d.getUTCHours())}${z2(d.getUTCMinutes())}${z2(d.getUTCSeconds())} <EOH>\n`);
-  await each(r=>{parts.push(adifRec(r.f));n++},"ts","next");if(!n){msg(T("El libro está vacío: no hay nada que exportar.","The logbook is empty: nothing to export."),true);return}
+  parts.push(`ACRACB Plataforma DX - libro de guardia\n<ADIF_VER:5>3.1.4 <PROGRAMID:6>ACRACB ${ver?`<PROGRAMVERSION:${blen(asc(ver))}>${asc(ver)} `:""}<CREATED_TIMESTAMP:15>${d.getUTCFullYear()}${z2(d.getUTCMonth()+1)}${z2(d.getUTCDate())} ${z2(d.getUTCHours())}${z2(d.getUTCMinutes())}${z2(d.getUTCSeconds())} <EOH>\n`);
+  if(filt()){const ids=sel(await memBuild()).slice().reverse().map(x=>x.id);const {s}=await os("readonly");for(let i=0;i<ids.length;i+=500){const got=await Promise.all(ids.slice(i,i+500).map(id=>P(s.get(id))));got.forEach(r=>{if(r){parts.push(adifRec(r.f));n++}})}}
+  else await each(r=>{parts.push(adifRec(r.f));n++},"ts","next");if(!n){msg(T("El libro está vacío: no hay nada que exportar.","The logbook is empty: nothing to export."),true);return}
   let my="";try{my=(localStorage.getItem("acracb_mycall")||"").toUpperCase().replace(/[^A-Z0-9]/g,"")}catch(e){}
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(parts,{type:"text/plain"}));a.download=`libro${my?"_"+my:""}_${d.getUTCFullYear()}${z2(d.getUTCMonth()+1)}${z2(d.getUTCDate())}.adi`;
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(parts,{type:"text/plain;charset=utf-8"}));a.download=`libro${my?"_"+my:""}_${d.getUTCFullYear()}${z2(d.getUTCMonth()+1)}${z2(d.getUTCDate())}.adi`;
   document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
-  msg(T(`Exportados ${fk(n)} QSO en ADIF. Súbelo a QRZ (Logbook → Settings → Import), LoTW o Club Log.`,`Exported ${fk(n)} ${n===1?"QSO":"QSOs"} as ADIF. Upload it to QRZ (Logbook → Settings → Import), LoTW or Club Log.`))}
+  if(!filt())ls.set(KX,String(Date.now()));safeTxt();
+  msg(T(`Exportados ${fk(n)} QSO en ADIF${filt()?" (los del filtro)":""}. Súbelo a QRZ (Logbook → Settings → Import), LoTW o Club Log.`,`Exported ${fk(n)} ${n===1?"QSO":"QSOs"} as ADIF${filt()?" (the filtered ones)":""}. Upload it to QRZ (Logbook → Settings → Import), LoTW or Club Log.`))}
 async function clearAll(){const {t,s}=await os("readwrite");s.clear();await done(t);MEM=[];ls.set(KF,"1");ls.set(KB,null);clearForm();PAGE=0;await resum();await list();
   msg(T("Libro borrado de este dispositivo.","Logbook deleted from this device."))}
 
@@ -215,20 +291,28 @@ function render(){const box=$("libro");if(!box||box.dataset.ok)return;box.datase
   box.innerHTML=`<p class="note">${T("Tus QSO, guardados solo en este dispositivo. Apunta a mano o desde un spot del clúster, importa el ADIF de QRZ sin duplicar y expórtalo cuando quieras subirlo a QRZ, LoTW o Club Log. De aquí salen «Mi log», las ★ y «te falta».","Your QSOs, stored only on this device. Log by hand or from a cluster spot, import your QRZ ADIF without duplicates and export it whenever you want to upload to QRZ, LoTW or Club Log. «My log», the ★ and «you need it» come from here.")}</p>`+
     formHTML()+
     `<div class="lbtools"><label class="lbsrch">${T("Buscar indicativo","Find callsign")}<input id="lbq" type="search" spellcheck="false" autocapitalize="characters"></label>`+
+    `<label class="lbflt">${T("Banda","Band")}<select id="lbfb"><option value="">${T("Todas","All")}</option>${ORD.map(i=>`<option value="${BK()[i]}">${e2(BNAME(i))}</option>`).join("")}</select></label>`+
+    `<label class="lbflt">${T("Modo","Mode")}<select id="lbfm"><option value="">${T("Todos","All")}</option>${MODEL.map(m=>`<option>${m[0]}</option>`).join("")}</select></label>`+
+    `<label class="lbflt">${T("Estado","Status")}<select id="lbfs"><option value="">${T("Todos","All")}</option><option value="c">${T("Confirmados","Confirmed")}</option><option value="n">${T("Sin confirmar","Not confirmed")}</option></select></label>`+
     `<label class="btn filebtn">${T("Importar ADIF","Import ADIF")}<input type="file" id="lbimp" class="vhide" accept=".adi,.adif,.txt,text/plain"></label><button type="button" class="btn" id="lbexp">${T("Exportar ADIF","Export ADIF")}</button></div>`+
     `<div id="lblist" class="lblist"></div>`+
-    `<p class="lbfoot"><button type="button" class="lnk lbdel" id="lbclr">${T("Borrar todo el libro","Delete the whole logbook")}</button></p>`;
+    `<p class="note lbsafe" id="lbsafe"></p><p class="lbfoot"><button type="button" class="lnk lbdel" id="lbclr">${T("Borrar todo el libro","Delete the whole logbook")}</button></p>`;
   clearForm();
   $("lbf").addEventListener("submit",save);
   $("lbnow").onclick=()=>setNow(true);$("lbcan").onclick=()=>{clearForm();msg("")};
   $("lbm").onchange=setRst;
   for(const id of ["lbd","lbt","lbrs","lbrr"])$(id).addEventListener("input",e=>{e.target.dataset.auto="0"});
-  $("lbfq").addEventListener("input",()=>{const v=$("lbfq").value.trim();if(!v)return;const m=fqMHz(v);const bi=m?bIdx(m):null;if(bi!=null)$("lbb").value=String(bi)});
+  $("lbfq").addEventListener("input",()=>{const v=$("lbfq").value.trim();if(!v)return;const m=fqMHz(v);const bi=m?bIdx(m):null;if(bi!=null&&$("lbb").value!==String(bi)){$("lbb").value=String(bi);wbSoon()}});
   $("lbcall").addEventListener("input",()=>{const el=$("lbcall"),p=el.selectionStart,v=el.value.toUpperCase();if(v!==el.value){el.value=v;try{el.setSelectionRange(p,p)}catch(e){}}});
   let qt=0;$("lbq").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(()=>{Q=$("lbq").value;PAGE=0;list()},200)});
-  $("lbexp").onclick=()=>{exportADIF().catch(()=>msg(T("No se pudo exportar.","Could not export."),true))};
+  $("lbfb").onchange=()=>{FB=$("lbfb").value;PAGE=0;list()};$("lbfm").onchange=()=>{FM=$("lbfm").value;PAGE=0;list()};$("lbfs").onchange=()=>{FS=$("lbfs").value;PAGE=0;list()};
+  /* tras el aviso de repetido, cualquier cambio vuelve al botón normal */
+  $("lbf").addEventListener("input",ev=>{if(FORCE&&ev.target.id!=="lbq"){FORCE=null;$("lbsave").textContent=EDIT?T("Guardar cambios","Save changes"):T("Apuntar QSO","Log QSO")}});
+  $("lbcall").addEventListener("input",wbSoon);$("lbb").addEventListener("change",wbSoon);$("lbm").addEventListener("change",wbSoon);
+  try{if(navigator.storage&&navigator.storage.persisted)navigator.storage.persisted().then(v=>{PERS=v;safeTxt()})}catch(e){}
+  $("lbexp").onclick=()=>{msg(T("Exportando…","Exporting…"));exportADIF().catch(()=>msg(T("No se pudo exportar.","Could not export."),true))};
   $("lbimp").onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;if(f.size>150e6){msg(T("Ese archivo pasa de 150 MB: no parece un log ADIF.","That file is over 150 MB: it does not look like an ADIF log."),true);return}
-    msg(T("Leyendo…","Reading…"));try{const r=await importTxt(await f.text(),$("lbmsg"));msg(impMsg(r),!r.n);PAGE=0;await list()}catch(err){msg(T("No se pudo leer el archivo.","Could not read the file."),true)}};
+    msg(T("Leyendo…","Reading…"));try{const r=await importTxt(await f.text(),$("lbmsg"));msg(impMsg(r),!r.n);PAGE=0;await list()}catch(err){MEM=null;msg(err&&/timeout|blocked/.test(err.message)?T("El navegador no ha terminado de guardar. No se ha importado nada: vuelve a intentarlo (si tienes la plataforma abierta en otra pestaña, ciérrala).","The browser did not finish saving. Nothing was imported: try again (if the platform is open in another tab, close it)."):T("No se pudo leer el archivo.","Could not read the file."),true)}};
   box.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||!box.contains(b))return;
     if(b.dataset.lbe){edit(+b.dataset.lbe)}
     else if(b.dataset.lbp){PAGE=Math.max(0,PAGE+ +b.dataset.lbp);list().then(()=>{try{$("lblist").scrollIntoView({block:"start",behavior:"smooth"})}catch(e){}})}
@@ -239,18 +323,18 @@ function render(){const box=$("libro");if(!box||box.dataset.ok)return;box.datase
   list()}
 function onOpen(){render()}
 /* «Apuntar» en un spot: abre el libro con indicativo, banda, frecuencia y modo ya puestos */
-function fromSpot(call,b,mode){let mhz=null;try{const S=(typeof L!=="undefined"&&L.spots)||[];let best=null;for(const s of S){if(String(s.call||"").toUpperCase()!==call)continue;if(b!==""&&b!=null&&s.band!==+b)continue;if(!best||(s.t||"")>(best.t||""))best=s}
-    if(best){mhz=typeof toMHzB==="function"?toMHzB(best.f):null;if(mode==null||mode==="")mode=typeof spotMode==="function"?spotMode(best):""}}catch(e){}
+function fromSpot(call,b,mode){let mhz=null,rt="",rf="";try{const S=(typeof L!=="undefined"&&L.spots)||[];let best=null;for(const s of S){if(String(s.call||"").toUpperCase()!==call)continue;if(b!==""&&b!=null&&s.band!==+b)continue;if(!best||(s.t||"")>(best.t||""))best=s}
+    if(best){mhz=typeof toMHzB==="function"?toMHzB(best.f):null;const mr=String(best.c||"").match(/\b(POTA|SOTA|WWFF|IOTA|WWBOTA)\s+([A-Z0-9][A-Z0-9\/-]{2,})/i);if(mr){rt=mr[1].toUpperCase();rf=mr[2].toUpperCase()}if(mode==null||mode==="")mode=typeof spotMode==="function"?spotMode(best):""}}catch(e){}
   const MM={ssb:"SSB",cw:"CW",ft8:"FT8",ft4:"FT4",rtty:"RTTY",psk:"PSK31",jt65:"JT65",js8:"JS8",fm:"FM",am:"AM",sstv:"SSTV",q65:"Q65",msk144:"MSK144"};
   let m=String(mode||"").toLowerCase();m=MM[m]||String(mode||"").toUpperCase();if(m==="OTRO"||m==="MSEME")m="";
   try{go("fichas");selTab("fichas","f_libro",true)}catch(e){}const d=$("f_libro");if(d)d.open=true;render();
   if(b===""||b==null){const bi=mhz?bIdx(mhz):null;b=bi==null?"":bi}
-  fill({call,b,mode:m,mhz});msg(T(`Revisa los datos de ${call} y pulsa «Apuntar QSO». La hora es la de ahora.`,`Check the details for ${call} and press «Log QSO». The time is now.`));
+  fill({call,b,mode:m,mhz,rt,rf});msg(T(`Revisa los datos de ${call} y pulsa «Apuntar QSO». La hora es la de ahora.`,`Check the details for ${call} and press «Log QSO». The time is now.`));
   setTimeout(()=>{try{$("lbf").scrollIntoView({block:"start",behavior:"smooth"});$("lbrs").focus({preventScroll:true})}catch(e){}},120)}
 window.ACRACB_libroFrom=fromSpot;
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-lbq]");if(!b)return;ev.preventDefault();fromSpot(String(b.dataset.lbq||"").toUpperCase(),b.dataset.b,b.dataset.mode)});
 function boot(){const d=$("f_libro");if(!d)return setTimeout(boot,400);d.addEventListener("toggle",onOpen);if(d.open)onOpen();
-  count().then(n=>{NQ=n;window.ACRACB_libroN=n;sumTxt();if(n)try{renderLog()}catch(e){}}).catch(()=>{});
+  count().then(n=>{NQ=n;window.ACRACB_libroN=n;sumTxt();safeTxt();if(n)try{renderLog()}catch(e){}}).catch(()=>{});
   /* las pestañas de la página también abren la tarjeta sin el evento «toggle» */
   try{new MutationObserver(()=>{if(!d.hidden&&!$("libro").dataset.ok&&d.offsetParent)onOpen()}).observe(d,{attributes:true,attributeFilter:["hidden","open","class"]})}catch(e){}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();

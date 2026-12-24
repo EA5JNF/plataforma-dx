@@ -5,6 +5,38 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.0
+
+Libro de guardia, más completo (siguiendo cómo trabaja el de QRZ.com).
+
+- «Ya trabajado» al escribir el indicativo. Dice cuántas veces trabajaste esa estación y cuándo fue la última, si ya está en esa banda y modo, y si es entidad nueva, banda nueva o ya confirmada.
+- «Más datos», plegado: QTH, hora de fin, potencia, referencia POTA, SOTA, WWFF, IOTA u otra (desde un spot POTA o SOTA se rellena sola), propagación (E esporádica, tropo, meteor scatter, EME, satélite…), satélite (desde un spot de QO-100 se pone solo), QSL vía, y QSL en papel enviada y recibida.
+- Filtros por banda, modo y estado (confirmados o sin confirmar). «Exportar ADIF» exporta lo filtrado.
+- Cada QSO confirmado dice por dónde: QRZ, LoTW, QSL en papel o eQSL. Encima de la lista, las entidades trabajadas y confirmadas.
+- Repetidos con el criterio de QRZ: mismo indicativo, banda y modo a menos de 30 minutos. Al importar se une al más cercano, y dentro de un mismo archivo solo se unen los del mismo minuto. Al apuntar a mano avisa con la hora del que ya hay, y si es otro QSO se apunta con un segundo toque («Apuntar igualmente»).
+- Al editar un QSO confirmado avisa de que, si cambias indicativo, banda, modo, fecha u hora, puede dejar de coincidir con el del otro.
+- Tildes: el ADIF de QRZ cuenta las letras con tilde como 2 bytes, y al importarlo se colaba un trozo de la etiqueta siguiente («José Pérez Muñoz<qs»). Ya no pasa. Al exportar se conservan las tildes (antes se quitaban), con la longitud en bytes como QRZ.
+- Protección: se pide al navegador que no borre el libro para liberar espacio. Se avisa de que Safari borra los datos de una web que no se abre en 7 días (salvo si está en la pantalla de inicio del iPhone o iPad), y de cuándo hiciste la última copia en ADIF.
+- Si el navegador no termina de guardar en 30 segundos, se cancela y se avisa, en lugar de quedarse en «Guardando…».
+- Los QSO apuntados con la 2.14.0 se conservan al actualizar.
+- Rendimiento con 50.000 QSO: importar unos 9 s, filtrar 1 s, buscar 0,4 s, «ya trabajado» 0,3 s y apuntar 0,1 s. Ocupa unos 800 bytes por QSO (unos 4 MB para 5.000 QSO).
+
+---
+
+A fuller logbook (following how QRZ.com's works).
+
+- «Worked before» as you type the callsign. It tells you how many times you worked that station and when the last was, whether it is already on that band and mode, and whether it is a new entity, a new band or already confirmed.
+- «More», folded: QTH, end time, power, POTA, SOTA, WWFF, IOTA or other reference (filled in from a POTA or SOTA spot), propagation (sporadic E, tropo, meteor scatter, EME, satellite…), satellite (set automatically from a QO-100 spot), QSL via, and paper QSL sent and received.
+- Filters by band, mode and status (confirmed or not confirmed). «Export ADIF» exports the filtered list.
+- Each confirmed QSO says how: QRZ, LoTW, paper QSL or eQSL. Above the list, the entities worked and confirmed.
+- Duplicates by QRZ's rule: same callsign, band and mode less than 30 minutes apart. On import it merges with the nearest one, and within one file only those in the same minute are merged. When logging by hand it warns with the time of the existing one, and if it is another QSO a second tap logs it («Log it anyway»).
+- Editing a confirmed QSO warns that if you change callsign, band, mode, date or time it may no longer match the other station's.
+- Accents: QRZ's ADIF counts accented letters as 2 bytes, and importing it let part of the next tag slip in («José Pérez Muñoz<qs»). That no longer happens. On export accents are kept (they used to be removed), with the length in bytes like QRZ.
+- Protection: the browser is asked not to delete the logbook to free up space. It warns that Safari deletes a website's data if it is not opened for 7 days (unless it is on the iPhone or iPad home screen), and when you made your last ADIF backup.
+- If the browser does not finish saving within 30 seconds, it is cancelled and you are told, instead of staying on «Saving…».
+- QSOs logged with 2.14.0 are kept when updating.
+- Performance with 50,000 QSOs: import about 9 s, filter 1 s, search 0.4 s, «worked before» 0.3 s and logging 0.1 s. It takes about 800 bytes per QSO (about 4 MB for 5,000 QSOs).
+
 ## 2.14.0
 
 Libro de guardia.
