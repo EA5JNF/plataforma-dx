@@ -258,7 +258,7 @@ window.ACRACB_listHead=()=>`<div class="sclh" aria-hidden="true"><span class="l-
 /* 2.4.4: «Qué hacer»: cada estación recomendada en una tarjeta como las del resto de la plataforma:
    frecuencia, modo, banda, rumbo y distancia por el camino corto y el largo, y la probabilidad de QSO */
 const inBand=(f,b)=>{const m=MHZ[b];return m&&isFinite(f)&&Math.abs(f-m)/m<.12};
-function recCards(go,dxn){const out=[];
+function recCards(go,dxn){const out=[];/* 2.15.20: primero las que de verdad se pueden trabajar (30 % o más); las raras con poca probabilidad, detrás */try{const kb=(window.ACRACB_nowKey&&ACRACB_nowKey()||{}).b,sc=x=>(((x.e&&x.e.p)||0)>=.3?2:0)+(kb!=null&&x.s&&x.s.band===kb?3:0);go=(go||[]).slice().sort((a,b)=>sc(b)-sc(a))}catch(_){}
   /* 2.11.29: la misma estación anunciada varias veces en la misma banda sale una sola vez, con el spot más reciente */
   {const m=new Map();for(const x of (go||[])){const k=SK(x.s.call)+"|"+x.s.band,y=m.get(k);if(!y||(x.a!=null&&(y.a==null||x.a<y.a)))m.set(k,x)}go=(go||[]).filter(x=>m.get(SK(x.s.call)+"|"+x.s.band)===x).slice(0,3)}
   (go||[]).forEach(({s,e,a})=>{const st=splitTags(s);const sp=spotProb(s,e,a);const tg=[`<span class="xtag xr">${T("Clúster","Cluster")}</span>`].concat(st.pr);
@@ -1397,3 +1397,16 @@ document.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&ev.target&&ev.targ
       else if(c.nodeType===1&&!c.classList.contains("tw")&&c.tagName!=="IMG")walk(c)}};walk(t)};
   const run=root=>{try{(root.matches&&root.matches(SEL)?[root]:[]).concat([...(root.querySelectorAll?root.querySelectorAll(SEL):[])]).forEach(wrapTag)}catch(_){}};
   run(document);try{new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1)run(n)}).observe(document.documentElement,{childList:true,subtree:true})}catch(_){}})();
+
+/* 2.15.20: «Qué hacer ahora» reordenado: arriba, la conclusión según lo que se oye; debajo, las 3 mejores estaciones;
+   y en un solo «Más opciones», el resto de estaciones y lo que dice la previsión (antes iba al final y casi nunca cuadraba con las bandas) */
+window.ACRACB_recTidy=(R,isNow)=>{const T=(a,b)=>window.ACRACB_LANG==="en"?b:a;const r0=R&&R.querySelector(".rec");if(!r0)return;const r=[...r0.children].find(c=>c.querySelector(":scope>.reccards,:scope>.recstep,:scope>ol,:scope>.rqh"))||r0;if(r.dataset.t3)return;r.dataset.t3="1";
+  const k=isNow!==false&&window.ACRACB_nowKey?ACRACB_nowKey():null;
+  if(isNow!==false){const hd=document.createElement("div");hd.className="rechd";
+    hd.innerHTML=k?`<b>${T("Ahora","Now")}: <span style="color:${k.col}">${k.bn}</span> ${T("hacia","towards")} ${k.azt}</b><span>${T(`${k.n} ${k.n===1?"estación oída":"estaciones oídas"} en ${k.bn} · las mejores, debajo`,`${k.n} station${k.n===1?"":"s"} heard on ${k.bn} · the best ones below`)}</span>`:`<b>${T("Ahora no se oye nada en tus bandas","Nothing heard on your bands now")}</b><span>${T("Abajo, lo que dice la previsión","Below, what the forecast says")}</span>`;
+    const q=r.querySelector(":scope>.rqh");if(q){q.insertAdjacentElement("afterend",hd);q.classList.add("rqhoff")}else r.prepend(hd)}
+  const st=[...r.children].filter(x=>x.matches("p.recstep,ol"));let x=r.querySelector(":scope>details.recx");
+  if(k&&st.length){if(!x){x=document.createElement("details");x.className="recx";if(window.__recxO)x.open=true;x.innerHTML="<summary></summary>";r.appendChild(x)}
+    const box=document.createElement("div");box.className="recfc";box.innerHTML=`<p class="recfch">${T("Según la previsión","According to the forecast")}</p>`;st.forEach(s=>box.appendChild(s));x.appendChild(box)}
+  if(x){const nS=x.querySelectorAll(".reccards>*").length;const sm=x.querySelector(":scope>summary");if(sm)sm.textContent=T("Más opciones","More options")+(nS?T(` · ${nS} ${nS===1?"estación":"estaciones"} más`,` · ${nS} more station${nS===1?"":"s"}`):"")+(x.querySelector(".recfc")?T(" · previsión"," · forecast"):"");
+    if(x!==r.lastElementChild)r.appendChild(x)}};

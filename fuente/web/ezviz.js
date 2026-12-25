@@ -298,13 +298,21 @@ function hook(){if(window.__hkViz)return true;const o=window.renderEasyS;if(type
   for(const k in o)try{w[k]=o[k]}catch(_){}window.renderEasyS=w;return true}
 function boot(){let n=0;const t=setInterval(()=>{if(hook()||++n>75){clearInterval(t);try{render()}catch(e){}}},200);setInterval(()=>{if(!document.hidden)try{render()}catch(e){}},60000)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+/* 2.15.20: «Qué hacer ahora» empieza por lo que de verdad se oye: la banda con más estaciones de tus bandas y su mejor rumbo */
+window.ACRACB_nowKey=()=>{try{const h=nowH();let bands=[];try{bands=BI0()}catch(_){try{bands=BI()}catch(_){}}
+  /* las mismas estaciones que la lista de «Qué hacer ahora» (tu modo o todos, según el botón): así cuadra con lo de debajo */
+  const S=(typeof SPOTS==="function"?SPOTS():L.spots||[]).filter(s=>HFB(s.band)&&bands.includes(s.band));const cnt=new Map(),sec=new Map();
+  for(const s of S){let e=null;try{e=spotEval(s,h)}catch(_){}if(!e)continue;const az=e.lp?e.laz:e.az;cnt.set(s.band,(cnt.get(s.band)||0)+1);if(isFinite(az)){const i=Math.round((((az%360)+360)%360)/22.5)%16,m=sec.get(s.band)||new Array(16).fill(0);m[i]++;sec.set(s.band,m)}}
+  const tb=[...cnt.entries()].sort((a,b)=>b[1]-a[1])[0];if(!tb)return null;const sb=sec.get(tb[0])||[0],bi=sb.indexOf(Math.max(...sb));
+  return {b:tb[0],bn:bn(tb[0]),col:bc(tb[0]),n:tb[1],azt:`${Math.round(bi*22.5)}° ${pt16(bi*22.5)}`}}catch(_){return null}};
 })();
 /* 2.13.14: la línea de estado de arriba («Actualizando…», «Actualización automática a las …») cambiaba de una a dos líneas cada
    minuto y empujaba toda la página arriba y abajo. Ahora guarda el alto mayor que ha tenido (hasta que cambie el ancho de la
    pantalla): el texto cambia, la página no se mueve */
 (()=>{try{const u=document.getElementById("updst");if(!u||typeof MutationObserver!=="function")return;let mx=0,w=innerWidth;
   const fit=()=>{if(innerWidth!==w){w=innerWidth;mx=0}u.style.minHeight="";const h=u.offsetHeight;if(h>mx)mx=h;if(mx)u.style.minHeight=mx+"px"};
-  new MutationObserver(fit).observe(u,{childList:true,characterData:true,subtree:true});addEventListener("resize",()=>{if(innerWidth!==w)fit()},{passive:true});fit()}catch(_){}})();
+  new MutationObserver(fit).observe(u,{childList:true,characterData:true,subtree:true});addEventListener("resize",()=>{if(innerWidth!==w)fit()},{passive:true});fit()}catch(_){}
+})();
 
 /* 2.15.14: ficha de la estación al abrir su fila en «Rumbos» */
 document.addEventListener("toggle",ev=>{const d=ev.target;if(!d||!d.matches||!d.matches("details.evsd"))return;const c=d.querySelector(":scope>.evsdc");if(!c)return;if(!d.open){c.innerHTML="";return}

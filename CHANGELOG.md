@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.20
+
+- «Qué hacer ahora» reordenado. Arriba, la conclusión según lo que se oye de verdad: «Ahora: 40 m hacia 315° NO · 13 estaciones oídas en 40 m», contada con las mismas estaciones de la lista (tu modo o todos, según el botón). Debajo, las tres mejores, empezando por las de esa banda y las que de verdad se pueden trabajar (30 % o más). El resto de estaciones y lo que dice la previsión van juntos en un solo «Más opciones». Antes la recomendación de la previsión iba al final, a menudo no cuadraba con las bandas, y había dos botones «Ver más».
+
+---
+
+- «What to do now» reordered. On top, the conclusion from what is really heard: «Now: 40 m towards 315° NW · 13 stations heard on 40 m», counted with the same stations as the list (your mode or all, per the button). Below, the three best, starting with those on that band and those you can really work (30 % or more). The other stations and what the forecast says go together under a single «More options». Before, the forecast suggestion came last, often did not match the bands, and there were two «Show more» buttons.
+
 ## 2.15.19
 
 - Resumen, «Ahora» rehecho: arriba, tres datos en una franja (mejor rumbo, mejor banda y cuántas estaciones; con «Previsión», zonas). Al tocarlos se abre su detalle.
