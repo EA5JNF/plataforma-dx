@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.16
+
+- Franja del Sol: V-UHF enseña una banda, como las demás («6 m»). Si hay más abiertas, al lado un «+2» pequeño; al dejar el dedo o el ratón encima se ven todas. Antes salía «3 abiertas» en dos líneas.
+
+---
+
+- Sun strip: V-UHF shows one band, like the others («6 m»). If more are open, a small «+2» next to it; hover or long-press to see them all. Before it showed «3 open» on two lines.
+
 ## 2.15.15
 
 - Clúster, «Más»: primero «Actividad», luego «Diplomas ACRACB» y al final «Fuentes y spots que no salen». El texto de los spots que no salen va dentro de ese desplegable. Los tres con el mismo aspecto.

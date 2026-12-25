@@ -4539,3 +4539,4 @@ html body #clmore #clmoreinfo{padding:0!important}
 html body #clmore details.cminf>summary{font-size:.8rem!important;color:var(--accent)!important;padding-left:12px!important}
 html body #clmore details.cminf>summary{padding-left:21px!important}
 html body .ezviz .evmixh{margin:8px 0 2px;font:700 .7rem var(--f-m,monospace);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+html body details.sterr .sthi b .sthmore{font:600 .7rem var(--f-m,monospace)!important;color:var(--muted)!important;margin-left:2px;vertical-align:1px}
