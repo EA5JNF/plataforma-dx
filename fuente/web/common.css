@@ -4473,3 +4473,57 @@ html body .ezviz details.evsd>summary>*{min-width:0;overflow-wrap:anywhere}
 html body .ezviz details.evsd>summary .evsa{margin-left:auto!important}
 html body .ezviz details.evsd>summary .evse{flex:1 1 100%;order:9}
 @media (max-width:480px){html body #f_easy .eznav button{white-space:normal!important;overflow-wrap:anywhere;line-height:1.2}}
+/* 2.15.14: «Sol y propagación» plegado en una sola franja, como la de índices de encima:
+   punto de color + etiqueta + banda, separados por «·», y la flecha al final. Al tocarla se abre la previsión */
+html body details.sterr>summary{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:10px!important;padding:10px 14px!important;min-height:0!important}
+html body details.sterr .sth-main.sth2{display:contents!important}
+html body details.sterr .sth2 .sth-t{font-size:0!important;line-height:0;order:0;flex:none;margin:0!important}
+html body details.sterr .sth2 .sth-t .sthstale{font-size:.68rem!important;line-height:1.4;margin:0}
+html body details.sterr .sthbtn{order:3!important;flex:none;margin-left:auto;padding:4px!important;border:0!important;background:none!important;gap:0!important}
+html body details.sterr .sthbtn :is(.sth-o2,.sth-c2){display:none!important}
+html body details.sterr .sthbtn .sthchev{width:8px!important;height:8px!important;border-color:var(--accent)!important}
+html body details.sterr .sthx{order:1!important;flex:1 1 auto!important;display:flex!important;flex-wrap:wrap!important;align-items:baseline;gap:2px 0!important;width:auto!important;max-width:none!important;min-width:0}
+html body details.sterr .sthi{flex-direction:row!important;align-items:baseline!important;gap:5px!important;border:0!important;background:none!important;padding:0!important;border-radius:0!important;white-space:nowrap}
+html body details.sterr .sthi::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--bc,var(--muted));flex:none;align-self:center}
+html body details.sterr .sthvu2.sthv-g::before{background:var(--good,#16a34a)}
+html body details.sterr .sthvu2.sthv-y::before{background:var(--warn,#d97706)}
+html body details.sterr .sthi.sthw::before{display:none}
+html body details.sterr .sthi:not(:last-child)::after{content:"·";color:var(--dim,var(--muted));margin:0 8px 0 3px}
+html body details.sterr .sthi small{font:600 .72rem var(--f-m,monospace)!important;letter-spacing:.02em!important;text-transform:none!important;color:var(--muted)!important}
+html body details.sterr .sthi b{font-size:.98rem!important;line-height:1.3!important;white-space:nowrap}
+html body details.sterr .sthi b.sthz{font-size:.86rem!important}
+html body details.sterr .sthi small{font-size:.7rem!important}
+html body details.sterr .sthi b{font-size:.92rem!important}
+html body details.sterr .sthi:not(:last-child)::after{margin:0 6px 0 2px}
+html body details.sterr .sthi{gap:4px!important}
+/* 2.15.14: índice del Resumen: una sola barra de 4 partes iguales, y «Previsión / En el aire» a todo el ancho debajo */
+html body #f_easy .eznav{display:flex!important;flex-wrap:nowrap!important;gap:0!important;padding:2px!important;border:1px solid var(--line)!important;border-radius:9px!important;background:var(--panel2)!important;margin:0 0 8px!important;overflow:hidden}
+html body #f_easy .eznav button{flex:1 1 0!important;min-width:0;border:0!important;border-radius:7px!important;background:transparent!important;padding:4px 4px!important;min-height:34px!important;font:600 .8rem var(--f-b)!important;color:var(--muted)!important;white-space:normal!important;line-height:1.15;text-align:center}
+html body #f_easy .eznav button+button{box-shadow:-1px 0 0 var(--line)!important}
+@media(hover:hover){html body #f_easy .eznav button:hover{background:var(--panel)!important;color:var(--fg)!important;border:0!important}}
+html body #f_easy .ezsw{display:flex!important;width:100%;box-sizing:border-box}
+html body #f_easy .ezsw>button{flex:1 1 0!important}
+/* 2.15.14b: franja del Sol: cuatro columnas fijas (etiqueta encima, banda debajo), siempre en una fila y de la altura de la franja de índices */
+html body details.sterr>summary{padding:7px 14px!important}
+html body details.sterr .sthx{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0 10px!important;align-items:end}
+html body details.sterr .sthx>.sthi.sthw{grid-column:1/-1}
+html body details.sterr .sthi{flex-direction:column!important;align-items:flex-start!important;gap:0!important;white-space:normal;min-width:0}
+html body details.sterr .sthi::before,html body details.sterr .sthi::after{content:none!important;display:none!important}
+html body details.sterr .sthi small{font:600 .64rem var(--f-m,monospace)!important;line-height:1.3!important;overflow-wrap:anywhere}
+html body details.sterr .sthi b{font-size:.98rem!important;line-height:1.25!important;white-space:normal!important;overflow-wrap:anywhere}
+html body details.sterr .sthvu2.sthv-g b{color:var(--good,#16a34a)}
+@media (min-width:900px){html body details.sterr .sthx{grid-template-columns:repeat(4,minmax(0,9rem))!important}}
+/* índice: partes según su texto, separadas por una línea fina */
+html body #f_easy .eznav button{flex:1 1 auto!important;padding:4px 8px!important;font-size:.8rem!important;border-radius:0!important;box-shadow:none!important}
+html body #f_easy .eznav button+button{border-left:1px solid var(--line)!important}
+html body #f_easy .eznav button:first-child{border-radius:7px 0 0 7px!important}
+html body #f_easy .eznav button:last-child{border-radius:0 7px 7px 0!important}
+/* 2.15.14: la barra «Filtros / Más» oculta los resúmenes antiguos esté donde esté la tarjeta de búsqueda (antes solo dentro de #f_cl) */
+html body #clpbar~:is(#clfilt,#clmore)>summary{display:none!important}
+html body #clpbar~:is(#clfilt,#clmore):not([open]){display:none!important}
+html body #clpbar~:is(#clfilt,#clmore)[open]{margin:6px 0 8px!important;padding:10px 12px!important;border:1px solid var(--accent)!important;border-radius:8px!important}
+html body #clmore .cmb{padding:0!important;margin:0!important;display:flex;flex-direction:column;gap:6px}
+html body #clmore .cmb>details,html body #clmore .cmb>*>details:first-child{margin:0!important;border:1px solid var(--line)!important;border-radius:7px!important;background:var(--panel2)!important;box-shadow:none!important}
+html body #clmore .cmb>details>summary,html body #clmore .cmb>*>details:first-child>summary{padding:8px 10px!important;min-height:0!important;margin:0!important}
+html body #clmore .cmb>*{margin:0!important}
+html body #clmore #clmoreinfo{padding:2px 2px 0}

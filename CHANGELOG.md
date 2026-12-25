@@ -5,6 +5,18 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.14
+
+- «Sol y propagación» plegado ocupa una sola franja, de la misma altura que la de índices de encima: Ahora, Día, Noche y V-UHF, cada uno con su banda, y la flecha al final. Al tocarla se abre la previsión como siempre.
+- Índice del Resumen («Ahora · Qué hacer · Próximas horas · Términos») en una sola barra con separadores finos; «Previsión / En el aire» debajo, a todo el ancho.
+- Clúster: corregido que, junto a la barra «Filtros / Más», siguieran saliendo debajo los dos desplegables antiguos repetidos. Dentro de «Más», Diplomas y Actividad con el mismo aspecto y sin márgenes dobles.
+
+---
+
+- The folded «Sun and propagation» takes a single strip, the same height as the index strip above: Now, Day, Night and V-UHF, each with its band, and the arrow at the end. Tap it to open the forecast as always.
+- The Summary index («Now · What to do · Next hours · Terms») in a single bar with thin dividers; «Forecast / On the air» below, full width.
+- Cluster: fixed the two old folds still showing, repeated, under the «Filters / More» bar. Inside «More», Awards and Activity look the same and without double margins.
+
 ## 2.15.13
 
 - Clúster: «Filtros» y «Más» en una sola barra con dos botones; cada uno abre su panel debajo, uno cada vez.
