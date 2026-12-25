@@ -126,20 +126,21 @@ function fShowK(mhz){mhz=+mhz;const v=mhz<1000?mhz.toFixed(4):String(+mhz.toFixe
 function fqMHz(v){let k=NaN;try{k=typeof fParse==="function"?fParse(v):NaN}catch(e){}if(!isFinite(k)||k<=0){const n=parseFloat(String(v).replace(",","."));if(!isFinite(n)||n<=0)return null;k=n<1000?n*1000:n}
   const m=k/1000;if(bIdx(m)!=null)return m;if(bIdx(k)!=null)return k;return m}
 function formHTML(){const bo=ORD.map(i=>`<option value="${i}">${e2(BNAME(i))}</option>`).join(""),mo=MODEL.map(m=>`<option value="${m[0]}">${m[0]}</option>`).join("");
-  return `<form class="spfrm lbfrm" id="lbf" novalidate autocomplete="off">
-  <label class="lbcall">${T("Indicativo","Callsign")}<input id="lbcall" maxlength="20" spellcheck="false" autocapitalize="characters" required></label>
-  <label>${T("Fecha (UTC)","Date (UTC)")}<input id="lbd" type="date" data-auto="1"></label>
-  <label>${T("Hora (UTC)","Time (UTC)")}<input id="lbt" inputmode="numeric" maxlength="5" placeholder="HH:MM" spellcheck="false" data-auto="1"></label>
-  <label>${T("Frecuencia","Frequency")}<input id="lbfq" inputmode="decimal" placeholder="14.205" spellcheck="false"></label>
-  <label>${T("Banda","Band")}<select id="lbb">${bo}</select></label>
-  <label>${T("Modo","Mode")}<select id="lbm">${mo}</select></label>
-  <label>${T("RST enviado","RST sent")}<input id="lbrs" maxlength="6" inputmode="numeric" data-auto="1"></label>
-  <label>${T("RST recibido","RST rcvd")}<input id="lbrr" maxlength="6" inputmode="numeric" data-auto="1"></label>
-  <label>${T("Nombre","Name")}<input id="lbn" maxlength="40" class="lbnc"></label>
-  <label>${T("Locator","Locator")}<input id="lbg" maxlength="8" spellcheck="false"></label>
-  <label class="lbcom">${T("Notas","Notes")}<input id="lbc" maxlength="120" class="lbnc"></label>
+  /* 2.15.12: arriba lo justo (indicativo, banda, modo y «Apuntar»); todo lo demás en «Todos los datos» */
+  return `<form class="spfrm lbfrm3" id="lbf" novalidate autocomplete="off">
+  <div class="lbr1"><label class="lbcall">${T("Indicativo","Callsign")}<input id="lbcall" maxlength="20" spellcheck="false" autocapitalize="characters" required placeholder="EA1ABC"></label>
+  <label class="lbsm">${T("Banda","Band")}<select id="lbb">${bo}</select></label>
+  <label class="lbsm">${T("Modo","Mode")}<select id="lbm">${mo}</select></label>
+  <div class="lbact"><button type="submit" class="btn lbsave" id="lbsave">${T("Apuntar QSO","Log QSO")}</button><button type="button" class="btn" id="lbcan" hidden>${T("Cancelar","Cancel")}</button></div></div>
   <p class="lbwb" id="lbwb" aria-live="polite"></p>
-  <details class="lbmore" id="lbmore"><summary>${T("Más datos: QTH, potencia, referencia POTA/SOTA, propagación, QSL","More: QTH, power, POTA/SOTA reference, propagation, QSL")}</summary><div class="lbmg">
+  <details class="lbmore lbfold" id="lbmore"><summary><b>${T("Todos los datos","All details")}</b> <span class="lbms" id="lbms"></span></summary><div class="lbmg">
+   <label>${T("Fecha (UTC)","Date (UTC)")}<input id="lbd" type="date" data-auto="1"></label>
+   <label>${T("Hora (UTC)","Time (UTC)")}<span class="lbtn"><input id="lbt" inputmode="numeric" maxlength="5" placeholder="HH:MM" spellcheck="false" data-auto="1"><button type="button" class="btn" id="lbnow">${T("Ahora","Now")}</button></span></label>
+   <label>${T("Frecuencia (MHz)","Frequency (MHz)")}<input id="lbfq" inputmode="decimal" placeholder="14.205" spellcheck="false"></label>
+   <label>${T("RST enviado","RST sent")}<input id="lbrs" maxlength="6" inputmode="numeric" data-auto="1"></label>
+   <label>${T("RST recibido","RST rcvd")}<input id="lbrr" maxlength="6" inputmode="numeric" data-auto="1"></label>
+   <label>${T("Nombre","Name")}<input id="lbn" maxlength="40" class="lbnc"></label>
+   <label>${T("Locator","Locator")}<input id="lbg" maxlength="8" spellcheck="false"></label>
    <label>QTH<input id="lbqth" maxlength="60" class="lbnc"></label>
    <label>${T("Hora fin (UTC)","End time (UTC)")}<input id="lbto" inputmode="numeric" maxlength="5" placeholder="HH:MM" spellcheck="false"></label>
    <label>${T("Potencia (W)","Power (W)")}<input id="lbpw" inputmode="decimal" maxlength="7" spellcheck="false"></label>
@@ -148,13 +149,17 @@ function formHTML(){const bo=ORD.map(i=>`<option value="${i}">${e2(BNAME(i))}</o
    <label>${T("Propagación","Propagation")}<select id="lbpm"><option value="">—</option>${PROPS.map(x=>`<option value="${x[0]}">${e2(T(x[1],x[2]))}</option>`).join("")}</select></label>
    <label>${T("Satélite","Satellite")}<input id="lbsat" maxlength="20" spellcheck="false" placeholder="QO-100"></label>
    <label>${T("QSL vía","QSL via")}<input id="lbvia" maxlength="30" spellcheck="false" class="lbnc" placeholder="bureau"></label>
+   <label class="lbcom">${T("Notas","Notes")}<input id="lbc" maxlength="120" class="lbnc"></label>
    <label class="lbck"><input type="checkbox" id="lbqs"> ${T("QSL enviada","QSL sent")}</label>
    <label class="lbck"><input type="checkbox" id="lbqr"> ${T("QSL recibida (papel)","QSL received (paper)")}</label>
   </div></details>
-  <div class="lbact"><button type="submit" class="btn lbsave" id="lbsave">${T("Apuntar QSO","Log QSO")}</button><button type="button" class="btn" id="lbnow">${T("Hora de ahora","Time now")}</button><button type="button" class="btn" id="lbcan" hidden>${T("Cancelar","Cancel")}</button></div>
   </form><p class="note lbmsg" id="lbmsg" role="status" aria-live="polite"></p>`}
-function setNow(force){const n=nowF();for(const [id,v] of [["lbd",n.d],["lbt",n.t]]){const el=$(id);if(el&&(force||el.dataset.auto==="1")){el.value=v;if(force)el.dataset.auto="1"}}}
-function setRst(){const m=$("lbm").value,d=rstDef(m);for(const id of ["lbrs","lbrr"]){const el=$(id);if(el.dataset.auto==="1")el.value=d;el.placeholder=d||(m==="CW"?"599":"-10")}}
+/* resumen de «Todos los datos»: lo que se va a guardar sin abrirlo */
+function msSum(){const el=$("lbms");if(!el)return;const d=$("lbd").value,t=$("lbt").value.trim(),rs=$("lbrs").value.trim(),rr=$("lbrr").value.trim(),fq=$("lbfq").value.trim();let ds="";
+  try{if(/^\d{4}-\d{2}-\d{2}$/.test(d))ds=new Date(d+"T00:00:00Z").toLocaleDateString(EN()?"en-GB":"es-ES",{day:"numeric",month:"short",timeZone:"UTC"})}catch(e){}
+  el.textContent=[[ds,t?t+" UTC":""].filter(Boolean).join(" "),fq?fq+" MHz":"",(rs||rr)?(rs||"–")+"/"+(rr||"–"):""].filter(Boolean).join(" · ")}
+function setNow(force){const n=nowF();for(const [id,v] of [["lbd",n.d],["lbt",n.t]]){const el=$(id);if(el&&(force||el.dataset.auto==="1")){el.value=v;if(force)el.dataset.auto="1"}}msSum()}
+function setRst(){const m=$("lbm").value,d=rstDef(m);for(const id of ["lbrs","lbrr"]){const el=$(id);if(el.dataset.auto==="1")el.value=d;el.placeholder=d||(m==="CW"?"599":"-10")}msSum()}
 function selMode(v){const s=$("lbm");v=String(v||"").toUpperCase();if(v==="USB"||v==="LSB")v="SSB";if(!v)return;if(![...s.options].some(o=>o.value===v)){const o=document.createElement("option");o.value=v;o.textContent=v;s.appendChild(o)}s.value=v}
 function msg(t,bad){const m=$("lbmsg");if(m){m.textContent=t;m.classList.toggle("lbbad",!!bad)}}
 function clearForm(){EDIT=null;FORCE=null;OLDF=null;const f=$("lbf");if(!f)return;for(const id of ["lbcall","lbfq","lbn","lbg","lbc","lbqth","lbto","lbpw","lbrt","lbrf","lbpm","lbsat","lbvia"])$(id).value="";$("lbqs").checked=false;$("lbqr").checked=false;$("lbmore").open=false;wbSet("");for(const id of ["lbrs","lbrr","lbd","lbt"])$(id).dataset.auto="1";
@@ -213,7 +218,7 @@ async function edit(id){const {s}=await os("readonly");const r=await P(s.get(id)
   const rk=Object.keys(REFK).find(x=>f[REFK[x]]);if(rk){$("lbrt").value=rk;$("lbrf").value=f[REFK[rk]]}else if(f.SIG_INFO){const sg=String(f.SIG||"").toUpperCase();$("lbrt").value=sg==="WWBOTA"?"WWBOTA":"SIG";$("lbrf").value=f.SIG_INFO}
   $("lbpm").value=PROPS.some(x=>x[0]===String(f.PROP_MODE||"").toUpperCase())?String(f.PROP_MODE).toUpperCase():"";$("lbsat").value=f.SAT_NAME||"";$("lbvia").value=f.QSL_VIA||"";
   $("lbqs").checked=String(f.QSL_SENT||"").toUpperCase()==="Y";$("lbqr").checked=String(f.QSL_RCVD||"").toUpperCase()==="Y";
-  $("lbmore").open=MORE.some(k=>f[k])||$("lbqs").checked||$("lbqr").checked;
+  $("lbmore").open=true;msSum();
   $("lbsave").textContent=T("Guardar cambios","Save changes");$("lbcan").hidden=false;
   msg(confOf(f)?T(`Editando ${callOf(f)}. Está confirmado (${cfBy(f).join(", ")}): si cambias indicativo, banda, modo, fecha u hora, puede dejar de coincidir con el del otro.`,`Editing ${callOf(f)}. It is confirmed (${cfBy(f).join(", ")}): if you change callsign, band, mode, date or time, it may no longer match the other station's.`):
     T(`Editando ${callOf(f)}. Cambia lo que quieras y pulsa «Guardar cambios».`,`Editing ${callOf(f)}. Change what you need and press «Save changes».`));wbSoon();
@@ -240,25 +245,26 @@ async function wb(){const el=$("lbwb");if(!el)return;const call=$("lbcall").valu
   wbSet(parts.join(" · "))}
 /* ---------- que el navegador no lo borre, y copias ---------- */
 let PERS=null;async function keepSafe(){try{if(navigator.storage&&navigator.storage.persisted){PERS=await navigator.storage.persisted();if(!PERS&&navigator.storage.persist)PERS=await navigator.storage.persist()}}catch(e){}safeTxt()}
-function safeTxt(){const el=$("lbsafe");if(!el)return;if(!NQ){el.innerHTML="";return}const x=+ls.get(KX)||0,days=x?Math.floor((Date.now()-x)/864e5):null;
+function safeTxt(){const el=$("lbsafe");if(!el)return;const io=$("lbios");if(!NQ){el.innerHTML="";if(io)io.textContent=T("importar · exportar","import · export");return}const x=+ls.get(KX)||0,days=x?Math.floor((Date.now()-x)/864e5):null;
   const bk=x?(days<1?T("hoy","today"):T(`hace ${days} ${days===1?"día":"días"}`,`${days} ${days===1?"day":"days"} ago`)):"";
   const old=!x||days>30;
   el.innerHTML=(PERS?T("Protegido: el navegador no lo borrará para liberar espacio. ","Protected: the browser will not delete it to free up space. "):
     T("El navegador puede borrar los datos de una web que no usas en un tiempo (Safari, tras 7 días sin abrirla; en iPhone y iPad no pasa si añades la plataforma a la pantalla de inicio). ","The browser may delete a website's data if you do not use it for a while (Safari, after 7 days without opening it; on iPhone and iPad this does not happen if you add the platform to the home screen). "))+
-    `<span class="${old?"lbold":""}">${x?T(`Última copia en ADIF: ${bk}.`,`Last ADIF backup: ${bk}.`):T("Aún no has exportado ninguna copia: pulsa «Exportar ADIF» y guárdala.","You have not exported a backup yet: press «Export ADIF» and keep it.")}</span>`}
+    `<span class="${old?"lbold":""}">${x?T(`Última copia en ADIF: ${bk}.`,`Last ADIF backup: ${bk}.`):T("Aún no has exportado ninguna copia: pulsa «Exportar ADIF» y guárdala.","You have not exported a backup yet: press «Export ADIF» and keep it.")}</span>`;if(io){io.className="lbms"+(old?" lbold":"");io.textContent=x?T(`última copia ${bk}`,`last backup ${bk}`):T("sin copia todavía","no backup yet")}}
 
 /* ---------- lista ---------- */
 function rowHTML(r){const f=r.f,d=new Date(r.ts||0),loc=EN()?"en-GB":"es-ES";
-  const dt=r.ts?d.toLocaleDateString(loc,{day:"numeric",month:"short",year:"2-digit",timeZone:"UTC"})+" "+z2(d.getUTCHours())+":"+z2(d.getUTCMinutes()):"—";
+  const dd=r.ts?d.toLocaleDateString(loc,{day:"numeric",month:"short",year:"2-digit",timeZone:"UTC"}):"—",hh=r.ts?z2(d.getUTCHours())+":"+z2(d.getUTCMinutes()):"";
   const bk=bandKey(f),bi=BK().indexOf(bk),bn=bk==="SHF"&&f.BAND?String(f.BAND).toLowerCase().replace(/(\d)(c?m)$/,"$1 $2"):bi>=0?BNAME(bi):bk;
   const m=String(f.SUBMODE||f.MODE||"").toUpperCase(),rst=(f.RST_SENT||f.RST_RCVD)?`${e2(f.RST_SENT||"–")}/${e2(f.RST_RCVD||"–")}`:"";
   const fq=f.FREQ?fShowK(+f.FREQ):"",cb=cfBy(f),cf=confOf(f);let ent="";try{const dx=dxOf(f);if(dx&&typeof dxName==="function")ent=dxName(dx)||""}catch(e){}
   const ref=f.POTA_REF?"POTA "+f.POTA_REF:f.SOTA_REF?"SOTA "+f.SOTA_REF:f.WWFF_REF?"WWFF "+f.WWFF_REF:f.IOTA?"IOTA "+f.IOTA:f.SIG_INFO?((f.SIG?f.SIG+" ":"")+f.SIG_INFO):"";
   const pr=f.SAT_NAME?T("vía ","via ")+f.SAT_NAME:f.PROP_MODE&&PROPS.find(x=>x[0]===String(f.PROP_MODE).toUpperCase())?T(...PROPS.find(x=>x[0]===String(f.PROP_MODE).toUpperCase()).slice(1)):"";
-  const extra=[f.NAME,f.QTH,ent,ref,pr].filter(Boolean).map(e2).join(" · ");
-  return `<div class="lbr" data-id="${r.id}"><span class="lbdt">${e2(dt)}</span><b class="lbcs">${e2(callOf(f))}</b><span class="lbbm">${e2(bn)} ${e2(m)}</span><span class="lbfx">${e2(fq)}</span><span class="lbrst">${rst}</span>`+
-    `<span class="lbq ${cf?"y":""}" title="${e2(cb.join(", "))}">${cf?T("Confirmado","Confirmed")+" · "+e2(cb.filter(x=>x!=="eQSL").join(", ")):cb.length?"eQSL":""}</span><span class="lbex">${extra}${f.COMMENT?` <i>${e2(f.COMMENT)}</i>`:""}</span>`+
-    `<span class="lbbt"><button type="button" class="lnk" data-lbe="${r.id}" aria-label="${T("Editar","Edit")} ${e2(callOf(f))}">${T("Editar","Edit")}</button><button type="button" class="lnk lbdel" data-lbd="${r.id}" aria-label="${T("Borrar","Delete")} ${e2(callOf(f))}">${T("Borrar","Delete")}</button></span></div>`}
+  const it=(k,v)=>v?`<span><i>${k}</i> ${e2(v)}</span>`:"";
+  const cft=cf?T("Confirmado","Confirmed")+" ("+cb.filter(x=>x!=="eQSL").join(", ")+")":cb.length?"eQSL":T("Sin confirmar","Not confirmed");
+  return `<details class="lbr3" data-id="${r.id}"><summary><span class="lbdt">${e2(dd)} <b>${e2(hh)}</b></span><b class="lbcs">${e2(callOf(f))}</b><span class="lbbd">${e2(bn)}</span><span class="lbmd">${e2(m)}</span><span class="lbrst">${rst}</span><span class="lbok${cf?" y":""}" title="${e2(cft)}" aria-label="${e2(cft)}">${cf?"✓":""}</span></summary>`+
+    `<div class="lbdet">${it(T("Entidad","Entity"),ent)}${it(T("Frecuencia","Frequency"),fq?fq+" MHz":"")}${it(T("Nombre","Name"),f.NAME)}${it("QTH",f.QTH)}${it("Locator",f.GRIDSQUARE)}${it(T("Referencia","Reference"),ref)}${it(T("Propagación","Propagation"),pr)}${it(T("Potencia","Power"),f.TX_PWR?f.TX_PWR+" W":"")}${it("QSL",cft)}${it(T("Notas","Notes"),f.COMMENT)}`+
+    `<span class="lbbt"><button type="button" class="btn" data-lbe="${r.id}" aria-label="${T("Editar","Edit")} ${e2(callOf(f))}">${T("Editar","Edit")}</button><button type="button" class="btn lbdel" data-lbd="${r.id}" aria-label="${T("Borrar","Delete")} ${e2(callOf(f))}">${T("Borrar","Delete")}</button></span></div></details>`}
 let FB="",FM="",FS="";const filt=()=>!!(Q.trim()||FB||FM||FS);
 function sel(M){const q=Q.toUpperCase().replace(/\s+/g,"");return M.filter(x=>(!q||(x.c||"").includes(q))&&(!FB||x.bk===FB)&&(!FM||x.mk===FM)&&(!FS||(FS==="c"?x.cf:!x.cf)))}
 let LQ=0;async function list(){const box=$("lblist");if(!box)return;const my=++LQ;const rows=[];let tot=0;const q=Q.toUpperCase().replace(/\s+/g,"");const from=PAGE*PG;
@@ -267,10 +273,11 @@ let LQ=0;async function list(){const box=$("lblist");if(!box)return;const my=++L
   if(my!==LQ)return;
   const pages=Math.max(1,Math.ceil(tot/PG));if(PAGE>=pages&&PAGE>0){PAGE=pages-1;return list()}
   let st="";try{if(!filt()&&typeof LOG!=="undefined"&&LOG&&LOG.e){const E=Object.values(LOG.e),cf=E.filter(v=>Object.values(v).includes("C")).length;st=T(` · ${fk(E.length)} entidades, ${fk(cf)} confirmadas`,` · ${fk(E.length)} entities, ${fk(cf)} confirmed`)}}catch(e){}
-  const head=tot?`<p class="lbcnt">${filt()?T(`${fk(tot)} QSO con este filtro`,`${fk(tot)} ${tot===1?"QSO":"QSOs"} with this filter`):T(`${fk(tot)} QSO, el más reciente primero`,`${fk(tot)} ${tot===1?"QSO":"QSOs"}, newest first`)+st}</p>`:
-    `<p class="note">${filt()?T("Ningún QSO con este filtro.","No QSOs with this filter."):T("Todavía no hay QSO. Apunta el primero arriba, pulsa «Apuntar» en un spot del clúster o importa tu ADIF de QRZ.","No QSOs yet. Log the first one above, press «Log» on a cluster spot or import your QRZ ADIF.")}</p>`;
+  const lb=$("libro");if(lb)lb.classList.toggle("lbempty",!NQ);const cn=$("lbn3");if(cn)cn.textContent=NQ?(filt()?T(`${fk(tot)} de ${fk(NQ)}`,`${fk(tot)} of ${fk(NQ)}`):fk(NQ)+st.replace(/^ · /," · ")):"";
+  const head=tot?`<div class="lbr3 lbhd" aria-hidden="true"><span class="lbdt">${T("Fecha · UTC","Date · UTC")}</span><span class="lbcs">${T("Indicativo","Callsign")}</span><span class="lbbd">${T("Banda","Band")}</span><span class="lbmd">${T("Modo","Mode")}</span><span class="lbrst">RST</span><span class="lbok">QSL</span></div>`:
+    `<p class="note lbnone">${filt()?T("Ningún QSO con este filtro.","No QSOs with this filter."):T("Todavía no hay QSO. Apunta el primero abajo o pulsa «Apuntar» en un spot del clúster.","No QSOs yet. Log the first one below or press «Log» on a cluster spot.")}</p>`;
   const pg=pages>1?`<div class="lbpg"><button type="button" class="btn" data-lbp="-1" ${PAGE?"":"disabled"}>${T("Más recientes","Newer")}</button><span>${T(`Página ${PAGE+1} de ${pages}`,`Page ${PAGE+1} of ${pages}`)}</span><button type="button" class="btn" data-lbp="1" ${PAGE<pages-1?"":"disabled"}>${T("Anteriores","Older")}</button></div>`:"";
-  box.innerHTML=head+`<div class="lbrows">${rows.map(rowHTML).join("")}</div>`+pg;const ex=$("lbexp");if(ex)ex.textContent=filt()&&tot?T(`Exportar ADIF (${fk(tot)})`,`Export ADIF (${fk(tot)})`):T("Exportar ADIF","Export ADIF");safeTxt()}
+  box.innerHTML=head+`<div class="lbrows3">${rows.map(rowHTML).join("")}</div>`+pg;const ex=$("lbexp");if(ex)ex.textContent=filt()&&tot?T(`Exportar ADIF (${fk(tot)})`,`Export ADIF (${fk(tot)})`):T("Exportar ADIF","Export ADIF");safeTxt()}
 
 /* ---------- exportar y borrar todo ---------- */
 async function exportADIF(){const parts=[];let n=0;const d=new Date(),ver="";
@@ -288,20 +295,22 @@ async function clearAll(){const {t,s}=await os("readwrite");s.clear();await done
 /* ---------- tarjeta ---------- */
 function sumTxt(){const s=$("s_libro");if(s)s.textContent=NQ?T(`${fk(NQ)} QSO`,`${fk(NQ)} ${NQ===1?"QSO":"QSOs"}`):T("Apunta tus QSO","Log your QSOs")}
 function render(){const box=$("libro");if(!box||box.dataset.ok)return;box.dataset.ok="1";
+  box.classList.add("lb3");
   box.innerHTML=`<p class="xpl note">${T("Tus QSO, guardados solo en este dispositivo. Apunta a mano o desde un spot del clúster, importa el ADIF de QRZ sin duplicar y expórtalo cuando quieras subirlo a QRZ, LoTW o Club Log. De aquí salen «Mi log», las ★ y «te falta».","Your QSOs, stored only on this device. Log by hand or from a cluster spot, import your QRZ ADIF without duplicates and export it whenever you want to upload to QRZ, LoTW or Club Log. «My log», the ★ and «you need it» come from here.")}</p>`+
-    formHTML()+
-    `<div class="lbtools"><label class="lbsrch">${T("Buscar indicativo","Find callsign")}<input id="lbq" type="search" spellcheck="false" autocapitalize="characters"></label>`+
-    `<label class="lbflt">${T("Banda","Band")}<select id="lbfb"><option value="">${T("Todas","All")}</option>${ORD.map(i=>`<option value="${BK()[i]}">${e2(BNAME(i))}</option>`).join("")}</select></label>`+
-    `<label class="lbflt">${T("Modo","Mode")}<select id="lbfm"><option value="">${T("Todos","All")}</option>${MODEL.map(m=>`<option>${m[0]}</option>`).join("")}</select></label>`+
-    `<label class="lbflt">${T("Estado","Status")}<select id="lbfs"><option value="">${T("Todos","All")}</option><option value="c">${T("Confirmados","Confirmed")}</option><option value="n">${T("Sin confirmar","Not confirmed")}</option></select></label>`+
-    `<label class="btn filebtn">${T("Importar ADIF","Import ADIF")}<input type="file" id="lbimp" class="vhide" accept=".adi,.adif,.txt,text/plain"></label><button type="button" class="btn" id="lbexp">${T("Exportar ADIF","Export ADIF")}</button></div>`+
-    `<div id="lblist" class="lblist"></div>`+
-    `<p class="note lbsafe" id="lbsafe"></p><p class="lbfoot"><button type="button" class="lnk lbdel" id="lbclr">${T("Borrar todo el libro","Delete the whole logbook")}</button></p>`;
+    `<section class="lbsec lbls" aria-label="${T("QSO apuntados","Logged QSOs")}"><div class="lbtop"><h3>QSO <span class="lbn3" id="lbn3"></span></h3><input id="lbq" type="search" spellcheck="false" autocapitalize="characters" placeholder="${T("Buscar indicativo","Find callsign")}" aria-label="${T("Buscar indicativo","Find callsign")}">`+
+    `<select id="lbfb" aria-label="${T("Banda","Band")}"><option value="">${T("Banda","Band")}</option>${ORD.map(i=>`<option value="${BK()[i]}">${e2(BNAME(i))}</option>`).join("")}</select>`+
+    `<select id="lbfm" aria-label="${T("Modo","Mode")}"><option value="">${T("Modo","Mode")}</option>${MODEL.map(m=>`<option>${m[0]}</option>`).join("")}</select>`+
+    `<select id="lbfs" aria-label="QSL"><option value="">${"QSL"}</option><option value="c">${T("Confirmados","Confirmed")}</option><option value="n">${T("Sin confirmar","Not confirmed")}</option></select></div>`+
+    `<div id="lblist" class="lblist"></div></section>`+
+    `<section class="lbsec lbnew3" aria-label="${T("Nuevo QSO","New QSO")}"><h3>${T("Nuevo QSO","New QSO")}</h3>`+formHTML()+`</section>`+
+    `<details class="lbfold lbio"><summary><b>${T("ADIF y copia","ADIF and backup")}</b> <span class="lbms" id="lbios">${T("importar · exportar","import · export")}</span></summary><div class="lbiob">`+
+    `<div class="lbiobt"><label class="btn filebtn">${T("Importar ADIF","Import ADIF")}<input type="file" id="lbimp" class="vhide" accept=".adi,.adif,.txt,text/plain"></label><button type="button" class="btn" id="lbexp">${T("Exportar ADIF","Export ADIF")}</button></div>`+
+    `<p class="note lbsafe" id="lbsafe"></p><p class="lbfoot"><button type="button" class="lnk lbdel" id="lbclr">${T("Borrar todo el libro","Delete the whole logbook")}</button></p></div></details>`;
   clearForm();
   $("lbf").addEventListener("submit",save);
   $("lbnow").onclick=()=>setNow(true);$("lbcan").onclick=()=>{clearForm();msg("")};
   $("lbm").onchange=setRst;
-  for(const id of ["lbd","lbt","lbrs","lbrr"])$(id).addEventListener("input",e=>{e.target.dataset.auto="0"});
+  for(const id of ["lbd","lbt","lbrs","lbrr"])$(id).addEventListener("input",e=>{e.target.dataset.auto="0"});for(const id of ["lbd","lbt","lbrs","lbrr","lbfq"])$(id).addEventListener("input",msSum);
   $("lbfq").addEventListener("input",()=>{const v=$("lbfq").value.trim();if(!v)return;const m=fqMHz(v);const bi=m?bIdx(m):null;if(bi!=null&&$("lbb").value!==String(bi)){$("lbb").value=String(bi);wbSoon()}});
   $("lbcall").addEventListener("input",()=>{const el=$("lbcall"),p=el.selectionStart,v=el.value.toUpperCase();if(v!==el.value){el.value=v;try{el.setSelectionRange(p,p)}catch(e){}}});
   let qt=0;$("lbq").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(()=>{Q=$("lbq").value;PAGE=0;list()},200)});
@@ -320,6 +329,8 @@ function render(){const box=$("libro");if(!box||box.dataset.ok)return;box.datase
       if(b.dataset.sure!=="1"){b.dataset.sure="1";b.dataset.txt=b.textContent;b.textContent=b.id==="lbclr"?T(`¿Seguro? Pulsa otra vez para borrar ${fk(NQ)} QSO (no se puede deshacer; exporta antes si quieres una copia)`,`Sure? Press again to delete ${fk(NQ)} ${NQ===1?"QSO":"QSOs"} (cannot be undone; export first if you want a copy)`):T("¿Borrar? Pulsa otra vez","Delete? Press again");b.classList.add("lbsure");
         setTimeout(()=>{if(b.isConnected&&b.dataset.sure==="1"){b.dataset.sure="";b.textContent=b.dataset.txt;b.classList.remove("lbsure")}},5000);return}
       if(b.id==="lbclr")clearAll();else del(+b.dataset.lbd)}});
+  /* banda y modo de partida: los del último QSO (antes salía siempre 160 m) */
+  memBuild().then(M=>{const x=M&&M[0];if(!x||EDIT||$("lbcall").value)return;const i=BK().indexOf(x.bk);if(i>=0&&[...$("lbb").options].some(o=>o.value===String(i)))$("lbb").value=String(i);if(x.mk)selMode(x.mk);setRst()}).catch(()=>{});
   list()}
 function onOpen(){render()}
 /* «Apuntar» en un spot: abre el libro con indicativo, banda, frecuencia y modo ya puestos */
@@ -330,7 +341,7 @@ function fromSpot(call,b,mode){let mhz=null,rt="",rf="";try{const S=(typeof L!==
   try{go("fichas");selTab("fichas","f_libro",true)}catch(e){}const d=$("f_libro");if(d)d.open=true;render();
   if(b===""||b==null){const bi=mhz?bIdx(mhz):null;b=bi==null?"":bi}
   fill({call,b,mode:m,mhz,rt,rf});msg(T(`Revisa los datos de ${call} y pulsa «Apuntar QSO». La hora es la de ahora.`,`Check the details for ${call} and press «Log QSO». The time is now.`));
-  setTimeout(()=>{try{$("lbf").scrollIntoView({block:"start",behavior:"smooth"});$("lbrs").focus({preventScroll:true})}catch(e){}},120)}
+  setTimeout(()=>{try{$("lbf").scrollIntoView({block:"start",behavior:"smooth"});$("lbsave").focus({preventScroll:true})}catch(e){}},120)}
 window.ACRACB_libroFrom=fromSpot;
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-lbq]");if(!b)return;ev.preventDefault();fromSpot(String(b.dataset.lbq||"").toUpperCase(),b.dataset.b,b.dataset.mode)});
 function boot(){const d=$("f_libro");if(!d)return setTimeout(boot,400);d.addEventListener("toggle",onOpen);if(d.open)onOpen();

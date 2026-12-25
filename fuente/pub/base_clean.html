@@ -887,15 +887,15 @@ body.noscroll{overflow:hidden}
   <section class="page" data-pg="balizas"></section>
 
   <section class="page" data-pg="fichas">
-    <details class="card fold" id="f_explo" data-tab="Entidades"><summary><h2>Entidades</h2><span class="fsum" id="s_explo"></span></summary><div class="seg xview" id="xview" role="group" aria-label="Qué ver"><button data-xv="heard">Oídas en las últimas horas</button><button data-xv="prev">Previsión para tu estación</button></div><div id="explo" class="fin"></div></details>
+    <details class="card fold" id="f_explo" data-tab="Entidades"><summary><h2>Entidades</h2><span class="fsum" id="s_explo"></span></summary><div class="seg xview" id="xview" role="group" aria-label="Qué ver"><button data-xv="heard">Oídas ahora</button><button data-xv="prev">Previsión</button></div><div id="explo" class="fin"></div></details>
 <details class="card fold" id="f_log" data-tab="Mi log"><summary><h2>Mi log y mis objetivos</h2><span class="fsum" id="s_log"></span></summary><div id="logbox"></div></details>
 <details class="card fold" id="f_libro" data-tab="Libro de guardia"><summary><h2>Libro de guardia</h2><span class="fsum" id="s_libro"></span></summary><div id="libro" class="libro"></div></details>
 <details class="card fold" id="f_info" data-tab="Ficha"><summary><h2>Ficha de la zona</h2><span class="fsum" id="s_info"></span></summary><div id="info" class="fin"></div></details>
     <details class="card fold tblwrap" id="f_tbl" data-tab="Tablas"><summary><h2 style="display:inline">Tablas completas</h2> <span class="note">por banda y ranking de la hora</span></summary>
       <div>
       <div class="tabs" role="tablist">
-        <button class="tab" role="tab" data-v="band" aria-selected="true">Tabla por banda</button>
-        <button class="tab" role="tab" data-v="now" aria-selected="false">Ranking de esta hora</button>
+        <button class="tab" role="tab" data-v="band" aria-selected="true">Por banda</button>
+        <button class="tab" role="tab" data-v="now" aria-selected="false">Ranking ahora</button>
       </div>
       <div id="view"></div>
       <div class="qleg" style="margin-top:8px"><b>Fiabilidad:</b><span class="c0">&lt;5 %</span><span class="c1">5–15</span><span class="c2">15–30</span><span class="c3">30–50</span><span class="c4">50–70</span><span class="c5">&gt;70 %</span></div>
@@ -1964,7 +1964,7 @@ function renderSide(){
   h+=steps.length?"<ol style='margin:4px 0 0;padding-left:20px'>"+steps.map(x=>`<li>${x}</li>`).join("")+"</ol>":"<p>Nada útil a esta hora.</p>";
   const k=kpAt(lh);if(k>=4)h+=`<p class="note" style="color:#ff8a80">Kp ${k}: caminos polares penalizados; los del sur aguantan.</p>`;
   if(sunEl(TXP,lh)>0&&L.radio)h+=`<p class="note">Apagón por llamarada: ${L.radio.r12} % (si todo se calla, espera 15–60 min).</p>`;
-  {const R=$("rec")||(window.ACRACB_recEl&&ACRACB_recEl());if(R){R.innerHTML=`<div class="hfc" data-hfc>${window.ACRACB_hfCtl?ACRACB_hfCtl():""}</div><div class="rec">${h}</div></div>`;/* 2.10.30: siempre con el mismo orden: primero qué hacer, el porqué plegado */try{tidyRec()}catch(e){}}}const RH=$("rech")||(window.ACRACB_recEl&&ACRACB_recEl()?.parentNode?.querySelector("#rech"))||{};RH.textContent=isNow?"Qué hacer ahora":"Qué hacer a las "+hh(lh)+":00";
+  {const R=$("rec")||(window.ACRACB_recEl&&ACRACB_recEl());if(R){let mh="";h=h.replace(/<div class="recm seg"[^>]*>[\s\S]*?<\/div>/,m=>{mh=m;return ""});R.innerHTML=`<div class="rectb"><div class="hfc" data-hfc>${window.ACRACB_hfCtl?ACRACB_hfCtl(1):""}</div>${mh}</div><div class="rec">${h}</div></div>`;/* 2.10.30: siempre con el mismo orden: primero qué hacer, el porqué plegado */try{tidyRec()}catch(e){}}}const RH=$("rech")||(window.ACRACB_recEl&&ACRACB_recEl()?.parentNode?.querySelector("#rech"))||{};RH.textContent=isNow?"Qué hacer ahora":"Qué hacer a las "+hh(lh)+":00";
   // DX
   $("dxl").innerHTML=L.dx.map((d,i)=>{const t=tFor(d);if(!t)return "";const p=[d.lon,d.lat],az=Math.round(brgJS(TXP,p)),km=Math.round(distJS(TXP,p));let bh={p:0,h:0,b:0,lp:false};for(let x=0;x<24;x++){const r=bestAny(t,x);if(r.p>bh.p)bh={...r,h:x}}
     const n=bestAny(t,lh),onc=SPOTS().find(s=>d.call.includes(s.call)),nw=dxNew(d);
@@ -2542,9 +2542,11 @@ function renderHeard(){const el=$("explo");if(!el)return;const now=Date.now(),lh
   const ago=t=>{const m=Math.max(0,Math.round((now-t)/6e4));return m<60?`hace ${m} min`:`hace ${Math.floor(m/60)} h ${m%60?String(m%60).padStart(2,"0")+" min":""}`};
   const CN={"":"Todos",EU:"Europa",AF:"África",AS:"Asia",NA:"Norteamérica",SA:"Sudamérica",OC:"Oceanía"};
   setSum("explo",`${all.length} entidades oídas en las últimas horas${rows.length!==all.length?` · ${rows.length} con este filtro`:""}`);
-  el.innerHTML=`<div class="xhf"><div class="seg">${Object.entries(CN).map(([k,v])=>`<button data-hc="${k}" aria-pressed="${XH.cont===k}">${v}</button>`).join("")}</div>
-   <label class="f xhs">Ordenar<select id="xhs"><option value="rec">Lo más reciente</option><option value="rare">Raras y que te faltan</option><option value="n">Más spots</option><option value="km">Más lejanas</option></select></label>
-   <label class="chk"><input type="checkbox" id="xhm" ${XH.mine?"checked":""}> Solo en mi modo (${esc(MD().s)})</label></div>
+  const CZ={"":"Zona: todas",EU:"Zona: Europa",AF:"Zona: África",AS:"Zona: Asia",NA:"Zona: Norteamérica",SA:"Zona: Sudamérica",OC:"Zona: Oceanía"};
+  /* 2.15.12: tres selectores compactos en una línea, como en el clúster */
+  el.innerHTML=`<div class="xhf cltb"><label class="clsel"><select id="xhc" aria-label="Zona">${Object.entries(CZ).map(([k,v])=>`<option value="${k}"${XH.cont===k?" selected":""}>${v}</option>`).join("")}</select></label>
+   <label class="clsel"><select id="xhs" aria-label="Orden"><option value="rec">Orden: recientes</option><option value="rare">Orden: raras y que te faltan</option><option value="n">Orden: más spots</option><option value="km">Orden: más lejanas</option></select></label>
+   <label class="clsel"><select id="xhm" aria-label="Modo"><option value="1"${XH.mine?" selected":""}>Modo: ${esc(MD().s)}</option><option value="0"${XH.mine?"":" selected"}>Modo: todos</option></select></label></div>
    <p class="xpl note">Entidades oídas desde Europa en los clústeres y en el Reverse Beacon Network en las últimas horas. Son spots reales, no previsiones. Toca una para ver su ficha.</p>
    ${rows.length?`<div class="hlist">${rows.map(r=>{const u=flagURL(r.cc),calls=[...r.calls.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0]);return `<button class="hrow" data-hcall="${esc(calls[0])}">
      <span class="hn">${u?`<img class="fl" src="${u}" alt="" width="22" height="15"> `:""}<b>${esc(r.name)}</b>${r.rare?' <span class="agr dif">rara</span>':""}${r.need===true?' <span class="agr dif">te falta</span>':""}</span>
@@ -2552,8 +2554,7 @@ function renderHeard(){const el=$("explo");if(!el)return;const now=Date.now(),lh
      <span class="hb">${[...r.bands].sort((a,b)=>BALL.indexOf(a)-BALL.indexOf(b)).map(b=>`<i style="border-color:${BC[b]};color:${BC[b]}">${BANDS[b]}</i>`).join("")}<em>${[...r.modes].map(esc).join(" · ")}</em></span>
      <span class="hc">${calls.slice(0,4).map(esc).join(", ")}${calls.length>4?` y ${calls.length-4} más`:""}</span>
      <span class="hp">${r.t?`${r.t.az}° ${cab(r.t.az)} · ${fk(r.t.km)} km`:""}${r.bp.b!=null?` · para ti ahora: <b class="${cls(r.bp.p)}" style="padding:0 5px;border-radius:4px">${Math.round(r.bp.p*100)} %</b> en ${BANDS[r.bp.b]}`:""}</span></button>`}).join("")}</div>`:`<p class="empty">Ninguna entidad oída con este filtro.</p>`}`;
-  $("xhs").value=XH.sort;$("xhs").onchange=e=>{XH.sort=e.target.value;renderHeard()};$("xhm").onchange=e=>{XH.mine=e.target.checked;renderHeard()};
-  el.querySelectorAll("[data-hc]").forEach(b=>b.onclick=()=>{XH.cont=b.dataset.hc;renderHeard()});
+  $("xhs").value=XH.sort;$("xhs").onchange=e=>{XH.sort=e.target.value;renderHeard()};$("xhm").onchange=e=>{XH.mine=e.target.value==="1";renderHeard()};$("xhc").onchange=e=>{XH.cont=e.target.value;renderHeard()};
   el.querySelectorAll("[data-hcall]").forEach(b=>b.onclick=()=>openCall(b.dataset.hcall))}
 
 /* recuerda los «Ver por qué» abiertos aunque la sección se vuelva a dibujar */

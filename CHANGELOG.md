@@ -5,6 +5,22 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.12
+
+- Libro de guardia en tres partes: arriba la lista de QSO (fecha y hora UTC, indicativo, banda, modo, RST y ✓ si está confirmado); al tocar uno se ven todos sus datos y los botones Editar y Borrar. Debajo, «Nuevo QSO» con indicativo, banda, modo y «Apuntar QSO» en una línea; fecha, hora, frecuencia, RST y lo demás van en «Todos los datos», con un resumen a la vista. Importar, exportar y la copia van en «ADIF y copia». La banda y el modo de partida son los del último QSO.
+- Un solo estilo de controles: los conmutadores de vista (Mi modo / Todos, Previsión / En el aire, Para ti / Todos…, Oídas / Previsión, Por banda / Ranking, Todos / Diplomas / Socios) son una pieza con segmentos; los filtros de bandas y zonas, fichas pequeñas; los selectores, compactos («Oídos: …», «Orden: …»). Lo elegido siempre con borde de color.
+- «Qué hacer ahora»: «Oídos» y «Mi modo / Todos» juntos. Entidades: zona, orden y modo en tres selectores en una línea.
+- El botón «⌄» de la barra de estación dice «Más».
+- Textos más cortos en Club y Tablas.
+
+---
+
+- Logbook in three parts: on top the QSO list (UTC date and time, callsign, band, mode, RST and ✓ when confirmed); tap one to see all its details and the Edit and Delete buttons. Below, «New QSO» with callsign, band, mode and «Log QSO» on one line; date, time, frequency, RST and the rest go under «All details», with a summary in view. Import, export and backup go under «ADIF and backup». The starting band and mode are those of the last QSO.
+- One style of controls: view switches (My mode / All, Forecast / On the air, For you / All…, Heard / Forecast, By band / Ranking, All / Awards / Members) are one segmented piece; band and zone filters, small chips; selectors, compact («Heard: …», «Order: …»). The selected option always has a coloured border.
+- «What to do now»: «Heard» and «My mode / All» together. Entities: zone, order and mode in three selectors on one line.
+- The «⌄» button in the station bar says «More».
+- Shorter texts in Club and Tables.
+
 ## 2.15.11
 
 - Clúster: «Más» va justo debajo de «Filtros», con su mismo aspecto y en una sola línea («Más · diplomas · actividad · fuentes»). Dentro, en este orden: Diplomas ACRACB, Actividad por banda y continente, y al final lo que no sale y las fuentes. Debajo de la lista ya no queda nada.

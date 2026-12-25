@@ -4245,3 +4245,144 @@ html body #clmore>summary{padding-top:8px!important;padding-bottom:8px!important
 html body #clmore>summary b{color:var(--accent);font-weight:700}
 html body #clmore .cmsum{display:inline!important;color:var(--muted);font-weight:400;font-size:.9rem;margin-left:6px}
 html body #clmore .cmb{display:flex;flex-direction:column;gap:8px;padding:8px 10px 10px}
+/* 2.15.12: libro de guardia en tres partes: lista de QSO, «Nuevo QSO» (indicativo, banda, modo) y desplegables con todo lo demás */
+.libro.lb3 .lbsec{margin:6px 0 16px}
+.libro.lb3 h3{font:700 .74rem var(--f-m,monospace);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0 0 8px}
+.libro.lb3 .lbtop{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 6px}
+.libro.lb3 .lbtop h3{margin:0 auto 0 0;flex:0 0 auto;align-self:center}
+.libro.lb3 .lbn3{color:var(--fg);text-transform:none;letter-spacing:0;font-weight:600;margin-left:4px}
+.libro.lb3 .lbtop :is(input,select){height:36px;min-height:36px!important;box-sizing:border-box;font:inherit;font-size:.86rem;padding:0 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--fg);min-width:0}
+.libro.lb3 .lbtop input{flex:1 1 9em;max-width:16em;text-transform:uppercase}
+.libro.lb3 .lbtop select{flex:0 1 auto;padding-right:26px}
+.libro.lb3.lbempty .lbtop :is(input,select){display:none}
+.libro.lb3 .lbnone{margin:4px 0}
+.libro.lb3 .lbrows3{border-top:1px solid var(--line)}
+.libro.lb3 .lbr3{border-bottom:1px solid var(--line)}
+.libro.lb3 .lbr3>summary,.libro.lb3 .lbhd{display:grid;grid-template-columns:8.5rem minmax(6rem,1.4fr) minmax(4rem,.8fr) minmax(4rem,.8fr) minmax(4.5rem,.8fr) 2.4rem;gap:10px;align-items:center;padding:8px 6px;list-style:none;cursor:pointer;font-size:.9rem;min-height:40px;box-sizing:border-box}
+.libro.lb3 .lbr3>summary::-webkit-details-marker{display:none}
+.libro.lb3 .lbr3>summary:hover,.libro.lb3 .lbr3[open]>summary{background:var(--panel2)}
+.libro.lb3 .lbr3>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.libro.lb3 .lbhd{cursor:default;min-height:0;padding:4px 6px;font:600 .68rem var(--f-m,monospace);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-bottom:1px solid var(--line)}
+.libro.lb3 .lbr3>summary>*{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.libro.lb3 .lbr3:not(.lbhd) .lbdt{font:.8rem var(--f-m,monospace);color:var(--muted)}
+.libro.lb3 .lbr3:not(.lbhd) .lbdt b{color:var(--fg);font-weight:600}
+.libro.lb3 .lbr3:not(.lbhd) .lbcs{font:700 .95rem var(--f-m,monospace);letter-spacing:.02em}
+.libro.lb3 .lbr3:not(.lbhd) :is(.lbbd,.lbmd){font-size:.86rem}
+.libro.lb3 .lbr3:not(.lbhd) .lbrst{font:.82rem var(--f-m,monospace);color:var(--muted)}
+.libro.lb3 .lbr3:not(.lbhd) .lbok{text-align:center;font-weight:700;color:var(--good,#16a34a)}
+.libro.lb3 .lbdet{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:8px 6px 12px;font-size:.85rem;background:var(--panel2)}
+.libro.lb3 .lbdet i{font-style:normal;color:var(--muted);font-size:.76rem;margin-right:2px}
+.libro.lb3 .lbbt{display:flex;gap:6px;margin-left:auto}
+.libro.lb3 .lbbt .btn{min-height:34px!important;padding:4px 12px;font-size:.82rem;border-radius:7px}
+.libro.lb3 .lbbt .lbdel{color:var(--bad,#dc2626)}
+.libro.lb3 .lbdel.lbsure{background:var(--bad,#dc2626);color:#fff;border-color:var(--bad,#dc2626)}
+.libro.lb3 .lbpg{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0;flex-wrap:wrap}
+.libro.lb3 .lbfrm3{display:block}
+.libro.lb3 .lbr1{display:grid;grid-template-columns:minmax(9em,1.6fr) minmax(6em,1fr) minmax(6em,1fr) auto;gap:8px;align-items:end}
+.libro.lb3 .lbfrm3 :is(input:not([type=checkbox]),select){height:42px;min-height:42px;box-sizing:border-box}
+.libro.lb3 .lbcall input{font:700 1.1rem var(--f-m,monospace);letter-spacing:.03em}
+.libro.lb3 .lbcall input::placeholder{font-weight:400;opacity:.45}
+.libro.lb3 .lbact{display:flex;gap:6px}
+.libro.lb3 .lbact .btn{min-height:42px!important;height:42px;white-space:nowrap;border-radius:7px}
+.libro.lb3 .lbact .lbsave{background:var(--accent);color:#111;border-color:var(--accent);font-weight:700}
+.libro.lb3 .lbwb{margin:8px 0 0;font-size:.85rem;color:var(--muted)}
+.libro.lb3 .lbwb[hidden]{display:none}
+.libro.lb3 .lbwb .lbnew{color:var(--accent)}
+.libro.lb3 details.lbfold{margin:10px 0 0;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--panel2)}
+.libro.lb3 details.lbfold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;font-size:.86rem;color:var(--muted);border:0;margin:0;white-space:nowrap;overflow:hidden}
+.libro.lb3 details.lbfold>summary::-webkit-details-marker{display:none}
+.libro.lb3 details.lbfold>summary::before{content:"▸";color:var(--accent);flex:none}
+.libro.lb3 details.lbfold[open]>summary::before{content:"▾"}
+.libro.lb3 details.lbfold>summary b{color:var(--accent);font-weight:700;flex:none}
+.libro.lb3 details.lbfold .lbms{font:.8rem var(--f-m,monospace);overflow:hidden;text-overflow:ellipsis;min-width:0}
+.libro.lb3 details.lbfold .lbms.lbold{color:var(--warn,#b45309);font-weight:600}
+.libro.lb3 details.lbfold[open]{border-left:3px solid var(--accent);padding-left:10px;padding-bottom:12px}
+.libro.lb3 details.lbfold[open]>summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+.libro.lb3 .lbmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(10em,1fr));gap:10px;padding:0}
+.libro.lb3 .lbmg label{display:flex;flex-direction:column;gap:3px;font-size:.8rem;color:var(--muted);min-width:0}
+.libro.lb3 .lbmg .lbcom{grid-column:1/-1}
+.libro.lb3 .lbmg .lbck{flex-direction:row;align-items:center;gap:8px;font-size:.9rem;color:var(--fg);min-height:42px}
+.libro.lb3 .lbmg .lbck input{width:20px;height:20px;margin:0}
+.libro.lb3 .lbtn{display:flex;gap:6px}
+.libro.lb3 .lbtn input{flex:1 1 auto;width:0}
+.libro.lb3 .lbtn .btn{flex:none;min-height:42px!important;height:42px;padding:0 12px;border-radius:7px}
+.libro.lb3 .lbio{margin-top:4px}
+.libro.lb3 .lbiobt{display:flex;flex-wrap:wrap;gap:8px}
+.libro.lb3 .lbiobt .btn{min-height:42px;border-radius:7px}
+.libro.lb3 .lbsafe{margin:10px 0 0;font-size:.82rem}
+.libro.lb3 .lbfoot{margin:10px 0 0;text-align:right}
+@container (max-width:600px){
+ .libro.lb3 .lbhd{display:none}
+ .libro.lb3 .lbr3>summary{grid-template-columns:minmax(0,1fr) auto auto 1.4em;grid-template-areas:"cs bd md ok" "dt dt rst rst";gap:2px 10px;padding:8px 4px}
+ .libro.lb3 .lbr3 .lbcs{grid-area:cs}.libro.lb3 .lbr3 .lbbd{grid-area:bd}.libro.lb3 .lbr3 .lbmd{grid-area:md}.libro.lb3 .lbr3 .lbok{grid-area:ok}.libro.lb3 .lbr3 .lbdt{grid-area:dt}.libro.lb3 .lbr3 .lbrst{grid-area:rst;text-align:right}
+ .libro.lb3 .lbtop h3{flex:1 1 100%}
+ .libro.lb3 .lbtop input{flex:1 1 100%;max-width:none}
+ .libro.lb3 .lbtop select{flex:1 1 0;padding-right:20px;font-size:.82rem}
+ .libro.lb3 .lbr1{grid-template-columns:1fr 1fr}
+ .libro.lb3 .lbr1 .lbcall,.libro.lb3 .lbr1 .lbact{grid-column:1/-1}
+ .libro.lb3 .lbact .lbsave{flex:1 1 auto}
+ .libro.lb3 .lbmg{grid-template-columns:1fr 1fr}
+ .libro.lb3 .lbbt{margin-left:0;flex-basis:100%}
+}
+@media (max-width:600px){
+ .libro.lb3 .lbhd{display:none}
+ .libro.lb3 .lbr3>summary{grid-template-columns:minmax(0,1fr) auto auto 1.4em;grid-template-areas:"cs bd md ok" "dt dt rst rst";gap:2px 10px;padding:8px 4px}
+ .libro.lb3 .lbr3 .lbcs{grid-area:cs}.libro.lb3 .lbr3 .lbbd{grid-area:bd}.libro.lb3 .lbr3 .lbmd{grid-area:md}.libro.lb3 .lbr3 .lbok{grid-area:ok}.libro.lb3 .lbr3 .lbdt{grid-area:dt}.libro.lb3 .lbr3 .lbrst{grid-area:rst;text-align:right}
+ .libro.lb3 .lbtop h3{flex:1 1 100%}
+ .libro.lb3 .lbtop input{flex:1 1 100%;max-width:none}
+ .libro.lb3 .lbtop select{flex:1 1 0;padding-right:20px;font-size:.82rem}
+ .libro.lb3 .lbr1{grid-template-columns:1fr 1fr}
+ .libro.lb3 .lbr1 .lbcall,.libro.lb3 .lbr1 .lbact{grid-column:1/-1}
+ .libro.lb3 .lbact .lbsave{flex:1 1 auto}
+ .libro.lb3 .lbmg{grid-template-columns:1fr 1fr}
+ .libro.lb3 .lbbt{margin-left:0;flex-basis:100%}
+}
+:root[data-theme="light"] .libro.lb3 .lbact .lbsave{color:#fff}
+.libro.lb3 .lbhd .lbok{text-align:center}
+.libro.lb3 .lbtop select{width:auto!important;max-width:9rem}
+.libro.lb3 .lbr1 .lbact{grid-column:auto}
+.libro.lb3 .lbr3:not(.lbhd)[open]{border-left:0}
+@container (max-width:600px){.libro.lb3 .lbtop select{max-width:none}.libro.lb3 .lbr1 .lbact{grid-column:1/-1}}
+@media (max-width:600px){.libro.lb3 .lbtop select{max-width:none}.libro.lb3 .lbr1 .lbact{grid-column:1/-1}}
+.libro.lb3 .lbhd>*{font:inherit!important;color:inherit!important;letter-spacing:inherit}
+/* 2.15.12: un solo estilo de controles en toda la plataforma.
+   1) Conmutadores de vista (2-4 opciones): una pieza con segmentos.
+   2) Filtros de muchas opciones (bandas, continentes, categorías): fichas pequeñas.
+   3) Selectores: «Oídos: …», «Orden: …» compactos, sin etiqueta encima.
+   En todos, lo elegido: borde de color y fondo suave; nunca bloques rellenos distintos en cada sección. */
+html body :is(.recm,.seg.xview,.seg.cbview,.seg.clview,#f_tbl .tabs,#lyseg,#pathseg,#densseg){display:inline-flex!important;flex-wrap:nowrap!important;gap:2px!important;padding:2px!important;margin:0 0 8px!important;border:1px solid var(--line)!important;border-radius:9px!important;background:var(--panel2)!important;max-width:100%;box-sizing:border-box;overflow-x:auto;scrollbar-width:none;box-shadow:none!important;vertical-align:middle}
+html body :is(.recm,.seg.xview,.seg.cbview,.seg.clview,#f_tbl .tabs,#lyseg,#pathseg,#densseg)::-webkit-scrollbar{display:none}
+html body :is(.recm,.seg.xview,.seg.cbview,.seg.clview,#f_tbl .tabs,#lyseg,#pathseg,#densseg)>button{flex:1 0 auto;min-height:34px!important;height:auto;padding:4px 14px!important;margin:0!important;border:1px solid transparent!important;border-radius:7px!important;background:transparent!important;color:var(--muted)!important;font-weight:600!important;font-size:.86rem!important;white-space:nowrap;box-shadow:none!important;opacity:1!important}
+html body :is(.recm,.seg.xview,.seg.cbview,.seg.clview,#f_tbl .tabs,#lyseg,#pathseg,#densseg)>button:is([aria-pressed="true"],[aria-selected="true"]){background:var(--panel)!important;color:var(--fg)!important;border-color:var(--accent)!important}
+html body :is(.recm,.seg.xview,.seg.cbview,.seg.clview,#f_tbl .tabs)>button small{color:var(--muted)!important;font-weight:500;margin-left:5px;opacity:1}
+html body :is(.seg.clseg,.seg.clbands,#bandseg,#mcatrow,#explo .xhf>.seg,#f_tbl #view>.seg,.seg.bmseg,#mapsw,#mapctlw>.seg,.seg.zbtns,#mapmodes,#dxmodes){gap:5px!important;flex-wrap:wrap}
+html body :is(.seg.clseg,.seg.clbands,#bandseg,#mcatrow,#explo .xhf>.seg,#f_tbl #view>.seg,.seg.bmseg,#mapsw,#mapctlw>.seg,.seg.zbtns,#mapmodes,#dxmodes)>button{min-height:32px!important;padding:3px 10px!important;border:1px solid var(--line)!important;border-radius:7px!important;background:var(--panel2)!important;color:var(--muted)!important;font-weight:600;font-size:.82rem!important;box-shadow:none!important}
+html body :is(.seg.clseg,.seg.clbands,#bandseg,#mcatrow,#explo .xhf>.seg,#f_tbl #view>.seg,.seg.bmseg,#mapsw,#mapctlw>.seg,.seg.zbtns,#mapmodes,#dxmodes)>button:is([aria-pressed="true"],[aria-selected="true"]){border-color:var(--accent)!important;color:var(--fg)!important;background:var(--panel)!important}
+html body :is(.seg.clseg,.seg.clbands,#bandseg,#f_tbl #view>.seg)>button i{width:8px!important;height:8px!important;margin-right:6px}
+/* selectores compactos */
+html body .hfsel .hfl,html body .cltb .hfl,html body .clsel .hfl{display:none!important}
+html body :is(.hfo2,[data-clsortsel],#xhs,#lbf3x){height:34px!important;min-height:34px!important;padding:0 28px 0 10px!important;border:1px solid var(--line)!important;border-radius:7px!important;background-color:var(--panel2)!important;color:var(--fg)!important;font:600 .84rem var(--f-s,inherit)!important;width:auto!important;max-width:100%;box-shadow:none!important}
+html body .cltb{display:flex!important;flex-wrap:wrap;gap:6px!important;align-items:center;margin:6px 0 8px!important}
+html body .cltb>*{flex:0 1 auto!important;margin:0!important;min-width:0}
+html body .rectb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+html body .rectb>.hfc,html body .rectb>.recm{margin:0!important}
+html body .rectb .hfc{flex:0 1 auto;min-width:0}
+html body .rectb .hfsel{display:block;margin:0}
+html body .rectb .recm>button{min-height:30px!important;padding:2px 12px!important}
+html body #explo .xhs{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--muted)}
+@media (pointer:coarse){html body :is(.recm,.seg.xview,.seg.cbview,.seg.clview,#f_tbl .tabs,#lyseg,#pathseg,#densseg)>button{min-height:36px!important}
+ html body :is(.seg.clseg,.seg.clbands,#bandseg,#mcatrow,#explo .xhf>.seg,#f_tbl #view>.seg,.seg.bmseg,#mapsw,#mapctlw>.seg,.seg.zbtns,#mapmodes,#dxmodes)>button{min-height:36px!important}
+ html body :is(.hfo2,[data-clsortsel],#xhs){height:36px!important;min-height:36px!important}}
+/* 2.15.12: el botón suelto «⌄» de la barra de estación dice qué abre: «Más» (antena, altura, suelo) */
+html body .sline>#stbtn{width:auto!important;min-width:0!important;padding:0 10px!important;gap:6px!important;display:inline-flex!important;align-items:center!important}
+html body .sline>#stbtn::after{content:"Más";order:0;font-size:.9em;white-space:nowrap}
+html[lang="en"] body .sline>#stbtn::after{content:"More"}
+html body :is(.recm,.seg.xview,.seg.cbview,.seg.clview,#f_tbl .tabs,#lyseg,#pathseg,#densseg,.seg.clseg,.seg.clbands,#bandseg,#mcatrow,#explo .xhf>.seg,#f_tbl #view>.seg,.seg.bmseg,#mapsw,#mapctlw>.seg,.seg.zbtns,#mapmodes,#dxmodes)>button,html body :is(.hfo2,[data-clsortsel],#xhs){font-family:var(--f-b)!important;letter-spacing:0!important;text-transform:none!important}
+html body :is(.hfo2,[data-clsortsel],#xhs){font-size:.86rem!important}
+html body #explo .xhf.cltb{margin:0 0 10px!important}
+html body #explo .xhf.cltb select{height:34px!important;min-height:34px!important;padding:0 28px 0 10px!important;border:1px solid var(--line)!important;border-radius:7px!important;background-color:var(--panel2)!important;color:var(--fg)!important;font:600 .86rem var(--f-b)!important;width:auto!important;max-width:100%}
+@media (pointer:coarse){html body #explo .xhf.cltb select{height:36px!important;min-height:36px!important}}
+html body .cltb>*{flex:0 0 auto!important;max-width:100%}
+html body .cltb select{max-width:100%;text-overflow:ellipsis}
+html body .libro.lb3 details.lbfold>summary{flex-wrap:wrap;white-space:normal;overflow:visible;row-gap:0;padding:8px 0;box-sizing:border-box}
+html body .libro.lb3 details.lbfold .lbms{overflow:visible;text-overflow:clip;white-space:normal}

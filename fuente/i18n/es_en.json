@@ -1972,5 +1972,22 @@
  "todo el día": "all day",
  "De 6 m a SHF": "From 6 m to SHF",
  "Libro de guardia": "Logbook",
- "Activa el modo concursos para verlo.": "Turn on contest mode to see it."
+ "Activa el modo concursos para verlo.": "Turn on contest mode to see it.",
+ "Oídas ahora": "Heard now",
+ "Ranking ahora": "Ranking now",
+ "Zona: todas": "Zone: all",
+ "Zona: Europa": "Zone: Europe",
+ "Zona: África": "Zone: Africa",
+ "Zona: Asia": "Zone: Asia",
+ "Zona: Norteamérica": "Zone: North America",
+ "Zona: Sudamérica": "Zone: South America",
+ "Zona: Oceanía": "Zone: Oceania",
+ "Orden: recientes": "Order: recent",
+ "Orden: raras y que te faltan": "Order: rare and needed",
+ "Orden: más spots": "Order: most spots",
+ "Orden: más lejanas": "Order: farthest",
+ "Modo:": "Mode:",
+ "Modo: todos": "Mode: all",
+ "Orden": "Order",
+ "Ahora no hay activaciones DCE, DEFE ni DMVE ni spots de socios.": "No DCE, DEFE or DMVE activations or member spots right now."
 }

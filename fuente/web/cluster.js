@@ -606,10 +606,10 @@ function renderClub(){const box=$("club");if(!box||typeof SPOTS!=="function")ret
   let V="all";try{const v=localStorage.getItem("acracb_clubview");if(v==="dip"||v==="soc")V=v}catch(_){}
   const b=(k,t,n)=>`<button type="button" data-cbview="${k}" aria-pressed="${V===k}">${t} <small>${n}</small></button>`;
   const hid=x=>V==="dip"&&!x.d||V==="soc"&&!x.m;
-  box.innerHTML=`<div class="cdip">${String(cd.hd||"").replace(/<p class="note cdipn">[\s\S]*?<\/p>/,"")}</div><div class="seg clfor clview cbview" role="group" aria-label="${T("Qué ver","What to show")}">${b("all",T("Todos","All"),it.length)}${b("dip",T("Diplomas ACRACB","ACRACB awards"),nD)}${b("soc",T("Spots de socios","Member spots"),nM)}</div>`+
+  box.innerHTML=`<div class="cdip">${String(cd.hd||"").replace(/<p class="note cdipn">[\s\S]*?<\/p>/,"")}</div><div class="seg clfor clview cbview" role="group" aria-label="${T("Qué ver","What to show")}">${b("all",T("Todos","All"),it.length)}${b("dip",T("Diplomas","Awards"),nD)}${b("soc",T("Socios","Members"),nM)}</div>`+
     `<p class="xpl note cbnote">${T("Activaciones de DCE, DEFE y DMVE y spots que comunican los socios con «Anunciar», en la última hora. Lo más reciente, arriba.","DCE, DEFE and DMVE activations and spots members post with «Spot it», in the last hour. Newest first.")}</p>`+
     (it.length?`<div class="cblist">${it.map(x=>nearRow(x.s,x.a).replace(/^(\s*<[a-z]+)/i,`$1 data-cbd="${x.d?1:0}" data-cbm="${x.m?1:0}"`).replace(/^(\s*<[a-z]+[^>]*?class=")/i,`$1${hid(x)?"ghid ":""}`)).join("")}</div>`
-      :`<div class="empty">${T("Ahora no hay activaciones de los diplomas DCE, DEFE ni DMVE ni spots de socios en el clúster. Cuando un socio anuncia una estación con «Anunciar», sale aquí para todos.","No activations for the DCE, DEFE or DMVE awards or member spots on the cluster right now. When a member posts a station with «Spot it», it shows here for everyone.")}</div>`)}
+      :`<div class="empty">${T("Ahora no hay activaciones DCE, DEFE ni DMVE ni spots de socios.","No DCE, DEFE or DMVE activations or member spots right now.")}</div>`)}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-cbview]");if(!b)return;const v=b.dataset.cbview;try{localStorage.setItem("acracb_clubview",v)}catch(_){}
   b.parentElement.querySelectorAll("[data-cbview]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
   document.querySelectorAll("#club .cblist>[data-cbd]").forEach(x=>x.classList.toggle("ghid",v==="dip"&&x.dataset.cbd!=="1"||v==="soc"&&x.dataset.cbm!=="1"))});
@@ -816,7 +816,7 @@ function xfSync(){const cs=$("srcs");if(cs){const r=window.ACRACB_hfRaw?ACRACB_h
 /* 2.13.60: el mismo control en el clúster, el mapa y «Qué hacer ahora»: tu continente · todo el mundo · otro */
 window.ACRACB_contName=k=>contName(k);
 window.ACRACB_afterHF=()=>{MSC=null;try{if(window.ACRACB_ezviz)ACRACB_ezviz()}catch(_){}try{render()}catch(_){}try{heatRender()}catch(_){}try{mapCat()}catch(_){}try{srchRun()}catch(_){}};
-window.ACRACB_hfCtl=(cmp)=>{const pre=cmp?T("Oídos: ","Heard: "):"";const raw=window.ACRACB_hfRaw?ACRACB_hfRaw():"auto",my=xfAuto(),cur=window.ACRACB_HF?ACRACB_HF():"";const isMy=raw==="auto"||(my&&raw===my),isAll=raw==="";
+window.ACRACB_hfCtl=(cmp)=>{cmp=1;/* 2.15.12: siempre compacto («Oídos: …»), igual en todas las secciones */const pre=cmp?T("Oídos: ","Heard: "):"";const raw=window.ACRACB_hfRaw?ACRACB_hfRaw():"auto",my=xfAuto(),cur=window.ACRACB_HF?ACRACB_HF():"";const isMy=raw==="auto"||(my&&raw===my),isAll=raw==="";
   const oth=CONTS.filter(x=>x[0]!==my),other=!isMy&&!isAll?raw:"";
   /* 2.15.4: un solo desplegable compacto (antes título, dos botones y otro desplegable: tres líneas en el móvil) */
   return `<label class="hfsel"><span class="hfl">${T("Oídos desde","Heard from")}</span><select class="hfo2${isAll||other?" on":""}" aria-label="${T("Spots oídos desde","Spots heard from")}"><option value="auto"${isMy?" selected":""}>${pre}${my?contName(my)+T(" (tú)"," (you)"):T("Tu continente","Your continent")}</option><option value=""${isAll?" selected":""}>${pre}${pre?T("todo el mundo","whole world"):T("Todo el mundo","Whole world")}</option>${oth.map(x=>`<option value="${x[0]}"${other===x[0]?" selected":""}>${pre}${T(x[1],x[2])}</option>`).join("")}</select></label>`};
