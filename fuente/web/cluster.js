@@ -733,9 +733,12 @@ function heatDraw(){const w=$("clheat"),cv=w&&w.querySelector("canvas.hcv"),d=HL
   if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph}const g=cv.getContext("2d");if(!g)return;
   const nc=HC.length,nr=d.bands.length,cw=pw/nc,ch=ph/nr,red=document.documentElement.classList.contains("redn");
   /* 1) intensidad: manchas suaves en gris, que se suman */
-  const o=document.createElement("canvas");o.width=pw;o.height=ph;const og=o.getContext("2d");const R=Math.max(cw,ch)*.95;
-  d.bands.forEach((b,r)=>HC.forEach((c,k)=>{const v=d.n(b,c);if(!v)return;const t=v/d.mx,x=(k+.5)*cw,y=(r+.5)*ch,rg=og.createRadialGradient(x,y,0,x,y,R);
-    const al=.12+.68*t;rg.addColorStop(0,`rgba(0,0,0,${al})`);rg.addColorStop(.42,`rgba(0,0,0,${al*.5})`);rg.addColorStop(1,"rgba(0,0,0,0)");og.fillStyle=rg;og.fillRect(x-R,y-R,2*R,2*R)}));
+  const o=document.createElement("canvas");o.width=pw;o.height=ph;const og=o.getContext("2d");
+  /* 2.15.19: cada mancha es una elipse del tamaño de su casilla (antes un círculo enorme que se cortaba en los bordes del gráfico) */
+  const rx=cw*.62,ry=ch*.66;
+  d.bands.forEach((b,r)=>HC.forEach((c,k)=>{const v=d.n(b,c);if(!v)return;const t=v/d.mx,x=(k+.5)*cw,y=(r+.5)*ch;
+    const al=.14+.7*t;og.save();og.translate(x,y);og.scale(rx,ry);const rg=og.createRadialGradient(0,0,0,0,0,1);
+    rg.addColorStop(0,`rgba(0,0,0,${al})`);rg.addColorStop(.5,`rgba(0,0,0,${al*.55})`);rg.addColorStop(1,"rgba(0,0,0,0)");og.fillStyle=rg;og.fillRect(-1,-1,2,2);og.restore()}));
   /* 2) color: cada punto toma el de la escala según su intensidad */
   const im=og.getImageData(0,0,pw,ph),px=im.data;let am=1;for(let q=3;q<px.length;q+=4)if(px[q]>am)am=px[q];const sc=255/am;
   for(let q=0;q<px.length;q+=4){const a=px[q+3];if(!a)continue;const k=Math.min(255,Math.round(a*sc))*3;let r0=HLUT[k],g0=HLUT[k+1],b0=HLUT[k+2];if(red){const L=.2126*r0+.7152*g0+.0722*b0;r0=Math.min(255,40+L*1.1);g0=L*.12;b0=L*.08}
@@ -758,7 +761,7 @@ function heatRender(){const sp=$("spots");if(!sp)return;let w=$("clheat");
      tipos DX/activaciones, misma ventana de tiempo): las da render() en HPOP. Antes contaba por su cuenta (solo la última
      hora y solo las oídas desde tu continente, y se perdía las que no traen de dónde es quien las oye) y no cuadraba */
   const POP=HPOP||[];const NOC=new Set(),NOF=new Set(),ALLK=new Set();
-  const bset=new Set(BSEL.size?HBALL.filter(b=>BSEL.has(b)):HBDEF);POP.forEach(x=>{if(HBALL.includes(x.band))bset.add(x.band)});const bands=HBALL.filter(b=>bset.has(b));
+  /* 2.15.19: el gráfico entero: siempre todas tus bandas (las filtradas, además) */const bset=new Set(HBDEF);[...BSEL].forEach(b=>{if(HBALL.includes(b))bset.add(b)});POP.forEach(x=>{if(HBALL.includes(x.band))bset.add(x.band)});const bands=HBALL.filter(b=>bset.has(b));
   for(const x of POP){const sk=SK(x.call);ALLK.add(sk);
     if(from!=="ALL"){/* 2.11.291: cuenta si la oyó alguien de ese continente, no solo el primero de los que la anunciaron
       (un spot que llega de varios clústeres trae a todos los que la oyeron; antes solo contaba el primero) */
@@ -785,7 +788,7 @@ function heatRender(){const sp=$("spots");if(!sp)return;let w=$("clheat");
   w.innerHTML=`<summary><span class="htit">${T("Actividad","Activity")}</span> <span class="hsum"><span class="hsf">${hsum}</span><span class="hss">${!NA0?T("sin estaciones","no stations"):from==="ALL"?NA0:T(`${shown.size} de ${NA0}`,`${shown.size} of ${NA0}`)}</span></span></summary>
 <div class="hlay"><div class="hplot" role="group" aria-label="${T("Mapa de actividad: bandas en filas, continentes en columnas","Activity map: bands in rows, continents in columns")}">
 <span class="hcor"></span>${HC.map(c=>`<span class="hch" title="${e2(cn(c))}">${c}</span>`).join("")}
-<span class="hrl">${bands.map(b=>`<span>${e2(bn(b))}</span>`).join("")}</span>
+<span class="hrl">${bands.map(b=>`<span${BSEL.size&&!BSEL.has(b)?` class="hoff" title="${T("Fuera de tus filtros","Outside your filters")}"`:""}>${e2(bn(b))}</span>`).join("")}</span>
 <div class="hcvw"><canvas class="hcv" aria-hidden="true"></canvas><div class="hcells">${cells}</div>${shown.size?"":`<div class="hnone">${T("Sin actividad","No activity")}</div>`}</div></div>
 <div class="hside"><label class="hfrom">${T("Oído desde","Heard from")} <select id="hfrom">${opts}</select></label>
 ${top.length?`<div class="htop"><b>${T("Lo más activo","Busiest")}</b><ol>${top.slice(0,3).map(([b,c,v])=>`<li><button type="button" data-hb="${b}" data-hc="${c}" data-hm="${from}"><span>${e2(BANDS[b])} · ${e2(cn(c))}</span><em>${est(v)}</em></button></li>`).join("")}</ol></div>`:`<p class="htop0">${from==="ALL"?T("El clúster no tiene ahora estaciones con tu modo, tus bandas y tus tipos.","The cluster has no stations now with your mode, bands and types."):T(`Ninguna de las estaciones del clúster se ha oído desde ${cn(from)}.`,`None of the cluster stations has been heard from ${cn(from)}.`)}</p>`}

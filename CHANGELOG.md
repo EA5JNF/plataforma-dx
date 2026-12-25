@@ -5,6 +5,24 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.19
+
+- Resumen, «Ahora» rehecho: arriba, tres datos en una franja (mejor rumbo, mejor banda y cuántas estaciones; con «Previsión», zonas). Al tocarlos se abre su detalle.
+- La rosa y los rumbos van plegados en «Rosa y rumbos» (con cuántos rumbos activos) y la rosa es más pequeña: ya no ocupa la pantalla entera del móvil.
+- «Bandas ahora»: el resumen con una sola letra, sin puntos ni iconos sueltos.
+- En tableta y ordenador, las tarjetas ya no se estiran a la altura de la de al lado.
+- Clúster, «Actividad»: el gráfico sale entero, con todas tus bandas aunque filtres (las que quedan fuera del filtro, con la etiqueta más tenue), y cada mancha ocupa su casilla sin cortarse en los bordes.
+- Lo elegido vuelve a verse relleno, como antes (igual que «SSB» en Filtros), en todos los botones de la plataforma: en tema claro, fondo de color y letra blanca; en modo rojo, fondo rojo; en oscuro, como estaba.
+
+---
+
+- Summary, «Now» redone: on top, three figures in a strip (best heading, best band and how many stations; with «Forecast», zones). Tap them to open their details.
+- The rose and headings are folded under «Rose and headings» (with how many active headings) and the rose is smaller: it no longer fills the whole phone screen.
+- «Bands now»: the summary in a single font, without loose dots or icons.
+- On tablet and desktop, cards no longer stretch to the height of the one beside them.
+- Cluster, «Activity»: the chart shows in full, with all your bands even when filtering (those outside the filter with a fainter label), and each spot fills its cell without being cut at the edges.
+- Selected options are filled again, as before (like «SSB» in Filters), on every button across the platform: in light theme, coloured background and white text; in red mode, red background; in dark, as it was.
+
 ## 2.15.18
 
 - Clúster, «Más»: Actividad, Diplomas ACRACB y Fuentes son ahora idénticos en cualquier pantalla y navegador: mismo margen, misma altura, misma letra y misma flecha. Antes, en iPad y en algunos navegadores, salían con alturas y sangrías distintas. En móvil, los escudos de los diplomas no se muestran en esa línea para que quepa en una sola. El botón dice «Más · actividad · diplomas», en el mismo orden.
