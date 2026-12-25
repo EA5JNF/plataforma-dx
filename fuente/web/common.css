@@ -4527,3 +4527,15 @@ html body #clmore .cmb>details,html body #clmore .cmb>*>details:first-child{marg
 html body #clmore .cmb>details>summary,html body #clmore .cmb>*>details:first-child>summary{padding:8px 10px!important;min-height:0!important;margin:0!important}
 html body #clmore .cmb>*{margin:0!important}
 html body #clmore #clmoreinfo{padding:2px 2px 0}
+html body #clmore details.cminf>summary{font-weight:700;color:var(--fg);cursor:pointer}
+html body #clmore details.cminf[open]>*:not(summary){margin:6px 10px!important}
+html body #clmore details.cminf[open]>*:last-child{margin-bottom:10px!important}
+/* 2.15.15: los tres desplegables de «Más» iguales: misma flecha, mismo tamaño */
+html body #clmore details.cminf>summary{list-style:none;display:flex;align-items:center;gap:6px;padding:8px 10px!important;font:700 .9rem var(--f-b)!important;color:var(--fg)}
+html body #clmore details.cminf>summary::-webkit-details-marker{display:none}
+html body #clmore details.cminf>summary::before{content:"▸";color:var(--accent);font-size:.8em}
+html body #clmore details.cminf[open]>summary::before{content:"▾"}
+html body #clmore #clmoreinfo{padding:0!important}
+html body #clmore details.cminf>summary{font-size:.8rem!important;color:var(--accent)!important;padding-left:12px!important}
+html body #clmore details.cminf>summary{padding-left:21px!important}
+html body .ezviz .evmixh{margin:8px 0 2px;font:700 .7rem var(--f-m,monospace);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}

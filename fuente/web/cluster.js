@@ -303,7 +303,7 @@ function recCards(go,dxn){const out=[];
   /* 2.15.13: a primera vista, como mucho 3; el resto en «Ver N más» */
   const N3=3,ex=out.slice(N3);
   return out.length?`<div class="alc reccards">${out.slice(0,N3).join("")}</div>`+(ex.length?`<details class="recx"${window.__recxO?" open":""}><summary>${T(`Ver ${ex.length} más`,`Show ${ex.length} more`)}</summary><div class="alc reccards">${ex.join("")}</div></details>`:""):""}
-window.ACRACB_recCards=recCards;document.addEventListener("toggle",ev=>{const d=ev.target;if(d&&d.classList&&d.classList.contains("recx"))window.__recxO=d.open},true);
+window.ACRACB_recCards=recCards;document.addEventListener("toggle",ev=>{const d=ev.target;if(d&&d.classList&&d.classList.contains("cminf"))window.__srcdO=d.open},true);document.addEventListener("toggle",ev=>{const d=ev.target;if(d&&d.classList&&d.classList.contains("recx"))window.__recxO=d.open},true);
 /* 2.6.4: «¿Lo oyes?» en las tarjetas de estaciones activas. Tu escucha de esa estación concreta (banda, hora, modo y, si quieres,
    la lectura del S-metro) entra en la calibración de tu estación y, durante 45 minutos, es la prueba más fuerte para esa zona:
    si la oyes, el camino está abierto; si no la oyes, su probabilidad baja. */
@@ -645,7 +645,7 @@ function clubStrip(){const sp=$("spots"),lg=window.ACRACB_eaclub;if(!sp||!lg)ret
   /* 2.11.289: desplegable con el mismo aspecto que «Filtros»: la línea dice cuántos hay en el aire y, al abrirla,
      salen las tres tarjetas y las activaciones (lo mismo que en DX › Club) */
   if(w&&w.tagName!=="DETAILS"){w.remove();w=null}
-  if(!w){w=document.createElement("details");w.id="cdstrip";w.className="clfold cdfold";const cm=clMore();if(cm)cm.insertBefore(w,cm.firstChild);else sp.parentNode.insertBefore(w,sp.nextSibling);
+  if(!w){w=document.createElement("details");w.id="cdstrip";w.className="clfold cdfold";const cm=clMore();/* 2.15.15: primero Actividad, luego Diplomas */const hz=$("clheat");if(cm){if(hz&&hz.parentNode===cm)hz.insertAdjacentElement("afterend",w);else cm.insertBefore(w,cm.firstChild)}else sp.parentNode.insertBefore(w,sp.nextSibling);
     let o=false;try{o=localStorage.getItem("acracb_cdopen")==="1"}catch(_){}w.open=o;
     w.addEventListener("toggle",()=>{try{localStorage.setItem("acracb_cdopen",w.open?"1":"0")}catch(_){}})}
   const cd=clubDip(),n=cd.n;w.classList.toggle("on",!!n);
@@ -746,7 +746,7 @@ function heatDraw(){const w=$("clheat"),cv=w&&w.querySelector("canvas.hcv"),d=HL
   g.strokeStyle=red?"rgba(255,60,60,.16)":"rgba(150,170,210,.16)";g.lineWidth=Math.max(1,dpr);g.beginPath();
   for(let k=1;k<nc;k++){const x=Math.round(k*cw)+.5;g.moveTo(x,0);g.lineTo(x,ph)}for(let r=1;r<nr;r++){const y=Math.round(r*ch)+.5;g.moveTo(0,y);g.lineTo(pw,y)}g.stroke()}
 function heatRender(){const sp=$("spots");if(!sp)return;let w=$("clheat");
-  if(!w){w=document.createElement("details");w.id="clheat";w.className="clheat";const cm=clMore();const cd=$("cdstrip"),mi=$("clmoreinfo");if(cm){if(cd&&cd.parentNode===cm)cd.insertAdjacentElement("afterend",w);else if(mi&&mi.parentNode===cm)cm.insertBefore(w,mi);else cm.appendChild(w)}else sp.parentNode.insertBefore(w,sp.nextSibling);
+  if(!w){w=document.createElement("details");w.id="clheat";w.className="clheat";const cm=clMore();if(cm){cm.insertBefore(w,cm.firstChild)}else sp.parentNode.insertBefore(w,sp.nextSibling);
     w.addEventListener("toggle",()=>{HOPEN=w.open;try{localStorage.setItem("acracb_heatopen",HOPEN?"1":"0")}catch(_){}if(w.open)heatRender()});
     /* 2.13.60: el «Oído desde» de aquí es el de toda la plataforma */w.addEventListener("change",ev=>{if(ev.target&&ev.target.id==="hfrom"&&window.ACRACB_hfSet){const v=ev.target.value;ACRACB_hfSet(v==="ALL"?"":v===contLL(typeof TXP!=="undefined"?TXP:null)?"auto":v)}});
     /* 2.11.265: al tocar una casilla, sus estaciones salen justo debajo del mapa (antes se iba al buscador, arriba del todo) */
@@ -782,7 +782,7 @@ function heatRender(){const sp=$("spots");if(!sp)return;let w=$("clheat");
   const hsum0=!NA0?(HVL?T(`ninguna en «${HVL}» con tus filtros`,`none in «${HVL}» with your filters`):T("el clúster no tiene estaciones ahora con tus filtros","the cluster has no stations now with your filters")):from==="ALL"?T(`${NA0} ${NA0===1?"estación":"estaciones"}, las del clúster${brk}`,`${NA0} station${NA0===1?"":"s"}, those in the cluster${brk}`):T(`${shown.size} de las ${NA0} del clúster, oídas desde ${cn(from)}`,`${shown.size} of the ${NA0} in the cluster, heard from ${cn(from)}`);const hsum=hsum0+(NA0?hvs:"");
   const hmiss=(NOC.size?" "+T(`${NOC.size} sin continente conocido no salen en el mapa.`,`${NOC.size} with no known continent are not on the map.`):"")+(NOF.size?" "+T(`${NOF.size} no dicen desde dónde se oyeron.`,`${NOF.size} do not say where they were heard from.`):"");
   w.style.setProperty("--hnr",bands.length);
-  w.innerHTML=`<summary><span class="htit">${T("Actividad por banda y continente","Activity by band and continent")}</span> <span class="hsum"><span class="hsf">${hsum}</span><span class="hss">${!NA0?T("sin estaciones","no stations"):from==="ALL"?NA0:T(`${shown.size} de ${NA0}`,`${shown.size} of ${NA0}`)}</span></span></summary>
+  w.innerHTML=`<summary><span class="htit">${T("Actividad","Activity")}</span> <span class="hsum"><span class="hsf">${hsum}</span><span class="hss">${!NA0?T("sin estaciones","no stations"):from==="ALL"?NA0:T(`${shown.size} de ${NA0}`,`${shown.size} of ${NA0}`)}</span></span></summary>
 <div class="hlay"><div class="hplot" role="group" aria-label="${T("Mapa de actividad: bandas en filas, continentes en columnas","Activity map: bands in rows, continents in columns")}">
 <span class="hcor"></span>${HC.map(c=>`<span class="hch" title="${e2(cn(c))}">${c}</span>`).join("")}
 <span class="hrl">${bands.map(b=>`<span>${e2(bn(b))}</span>`).join("")}</span>
@@ -933,7 +933,7 @@ function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS
       :CLVIEW==="acr"?T(`Ninguna activación de DCE, DEFE ni DMVE en ${CMSTXT()}${bl} en la última hora.`,`No DCE, DEFE or DMVE activations in ${CMSTXT()}${bl} in the last hour.`)
       :CLVIEW==="act"?T(`Ningún activador en ${CMSTXT()}${bl} en la última hora.`,`No activators in ${CMSTXT()}${bl} in the last hour.`)
       :T(`Sin spots de ${CMSTXT()} útiles${bl} ahora.`,`No useful ${CMSTXT()} spots${bl} right now.`)}</div>`;
-  const MI=HIDL+`<details class="srcd"><summary>${T("Fuentes","Sources")}</summary>${srcs.map(x=>`<p class="note">${x}</p>`).join("")}</details>`;
+  /* 2.15.15: «No salen…» va dentro del desplegable, con las fuentes */const MI=`<details class="srcd cminf"${window.__srcdO?' open=""':""}><summary>${HIDL?T("Fuentes y spots que no salen","Sources and hidden spots"):T("Fuentes","Sources")}</summary>${HIDL}${srcs.map(x=>`<p class="note">${x}</p>`).join("")}</details>`;
   box.innerHTML=h;try{const cm=clMore(),mi=$("clmoreinfo");if(mi&&mi.innerHTML!==MI)mi.innerHTML=MI;void cm}catch(_){}try{srchInit();if($("srchq")&&$("srchq").value)srchRun()}catch(_){}}
 window.ACRACB_clrender=render;
 

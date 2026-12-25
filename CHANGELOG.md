@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.15
+
+- Clúster, «Más»: primero «Actividad», luego «Diplomas ACRACB» y al final «Fuentes y spots que no salen». El texto de los spots que no salen va dentro de ese desplegable. Los tres con el mismo aspecto.
+- «Hacia dónde apuntar»: con «Previsión» y «En el aire» marcados a la vez, la rosa y los rumbos suman las dos cosas (estaciones oídas y zonas con buena previsión); dentro de cada rumbo, separadas en «En el aire» y «Previsión». Antes solo salía lo oído.
+
+---
+
+- Cluster, «More»: first «Activity», then «ACRACB awards» and last «Sources and hidden spots». The text about hidden spots goes inside that fold. All three look the same.
+- «Where to point»: with «Forecast» and «On the air» both selected, the rose and the headings add both up (heard stations and zones with a good forecast); inside each heading they are split into «On the air» and «Forecast». Before, only heard stations showed.
+
 ## 2.15.14
 
 - «Sol y propagación» plegado ocupa una sola franja, de la misma altura que la de índices de encima: Ahora, Día, Noche y V-UHF, cada uno con su banda, y la flecha al final. Al tocarla se abre la previsión como siempre.
