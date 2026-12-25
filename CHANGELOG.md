@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.23
+
+- Resumen: «Bandas ahora» en forma de semáforo, lo primero de todo. Una casilla por cada una de tus bandas, también las altas (de 160 m a 23 cm y SHF): punto relleno y número si se oyen estaciones; punto hueco si solo la previsión la da abierta; apagada si está cerrada. Al tocar una banda: cuántas se oyen, hacia dónde, cuántas zonas da la previsión y sus estaciones con frecuencia, modo y «Apuntar». Sale elegida la banda que más se oye.
+- «Qué hacer ahora» se queda en su conclusión («Ahora: 40 m hacia 225° SO»), sus controles y «Más opciones»; las estaciones ya no se repiten, están en el semáforo. Fuera el antiguo desplegable «Bandas ahora».
+
+---
+
+- Summary: «Bands now» as a traffic light, first of all. One box for each of your bands, the high ones too (160 m to 23 cm and SHF): filled dot and number if stations are heard; hollow dot if only the forecast says it is open; dimmed if closed. Tap a band: how many are heard, which way, how many zones the forecast gives, and its stations with frequency, mode and «Log». The busiest band is selected.
+- «What to do now» keeps its conclusion («Now: 40 m towards 225° SW»), its controls and «More options»; stations are no longer repeated, they are in the traffic light. The old «Bands now» fold is gone.
+
 ## 2.15.22
 
 - Resumen reordenado: arriba «Qué hacer ahora» (la conclusión y las tres mejores estaciones); debajo «Próximas 12 horas»; luego «Previsión / En el aire» y los desplegables «Rosa y rumbos», «Bandas ahora» y «Raras en el aire»; al final, «Términos». Fuera el índice de arriba y la franja de tres datos, que repetían lo de «Qué hacer ahora» con otros números. Igual en móvil, tableta y ordenador.
