@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.21
+
+- Revisión de errores: ninguna página ni pestaña da errores (Chrome y Firefox, móvil y escritorio, español e inglés).
+- Corregido: la franja «Mejor rumbo · Mejor banda · Estaciones» y «Qué hacer ahora» podían decir bandas distintas (por ejemplo 20 m arriba y 40 m abajo). Ahora, con «En el aire», las dos salen de las mismas estaciones.
+
+---
+
+- Error review: no page or tab throws errors (Chrome and Firefox, mobile and desktop, Spanish and English).
+- Fixed: the «Best heading · Best band · Stations» strip and «What to do now» could name different bands (e.g. 20 m above and 40 m below). Now, with «On the air», both come from the same stations.
+
 ## 2.15.20
 
 - «Qué hacer ahora» reordenado. Arriba, la conclusión según lo que se oye de verdad: «Ahora: 40 m hacia 315° NO · 13 estaciones oídas en 40 m», contada con las mismas estaciones de la lista (tu modo o todos, según el botón). Debajo, las tres mejores, empezando por las de esa banda y las que de verdad se pueden trabajar (30 % o más). El resto de estaciones y lo que dice la previsión van juntos en un solo «Más opciones». Antes la recomendación de la previsión iba al final, a menudo no cuadraba con las bandas, y había dos botones «Ver más».

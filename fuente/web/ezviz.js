@@ -194,7 +194,7 @@ function html(){const h=nowH();let voa=false,clo=true;try{voa=!!EZV.voa;clo=!!EZ
   </div>`}
 /* 2.15.19: franja de tres datos encima de todo; cada uno abre su detalle */
 let KEY={nd:0,az:null,b:null,bn:0,tot:0},RSOPEN=(()=>{try{return localStorage.getItem("acracb_evrose")==="1"}catch(_){return false}})();
-function keyHTML(){const k=KEY;const un=k.mix?T("resultados","results"):k.fc?T("zonas","zones"):T("estaciones","stations");
+function keyHTML(){let k=KEY;/* 2.15.21: con «En el aire», los mismos datos que «Qué hacer ahora» (antes uno decía 20 m y el otro 40 m) */if(!k.fc&&!k.mix&&window.ACRACB_nowKey){const q=ACRACB_nowKey();if(q)k=Object.assign({},k,{b:q.b,az:q.az,tot:q.tot})}const un=k.mix?T("resultados","results"):k.fc?T("zonas","zones"):T("estaciones","stations");
   const it=(lab,val,go,col)=>`<button type="button" class="evki" data-evk="${go}"><small>${lab}</small><b${col?` style="color:${col}"`:""}>${val}</b></button>`;
   return `<div class="evkey" role="group" aria-label="${T("Resumen","Summary")}">${it(T("Mejor rumbo","Best heading"),k.az!=null?`${Math.round(k.az)}° ${pt16(k.az)}`:"—","rose")}${it(T("Mejor banda","Best band"),k.b!=null?bn(k.b):"—","bands",k.b!=null?bc(k.b):"")}${it(un.charAt(0).toUpperCase()+un.slice(1),String(k.tot||0),"bands")}</div>`}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#ezviz [data-evk]");if(!b)return;const w=b.dataset.evk==="rose"?document.querySelector("#ezviz details.evrosed"):document.querySelector("#ezviz details.evbandsd");if(!w)return;w.open=true;try{w.scrollIntoView({block:"start",behavior:"smooth"})}catch(_){w.scrollIntoView()}});
@@ -304,7 +304,7 @@ window.ACRACB_nowKey=()=>{try{const h=nowH();let bands=[];try{bands=BI0()}catch(
   const S=(typeof SPOTS==="function"?SPOTS():L.spots||[]).filter(s=>HFB(s.band)&&bands.includes(s.band));const cnt=new Map(),sec=new Map();
   for(const s of S){let e=null;try{e=spotEval(s,h)}catch(_){}if(!e)continue;const az=e.lp?e.laz:e.az;cnt.set(s.band,(cnt.get(s.band)||0)+1);if(isFinite(az)){const i=Math.round((((az%360)+360)%360)/22.5)%16,m=sec.get(s.band)||new Array(16).fill(0);m[i]++;sec.set(s.band,m)}}
   const tb=[...cnt.entries()].sort((a,b)=>b[1]-a[1])[0];if(!tb)return null;const sb=sec.get(tb[0])||[0],bi=sb.indexOf(Math.max(...sb));
-  return {b:tb[0],bn:bn(tb[0]),col:bc(tb[0]),n:tb[1],azt:`${Math.round(bi*22.5)}° ${pt16(bi*22.5)}`}}catch(_){return null}};
+  return {b:tb[0],bn:bn(tb[0]),col:bc(tb[0]),n:tb[1],az:bi*22.5,azt:`${Math.round(bi*22.5)}° ${pt16(bi*22.5)}`,tot:[...cnt.values()].reduce((a,b)=>a+b,0)}}catch(_){return null}};
 })();
 /* 2.13.14: la línea de estado de arriba («Actualizando…», «Actualización automática a las …») cambiaba de una a dos líneas cada
    minuto y empujaba toda la página arriba y abajo. Ahora guarda el alto mayor que ha tenido (hasta que cambie el ancho de la
