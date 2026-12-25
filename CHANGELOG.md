@@ -5,6 +5,26 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.13
+
+- Clúster: «Filtros» y «Más» en una sola barra con dos botones; cada uno abre su panel debajo, uno cada vez.
+- «Qué hacer ahora»: como mucho tres estaciones a la vista; el resto, en «Ver N más».
+- Libro de guardia: «Entidades por banda», tabla como la de QRZ con ✓ confirmada y • trabajada, y totales por banda. El buscador encuentra también por país («japón», «canarias»). En iPhone y iPad, aviso para añadir la plataforma a la pantalla de inicio y que Safari no borre el libro (se puede cerrar). Tras importar, la banda y el modo de partida son los del último QSO.
+- Mapa: «Ajustes del mapa» con el aspecto de los demás desplegables y la leyenda plegada en «Leyenda» (en pantalla completa se ve como siempre).
+- Todos los botones de filtro (también los del Mapa) con los mismos colores: lo elegido con borde de color.
+- «Rumbos» (Ahora): cada estación se toca y se abre su ficha, la misma del clúster (frecuencia, modo, quién la oye, probabilidad, «Apuntar»).
+- Índice del Resumen («Ahora · Qué hacer · Próximas horas · Términos») con botones rectangulares, como el resto.
+
+---
+
+- Cluster: «Filters» and «More» in a single bar with two buttons; each opens its panel below, one at a time.
+- «What to do now»: at most three stations in view; the rest under «Show N more».
+- Logbook: «Entities by band», a QRZ-like table with ✓ confirmed and • worked, and totals per band. The search also finds by country («japan», «canary»). On iPhone and iPad, a tip to add the platform to the home screen so Safari does not delete the logbook (it can be closed). After importing, the starting band and mode are those of the last QSO.
+- Map: «Map settings» looks like the other folds and the legend is folded under «Legend» (in full screen it shows as always).
+- All filter buttons (also on the Map) with the same colours: the selected one with a coloured border.
+- «Headings» (Now): tap a station to open its card, the same as in the cluster (frequency, mode, who hears it, probability, «Log»).
+- The Summary index («Now · What to do · Next hours · Terms») with rectangular buttons, like the rest.
+
 ## 2.15.12
 
 - Libro de guardia en tres partes: arriba la lista de QSO (fecha y hora UTC, indicativo, banda, modo, RST y ✓ si está confirmado); al tocar uno se ven todos sus datos y los botones Editar y Borrar. Debajo, «Nuevo QSO» con indicativo, banda, modo y «Apuntar QSO» en una línea; fecha, hora, frecuencia, RST y lo demás van en «Todos los datos», con un resumen a la vista. Importar, exportar y la copia van en «ADIF y copia». La banda y el modo de partida son los del último QSO.

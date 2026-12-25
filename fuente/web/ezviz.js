@@ -88,7 +88,8 @@ function secRows(r,i){const L0=r.secS[i]||[];if(!L0.length)return "";
   const ag=s=>{try{const a=spotAge(s);return a==null?"":(typeof ezAgoT==="function"?ezAgoT(a):Math.round(a)+" min")}catch(_){return ""}};
   const srt=L0.slice().sort((a,b)=>{let x=0,y=0;try{x=spotAge(a.s)||0;y=spotAge(b.s)||0}catch(_){}return x-y});const sh=ALLS.has(i)?srt:srt.slice(0,12);
   const fs=window.ACRACB_fShow||String;
-  return `<ul class="evsecl">${sh.map(x=>`<li><b class="evsc">${e2(x.s.call)}</b><span class="evsb" style="color:${bc(x.b)}">${bn(x.b)}</span><span class="evsf">${e2(fs(x.s.f))}</span><span class="evsm">${e2(x.s.mode||"")}</span><span class="evse">${e2(x.en)}${x.lp?` · <i>${T("paso largo","long path")}</i>`:""}</span><span class="evsa">${ag(x.s)}</span></li>`).join("")}</ul>
+  /* 2.15.14: cada estación se toca y se abre su ficha, la misma del clúster (frecuencia, modo, señal, «Apuntar»…) */
+  return `<ul class="evsecl evsecx">${sh.map(x=>`<li><details class="evsd" data-evsc="${e2(x.s.call)}" data-evsb="${x.b}" data-evsf="${e2(x.s.f||"")}"><summary><b class="evsc">${e2(x.s.call)}</b><span class="evsb" style="color:${bc(x.b)}">${bn(x.b)}</span><span class="evsf">${e2(fs(x.s.f))}</span><span class="evsm">${e2(x.s.mode||"")}</span><span class="evse">${e2(x.en)}${x.lp?` · <i>${T("paso largo","long path")}</i>`:""}</span><span class="evsa">${ag(x.s)}</span></summary><div class="evsdc"></div></details></li>`).join("")}</ul>
    ${!ALLS.has(i)&&srt.length>12?`<button type="button" class="lnk evsecm" data-evsall="${i}">${T("Ver las ","Show all ")}${srt.length}${T(""," ")} ›</button>`:""}`}
 function topDirs(r){const sums=r.sec.map(m=>[...m.values()].reduce((a,b)=>a+b,0));const all=sums.map((n,i)=>({i,n})).filter(x=>x.n).sort((a,b)=>b.n-a.n);
   for(const i of [...OPENS])if(!sums[i])OPENS.delete(i);
@@ -288,3 +289,10 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 (()=>{try{const u=document.getElementById("updst");if(!u||typeof MutationObserver!=="function")return;let mx=0,w=innerWidth;
   const fit=()=>{if(innerWidth!==w){w=innerWidth;mx=0}u.style.minHeight="";const h=u.offsetHeight;if(h>mx)mx=h;if(mx)u.style.minHeight=mx+"px"};
   new MutationObserver(fit).observe(u,{childList:true,characterData:true,subtree:true});addEventListener("resize",()=>{if(innerWidth!==w)fit()},{passive:true});fit()}catch(_){}})();
+
+/* 2.15.14: ficha de la estación al abrir su fila en «Rumbos» */
+document.addEventListener("toggle",ev=>{const d=ev.target;if(!d||!d.matches||!d.matches("details.evsd"))return;const c=d.querySelector(":scope>.evsdc");if(!c)return;if(!d.open){c.innerHTML="";return}
+  try{const call=d.dataset.evsc,b=+d.dataset.evsb,f=d.dataset.evsf;const S=(typeof L!=="undefined"&&L.spots)||[];
+    const s=S.find(z=>z.call===call&&z.band===b&&String(z.f||"")===f)||S.find(z=>z.call===call&&z.band===b);if(!s){c.innerHTML="";return}
+    let e={p:0,t:null},a=null;try{e=spotEval(s,localNow())||e}catch(_){}try{a=spotAge(s)}catch(_){}
+    c.innerHTML=window.ACRACB_recCards?ACRACB_recCards([{s,e,a}],[]):""}catch(_){c.innerHTML=""}},true);

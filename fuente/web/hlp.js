@@ -13,3 +13,12 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
 let t=0;const soon=()=>{clearTimeout(t);t=setTimeout(scan,300)};
 try{new MutationObserver(soon).observe(document.body,{childList:true,subtree:true})}catch(_){}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",scan);else scan();})();
+/* 2.15.13: Mapa: la leyenda va plegada detrás de un botón «Leyenda» (en pantalla completa se ve como siempre) */
+(()=>{const T=(es,en)=>window.ACRACB_LANG==="en"?en:es;
+function mk(){const lg=document.getElementById("mlegend");if(!lg)return;const card=lg.parentElement;if(!card||document.getElementById("mlgb"))return;
+  const b=document.createElement("button");b.type="button";b.id="mlgb";b.className="mlgb";b.setAttribute("aria-controls","mlegend");b.innerHTML=`<b>${T("Leyenda","Legend")}</b><span>${T("colores, símbolos y líneas","colours, symbols and lines")}</span>`;
+  let on=false;try{on=localStorage.getItem("acracb_mlg")==="1"}catch(_){}
+  const set=v=>{card.classList.toggle("mlgon",v);b.setAttribute("aria-expanded",String(v))};set(on);
+  b.onclick=()=>{const v=!card.classList.contains("mlgon");set(v);try{localStorage.setItem("acracb_mlg",v?"1":"0")}catch(_){}};
+  lg.insertAdjacentElement("beforebegin",b)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mk);else mk();setTimeout(mk,1500)})();

@@ -266,7 +266,12 @@ function rowHTML(r){const f=r.f,d=new Date(r.ts||0),loc=EN()?"en-GB":"es-ES";
     `<div class="lbdet">${it(T("Entidad","Entity"),ent)}${it(T("Frecuencia","Frequency"),fq?fq+" MHz":"")}${it(T("Nombre","Name"),f.NAME)}${it("QTH",f.QTH)}${it("Locator",f.GRIDSQUARE)}${it(T("Referencia","Reference"),ref)}${it(T("Propagación","Propagation"),pr)}${it(T("Potencia","Power"),f.TX_PWR?f.TX_PWR+" W":"")}${it("QSL",cft)}${it(T("Notas","Notes"),f.COMMENT)}`+
     `<span class="lbbt"><button type="button" class="btn" data-lbe="${r.id}" aria-label="${T("Editar","Edit")} ${e2(callOf(f))}">${T("Editar","Edit")}</button><button type="button" class="btn lbdel" data-lbd="${r.id}" aria-label="${T("Borrar","Delete")} ${e2(callOf(f))}">${T("Borrar","Delete")}</button></span></div></details>`}
 let FB="",FM="",FS="";const filt=()=>!!(Q.trim()||FB||FM||FS);
-function sel(M){const q=Q.toUpperCase().replace(/\s+/g,"");return M.filter(x=>(!q||(x.c||"").includes(q))&&(!FB||x.bk===FB)&&(!FM||x.mk===FM)&&(!FS||(FS==="c"?x.cf:!x.cf)))}
+/* 2.15.13: buscar también por entidad («japón», «canarias»): indicativo → entidad, guardado en memoria */
+const NRM=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();
+const CE=new Map();function entOfCall(c){if(!CE.has(c)){let d=0;try{const r=callEnt(c);d=r&&r.dxcc||0}catch(e){}CE.set(c,String(d))}return CE.get(c)}
+let EQK="",EQS=null;function entIds(raw){const n=NRM(raw);if(n.length<3||/\d/.test(n))return null;if(n===EQK)return EQS;EQK=n;EQS=null;
+  try{const D=typeof DXDg==="function"?DXDg().d:null;if(D){const o=new Set();for(const k of Object.keys(D)){let nm="";try{nm=typeof dxName==="function"?dxName(+k):""}catch(e){}if(NRM(nm).includes(n)||NRM(D[k]&&D[k][1]).includes(n))o.add(String(k))}if(o.size)EQS=o}}catch(e){}return EQS}
+function sel(M){const q=Q.toUpperCase().replace(/\s+/g,""),es=entIds(Q);return M.filter(x=>(!q||(x.c||"").includes(q)||(es&&es.has(entOfCall(x.c))))&&(!FB||x.bk===FB)&&(!FM||x.mk===FM)&&(!FS||(FS==="c"?x.cf:!x.cf)))}
 let LQ=0;async function list(){const box=$("lblist");if(!box)return;const my=++LQ;const rows=[];let tot=0;const q=Q.toUpperCase().replace(/\s+/g,"");const from=PAGE*PG;
   try{const M=await memBuild();const hit=filt()?sel(M):M;tot=hit.length;const ids=hit.slice(from,from+PG).map(x=>x.id);
     if(ids.length){const {s}=await os("readonly");const got=await Promise.all(ids.map(id=>P(s.get(id))));got.forEach(r=>{if(r)rows.push(r)})}}catch(e){box.innerHTML=`<p class="note">${T("Este navegador no deja guardar el libro (quizá el modo privado). Prueba en una ventana normal.","This browser does not allow saving the logbook (maybe private mode). Try a normal window.")}</p>`;return}
@@ -277,7 +282,7 @@ let LQ=0;async function list(){const box=$("lblist");if(!box)return;const my=++L
   const head=tot?`<div class="lbr3 lbhd" aria-hidden="true"><span class="lbdt">${T("Fecha · UTC","Date · UTC")}</span><span class="lbcs">${T("Indicativo","Callsign")}</span><span class="lbbd">${T("Banda","Band")}</span><span class="lbmd">${T("Modo","Mode")}</span><span class="lbrst">RST</span><span class="lbok">QSL</span></div>`:
     `<p class="note lbnone">${filt()?T("Ningún QSO con este filtro.","No QSOs with this filter."):T("Todavía no hay QSO. Apunta el primero abajo o pulsa «Apuntar» en un spot del clúster.","No QSOs yet. Log the first one below or press «Log» on a cluster spot.")}</p>`;
   const pg=pages>1?`<div class="lbpg"><button type="button" class="btn" data-lbp="-1" ${PAGE?"":"disabled"}>${T("Más recientes","Newer")}</button><span>${T(`Página ${PAGE+1} de ${pages}`,`Page ${PAGE+1} of ${pages}`)}</span><button type="button" class="btn" data-lbp="1" ${PAGE<pages-1?"":"disabled"}>${T("Anteriores","Older")}</button></div>`:"";
-  box.innerHTML=head+`<div class="lbrows3">${rows.map(rowHTML).join("")}</div>`+pg;const ex=$("lbexp");if(ex)ex.textContent=filt()&&tot?T(`Exportar ADIF (${fk(tot)})`,`Export ADIF (${fk(tot)})`):T("Exportar ADIF","Export ADIF");safeTxt()}
+  box.innerHTML=head+`<div class="lbrows3">${rows.map(rowHTML).join("")}</div>`+pg;const ex=$("lbexp");if(ex)ex.textContent=filt()&&tot?T(`Exportar ADIF (${fk(tot)})`,`Export ADIF (${fk(tot)})`):T("Exportar ADIF","Export ADIF");safeTxt();try{dxTab();iosTip();if(tot)bmStart()}catch(e){}}
 
 /* ---------- exportar y borrar todo ---------- */
 async function exportADIF(){const parts=[];let n=0;const d=new Date(),ver="";
@@ -294,14 +299,33 @@ async function clearAll(){const {t,s}=await os("readwrite");s.clear();await done
 
 /* ---------- tarjeta ---------- */
 function sumTxt(){const s=$("s_libro");if(s)s.textContent=NQ?T(`${fk(NQ)} QSO`,`${fk(NQ)} ${NQ===1?"QSO":"QSOs"}`):T("Apunta tus QSO","Log your QSOs")}
+/* 2.15.13: entidades por banda, como en QRZ: ✓ confirmada, • trabajada sin confirmar */
+function dxTab(){const S=$("lbdxs"),B=$("lbdx");let E={};try{E=(typeof LOG!=="undefined"&&LOG&&LOG.e)||{}}catch(e){}
+  const ids=Object.keys(E);const cf=ids.filter(k=>Object.values(E[k]).includes("C")).length;
+  if(S)S.textContent=ids.length?T(`${fk(ids.length)} trabajadas · ${fk(cf)} confirmadas`,`${fk(ids.length)} worked · ${fk(cf)} confirmed`):T("todavía ninguna","none yet");
+  const dd=$("lbdxf");if(dd)dd.hidden=!ids.length;if(!B||!dd||!dd.open||!ids.length)return;
+  const cols=ORD.filter(i=>ids.some(k=>E[k][BK()[i]]));const nm=k=>{try{return dxName(+k)||k}catch(e){return k}};
+  const rows=ids.map(k=>[k,nm(k)]).sort((a,b)=>a[1].localeCompare(b[1],EN()?"en":"es"));
+  const tot=cols.map(i=>{const b=BK()[i];let w=0,c=0;for(const k of ids){const v=E[k][b];if(v){w++;if(v==="C")c++}}return [w,c]});
+  B.innerHTML=`<table class="lbdxt"><thead><tr><th scope="col">${T("Entidad","Entity")}</th>${cols.map(i=>`<th scope="col">${e2(BNAME(i))}</th>`).join("")}</tr>`+
+    `<tr class="lbdxtot"><th scope="row">${T("Total","Total")}</th>${tot.map(([w,c])=>`<td title="${T(`${w} trabajadas, ${c} confirmadas`,`${w} worked, ${c} confirmed`)}"><b>${c}</b>/${w}</td>`).join("")}</tr></thead><tbody>`+
+    rows.map(([k,n])=>`<tr><th scope="row">${e2(n)}</th>${cols.map(i=>{const v=E[k][BK()[i]];return v==="C"?`<td class="y" title="${T("Confirmada","Confirmed")}">✓</td>`:v?`<td class="w" title="${T("Trabajada, sin confirmar","Worked, not confirmed")}">•</td>`:"<td></td>"}).join("")}</tr>`).join("")+`</tbody></table>`+
+    `<p class="note lbdxn">${T("✓ confirmada · • trabajada sin confirmar · total: confirmadas/trabajadas","✓ confirmed · • worked, not confirmed · total: confirmed/worked")}</p>`}
+/* 2.15.13: en iPhone y iPad, Safari puede borrar los datos de una web que no se abre en 7 días; desde la pantalla de inicio no */
+function iosTip(){const el=$("lbios3");if(!el)return;let off=false;try{off=localStorage.getItem("acracb_lbios")==="1"}catch(e){}
+  const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),sa=navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
+  const on=!!(NQ&&ios&&!sa&&!off&&!PERS);el.hidden=!on;if(!on){el.innerHTML="";return}if(el.dataset.ok)return;el.dataset.ok="1";
+  el.innerHTML=`<span>${T("Para que Safari no borre tu libro, añade la plataforma a la pantalla de inicio: botón Compartir › «Añadir a pantalla de inicio».","So Safari does not delete your logbook, add the platform to your home screen: Share button › «Add to Home Screen».")}</span><button type="button" class="btn" id="lbiosok">${T("Entendido","Got it")}</button>`;
+  $("lbiosok").onclick=()=>{try{localStorage.setItem("acracb_lbios","1")}catch(e){}el.hidden=true}}
 function render(){const box=$("libro");if(!box||box.dataset.ok)return;box.dataset.ok="1";
   box.classList.add("lb3");
-  box.innerHTML=`<p class="xpl note">${T("Tus QSO, guardados solo en este dispositivo. Apunta a mano o desde un spot del clúster, importa el ADIF de QRZ sin duplicar y expórtalo cuando quieras subirlo a QRZ, LoTW o Club Log. De aquí salen «Mi log», las ★ y «te falta».","Your QSOs, stored only on this device. Log by hand or from a cluster spot, import your QRZ ADIF without duplicates and export it whenever you want to upload to QRZ, LoTW or Club Log. «My log», the ★ and «you need it» come from here.")}</p>`+
-    `<section class="lbsec lbls" aria-label="${T("QSO apuntados","Logged QSOs")}"><div class="lbtop"><h3>QSO <span class="lbn3" id="lbn3"></span></h3><input id="lbq" type="search" spellcheck="false" autocapitalize="characters" placeholder="${T("Buscar indicativo","Find callsign")}" aria-label="${T("Buscar indicativo","Find callsign")}">`+
+  box.innerHTML=`<p class="lbios3" id="lbios3" hidden></p><p class="xpl note">${T("Tus QSO, guardados solo en este dispositivo. Apunta a mano o desde un spot del clúster, importa el ADIF de QRZ sin duplicar y expórtalo cuando quieras subirlo a QRZ, LoTW o Club Log. De aquí salen «Mi log», las ★ y «te falta».","Your QSOs, stored only on this device. Log by hand or from a cluster spot, import your QRZ ADIF without duplicates and export it whenever you want to upload to QRZ, LoTW or Club Log. «My log», the ★ and «you need it» come from here.")}</p>`+
+    `<section class="lbsec lbls" aria-label="${T("QSO apuntados","Logged QSOs")}"><div class="lbtop"><h3>QSO <span class="lbn3" id="lbn3"></span></h3><input id="lbq" type="search" spellcheck="false" autocapitalize="characters" placeholder="${T("Indicativo o país","Callsign or country")}" aria-label="${T("Buscar por indicativo o país","Search by callsign or country")}">`+
     `<select id="lbfb" aria-label="${T("Banda","Band")}"><option value="">${T("Banda","Band")}</option>${ORD.map(i=>`<option value="${BK()[i]}">${e2(BNAME(i))}</option>`).join("")}</select>`+
     `<select id="lbfm" aria-label="${T("Modo","Mode")}"><option value="">${T("Modo","Mode")}</option>${MODEL.map(m=>`<option>${m[0]}</option>`).join("")}</select>`+
     `<select id="lbfs" aria-label="QSL"><option value="">${"QSL"}</option><option value="c">${T("Confirmados","Confirmed")}</option><option value="n">${T("Sin confirmar","Not confirmed")}</option></select></div>`+
-    `<div id="lblist" class="lblist"></div></section>`+
+    `<div id="lblist" class="lblist"></div>`+
+    `<details class="lbfold lbdxf" id="lbdxf"><summary><b>${T("Entidades por banda","Entities by band")}</b> <span class="lbms" id="lbdxs"></span></summary><div id="lbdx" class="lbdx"></div></details></section>`+
     `<section class="lbsec lbnew3" aria-label="${T("Nuevo QSO","New QSO")}"><h3>${T("Nuevo QSO","New QSO")}</h3>`+formHTML()+`</section>`+
     `<details class="lbfold lbio"><summary><b>${T("ADIF y copia","ADIF and backup")}</b> <span class="lbms" id="lbios">${T("importar · exportar","import · export")}</span></summary><div class="lbiob">`+
     `<div class="lbiobt"><label class="btn filebtn">${T("Importar ADIF","Import ADIF")}<input type="file" id="lbimp" class="vhide" accept=".adi,.adif,.txt,text/plain"></label><button type="button" class="btn" id="lbexp">${T("Exportar ADIF","Export ADIF")}</button></div>`+
@@ -319,6 +343,7 @@ function render(){const box=$("libro");if(!box||box.dataset.ok)return;box.datase
   $("lbf").addEventListener("input",ev=>{if(FORCE&&ev.target.id!=="lbq"){FORCE=null;$("lbsave").textContent=EDIT?T("Guardar cambios","Save changes"):T("Apuntar QSO","Log QSO")}});
   $("lbcall").addEventListener("input",wbSoon);$("lbb").addEventListener("change",wbSoon);$("lbm").addEventListener("change",wbSoon);
   try{if(navigator.storage&&navigator.storage.persisted)navigator.storage.persisted().then(v=>{PERS=v;safeTxt()})}catch(e){}
+  $("lbdxf").addEventListener("toggle",()=>{if($("lbdxf").open)dxTab()});
   $("lbexp").onclick=()=>{msg(T("Exportando…","Exporting…"));exportADIF().catch(()=>msg(T("No se pudo exportar.","Could not export."),true))};
   $("lbimp").onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;if(f.size>150e6){msg(T("Ese archivo pasa de 150 MB: no parece un log ADIF.","That file is over 150 MB: it does not look like an ADIF log."),true);return}
     msg(T("Leyendo…","Reading…"));try{const r=await importTxt(await f.text(),$("lbmsg"));msg(impMsg(r),!r.n);PAGE=0;await list()}catch(err){MEM=null;msg(err&&/timeout|blocked/.test(err.message)?T("El navegador no ha terminado de guardar. No se ha importado nada: vuelve a intentarlo (si tienes la plataforma abierta en otra pestaña, ciérrala).","The browser did not finish saving. Nothing was imported: try again (if the platform is open in another tab, close it)."):T("No se pudo leer el archivo.","Could not read the file."),true)}};
@@ -330,8 +355,9 @@ function render(){const box=$("libro");if(!box||box.dataset.ok)return;box.datase
         setTimeout(()=>{if(b.isConnected&&b.dataset.sure==="1"){b.dataset.sure="";b.textContent=b.dataset.txt;b.classList.remove("lbsure")}},5000);return}
       if(b.id==="lbclr")clearAll();else del(+b.dataset.lbd)}});
   /* banda y modo de partida: los del último QSO (antes salía siempre 160 m) */
-  memBuild().then(M=>{const x=M&&M[0];if(!x||EDIT||$("lbcall").value)return;const i=BK().indexOf(x.bk);if(i>=0&&[...$("lbb").options].some(o=>o.value===String(i)))$("lbb").value=String(i);if(x.mk)selMode(x.mk);setRst()}).catch(()=>{});
+  bmStart();
   list()}
+let BMS=false;function bmStart(){if(BMS)return;memBuild().then(M=>{const x=M&&M[0];if(!x||EDIT||$("lbcall").value)return;BMS=true;const i=BK().indexOf(x.bk);if(i>=0&&[...$("lbb").options].some(o=>o.value===String(i)))$("lbb").value=String(i);if(x.mk)selMode(x.mk);setRst()}).catch(()=>{})}
 function onOpen(){render()}
 /* «Apuntar» en un spot: abre el libro con indicativo, banda, frecuencia y modo ya puestos */
 function fromSpot(call,b,mode){let mhz=null,rt="",rf="";try{const S=(typeof L!=="undefined"&&L.spots)||[];let best=null;for(const s of S){if(String(s.call||"").toUpperCase()!==call)continue;if(b!==""&&b!=null&&s.band!==+b)continue;if(!best||(s.t||"")>(best.t||""))best=s}

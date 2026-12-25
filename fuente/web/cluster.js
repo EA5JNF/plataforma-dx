@@ -300,8 +300,10 @@ function recCards(go,dxn){const out=[];
       /* 2.11.319: en la fila de la lista, la nota corta (la explicación entera, al pasar el ratón y al desplegar la fila) */
       noteS:[mguess?T(`frecuencia habitual de ${mode}, sin confirmar`,`usual ${mode} frequency, unconfirmed`):hab?T("frecuencia habitual, sin confirmar","usual frequency, unconfirmed"):"",d.until?T("hasta el "+e2(d.until),"until "+e2(String(d.until).replace(/\b(ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)\b/g,m=>({ene:"Jan",feb:"Feb",mar:"Mar",abr:"Apr",may:"May",jun:"Jun",jul:"Jul",ago:"Aug",sep:"Sep",oct:"Oct",nov:"Nov",dic:"Dec"})[m]))):""].filter(Boolean).join(" · "),
       note:[mguess?T(`No se ha anunciado en qué modos trabaja: puede que no esté en ${mode}. Es la frecuencia habitual de ${mode}; confírmala en el clúster.`,`Its modes have not been announced: it may not be on ${mode}. This is the usual ${mode} frequency; check the cluster.`):hab?T("Frecuencia habitual de las DXpediciones en este modo: confírmala en el clúster.","Usual DXpedition frequency for this mode: check the cluster."):"",d.until?T("Activa hasta el "+e2(d.until)+".","Active until "+e2(String(d.until).replace(/\b(ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)\b/g,m=>({ene:"Jan",feb:"Feb",mar:"Mar",abr:"Apr",may:"May",jun:"Jun",jul:"Jul",ago:"Aug",sep:"Sep",oct:"Oct",nov:"Nov",dic:"Dec"})[m]))+"."):""].filter(Boolean).join(" ")}))});
-  return out.length?`<div class="alc reccards">${out.join("")}</div>`:""}
-window.ACRACB_recCards=recCards;
+  /* 2.15.13: a primera vista, como mucho 3; el resto en «Ver N más» */
+  const N3=3,ex=out.slice(N3);
+  return out.length?`<div class="alc reccards">${out.slice(0,N3).join("")}</div>`+(ex.length?`<details class="recx"${window.__recxO?" open":""}><summary>${T(`Ver ${ex.length} más`,`Show ${ex.length} more`)}</summary><div class="alc reccards">${ex.join("")}</div></details>`:""):""}
+window.ACRACB_recCards=recCards;document.addEventListener("toggle",ev=>{const d=ev.target;if(d&&d.classList&&d.classList.contains("recx"))window.__recxO=d.open},true);
 /* 2.6.4: «¿Lo oyes?» en las tarjetas de estaciones activas. Tu escucha de esa estación concreta (banda, hora, modo y, si quieres,
    la lectura del S-metro) entra en la calibración de tu estación y, durante 45 minutos, es la prueba más fuerte para esa zona:
    si la oyes, el camino está abierto; si no la oyes, su probabilidad baja. */
@@ -623,7 +625,21 @@ function clMore(){const sp=$("spots");if(!sp)return null;let w=$("clmore");
     const cf=$("clfilt");if(cf)cf.insertAdjacentElement("afterend",w);else sp.parentNode.insertBefore(w,sp.nextSibling);let o=false;try{o=localStorage.getItem("acracb_clmore")==="1"}catch(_){}w.open=o;
     w.addEventListener("toggle",()=>{try{localStorage.setItem("acracb_clmore",w.open?"1":"0")}catch(_){}})}
   {const cf=$("clfilt");if(cf&&cf.nextElementSibling!==w)cf.insertAdjacentElement("afterend",w)}
+  clPBar();
   return w.querySelector(".cmb")}
+/* 2.15.13: «Filtros» y «Más» en una sola barra con dos botones; cada uno abre su panel debajo (uno cada vez) */
+function clPBar(){const cf=$("clfilt"),cm=$("clmore");if(!cf||!cm)return;let b=$("clpbar");
+  if(!b){b=document.createElement("div");b.id="clpbar";b.className="clpbar";
+    b.innerHTML=`<button type="button" class="clpb clpbf" data-clp="clfilt" aria-controls="clfilt"><b>${T("Filtros","Filters")}</b><span class="clpbs" id="clpbs"></span></button><button type="button" class="clpb clpbm" data-clp="clmore" aria-controls="clmore" title="${T("Diplomas ACRACB, actividad por banda y fuentes","ACRACB awards, activity by band and sources")}"><b>${T("Más","More")}</b><span class="clpbs">${T("diplomas · actividad","awards · activity")}</span></button>`;
+    b.addEventListener("click",ev=>{const x=ev.target.closest("[data-clp]");if(!x)return;const d=$(x.dataset.clp),o=$(x.dataset.clp==="clfilt"?"clmore":"clfilt");if(!d)return;const op=!d.open;if(o&&op)o.open=false;d.open=op;sync()});
+    const sync=()=>{b.querySelectorAll("[data-clp]").forEach(x=>{const d=$(x.dataset.clp);x.setAttribute("aria-expanded",String(!!(d&&d.open)))})};
+    [cf,cm].forEach(d=>d.addEventListener("toggle",sync));
+    const fs=$("clfs"),cp=()=>{const t=$("clpbs");if(t&&fs&&t.textContent!==fs.textContent)t.textContent=fs.textContent};
+    if(fs)try{new MutationObserver(cp).observe(fs,{childList:true,characterData:true,subtree:true})}catch(_){}
+    b._s=sync;b._c=cp;
+    /* abiertos los dos de antes: solo uno */if(cf.open&&cm.open)cm.open=false}
+  if(b.nextElementSibling!==cf)cf.insertAdjacentElement("beforebegin",b);
+  const f=$("f_cl");if(f)f.classList.add("clpon");b._c();b._s()}
 /* 2.11.262: franja con los tres diplomas de ACRACB en «Clúster», para que se vean sin buscarlos; lleva a «Club» */
 function clubStrip(){const sp=$("spots"),lg=window.ACRACB_eaclub;if(!sp||!lg)return;let w=$("cdstrip");
   /* 2.11.289: desplegable con el mismo aspecto que «Filtros»: la línea dice cuántos hay en el aire y, al abrirla,

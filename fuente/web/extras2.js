@@ -23,7 +23,10 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   const k=KEYS.find(x=>x[0].toLowerCase()===String(e.key).toLowerCase());if(!k)return;e.preventDefault();k[1]()});
 /* --- novedades para socios: lo último, en lenguaje llano, solo una vez por versión --- */
 /* 2.11.170: novedades cortas y sin tecnicismos: como mucho cuatro, en una línea cada una */
-const NEWS=[["2.15.12",T("Novedades","What's new"),[
+const NEWS=[["2.15.13",T("Novedades","What's new"),[
+  T("Libro de guardia: «Entidades por banda» (✓ confirmada, • trabajada) y búsqueda también por país.","Logbook: «Entities by band» (✓ confirmed, • worked) and search by country too."),
+  T("Clúster: «Filtros» y «Más» en una sola barra. «Qué hacer ahora»: tres a la vista y el resto en «Ver más». Mapa: la leyenda, plegada.","Cluster: «Filters» and «More» in a single bar. «What to do now»: three in view and the rest under «Show more». Map: the legend, folded.")]],
+ ["2.15.12",T("Novedades","What's new"),[
   T("Libro de guardia más claro: arriba tus QSO en una lista (fecha, indicativo, banda, modo, RST y QSL; toca uno para ver todo, editar o borrar), debajo «Nuevo QSO» con indicativo, banda y modo, y el resto en «Todos los datos».","A clearer logbook: your QSOs on top in a list (date, callsign, band, mode, RST and QSL; tap one to see everything, edit or delete), then «New QSO» with callsign, band and mode, and the rest under «All details»."),
   T("Los mismos botones y selectores en toda la plataforma.","The same buttons and selectors across the platform.")]],
  ["2.15.9",T("Novedades","What's new"),[

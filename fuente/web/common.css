@@ -4386,3 +4386,90 @@ html body .cltb>*{flex:0 0 auto!important;max-width:100%}
 html body .cltb select{max-width:100%;text-overflow:ellipsis}
 html body .libro.lb3 details.lbfold>summary{flex-wrap:wrap;white-space:normal;overflow:visible;row-gap:0;padding:8px 0;box-sizing:border-box}
 html body .libro.lb3 details.lbfold .lbms{overflow:visible;text-overflow:clip;white-space:normal}
+/* 2.15.13: «Filtros» y «Más» en una barra con dos botones */
+html body .clpbar{display:flex;gap:6px;margin:6px 0 0;align-items:stretch}
+html body .clpbar .clpb{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--muted);font:500 .84rem var(--f-b);text-align:left;cursor:pointer;letter-spacing:0;text-transform:none;box-shadow:none;margin:0}
+html body .clpbar .clpbf{flex:1 1 auto;min-width:0}
+html body .clpbar .clpbm{flex:0 1 auto}
+html body .clpbar .clpb b{color:var(--accent);font-weight:700}
+html body .clpbar .clpb b::after{content:" ▾";font-size:.8em}
+html body .clpbar .clpb[aria-expanded="true"]{border-color:var(--accent);color:var(--fg);background:var(--panel)}
+html body .clpbar .clpb[aria-expanded="true"] b::after{content:" ▴"}
+html body .clpbar .clpbs{min-width:0;overflow-wrap:anywhere}
+html body .clpbar .clpb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html body #f_cl.clpon :is(#clfilt,#clmore)>summary{display:none!important}
+html body #f_cl.clpon :is(#clfilt,#clmore):not([open]){display:none!important}
+html body #f_cl.clpon :is(#clfilt,#clmore)[open]{margin:6px 0 8px!important;padding:10px 12px!important;border:1px solid var(--accent)!important;border-radius:8px!important}
+@media (max-width:420px){html body .clpbar .clpbm .clpbs{display:none}}
+/* 2.15.13: «Qué hacer ahora»: 3 a la vista y el resto plegado */
+html body details.recx{margin:6px 0 4px}
+html body details.recx>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--fg);font:600 .84rem var(--f-b)}
+html body details.recx>summary::-webkit-details-marker{display:none}
+html body details.recx>summary::after{content:"▾";color:var(--accent)}
+html body details.recx[open]>summary::after{content:"▴"}
+html body details.recx[open]>summary{margin-bottom:6px}
+/* 2.15.13: libro: buscar por país, entidades por banda y aviso de iPhone */
+html body .libro.lb3 #lbq{text-transform:none}
+html body .libro.lb3 .lbdxf{margin-top:10px}
+html body .libro.lb3 .lbdxf[hidden]{display:none}
+html body .libro.lb3 .lbdx{max-height:62vh;overflow:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:7px}
+html body .libro.lb3 .lbdxt{border-collapse:separate;border-spacing:0;width:100%;font-size:.84rem}
+html body .libro.lb3 .lbdxt :is(th,td){padding:5px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+html body .libro.lb3 .lbdxt tbody th,html body .libro.lb3 .lbdxt thead th:first-child,html body .libro.lb3 .lbdxtot th{text-align:left;font-weight:600;position:sticky;left:0;background:var(--panel);z-index:1;max-width:11rem;overflow:hidden;text-overflow:clip;white-space:normal;min-width:7rem}
+html body .libro.lb3 .lbdxt thead tr:first-child th{position:sticky;top:0;background:var(--panel);z-index:2;font:600 .74rem var(--f-m,monospace);color:var(--muted)}
+html body .libro.lb3 .lbdxt thead tr:first-child th:first-child{z-index:3}
+html body .libro.lb3 .lbdxtot :is(th,td){position:sticky;top:29px;background:var(--panel2);z-index:2;font-size:.78rem;color:var(--muted)}
+html body .libro.lb3 .lbdxtot th{z-index:3}
+html body .libro.lb3 .lbdxtot b{color:var(--fg)}
+html body .libro.lb3 .lbdxt td.y{color:var(--good,#16a34a);font-weight:700}
+html body .libro.lb3 .lbdxt td.w{color:var(--warn,#b45309);font-weight:700}
+html body .libro.lb3 .lbdxn{margin:6px 8px;font-size:.78rem}
+html body .libro.lb3 .lbios3{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px;padding:10px 12px;border:1px solid var(--accent);border-radius:8px;background:var(--panel2);font-size:.86rem}
+html body .libro.lb3 .lbios3[hidden]{display:none}
+html body .libro.lb3 .lbios3 span{flex:1 1 14rem}
+html body .libro.lb3 .lbios3 .btn{min-height:36px;border-radius:7px}
+/* 2.15.13: Mapa: «Ajustes del mapa» y «Leyenda» como los demás desplegables */
+html body .mlgb{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;width:100%;min-height:40px;margin:8px 0 0;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--muted);font:500 .84rem var(--f-b);text-align:left;cursor:pointer;letter-spacing:0;text-transform:none;box-shadow:none}
+html body .mlgb b{color:var(--accent);font-weight:700}
+html body .mlgb b::before{content:"▸ "}
+html body .mlgb[aria-expanded="true"] b::before{content:"▾ "}
+html body .mapcard:not(.mlgon):not(.fsm) #mlegend{display:none!important}
+html body .mapcard.fsm .mlgb{display:none!important}
+@media (max-width:999px){html body .mapcard>.mlgb{order:3}html body .mapcard>.legend{order:3}
+ html body .mapctlw>summary{border:1px solid var(--line);border-radius:8px;background:var(--panel2);padding:8px 12px!important;min-height:40px;box-sizing:border-box;align-items:center!important;font-size:.84rem}
+ html body .mapctlw>summary b::after{content:""!important}
+ html body .mapctlw>summary b::before{content:"▸ "}
+ html body .mapctlw[open]>summary b::before{content:"▾ "}
+ html body .mapctlw[open]>summary{border-color:var(--accent);margin-bottom:8px}}
+@media (min-width:1000px){html body .mapcard>.mlgb{max-width:24rem}}
+/* 2.15.13: todos los botones .seg con los mismos colores (antes, en el Mapa y otros, lo elegido salía relleno) */
+html body .seg>button{border-radius:7px!important;box-shadow:none!important;font-family:var(--f-b)!important;letter-spacing:0!important;text-transform:none!important}
+html body .seg>button:not([aria-pressed="true"]):not([aria-selected="true"]){background:var(--panel2)!important;border:1px solid var(--line)!important;color:var(--muted)!important}
+html body .seg>button:is([aria-pressed="true"],[aria-selected="true"]){background:var(--panel)!important;border:1px solid var(--accent)!important;color:var(--fg)!important}
+html body .seg>button:is([aria-pressed="true"],[aria-selected="true"]) :is(small,i){opacity:1}
+/* 2.15.14: «Rumbos»: cada estación se abre como en el clúster */
+html body .ezviz .evsecx>li{display:block!important;padding:0!important}
+html body .ezviz details.evsd>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,max-content) max-content max-content minmax(0,1fr) max-content;grid-template-areas:"c b f m a" "e e e e e";gap:0 8px;align-items:baseline;padding:6px 4px;border-radius:6px}
+html body .ezviz details.evsd>summary::-webkit-details-marker{display:none}
+html body .ezviz details.evsd>summary .evsc{grid-area:c;text-decoration:underline dotted;text-underline-offset:3px}
+html body .ezviz details.evsd>summary .evsb{grid-area:b}html body .ezviz details.evsd>summary .evsf{grid-area:f}html body .ezviz details.evsd>summary .evsm{grid-area:m}html body .ezviz details.evsd>summary .evsa{grid-area:a}html body .ezviz details.evsd>summary .evse{grid-area:e}
+html body .ezviz details.evsd>summary:hover,html body .ezviz details.evsd[open]>summary{background:var(--panel2)}
+html body .ezviz details.evsd>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+html body .ezviz details.evsd>.evsdc:not(:empty){padding:4px 0 8px}
+/* 2.15.14: índice del Resumen con botones rectangulares, como el resto */
+html body #f_easy .eznav{gap:6px!important;row-gap:6px!important}
+html body #f_easy .eznav button{border:1px solid var(--line)!important;background:var(--panel2)!important;border-radius:7px!important;padding:4px 12px!important;min-height:34px;color:var(--fg)!important;font:600 .82rem var(--f-b)!important}
+html body #f_easy .eznav button::after{content:none!important}
+@media(hover:hover){html body #f_easy .eznav button:hover{border:1px solid var(--accent)!important;color:var(--fg)!important}}
+html body #srch>#clpbar{grid-column:1/-1!important;grid-row:auto!important;position:static!important;width:100%;box-sizing:border-box}
+html body .ezviz details.evsd>summary{line-height:1.35!important;row-gap:2px!important}
+html body .ezviz details.evsd>summary>*{line-height:1.35!important;margin:0!important}
+html body #f_easy .eznav{flex-wrap:wrap!important}
+html body #f_easy .eznav button{flex:1 1 auto;padding:4px 8px!important;font-size:.8rem!important;white-space:nowrap}
+@media (max-width:480px){html body #f_easy .eznav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px!important}html body #f_easy .eznav button{min-width:0}}
+@media (min-width:481px){html body #f_easy .eznav button{flex:0 1 auto}}
+html body .ezviz details.evsd>summary{display:flex!important;flex-wrap:wrap;align-items:baseline;gap:2px 8px!important}
+html body .ezviz details.evsd>summary>*{min-width:0;overflow-wrap:anywhere}
+html body .ezviz details.evsd>summary .evsa{margin-left:auto!important}
+html body .ezviz details.evsd>summary .evse{flex:1 1 100%;order:9}
+@media (max-width:480px){html body #f_easy .eznav button{white-space:normal!important;overflow-wrap:anywhere;line-height:1.2}}
