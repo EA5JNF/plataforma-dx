@@ -4239,3 +4239,9 @@ html body #tl .tlintro:not(.hlpon *),html body .tl2 .tlintro:not(.hlpon *){displ
 #clmore #clmoreinfo .clsum2{margin:0 0 4px!important}
 @media (max-width:520px){#clmore .cmsum{display:none}}
 html body #clmore .clheat .hlay{grid-template-columns:repeat(auto-fit,minmax(min(100%,24em),1fr))!important}
+/* 2.15.11: «Más» debajo de «Filtros», igual de compacto */
+html body #clmore{margin:6px 0 0!important}
+html body #clmore>summary{padding-top:8px!important;padding-bottom:8px!important;white-space:nowrap;overflow:hidden}
+html body #clmore>summary b{color:var(--accent);font-weight:700}
+html body #clmore .cmsum{display:inline!important;color:var(--muted);font-weight:400;font-size:.9rem;margin-left:6px}
+html body #clmore .cmb{display:flex;flex-direction:column;gap:8px;padding:8px 10px 10px}

@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.11
+
+- Clúster: «Más» va justo debajo de «Filtros», con su mismo aspecto y en una sola línea («Más · diplomas · actividad · fuentes»). Dentro, en este orden: Diplomas ACRACB, Actividad por banda y continente, y al final lo que no sale y las fuentes. Debajo de la lista ya no queda nada.
+
+---
+
+- Cluster: «More» sits right under «Filters», with the same look and on a single line («More · awards · activity · sources»). Inside, in this order: ACRACB awards, Activity by band and continent, and at the end what is not shown and the sources. Nothing is left under the list.
+
 ## 2.15.10
 
 - Clúster: lo que iba debajo de la lista («No salen…», «Fuentes», «Actividad por banda y continente» y «Diplomas ACRACB») va junto en un solo desplegable, «Más del clúster». Tras la lista queda una sola línea. La pestaña «Diplomas ACRACB» de arriba sigue mostrando cuántos hay en el aire.

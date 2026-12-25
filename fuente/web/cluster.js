@@ -617,17 +617,19 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
 /* 2.15.10: lo de debajo de la lista (lo que no sale, fuentes, actividad por banda y continente, diplomas ACRACB) va junto
    en un solo desplegable, «Más del clúster»: tras la lista, una sola línea */
 function clMore(){const sp=$("spots");if(!sp)return null;let w=$("clmore");
-  if(!w){w=document.createElement("details");w.id="clmore";w.className="clfold clmore";
-    w.innerHTML=`<summary><span class="clft">${T("Más del clúster","More from the cluster")}</span> <span class="cmsum">${T("actividad, diplomas ACRACB y fuentes","activity, ACRACB awards and sources")}</span></summary><div class="cmb"><div id="clmoreinfo"></div></div>`;
-    sp.parentNode.insertBefore(w,sp.nextSibling);let o=false;try{o=localStorage.getItem("acracb_clmore")==="1"}catch(_){}w.open=o;
+  if(!w){w=document.createElement("details");w.id="clmore";w.className="clfilt clmore";
+    /* 2.15.11: debajo de «Filtros», con su mismo aspecto y en una línea. Dentro: diplomas ACRACB, actividad, y al final lo que no sale y las fuentes */
+    w.innerHTML=`<summary><b>${T("Más","More")}</b> <span class="cmsum">${T("diplomas · actividad · fuentes","awards · activity · sources")}</span></summary><div class="cmb"><div id="clmoreinfo"></div></div>`;
+    const cf=$("clfilt");if(cf)cf.insertAdjacentElement("afterend",w);else sp.parentNode.insertBefore(w,sp.nextSibling);let o=false;try{o=localStorage.getItem("acracb_clmore")==="1"}catch(_){}w.open=o;
     w.addEventListener("toggle",()=>{try{localStorage.setItem("acracb_clmore",w.open?"1":"0")}catch(_){}})}
+  {const cf=$("clfilt");if(cf&&cf.nextElementSibling!==w)cf.insertAdjacentElement("afterend",w)}
   return w.querySelector(".cmb")}
 /* 2.11.262: franja con los tres diplomas de ACRACB en «Clúster», para que se vean sin buscarlos; lleva a «Club» */
 function clubStrip(){const sp=$("spots"),lg=window.ACRACB_eaclub;if(!sp||!lg)return;let w=$("cdstrip");
   /* 2.11.289: desplegable con el mismo aspecto que «Filtros»: la línea dice cuántos hay en el aire y, al abrirla,
      salen las tres tarjetas y las activaciones (lo mismo que en DX › Club) */
   if(w&&w.tagName!=="DETAILS"){w.remove();w=null}
-  if(!w){w=document.createElement("details");w.id="cdstrip";w.className="clfold cdfold";const cm=clMore();if(cm)cm.appendChild(w);else sp.parentNode.insertBefore(w,sp.nextSibling);
+  if(!w){w=document.createElement("details");w.id="cdstrip";w.className="clfold cdfold";const cm=clMore();if(cm)cm.insertBefore(w,cm.firstChild);else sp.parentNode.insertBefore(w,sp.nextSibling);
     let o=false;try{o=localStorage.getItem("acracb_cdopen")==="1"}catch(_){}w.open=o;
     w.addEventListener("toggle",()=>{try{localStorage.setItem("acracb_cdopen",w.open?"1":"0")}catch(_){}})}
   const cd=clubDip(),n=cd.n;w.classList.toggle("on",!!n);
@@ -728,7 +730,7 @@ function heatDraw(){const w=$("clheat"),cv=w&&w.querySelector("canvas.hcv"),d=HL
   g.strokeStyle=red?"rgba(255,60,60,.16)":"rgba(150,170,210,.16)";g.lineWidth=Math.max(1,dpr);g.beginPath();
   for(let k=1;k<nc;k++){const x=Math.round(k*cw)+.5;g.moveTo(x,0);g.lineTo(x,ph)}for(let r=1;r<nr;r++){const y=Math.round(r*ch)+.5;g.moveTo(0,y);g.lineTo(pw,y)}g.stroke()}
 function heatRender(){const sp=$("spots");if(!sp)return;let w=$("clheat");
-  if(!w){w=document.createElement("details");w.id="clheat";w.className="clheat";const cm=clMore();const cd=$("cdstrip");if(cm){if(cd&&cd.parentNode===cm)cm.insertBefore(w,cd);else cm.appendChild(w)}else sp.parentNode.insertBefore(w,sp.nextSibling);
+  if(!w){w=document.createElement("details");w.id="clheat";w.className="clheat";const cm=clMore();const cd=$("cdstrip"),mi=$("clmoreinfo");if(cm){if(cd&&cd.parentNode===cm)cd.insertAdjacentElement("afterend",w);else if(mi&&mi.parentNode===cm)cm.insertBefore(w,mi);else cm.appendChild(w)}else sp.parentNode.insertBefore(w,sp.nextSibling);
     w.addEventListener("toggle",()=>{HOPEN=w.open;try{localStorage.setItem("acracb_heatopen",HOPEN?"1":"0")}catch(_){}if(w.open)heatRender()});
     /* 2.13.60: el «Oído desde» de aquí es el de toda la plataforma */w.addEventListener("change",ev=>{if(ev.target&&ev.target.id==="hfrom"&&window.ACRACB_hfSet){const v=ev.target.value;ACRACB_hfSet(v==="ALL"?"":v===contLL(typeof TXP!=="undefined"?TXP:null)?"auto":v)}});
     /* 2.11.265: al tocar una casilla, sus estaciones salen justo debajo del mapa (antes se iba al buscador, arriba del todo) */
