@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.22
+
+- Resumen reordenado: arriba «Qué hacer ahora» (la conclusión y las tres mejores estaciones); debajo «Próximas 12 horas»; luego «Previsión / En el aire» y los desplegables «Rosa y rumbos», «Bandas ahora» y «Raras en el aire»; al final, «Términos». Fuera el índice de arriba y la franja de tres datos, que repetían lo de «Qué hacer ahora» con otros números. Igual en móvil, tableta y ordenador.
+
+---
+
+- Summary reordered: on top «What to do now» (the conclusion and the three best stations); below, «Next 12 hours»; then «Forecast / On the air» and the folds «Rose and headings», «Bands now» and «Rare on the air»; last, «Terms». The index on top and the three-figure strip are gone: they repeated «What to do now» with other numbers. The same on phone, tablet and desktop.
+
 ## 2.15.21
 
 - Revisión de errores: ninguna página ni pestaña da errores (Chrome y Firefox, móvil y escritorio, español e inglés).

@@ -220,7 +220,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
   try{go("dx")}catch(_){}setTimeout(()=>{try{window.ACRACB_search&&ACRACB_search(c);const w=document.getElementById("srch");if(w)w.scrollIntoView({block:"start"})}catch(_){}},150)});
 function render(){const fe=document.getElementById("f_easy"),ez=document.getElementById("easy");if(!fe||!ez||typeof L==="undefined")return;
   let el=document.getElementById("ezviz");if(!el){el=document.createElement("section");el.id="ezviz";el.className="ezviz";el.setAttribute("aria-label",T("De un vistazo","At a glance"))}
-  const nv=fe.querySelector(".eznav");if(nv){if(nv.nextElementSibling!==el)nv.insertAdjacentElement("afterend",el)}else{const anchor=document.getElementById("ezheat")||ez;if(el.nextElementSibling!==anchor)anchor.insertAdjacentElement("beforebegin",el)}
+  /* 2.15.22: «Qué hacer ahora» primero; este bloque, debajo */const eaz=document.getElementById("easy");const nv=fe.querySelector(".eznav");if(eaz&&eaz.parentElement===fe){if(eaz.nextElementSibling!==el)eaz.insertAdjacentElement("afterend",el)}else if(nv){if(nv.nextElementSibling!==el)nv.insertAdjacentElement("afterend",el)}else{const anchor=document.getElementById("ezheat")||ez;if(el.nextElementSibling!==anchor)anchor.insertAdjacentElement("beforebegin",el)}
   /* 2.13.9: la ficha de arriba se rehace entera al actualizarse y este bloque sale un instante de la página; la página se quedaba
      más corta y el navegador subía o bajaba solo (lo que se veía como un salto sin tocar nada). Vuelto a colocar, se deja donde estaba */
   /* 2.13.6: «En el aire» = este bloque; «Previsión» = la tarjeta de previsión de siempre; los dos a la vez, ambas */

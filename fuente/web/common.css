@@ -4607,3 +4607,17 @@ html body #rec details.recx .recfc{margin:8px 0 0;padding:8px 0 0;border-top:1px
 html body #rec details.recx .recfch{margin:0 0 4px;font:600 .7rem var(--f-m,monospace);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 html body #rec details.recx .recfc :is(p,ol){margin:0}
 html body #rec .rqh.rqhoff{display:none!important}
+/* 2.15.22: Resumen: arriba «Qué hacer ahora»; debajo «Próximas 12 horas»; luego el conmutador y los desplegables (Rosa y rumbos, Bandas ahora, Raras).
+   Sin índice ni franja de datos: repetían lo de «Qué hacer ahora» */
+html body #f_easy>.eznav,html body #ezviz .evkey{display:none!important}
+html body #ezviz{display:flex!important;flex-direction:column!important;gap:10px}
+html body #ezviz>.evgrid{display:contents!important}
+html body #ezviz .eva-strip{order:0}
+html body #ezviz>.evsw{order:1;margin:4px 0 -2px!important}
+html body #ezviz .evrosec{order:2}html body #ezviz .eva-bands{order:3}html body #ezviz .eva-rare{order:4}
+html body #ezviz>*:not(.evgrid):not(.evsw){order:5}
+html body #ezviz .evcard{margin:0!important;width:auto!important}
+html body #f_easy #easy{margin-bottom:12px}
+html body #ezviz{align-items:stretch!important}
+html body #ezviz .evcard{width:100%!important;max-width:none!important;box-sizing:border-box;min-width:0}
+html body #ezviz>.evsw{align-self:flex-start}
