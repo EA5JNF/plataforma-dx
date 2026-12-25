@@ -4540,3 +4540,29 @@ html body #clmore details.cminf>summary{font-size:.8rem!important;color:var(--ac
 html body #clmore details.cminf>summary{padding-left:21px!important}
 html body .ezviz .evmixh{margin:8px 0 2px;font:700 .7rem var(--f-m,monospace);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 html body details.sterr .sthi b .sthmore{font:600 .7rem var(--f-m,monospace)!important;color:var(--muted)!important;margin-left:2px;vertical-align:1px}
+/* 2.15.17: V-UHF con todas las bandas abiertas en una línea; su columna toma el ancho que necesita */
+html body details.sterr .sthx{grid-template-columns:repeat(3,minmax(0,1fr)) auto!important}
+html body details.sterr .sthi b.sthvm{white-space:nowrap!important;overflow-wrap:normal!important;font-size:.9rem!important}
+@media (min-width:900px){html body details.sterr .sthx{grid-template-columns:repeat(3,minmax(0,9rem)) auto!important}}
+html body details.sterr .sthi b.sthvm{white-space:normal!important}
+html body details.sterr .sthi b.sthvm .sthvb{white-space:nowrap}
+html body details.sterr .sthx{grid-template-columns:repeat(3,minmax(min-content,1fr)) minmax(min-content,auto)!important}
+html body details.sterr .sthi small{overflow-wrap:normal!important;white-space:nowrap}
+@media (min-width:900px){html body details.sterr .sthx{grid-template-columns:repeat(3,minmax(min-content,9rem)) minmax(min-content,auto)!important}}
+/* franja del Sol: fila flexible: en una línea si cabe; con letra muy grande pasa a dos sin montarse */
+html body details.sterr .sthx{display:flex!important;flex-wrap:wrap!important;gap:4px 14px!important;align-items:flex-end}
+html body details.sterr .sthx>.sthi{flex:1 0 auto;min-width:0}
+html body details.sterr .sthx>.sthi.sthw{flex-basis:100%}
+@media (min-width:900px){html body details.sterr .sthx>.sthi{flex:0 0 auto;min-width:7rem}}
+/* 2.15.17: «Más» del clúster: los tres desplegables idénticos en cualquier pantalla y navegador (mismo margen, alto, letra y flecha) */
+html body #clmore .cmb details:is(#clheat,#cdstrip,.cminf){padding:0!important;margin:0!important;border:1px solid var(--line)!important;border-radius:7px!important;background:var(--panel2)!important}
+html body #clmore .cmb details:is(#clheat,#cdstrip,.cminf)>summary{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:2px 8px!important;padding:9px 12px!important;margin:0!important;min-height:40px!important;height:auto!important;box-sizing:border-box!important;font:600 .84rem/1.35 var(--f-b)!important;color:var(--muted)!important;list-style:none!important;border:0!important;background:none!important;text-align:left!important}
+html body #clmore .cmb details:is(#clheat,#cdstrip,.cminf)>summary::-webkit-details-marker{display:none!important}
+html body #clmore .cmb details:is(#clheat,#cdstrip,.cminf)>summary::before{content:"▸"!important;color:var(--accent)!important;font-size:.8em!important;margin:0!important;padding:0!important;width:auto!important;position:static!important;flex:none}
+html body #clmore .cmb details:is(#clheat,#cdstrip,.cminf)[open]>summary::before{content:"▾"!important}
+html body #clmore .cmb details:is(#clheat,#cdstrip,.cminf)>summary::after{content:none!important;display:none!important}
+html body #clmore .cmb details:is(#clheat,#cdstrip,.cminf)>summary :is(.htit,.clft,b:first-of-type){font:700 .84rem/1.35 var(--f-b)!important;color:var(--accent)!important;margin:0!important}
+html body #clmore details.cminf>summary{color:var(--accent)!important;font-weight:700!important}
+html body #clmore .cmb details:is(#clheat,#cdstrip,.cminf)[open]>:not(summary){margin-left:12px!important;margin-right:12px!important}
+html body #clmore .cmb details:is(#clheat,#cdstrip,.cminf)[open]>:last-child{margin-bottom:10px!important}
+@media (max-width:480px){html body #clmore #cdstrip>summary .cdlg{display:none!important}}

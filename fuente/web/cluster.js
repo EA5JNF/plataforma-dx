@@ -630,7 +630,7 @@ function clMore(){const sp=$("spots");if(!sp)return null;let w=$("clmore");
 /* 2.15.13: «Filtros» y «Más» en una sola barra con dos botones; cada uno abre su panel debajo (uno cada vez) */
 function clPBar(){const cf=$("clfilt"),cm=$("clmore");if(!cf||!cm)return;let b=$("clpbar");
   if(!b){b=document.createElement("div");b.id="clpbar";b.className="clpbar";
-    b.innerHTML=`<button type="button" class="clpb clpbf" data-clp="clfilt" aria-controls="clfilt"><b>${T("Filtros","Filters")}</b><span class="clpbs" id="clpbs"></span></button><button type="button" class="clpb clpbm" data-clp="clmore" aria-controls="clmore" title="${T("Diplomas ACRACB, actividad por banda y fuentes","ACRACB awards, activity by band and sources")}"><b>${T("Más","More")}</b><span class="clpbs">${T("diplomas · actividad","awards · activity")}</span></button>`;
+    b.innerHTML=`<button type="button" class="clpb clpbf" data-clp="clfilt" aria-controls="clfilt"><b>${T("Filtros","Filters")}</b><span class="clpbs" id="clpbs"></span></button><button type="button" class="clpb clpbm" data-clp="clmore" aria-controls="clmore" title="${T("Diplomas ACRACB, actividad por banda y fuentes","ACRACB awards, activity by band and sources")}"><b>${T("Más","More")}</b><span class="clpbs">${T("actividad · diplomas","activity · awards")}</span></button>`;
     b.addEventListener("click",ev=>{const x=ev.target.closest("[data-clp]");if(!x)return;const d=$(x.dataset.clp),o=$(x.dataset.clp==="clfilt"?"clmore":"clfilt");if(!d)return;const op=!d.open;if(o&&op)o.open=false;d.open=op;sync()});
     const sync=()=>{b.querySelectorAll("[data-clp]").forEach(x=>{const d=$(x.dataset.clp);x.setAttribute("aria-expanded",String(!!(d&&d.open)))})};
     [cf,cm].forEach(d=>d.addEventListener("toggle",sync));

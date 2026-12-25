@@ -5,6 +5,24 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.18
+
+- Clúster, «Más»: Actividad, Diplomas ACRACB y Fuentes son ahora idénticos en cualquier pantalla y navegador: mismo margen, misma altura, misma letra y misma flecha. Antes, en iPad y en algunos navegadores, salían con alturas y sangrías distintas. En móvil, los escudos de los diplomas no se muestran en esa línea para que quepa en una sola. El botón dice «Más · actividad · diplomas», en el mismo orden.
+- Comprobado en Chrome, Safari (iPhone, iPad vertical y horizontal, Mac) y Firefox.
+
+---
+
+- Cluster, «More»: Activity, ACRACB awards and Sources now look identical on every screen and browser: same margin, height, font and arrow. Before, on iPad and some browsers, they had different heights and indents. On mobile, the award badges are not shown on that line so it fits on one. The button says «More · activity · awards», in the same order.
+- Checked in Chrome, Safari (iPhone, iPad portrait and landscape, Mac) and Firefox.
+
+## 2.15.17
+
+- Franja del Sol: V-UHF enseña todas las bandas abiertas en la misma línea («6 m · 2 m · 70 cm»), sin «+N». En pantallas estrechas o con letra muy grande, la franja pasa a dos líneas sin montarse.
+
+---
+
+- Sun strip: V-UHF shows every open band on the same line («6 m · 2 m · 70 cm»), no «+N». On narrow screens or with very large text, the strip moves to two lines without overlapping.
+
 ## 2.15.16
 
 - Franja del Sol: V-UHF enseña una banda, como las demás («6 m»). Si hay más abiertas, al lado un «+2» pequeño; al dejar el dedo o el ratón encima se ven todas. Antes salía «3 abiertas» en dos líneas.
