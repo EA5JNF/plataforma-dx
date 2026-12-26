@@ -5,6 +5,20 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.37
+
+- Semáforo de bandas más grande y fácil de tocar. En móvil van 5 bandas por fila y cada celda mide unos 60 × 58 px, y el nombre de la fila (HF, V-UHF) pasa arriba. En tableta y ordenador siguen 10 por fila, más altas.
+- La banda lleva su unidad («160 m», «70 cm», «SHF»), para no confundirla con el número de estaciones.
+- Al elegir una banda se abre una ficha pequeña, que se puede plegar: dónde están las estaciones oídas (por continente), en qué modos y la previsión con las zonas abiertas. Debajo, «Ver las estaciones en el clúster» y «Ver todas las bandas».
+- Lo mismo en Ahora › V-UHF.
+
+---
+
+- Bigger band traffic light, easier to tap. On mobile it shows 5 bands per row, each cell about 60 × 58 px, and the row name (HF, V-UHF) moves on top. On tablet and desktop it stays at 10 per row, taller.
+- Each band shows its unit («160 m», «70 cm», «SHF»), so it is not confused with the station count.
+- Choosing a band opens a small fold-away card: where the heard stations are (by continent), in which modes, and the forecast with open zones. Below, «See stations in the cluster» and «See all bands».
+- Same in Now › V-UHF.
+
 ## 2.15.36
 
 - «Oídos desde» con un solo criterio en toda la plataforma. Un spot o una activación solo cuenta si hay pruebas de que se oye desde tu zona: alguien de ahí lo ha anunciado, está en tu mismo continente, o en la última media hora se oyen desde ahí al menos 2 estaciones de su continente en esa banda.

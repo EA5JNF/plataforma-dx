@@ -4985,3 +4985,45 @@ html body #vusem .btc{cursor:pointer}
 html body #f_vhf details.sxr summary b>span[style*="color"]{display:none!important}
 
 @media (min-width:700px){html body #albar .alc .sc .l-oh{flex:none!important;overflow:visible!important;max-width:none!important}html body #albar .alc .sc .l-oh *{text-overflow:clip!important}html body #albar .alc .sc .l-call{flex:none}}
+/* 2.15.37: semáforo más grande y fácil de tocar en todas las pantallas; la banda con su unidad; ficha desplegable de la banda */
+html body :is(#evbt,#vusem) .eva-bt{--nc:10}
+html body :is(#evbt,#vusem) .eva-bt .btgrp{max-width:42rem}
+html body :is(#evbt,#vusem) .eva-bt .btrow{gap:6px!important;row-gap:8px!important}
+html body :is(#evbt,#vusem) .eva-bt .btc{gap:4px!important;min-height:48px;padding:0!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html body :is(#evbt,#vusem) .eva-bt .btc .btcl{height:36px!important;border-radius:6px!important;font:700 min(.95rem,calc(48cqw / var(--nc)))/1 var(--f-b)!important}
+html body :is(#evbt,#vusem) .eva-bt .btc b{font-size:min(.74rem,calc(30cqw / var(--nc)))!important;letter-spacing:0!important;white-space:nowrap;line-height:1.1}
+html body :is(#evbt,#vusem) .btgl{line-height:36px!important}
+/* móvil y pantallas estrechas: 5 bandas por fila, celdas el doble de anchas */
+@media (max-width:600px){
+ html body :is(#evbt,#vusem) .eva-bt{--nc:5}
+ html body :is(#evbt,#vusem) .eva-bt .btrow{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ html body :is(#evbt,#vusem) .eva-bt .btc .btcl{height:42px!important}
+ html body :is(#evbt,#vusem) .btgl{line-height:42px!important}
+ html body :is(#evbt,#vusem) .btgrp{grid-template-columns:3.4rem minmax(0,1fr)!important}
+}
+/* ficha de la banda elegida */
+html body #evbt details.btdet{margin:10px 0 0;border:1px solid var(--line);border-radius:6px;background:var(--panel2)}
+html body #evbt details.btdet>summary{list-style:none;cursor:pointer;padding:8px 32px 8px 10px;position:relative;min-height:44px;display:flex;align-items:center}
+html body #evbt details.btdet>summary::-webkit-details-marker{display:none}
+html body #evbt details.btdet>summary::after{content:"";position:absolute;right:12px;top:50%;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);transition:transform .15s}
+html body #evbt details.btdet[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
+html body #evbt details.btdet .btsel{display:block;margin:0!important;line-height:1.45}
+html body #evbt details.btdet .btsel b{color:var(--fg)!important}
+html body #evbt .btinfo{padding:2px 10px 10px;display:grid;gap:4px}
+html body #evbt .btinfo .bti{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:8px;font-size:.84rem;line-height:1.4}
+html body #evbt .btinfo .bti>span:first-child{color:var(--muted)}
+html body #evbt .btinfo .bti b{font-weight:700}
+@media (max-width:380px){html body #evbt .btinfo .bti{grid-template-columns:1fr;gap:0}}
+@media (max-width:600px){
+ html body :is(#evbt,#vusem) .btgrp{grid-template-columns:minmax(0,1fr)!important;gap:2px!important}
+ html body :is(#evbt,#vusem) .btgl{line-height:1.6!important}
+}
+html body #evbt details.btdet,html body #evbt .btgo{max-width:42rem}
+html body #evbt .btgo{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+html body #evbt .btgo .lnk{min-height:44px;display:inline-flex;align-items:center}
+html body #evbt .btgo [data-gocl]{order:1;text-align:left;font-size:.9rem}
+html body #evbt .btgo .btall{order:2;font-size:.9rem;font-weight:500;float:none!important;margin:0!important}
+@media (max-width:600px){html body #vusem .eva-bt{--nc:6}html body #vusem .eva-bt .btrow{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:4px!important}}
+/* ficha: dos columnas solo si cabe; con letra grande o pantalla estrecha, una */
+html body #evbt .btinfo{container-type:inline-size}
+@container (max-width:24rem){html body #evbt .btinfo .bti{grid-template-columns:1fr!important;gap:0!important}}
