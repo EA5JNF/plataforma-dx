@@ -4831,3 +4831,4 @@ html body #evbt .eva-bt .btc{gap:4px!important}
 html body #evbt .eva-bt .btc[aria-pressed="true"] .btcl{outline-offset:1px!important}
 html body details.sterr .sthvu3 .vc{display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end;min-width:16px;text-align:center!important}
 html body details.sterr .sthvu3 .vc i{margin:0 auto!important;display:block}
+html body #evbt .bthx small{font:500 .8rem var(--f-b)!important;color:var(--muted)}

@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.30
+
+- Semáforo de bandas y V-UHF de la franja del Sol: los números de banda quedan exactamente centrados bajo cada cuadro (sobraba un espacio invisible al final).
+- «Después»: la hora usa la misma letra que la banda.
+
+---
+
+- Band traffic light and V-UHF in the Sun strip: band numbers now sit exactly centred under each cell (a hidden trailing space was removed).
+- «Later»: the hour uses the same font as the band.
+
 ## 2.15.29
 
 - Semáforo de bandas más sobrio: un solo color, igual que el resto de la plataforma; filas HF, V-UHF y «Después» con su nombre a la izquierda y celdas iguales y centradas.
