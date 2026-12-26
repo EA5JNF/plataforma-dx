@@ -4707,3 +4707,26 @@ html body #evbt .eva-bt .btsel b{font-weight:700}
 html body #evbt .eva-bt .btl{margin:0!important}
 html body #f_easy.rzon #recw>*:first-child:empty,html body #f_easy.rzon #recw hr{display:none!important}
 html body #f_easy.rzon #rec{border-top:0!important;padding-top:0!important}
+/* 2.15.25: semáforo en una sola fila de celdas */
+html body #evbt .eva-bt .btrow{display:grid!important;grid-template-columns:repeat(var(--nb,16),minmax(0,1fr))!important;gap:3px!important;margin:2px 0 6px!important;padding:0!important;overflow:visible!important}
+html body #evbt .eva-bt .btc{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:3px!important;height:auto!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;cursor:pointer;min-width:0;opacity:1!important}
+html body #evbt .eva-bt .btc .btcl{display:flex;align-items:center;justify-content:center;height:22px;border-radius:4px;font:700 .7rem/1 var(--f-b);box-sizing:border-box}
+html body #evbt .eva-bt .btc-on .btcl{background:var(--good,#16a34a);color:#fff}
+html body #evbt .eva-bt .btc-fc .btcl{background:color-mix(in srgb,var(--warn,#d97706) 22%,transparent);border:1.5px solid var(--warn,#d97706)}
+html body #evbt .eva-bt .btc-off .btcl{background:var(--panel2);border:1px solid var(--line)}
+html body #evbt .eva-bt .btc b{font:600 .62rem/1 var(--f-m,monospace)!important;color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden}
+html body #evbt .eva-bt .btc[aria-pressed="true"] .btcl{outline:2px solid var(--fg);outline-offset:1px}
+html body #evbt .eva-bt .btc[aria-pressed="true"] b{color:var(--fg);font-weight:800!important}
+html body #evbt .eva-bt .btc:focus-visible .btcl{outline:2px solid var(--accent);outline-offset:1px}
+html body #evbt .eva-bt .btsel{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 0}
+html body #evbt .eva-bt .btall{order:9;margin-left:auto;font-size:.8rem;background:none;border:0;padding:0 0 0 10px;color:var(--accent);text-decoration:underline;cursor:pointer;min-height:0}
+html.redn body #evbt .eva-bt .btc-on .btcl{background:#d70000;color:#000}
+html body #evbt .eva-bt .btsel{display:block!important}
+html body #evbt .eva-bt .btall{float:right;margin-left:10px;padding:0}
+/* celdas: nunca se cortan las etiquetas; si no caben en una fila (móvil estrecho o letra grande), pasan a dos */
+html body #evbt .eva-bt .btrow{grid-template-columns:repeat(auto-fill,minmax(1.2rem,1fr))!important;row-gap:6px!important}
+html body #evbt .eva-bt .btc b{overflow:visible!important;font-size:.58rem!important;letter-spacing:-.02em}
+html body #evbt .eva-bt .btrow{grid-template-columns:repeat(var(--nb,9),minmax(0,1fr))!important;row-gap:0!important}
+html body #evbt .eva-bt .btrow.btvu{margin-top:-2px!important}
+html body #evbt .eva-bt .btc b{font-size:min(.6rem,3vw)!important;letter-spacing:0}
+html body #evbt .eva-bt .btrow{max-width:34rem}

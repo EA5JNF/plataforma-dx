@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.25
+
+- El semáforo, ahora sí como un semáforo: celdas, una por banda, en dos filas fijas (HF de 160 m a 6 m; V-UHF de 4 m a SHF), siempre enteras a la vista sin deslizar. Verde con el número: se oyen estaciones; ámbar: solo la previsión la da abierta; gris: cerrada. La elegida, recuadrada. «Ver todas» enseña las estaciones de todas las bandas.
+- «Qué hacer ahora» dice «sus estaciones, debajo» (antes remitía a una sección que ya no está arriba).
+
+---
+
+- The traffic light now really looks like one: cells, one per band, in two fixed rows (HF 160 m to 6 m; V-UHF 4 m to SHF), always fully in view without sliding. Green with the number: stations heard; amber: only the forecast says open; grey: closed. The chosen one, outlined. «See all» shows stations from every band.
+- «What to do now» says «its stations, below» (before it pointed to a section no longer above).
+
 ## 2.15.24
 
 - Resumen con otro concepto, como DX › Clúster: arriba la conclusión («Ahora: 40 m hacia 225° SO») y los controles («Oídos», «Mi modo / Todos»); debajo, cuatro pestañas y una sola vista cada vez:
