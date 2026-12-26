@@ -5,6 +5,24 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.24
+
+- Resumen con otro concepto, como DX › Clúster: arriba la conclusión («Ahora: 40 m hacia 225° SO») y los controles («Oídos», «Mi modo / Todos»); debajo, cuatro pestañas y una sola vista cada vez:
+  - **Estaciones**: el semáforo de bandas en una sola fila que se desliza («Todas», 160 m… SHF, con punto y número) y, debajo, las estaciones de la banda elegida en filas como las del clúster.
+  - **Próximas horas**: la mejor banda de cada hora.
+  - **Rumbos**: la rosa, con «Previsión / En el aire».
+  - **Raras**: las DXpediciones y raras en el aire.
+- Fuera lo que repetía información con poco valor: «Más opciones» de «Qué hacer ahora» y los recuadros sueltos. Las explicaciones del semáforo, en el «?».
+
+---
+
+- Summary with a new concept, like DX › Cluster: on top the conclusion («Now: 40 m towards 225° SW») and the controls («Heard», «My mode / All»); below, four tabs and one view at a time:
+  - **Stations**: the band traffic light in a single sliding row («All», 160 m… SHF, with dot and number) and, below, the chosen band's stations in rows like the cluster's.
+  - **Next hours**: the best band for each hour.
+  - **Headings**: the rose, with «Forecast / On the air».
+  - **Rare**: DXpeditions and rare ones on the air.
+- Removed what repeated information of little value: «More options» in «What to do now» and the loose boxes. The traffic-light explanations, under «?».
+
 ## 2.15.23
 
 - Resumen: «Bandas ahora» en forma de semáforo, lo primero de todo. Una casilla por cada una de tus bandas, también las altas (de 160 m a 23 cm y SHF): punto relleno y número si se oyen estaciones; punto hueco si solo la previsión la da abierta; apagada si está cerrada. Al tocar una banda: cuántas se oyen, hacia dónde, cuántas zonas da la previsión y sus estaciones con frecuencia, modo y «Apuntar». Sale elegida la banda que más se oye.

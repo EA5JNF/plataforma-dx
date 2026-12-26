@@ -4677,3 +4677,33 @@ html body #evbt .eva-bt{margin:0!important}
 /* «Qué hacer ahora» se queda en su conclusión: las estaciones ya están en el semáforo */
 html body #rec .rechd~.reccards,html body #rec .rechd~.alc.reccards{display:none!important}
 html body #rec .reccards:not(details.recx .reccards){display:none!important}
+/* 2.15.24: Resumen como el Clúster: conclusión, pestañas y una vista cada vez */
+html body #f_easy.rzon #rech{display:none!important}
+html body #f_easy.rzon #recw{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:0 0 8px!important}
+html body #f_easy.rzon #recw::before{display:none!important}
+html body #f_easy.rzon #rec details.recx{display:none!important}
+html body #f_easy.rzon #rec .rechd{margin:8px 0 0!important}
+html body #f_easy.rzon #rztabs{display:flex!important;width:100%;margin:4px 0 10px!important}
+html body #f_easy.rzon #rztabs>button{flex:1 1 0!important;padding:4px 6px!important;white-space:normal!important;line-height:1.15}
+html body #f_easy.rzon:not([data-rz="est"]) #evbt{display:none!important}
+html body #f_easy.rzon[data-rz="est"] #ezviz{display:none!important}
+html body #f_easy.rzon #ezviz .evcard,html body #f_easy.rzon #ezviz>.evsw{display:none!important}
+html body #f_easy.rzon[data-rz="hrs"] #ezviz .eva-strip{display:block!important}
+html body #f_easy.rzon[data-rz="rum"] #ezviz .evrosec,html body #f_easy.rzon[data-rz="rar"] #ezviz .eva-rare{display:block!important}
+html body #f_easy.rzon[data-rz="rum"] #ezviz>.evsw{display:flex!important;align-self:stretch}
+html body #f_easy.rzon[data-rz="rum"] #ezviz>.evsw>button{flex:1 1 0!important}
+html body #f_easy.rzon[data-rz="rum"] #ezviz details.evrosed>summary,html body #f_easy.rzon[data-rz="rar"] #ezviz details.evrared>summary{display:none!important}
+html body #f_easy.rzon #ezviz .evcard{border:0!important;background:none!important;padding:0!important;box-shadow:none!important}
+/* semáforo compacto: una sola fila que se desliza */
+html body #evbt .eva-bt{padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+html body #evbt .eva-bt .btrow.seg{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:5px!important;margin:0 0 6px!important;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+html body #evbt .eva-bt .btrow.seg::-webkit-scrollbar{display:none}
+html body #evbt .eva-bt .btc{flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;gap:5px!important;min-height:34px!important;height:34px;padding:0 10px!important;white-space:nowrap}
+html body #evbt .eva-bt .btc b{font-size:.82rem!important}
+html body #evbt .eva-bt .btc i{width:8px!important;height:8px!important}
+html body #evbt .eva-bt .btc small{font-size:.72rem!important;min-height:0!important}
+html body #evbt .eva-bt .btsel{margin:2px 0 4px!important;font-size:.84rem!important;color:var(--muted);font-weight:500!important}
+html body #evbt .eva-bt .btsel b{font-weight:700}
+html body #evbt .eva-bt .btl{margin:0!important}
+html body #f_easy.rzon #recw>*:first-child:empty,html body #f_easy.rzon #recw hr{display:none!important}
+html body #f_easy.rzon #rec{border-top:0!important;padding-top:0!important}
