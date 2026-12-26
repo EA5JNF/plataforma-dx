@@ -1716,7 +1716,7 @@ const MSPOTS=()=>{try{return window.ACRACB_mapSpots?ACRACB_mapSpots():SPOTS()}ca
 const HFK="acracb_hf";
 function hfRaw(){let v=null;try{v=localStorage.getItem(HFK);if(v==null){const o=localStorage.getItem("acracb_xfscont");if(o!=null)v=o}}catch(_){}return v==null||!/^(auto|EU|NA|SA|AS|AF|OC|AN)?$/.test(v)?"auto":v}
 function HF(){const v=hfRaw();if(v!=="auto")return v;try{return (window.ACRACB_myCont&&ACRACB_myCont())||""}catch(_){return ""}}
-function hfOK(s){const c=HF();if(!c||!window.ACRACB_spotFromCont)return true;const k=ACRACB_spotFromCont(s);return !k||k===c}
+function hfOK(s){const c=HF();if(!c||!window.ACRACB_spotFromCont)return true;const k=ACRACB_spotFromCont(s);if(k)return k===c;/* 2.15.36: autospot o spotter sin posición: solo si hay pruebas de camino */return window.ACRACB_spotPathOK?ACRACB_spotPathOK(s):true}
 let HFBUSY=0;function hfSet(v){if(!/^(auto|EU|NA|SA|AS|AF|OC|AN)?$/.test(v=String(v??"auto")))v="auto";try{localStorage.setItem(HFK,v);localStorage.removeItem("acracb_xfscont")}catch(_){}try{MZ.clear()}catch(_){}
   try{document.querySelectorAll("[data-hfc]").forEach(e=>{e.innerHTML=window.ACRACB_hfCtl?ACRACB_hfCtl(!!e.closest(".cltb")):""})}catch(_){}
   /* sin rehacer la previsión (no depende de quién oye los spots): solo se vuelve a pintar lo que se ve */

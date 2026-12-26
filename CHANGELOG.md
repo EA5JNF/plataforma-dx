@@ -5,6 +5,20 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.36
+
+- «Oídos desde» con un solo criterio en toda la plataforma. Un spot o una activación solo cuenta si hay pruebas de que se oye desde tu zona: alguien de ahí lo ha anunciado, está en tu mismo continente, o en la última media hora se oyen desde ahí al menos 2 estaciones de su continente en esa banda.
+- Se aplica en todo lo que cuenta o enseña estaciones: el clúster (Para ti, Todos, Activaciones), el semáforo de bandas, la franja del Sol, el mapa, el mapa de actividad y los avisos.
+- Los autospots y los spotters sin posición conocida ya no se cuelan: pasan por la misma prueba.
+- Con «Oídos: todo el mundo» sale todo, y los diplomas del club salen siempre.
+
+---
+
+- «Heard from» now follows one rule across the whole platform. A spot or activation only counts if there is evidence it is heard from your area: someone there spotted it, it is on your own continent, or in the last half hour at least 2 stations from its continent were heard from there on that band.
+- It applies everywhere stations are counted or shown: the cluster (For you, All, Activations), the band traffic light, the Sun strip, the map, the activity map and alerts.
+- Self-spots and spotters with no known position no longer slip through: they pass the same test.
+- With «Heard: whole world» everything shows, and club awards always show.
+
 ## 2.15.35
 
 - Clúster: con «Oídos desde» en tu continente, las activaciones (POTA, SOTA, WWFF…) solo salen si hay pruebas de que se oyen desde ahí. Vale con una de tres: alguien de tu zona la ha anunciado, el activador está en tu continente, o en la última media hora se oyen desde tu zona al menos 2 estaciones de su continente en esa banda. Con la banda cerrada a América ya no se llena de POTA de EE. UU. Con «Oídos: todo el mundo» salen todas. Los diplomas del club salen siempre.

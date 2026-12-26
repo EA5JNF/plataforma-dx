@@ -40,7 +40,24 @@ const RX=/\b(POTA|SOTA|WWFF)[ :#-]*([A-Z0-9]{1,4}[\/-][A-Z0-9\/-]{2,10})\b/i;
 /* ---------- programas: POTA, SOTA, WWFF ---------- */
 /* 2.13.61: las activaciones de la última hora como spots, para que «Bandas ahora» cuente lo mismo que el clúster */
 window.ACRACB_actSpots=()=>{try{return progAll().filter(o=>o.band!=null&&(o.a==null||o.a<=60)).map(o=>({call:o.call,f:o.f,band:o.band,mode:o.mode||"",c:((o.prog||"")+" "+(o.ref||"")).trim(),t:o.t||o.utc,by:o.by?[o.by]:[],dx:o.dx,act:true}))}catch(_){return []}};
-function progAll(){
+/* 2.15.36: un solo criterio en toda la plataforma para «Oídos desde»: un spot o una activación solo cuenta si hay pruebas de que
+   se oye desde esa zona: alguien de ahí lo ha anunciado, la estación está en ese mismo continente, o en la última media hora se oyen
+   desde ahí al menos 2 estaciones de su continente en esa banda. Lo usan el clúster, Para ti, el semáforo, el mapa, la actividad,
+   los avisos y todo lo que cuenta estaciones. Con «todo el mundo», todo. Los diplomas del club, siempre. */
+function hfHC(){try{const r=window.ACRACB_hfRaw?ACRACB_hfRaw():"auto";return r==="auto"?((window.ACRACB_myCont&&ACRACB_myCont())||"EU"):(r||null)}catch(_){return null}}
+function hfByList(z){return Array.isArray(z.by)?z.by.filter(Boolean):String(z.by||"").split(/[ ,]+/).filter(Boolean)}
+let HFEV=null;function hfEv(hc){const sp=L.spots||[],k=[hc,sp.length,L.updatedUTC,L.spotsUTC,Math.floor(Date.now()/12e4)].join("|");if(HFEV&&HFEV.k===k)return HFEV;
+  const PATH={},HEARD=new Set();sp.forEach(z=>{if(!hfByList(z).length)return;let fc="";try{fc=ACRACB_spotFromCont(z)}catch(_){}if(fc!==hc)return;let a=0;try{a=spotAge(z)}catch(_){}if(a>30)return;HEARD.add(SK(z.call));if(z.cont){const q=z.band+"|"+z.cont;PATH[q]=(PATH[q]||0)+1}});
+  HFEV={k,PATH,HEARD};return HFEV}
+function dxCont(o){try{return o.cont||contLL(o.dx)||contOf(o.call,o.dx,o.band)}catch(_){return null}}
+function pathOK(hc,o){const ev=hfEv(hc),ct=dxCont(o);return ct===hc||ev.HEARD.has(SK(o.call))||(!!ct&&(ev.PATH[o.band+"|"+ct]||0)>=2)}
+function isClubAct(o){try{const lg=window.ACRACB_eaclub||{},LS=window.ACRACB_earefList;if(!LS)return false;const ce=(L.spots||[]).filter(z=>z.call===o.call).map(z=>z.ce||z.c||"").join(" ");return LS([o.prog,o.ref,o.c||"",o.cm||"",ce].join(" "),o.call).some(x=>lg[x.p])}catch(_){return false}}
+function actHeard(o){const hc=hfHC();if(!hc)return true;if(isClubAct(o))return true;return pathOK(hc,o)}
+/* spot sin nadie de zona conocida que lo oiga (autospot, spotter sin posición): solo con pruebas de camino */
+window.ACRACB_spotPathOK=s=>{const hc=hfHC();if(!hc)return true;return pathOK(hc,s)};
+window.ACRACB_actHeard=actHeard;
+function progAll(){return progAll0().filter(actHeard)}
+function progAll0(){
   /* 2.11.101: las activaciones de la lista propia y, además, las que salen en el clúster (antes, si la lista propia venía
      vacía o vieja, decía «Ningún activador» aunque el clúster tuviera spots de POTA) */
   const base=Array.isArray(L.acts)?L.acts.map(o=>Object.assign({},o,{a:minsFrom(o.utc)})):[];
@@ -913,12 +930,7 @@ function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS
   /* 2.15.35: con «Oídos desde» puesto (Europa, por ejemplo), una activación solo sale si hay pruebas de que se oye desde ahí:
      la ha anunciado alguien de esa zona, está en tu mismo continente, o en la última media hora se oyen desde ahí otras
      estaciones de su continente en esa banda (2 o más). Así, con la banda cerrada, no se llena de POTA de EE. UU. Los diplomas del club salen siempre. */
-  const actsF=(()=>{let hc=null;try{const r=window.ACRACB_hfRaw?ACRACB_hfRaw():"auto";hc=r==="auto"?((window.ACRACB_myCont&&ACRACB_myCont())||"EU"):r}catch(_){}if(!hc)return acts;
-    const fromHc=z=>{const b=Array.isArray(z.by)?z.by.filter(Boolean):String(z.by||"").split(/[ ,]+/).filter(Boolean);return b.length>0&&window.ACRACB_spotFromCont&&ACRACB_spotFromCont(z)===hc};
-    const ag=z=>{try{return spotAge(z)}catch(_){return 0}};
-    const PATH={},HEARD=new Set();(L.spots||[]).forEach(z=>{if(!fromHc(z)||ag(z)>30)return;HEARD.add(SK(z.call));if(z.cont){const k=z.band+"|"+z.cont;PATH[k]=(PATH[k]||0)+1}});
-    return acts.filter(x=>{const o=x.o;if(x.club)return true;let ct=null;try{ct=contLL(o.dx)||contOf(o.call,o.dx,o.band)}catch(_){}
-      return ct===hc||HEARD.has(SK(o.call))||(ct&&(PATH[o.band+"|"+ct]||0)>=2)})})();
+  const actsF=acts;/* 2.15.36: el filtro de «Oídos desde» ya viene en progAll() */
   const useful=x=>x.age<=30&&x.pp>=.1;
   const IT0=grp.map(g=>({k:"dx",age:g.age,pp:g.pp,g,c:SK(g.best.s.call)})).concat(actsF.map(x=>({k:"act",age:x.age,pp:x.pp,x,club:x.club,c:SK(x.o.call)})));
   /* una fila por estación: si sale como DX y como activación, o en dos programas (POTA y PARC…), queda la más reciente
