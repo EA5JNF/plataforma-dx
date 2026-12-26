@@ -4754,3 +4754,24 @@ html body #f_easy.rzon #ezviz .eva-strip .evhd>b:first-child{color:var(--fg)}
 html body #f_easy.rzon #ezviz>.evsw{margin:0 0 8px!important}
 html body #f_easy.rzon #ezviz :is(.evrosec,.eva-rare,.eva-strip),html body #f_easy.rzon #ezviz details.evrosed,html body #f_easy.rzon #ezviz details.evrared{border-left:0!important;padding-left:0!important;margin-left:0!important;background:none!important;box-shadow:none!important}
 html body #f_easy.rzon #ezviz details.evrared>*:not(summary){margin-left:0!important;padding-left:0!important}
+/* 2.15.27: Resumen en una sola vista: controles, semáforo, la banda elegida con sus estaciones, «Después» y «Raras» plegado.
+   Fuera las pestañas, el recuadro de conclusión (la banda elegida ya lo dice) y las vistas sueltas */
+html body #f_easy.rzon #rztabs{display:none!important}
+html body #f_easy.rzon #evbt{display:block!important}
+html body #f_easy.rzon #rec>.rec>*:not(.rectb),html body #f_easy.rzon #rec .rec>div>*:not(.rectb){display:none!important}
+html body #f_easy.rzon #rec .rectb{display:flex!important;flex-wrap:wrap;gap:6px;margin:0 0 10px!important}
+html body #f_easy.rzon #ezviz{display:block!important}
+html body #f_easy.rzon #ezviz>*:not(.evgrid),html body #f_easy.rzon #ezviz .evgrid>*:not(.eva-rare){display:none!important}
+html body #f_easy.rzon #ezviz .eva-rare{display:block!important;margin:10px 0 0!important}
+html body #f_easy.rzon #ezviz details.evrared>summary{display:flex!important;border:1px solid var(--line)!important;border-radius:8px!important;padding:8px 12px!important;background:var(--panel2)!important}
+html body #evbt .eva-bt .btsel{font-size:.9rem!important;color:var(--fg)!important;margin:8px 0 2px!important}
+html body #evbt .btnext{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:10px 0 0;padding:8px 0 0;border-top:1px solid var(--line);font-size:.86rem}
+html body #evbt .btnext .btnl{font:600 .7rem var(--f-m,monospace);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+html body #evbt .btnext small{color:var(--muted);font-size:.78rem}
+/* 2.15.27: las piezas de segmentos nunca se desplazan de lado: si no caben, pasan a dos filas (antes, al elegir «Activaciones», la barra se movía y «Para ti» desaparecía) */
+html body :is(.recm,.seg.xview,.seg.cbview,.seg.clview,#f_tbl .tabs,#lyseg,#pathseg,#densseg){flex-wrap:wrap!important;overflow:visible!important}
+html body .seg.clview{display:flex!important;width:100%}
+html body .seg.clview>button{flex:1 1 auto!important}
+html body .seg.clview::after,html body .seg.clview::before{display:none!important}
+html body #spots .seg.clview,html body #f_cl .seg.clview{flex-wrap:wrap!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}
+html body #spots .seg.clview.more{-webkit-mask-image:none!important;mask-image:none!important}

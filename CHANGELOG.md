@@ -5,6 +5,18 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.27
+
+- Resumen en una sola vista, todo alrededor de la banda: arriba «Oídos» y «Mi modo / Todos»; el semáforo de bandas; debajo, la banda elegida («80 m · 47 oídas · hacia 23° NNE · previsión regular») con sus estaciones en filas como las del clúster; «Después» con las próximas horas en una línea (solo cuando cambia la mejor banda); y «Raras en el aire» plegado si hay alguna.
+- Fuera las pestañas, el recuadro de conclusión (la banda elegida ya lo dice), la cuadrícula de horas y las celdas de rumbos: demasiada información suelta.
+- Clúster: la barra «Para ti / Todos / Activaciones / Diplomas ACRACB» ya no se desplaza de lado al elegir una; si no caben, pasan a dos filas y se ven todas. Igual en todas las barras de ese tipo.
+
+---
+
+- Summary in a single view, all around the band: on top «Heard» and «My mode / All»; the band traffic light; below, the chosen band («80 m · 47 heard · towards 23° NNE · fair forecast») with its stations in rows like the cluster's; «Later» with the next hours on one line (only when the best band changes); and «Rare on the air» folded if any.
+- Removed the tabs, the conclusion box (the chosen band already says it), the hours grid and the heading cells: too much loose information.
+- Cluster: the «For you / All / Activations / ACRACB awards» bar no longer slides sideways when choosing one; if they do not fit, they go to two rows and all stay in view. The same in every bar of that kind.
+
 ## 2.15.26
 
 - Las cuatro pestañas del Resumen, con el mismo estilo: celdas de semáforo arriba (verde: bien, con el número; ámbar: posible; gris: nada), una línea con lo elegido y, debajo, la lista.
