@@ -5,6 +5,22 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.26
+
+- Las cuatro pestañas del Resumen, con el mismo estilo: celdas de semáforo arriba (verde: bien, con el número; ámbar: posible; gris: nada), una línea con lo elegido y, debajo, la lista.
+  - **Próximas horas**: una celda por hora (ahora y las 11 siguientes) con el % y la mejor banda debajo; al tocarla, su detalle.
+  - **Rumbos**: en lugar de la rosa, 16 celdas de rumbo en dos filas (N a SSE y S a NNO) con cuántas estaciones; al tocar una, sus bandas, sus países y sus estaciones en filas como las del clúster.
+  - **Estaciones** y **Rumbos** enseñan 3 estaciones y el resto en «Ver N más» (antes, como mucho 3).
+  - Fuera los bordes y recuadros sueltos dentro de las pestañas.
+
+---
+
+- The four Summary tabs, in the same style: traffic-light cells on top (green: good, with the number; amber: possible; grey: nothing), a line with the selection and the list below.
+  - **Next hours**: one cell per hour (now and the next 11) with the % and the best band below; tap it for its details.
+  - **Headings**: instead of the rose, 16 heading cells in two rows (N to SSE and S to NNW) with how many stations; tap one for its bands, countries and stations in rows like the cluster's.
+  - **Stations** and **Headings** show 3 stations and the rest under «Show N more» (before, at most 3).
+  - Loose borders and boxes inside the tabs are gone.
+
 ## 2.15.25
 
 - El semáforo, ahora sí como un semáforo: celdas, una por banda, en dos filas fijas (HF de 160 m a 6 m; V-UHF de 4 m a SHF), siempre enteras a la vista sin deslizar. Verde con el número: se oyen estaciones; ámbar: solo la previsión la da abierta; gris: cerrada. La elegida, recuadrada. «Ver todas» enseña las estaciones de todas las bandas.

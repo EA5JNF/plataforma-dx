@@ -258,9 +258,9 @@ window.ACRACB_listHead=()=>`<div class="sclh" aria-hidden="true"><span class="l-
 /* 2.4.4: «Qué hacer»: cada estación recomendada en una tarjeta como las del resto de la plataforma:
    frecuencia, modo, banda, rumbo y distancia por el camino corto y el largo, y la probabilidad de QSO */
 const inBand=(f,b)=>{const m=MHZ[b];return m&&isFinite(f)&&Math.abs(f-m)/m<.12};
-function recCards(go,dxn){const out=[];/* 2.15.20: primero las que de verdad se pueden trabajar (30 % o más); las raras con poca probabilidad, detrás */try{const kb=(window.ACRACB_nowKey&&ACRACB_nowKey()||{}).b,sc=x=>(((x.e&&x.e.p)||0)>=.3?2:0)+(kb!=null&&x.s&&x.s.band===kb?3:0);go=(go||[]).slice().sort((a,b)=>sc(b)-sc(a))}catch(_){}
+function recCards(go,dxn,mx){const out=[];/* 2.15.20: primero las que de verdad se pueden trabajar (30 % o más); las raras con poca probabilidad, detrás */try{const kb=(window.ACRACB_nowKey&&ACRACB_nowKey()||{}).b,sc=x=>(((x.e&&x.e.p)||0)>=.3?2:0)+(kb!=null&&x.s&&x.s.band===kb?3:0);go=(go||[]).slice().sort((a,b)=>sc(b)-sc(a))}catch(_){}
   /* 2.11.29: la misma estación anunciada varias veces en la misma banda sale una sola vez, con el spot más reciente */
-  {const m=new Map();for(const x of (go||[])){const k=SK(x.s.call)+"|"+x.s.band,y=m.get(k);if(!y||(x.a!=null&&(y.a==null||x.a<y.a)))m.set(k,x)}go=(go||[]).filter(x=>m.get(SK(x.s.call)+"|"+x.s.band)===x).slice(0,3)}
+  {const m=new Map();for(const x of (go||[])){const k=SK(x.s.call)+"|"+x.s.band,y=m.get(k);if(!y||(x.a!=null&&(y.a==null||x.a<y.a)))m.set(k,x)}go=(go||[]).filter(x=>m.get(SK(x.s.call)+"|"+x.s.band)===x).slice(0,mx||3)}
   (go||[]).forEach(({s,e,a})=>{const st=splitTags(s);const sp=spotProb(s,e,a);const tg=[`<span class="xtag xr">${T("Clúster","Cluster")}</span>`].concat(st.pr);
     out.push(card({dxp:s.dx,mg:!s.mode,ref:s.ref||"",cmt:s.c||"",call:s.call,a,t:s.t,f:s.f,band:s.band,mode:modeOf(s),tags:tg,byLbl:T("Publicado por","Spotted by"),by:pubBy(s),xs:st.xs,geo:geoOf(s.dx),p:Math.round(sp.p*100),p0:Math.round(sp.p0*100),lpb:sp.lp,oh:e.t?{t:e.t.id,b:s.band,call:s.call,mode:modeOf(s)}:null,sig:(()=>{try{return sigRow(s,e,sp)}catch(_){return ""}})(),
       note:/* 2.11.222: sin repetir lo que ya dice la etiqueta Split */!st.xs&&/up|arriba|split/i.test(s.c||"")?T("Escucha arriba: trabaja en split.","Listen up: working split."):""}))});

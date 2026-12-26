@@ -4730,3 +4730,27 @@ html body #evbt .eva-bt .btrow{grid-template-columns:repeat(var(--nb,9),minmax(0
 html body #evbt .eva-bt .btrow.btvu{margin-top:-2px!important}
 html body #evbt .eva-bt .btc b{font-size:min(.6rem,3vw)!important;letter-spacing:0}
 html body #evbt .eva-bt .btrow{max-width:34rem}
+/* 2.15.26: las cuatro pestañas del Resumen con las mismas celdas de semáforo */
+html body .ezviz .sfrow{display:grid;grid-template-columns:repeat(var(--nb,8),minmax(0,1fr));gap:3px;margin:2px 0 4px;max-width:34rem}
+html body .ezviz .sfc{display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:0;margin:0;border:0;background:none;box-shadow:none;cursor:pointer;min-width:0;min-height:0;font:inherit;color:inherit}
+html body .ezviz .sfc .sfcl{display:flex;align-items:center;justify-content:center;height:22px;border-radius:4px;font:700 .7rem/1 var(--f-b);box-sizing:border-box}
+html body .ezviz .sf-on .sfcl{background:var(--good,#16a34a);color:#fff}
+html body .ezviz .sf-fc .sfcl{background:color-mix(in srgb,var(--warn,#d97706) 22%,transparent);border:1.5px solid var(--warn,#d97706)}
+html body .ezviz .sf-off .sfcl{background:var(--panel2);border:1px solid var(--line)}
+html body .ezviz .sfc b,html body .ezviz .sfc small{font:600 min(.6rem,3vw)/1 var(--f-m,monospace);color:var(--muted);text-align:center;white-space:nowrap}
+html body .ezviz .sfc[aria-pressed="true"] .sfcl{outline:2px solid var(--fg);outline-offset:1px}
+html body .ezviz .sfc[aria-pressed="true"] :is(b,small){color:var(--fg);font-weight:800}
+html body .ezviz .sfc:focus-visible .sfcl{outline:2px solid var(--accent);outline-offset:1px}
+html.redn body .ezviz .sf-on .sfcl{background:#d70000;color:#000}
+html body .ezviz .sfsel{margin:6px 0 4px;font-size:.84rem;color:var(--muted)}
+html body .ezviz .sfsel>b:first-child{color:var(--fg)}
+html body .ezviz .sfl{margin:0}
+/* en pestañas: fuera la rosa, la lista antigua de rumbos y la cuadrícula antigua de horas */
+html body #f_easy.rzon #ezviz .evrosec :is(svg,.evrose,details.evdirs,.evrh,.evleg){display:none!important}
+html body #f_easy.rzon #ezviz .evrosec .sfrow svg{display:inline!important}
+html body #f_easy.rzon #ezviz .eva-strip :is(.evsg,.evh){display:none!important}
+html body #f_easy.rzon #ezviz .eva-strip .evhd{margin:6px 0 0;font-size:.84rem;color:var(--muted)}
+html body #f_easy.rzon #ezviz .eva-strip .evhd>b:first-child{color:var(--fg)}
+html body #f_easy.rzon #ezviz>.evsw{margin:0 0 8px!important}
+html body #f_easy.rzon #ezviz :is(.evrosec,.eva-rare,.eva-strip),html body #f_easy.rzon #ezviz details.evrosed,html body #f_easy.rzon #ezviz details.evrared{border-left:0!important;padding-left:0!important;margin-left:0!important;background:none!important;box-shadow:none!important}
+html body #f_easy.rzon #ezviz details.evrared>*:not(summary){margin-left:0!important;padding-left:0!important}
