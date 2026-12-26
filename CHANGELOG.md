@@ -5,6 +5,18 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.29
+
+- Semáforo de bandas más sobrio: un solo color, igual que el resto de la plataforma; filas HF, V-UHF y «Después» con su nombre a la izquierda y celdas iguales y centradas.
+- «Después» pasa a ser una línea de texto neutra, sin colores.
+- El mini semáforo V-UHF de la franja del Sol usa el mismo estilo.
+
+---
+
+- Plainer band traffic light: one colour, like the rest of the platform; HF, V-UHF and «Later» rows labelled on the left, with equal, centred cells.
+- «Later» is now a plain neutral line, no colours.
+- The V-UHF mini traffic light in the Sun strip uses the same style.
+
 ## 2.15.28
 
 - Semáforo de bandas con el color de cada banda (el mismo que en el clúster y en toda la plataforma): celda rellena de su color con el número = se oyen estaciones; borde de su color = solo previsión; borde punteado = cerrada.

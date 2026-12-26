@@ -4797,3 +4797,37 @@ html.redn body details.sterr .sthvu3 .vc-on i{background:#d70000}
 html body #evbt .eva-bt .btc-off .btcl,html body details.sterr .sthvu3 .vc-off i{background:none!important;border:1px dashed var(--line)!important}
 html body #evbt .eva-bt .btc-on .btcl,html body details.sterr .sthvu3 .vc-on i{box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
 :root[data-theme="dark"] body #evbt .eva-bt .btc-on .btcl,:root[data-theme="dark"] body details.sterr .sthvu3 .vc-on i{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+/* 2.15.29: semáforo sobrio: un solo color (el de la plataforma), HF, V-UHF y «Después» con su nombre a la izquierda, celdas iguales y centradas */
+html body #evbt .btgrp{display:grid;grid-template-columns:3.4rem minmax(0,1fr);align-items:start;gap:0 8px;margin:0 0 6px;max-width:36rem}
+html body #evbt .btgl{font:700 .66rem/24px var(--f-m,monospace);letter-spacing:.04em;color:var(--muted);text-align:left;white-space:nowrap}
+html body #evbt .eva-bt .btrow{container-type:inline-size;margin:0!important;max-width:none!important;grid-template-columns:repeat(var(--nb,10),minmax(0,1fr))!important;gap:4px!important}
+html body #evbt .eva-bt .btc{align-items:center!important;justify-content:flex-start!important;text-align:center}
+html body #evbt .eva-bt .btc .btcl{width:100%;height:24px;display:flex!important;align-items:center!important;justify-content:center!important;border-radius:4px!important;box-shadow:none!important;font:700 min(.72rem,5cqw)/1 var(--f-b)!important}
+html body #evbt .eva-bt .btc b{display:block;width:100%;text-align:center!important;font-size:min(.62rem,4.4cqw)!important;letter-spacing:-.03em;color:var(--muted)!important;opacity:1!important}
+html body #evbt .eva-bt .btc-on .btcl{background:var(--accent)!important;color:var(--onacc,#fff)!important;border:0!important}
+:root[data-theme="dark"] body #evbt .eva-bt .btc-on .btcl{color:#111!important}
+html body #evbt .eva-bt .btc-fc .btcl{background:color-mix(in srgb,var(--accent) 14%,transparent)!important;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent)!important;color:var(--fg)!important}
+html body #evbt .eva-bt .btc-off .btcl{background:none!important;border:1px dashed var(--line)!important}
+html body #evbt .eva-bt .btc[aria-pressed="true"] .btcl{outline:2px solid var(--fg)!important;outline-offset:2px!important}
+html body #evbt .eva-bt .btc-on b,html body #evbt .eva-bt .btc[aria-pressed="true"] b{color:var(--fg)!important}
+html.redn body #evbt .eva-bt .btc-on .btcl{background:#d70000!important;color:#000!important}
+html.redn body #evbt .eva-bt .btc-fc .btcl{border-color:#d70000!important;background:none!important}
+@media (max-width:400px){html body #evbt .btgrp{grid-template-columns:2.7rem minmax(0,1fr);gap:0 4px}html body #evbt .eva-bt .btrow{gap:2px!important}}
+/* «Después»: línea de texto neutra */
+html body #evbt .btnx{margin-top:2px}
+html body #evbt .btnxr{display:block;line-height:24px;font-size:.8rem}
+html body #evbt .bthx{display:inline;margin-right:12px;white-space:nowrap}
+html body #evbt .bthx small{font:500 .72rem var(--f-m,monospace);color:var(--muted)}
+html body #evbt .bthx b{font-weight:700;color:var(--fg)}
+/* V-UHF de la franja del Sol: mismo estilo */
+html body details.sterr .sthvu3 .sthvc{gap:3px!important;align-items:flex-end;min-height:1.3em}
+html body details.sterr .sthvu3 .vc i{width:14px!important;height:14px!important;border-radius:3px!important;box-shadow:none!important}
+html body details.sterr .sthvu3 .vc-on i{background:var(--accent)!important;border:0!important}
+html body details.sterr .sthvu3 .vc-fc i{background:color-mix(in srgb,var(--accent) 14%,transparent)!important;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent)!important}
+html body details.sterr .sthvu3 .vc-off i{background:none!important;border:1px dashed var(--line)!important}
+html.redn body details.sterr .sthvu3 .vc-on i{background:#d70000!important}
+@media (max-width:400px){html body #evbt .btgrp{grid-template-columns:3.4rem minmax(0,1fr)}}
+html body #evbt .eva-bt .btc{gap:4px!important}
+html body #evbt .eva-bt .btc[aria-pressed="true"] .btcl{outline-offset:1px!important}
+html body details.sterr .sthvu3 .vc{display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end;min-width:16px;text-align:center!important}
+html body details.sterr .sthvu3 .vc i{margin:0 auto!important;display:block}
