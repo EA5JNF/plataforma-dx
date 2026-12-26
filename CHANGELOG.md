@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.28
+
+- Semáforo de bandas con el color de cada banda (el mismo que en el clúster y en toda la plataforma): celda rellena de su color con el número = se oyen estaciones; borde de su color = solo previsión; borde punteado = cerrada.
+- Franja del Sol: V-UHF ya no es una lista de bandas; es un mini semáforo con una celda por banda (6 m, 4 m, 2 m, 70 cm, 23 cm, SHF) con su color: rellena = abierta, borde = posible, punteada = cerrada.
+
+---
+
+- Band traffic light with each band's colour (the same as in the cluster and across the platform): cell filled with its colour and the number = stations heard; border in its colour = forecast only; dotted border = closed.
+- Sun strip: V-UHF is no longer a list of bands; it is a mini traffic light with one cell per band (6 m, 4 m, 2 m, 70 cm, 23 cm, SHF) in its colour: filled = open, border = possible, dotted = closed.
+
 ## 2.15.27
 
 - Resumen en una sola vista, todo alrededor de la banda: arriba «Oídos» y «Mi modo / Todos»; el semáforo de bandas; debajo, la banda elegida («80 m · 47 oídas · hacia 23° NNE · previsión regular») con sus estaciones en filas como las del clúster; «Después» con las próximas horas en una línea (solo cuando cambia la mejor banda); y «Raras en el aire» plegado si hay alguna.

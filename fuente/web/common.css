@@ -4775,3 +4775,25 @@ html body .seg.clview>button{flex:1 1 auto!important}
 html body .seg.clview::after,html body .seg.clview::before{display:none!important}
 html body #spots .seg.clview,html body #f_cl .seg.clview{flex-wrap:wrap!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}
 html body #spots .seg.clview.more{-webkit-mask-image:none!important;mask-image:none!important}
+/* 2.15.28: semáforo con el color de cada banda: relleno = se oye (con cuántas); borde de su color = solo previsión; gris = cerrada */
+html body #evbt .eva-bt .btc-on .btcl{background:var(--bc)!important;color:var(--bct,#fff)!important;border:0!important}
+html body #evbt .eva-bt .btc-fc .btcl{background:color-mix(in srgb,var(--bc) 16%,transparent)!important;border:2px solid var(--bc)!important}
+html body #evbt .eva-bt .btc-off .btcl{background:var(--panel2)!important;border:1px solid var(--line)!important}
+html body #evbt .eva-bt .btc-off b{opacity:.6}
+html body #evbt .eva-bt .btc-on b,html body #evbt .eva-bt .btc-fc b{color:var(--fg)}
+html body #evbt .eva-bt .btc .btcl{height:24px;border-radius:5px}
+html.redn body #evbt .eva-bt .btc-on .btcl{background:#d70000!important;color:#000!important}
+html.redn body #evbt .eva-bt .btc-fc .btcl{border-color:#d70000!important;background:none!important}
+/* V-UHF en la franja del Sol: mini semáforo */
+html body details.sterr .sthvu3 .sthvc{display:flex;gap:3px;margin-top:2px}
+html body details.sterr .sthvu3 .vc{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+html body details.sterr .sthvu3 .vc i{display:block;width:16px;height:12px;border-radius:3px;box-sizing:border-box}
+html body details.sterr .sthvu3 .vc-on i{background:var(--bc)}
+html body details.sterr .sthvu3 .vc-fc i{border:2px solid var(--bc);background:color-mix(in srgb,var(--bc) 16%,transparent)}
+html body details.sterr .sthvu3 .vc-off i{background:var(--panel2);border:1px solid var(--line)}
+html body details.sterr .sthvu3 .vc em{font:600 .56rem/1 var(--f-m,monospace);font-style:normal;color:var(--muted)}
+html body details.sterr .sthvu3 .vc-off em{opacity:.6}
+html.redn body details.sterr .sthvu3 .vc-on i{background:#d70000}
+html body #evbt .eva-bt .btc-off .btcl,html body details.sterr .sthvu3 .vc-off i{background:none!important;border:1px dashed var(--line)!important}
+html body #evbt .eva-bt .btc-on .btcl,html body details.sterr .sthvu3 .vc-on i{box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+:root[data-theme="dark"] body #evbt .eva-bt .btc-on .btcl,:root[data-theme="dark"] body details.sterr .sthvu3 .vc-on i{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
