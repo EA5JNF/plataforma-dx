@@ -49,7 +49,7 @@ function roseM(h){const a=rose(h),b=roseF(h);if(!a||!a.tot)return b&&b.tot?b:a;i
 /* 2.13.21: aviso de absorción en la capa D (llamarada o protones, NOAA D-RAP), el mismo que en «Bandas» */
 function drapHTML(){let d=null;try{d=window.ACRACB_drapNote&&ACRACB_drapNote()}catch(_){}if(!d)return "";
   const what=d.pr&&!d.xr?T("Tormenta de protones","Proton storm"):d.xr&&d.pr?T("Llamarada y protones","Flare and protons"):T("Llamarada solar","Solar flare");
-  const bs=d.bands.map(b=>bn(b).replace(" m","")).join(", ");const ds=d.dirs.map(i=>pt16(i*22.5)).join(", ");
+  const bs=d.bands.map(b=>bn(b).replace(/[\s\u00a0]m$/,"")).join(", ");const ds=d.dirs.map(i=>pt16(i*22.5)).join(", ");
   const parts=[];if(bs)parts.push(T(`aquí, ${bs} m muy atenuadas (por debajo de ${String(d.here).replace(".",",")} MHz)`,`here, ${bs} m heavily attenuated (below ${d.here} MHz)`));
   if(ds)parts.push(T(`rumbos con absorción en 20 m: ${ds}`,`headings with absorption on 20 m: ${ds}`));
   return `<p class="evalert" role="status"><b>${what}</b>: ${parts.join("; ")}.${d.rec?" "+T(`NOAA estima que se normaliza hacia las ${d.rec}.`,`NOAA estimates recovery around ${d.rec}.`):""} <span class="evmut">${T("Ya está descontado en la previsión de esta hora.","Already taken into account in this hour's forecast.")}</span></p>`}

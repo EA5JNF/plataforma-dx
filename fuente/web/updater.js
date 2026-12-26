@@ -287,7 +287,9 @@ SP["Spothole"]=async()=>{
   let j=[].concat(h.status==="fulfilled"?h.value:[],r.status==="fulfilled"?r.value:[]);
   if(c.status==="fulfilled"&&c.value.length){const seen=new Set(j.map(x=>x&&x.id).filter(Boolean));for(const x of c.value)if(x&&!(x.id&&seen.has(x.id)))j.push(x)}
   j=j.filter(s=>!/PSK/i.test(String(s&&s.source||"")));
-  return j.map(s=>{const src=String(s.source||"");const RR=s.activity_refs||s.sig_refs,refs=RR?[].concat(RR).map(x=>typeof x==="string"?x:(x&&x.id)||"").join(" "):"",SG=(Array.isArray(s.activities)&&s.activities[0])||s.sig||"";
+  return j.map(s=>{const src=String(s.source||"");const RR=s.activity_refs||s.sig_refs,refs=RR?[].concat(RR).map(x=>typeof x==="string"?x:(x&&x.id)||"").join(" "):"";let SG=(Array.isArray(s.activities)&&s.activities[0])||s.sig||"";
+    /* 2.15.31: Spothole a veces pone la referencia de un diploma español bajo otro programa («POTA MVBI-0817», «HISTORY DME-48071»): se corrige por la forma de la referencia */
+    try{if(refs&&window.ACRACB_earefList){const q=ACRACB_earefList(refs,pick(s,"dx_call","dx","callsign")).filter(x=>x&&x.p);if(q.length&&q.every(x=>x.p===q[0].p))SG=q[0].p}else if(/^DME-?\d{5}$/i.test(refs))SG="DME"}catch(_){}
     return {call:pick(s,"dx_call","dx","callsign"),f:toMHz(pick(s,"freq","frequency")),mode:/band/i.test(String(s.mode_source||""))?"":s.mode,t:ptime(pick(s,"time","time_iso","spot_time")),by:pick(s,"de_call","spotter","de"),c:pick(s,"comment","info")||"",
       ref:refs?((SG?SG+" ":"")+refs):"",src:/RBN/i.test(src)?"RBN":/POTA/i.test(src)?"POTA":/SOTA/i.test(src)?"SOTA":"Spothole",
       dxpos:shPos(s),depos:[num(pick(s,"de_longitude","de_lon")),num(pick(s,"de_latitude","de_lat"))]}})};
@@ -338,7 +340,7 @@ function buildCluster(prev,res,dxcalls){const t0=Date.now(),raw=[],ok=[];for(con
   const UP=(typeof TXP!=="undefined"&&TXP)?TXP:[-0.5,38.4],RN=b=>b<=9?1000:b===10?600:300;
   /* 2.11.163: LoTW y eQSL del DX, según HamQTH (marcas «L» y «E» de su canal); es del indicativo, no de cada spot */
   const QF=new Map();for(const s of raw)if(s&&s.q){const c=clean(s.call);if(c)QF.set(c,[...new Set(((QF.get(c)||"")+s.q).split(""))].sort().join(""))}
-  for(const s of raw){const call=clean(s.call),by=clean(s.by),f=s.f;let tt=s.t;if(!call||!f||!tt||call===by)continue;if(tt>t0+6e5)tt=new Date(t0);
+  for(const s of raw){const call=clean(s.call),by0=clean(s.by),f=s.f;let tt=s.t;if(!call||!f||!tt)continue;/* 2.15.31: el autospot (el activador se anuncia a sí mismo: POTA, SOTA, diplomas) sí cuenta, con su frecuencia, comentario y referencia; pero no como prueba de que se le oye */const by=call===by0?"":by0;if(tt>t0+6e5)tt=new Date(t0);
     const b=bandOf(f);if(b==null)continue;const age=(t0-tt)/6e4;const ed=ent(call),es=ent(by);let depos=es&&es.pos;
     if(s.depos&&s.depos[0]!=null&&s.depos[1]!=null)depos=[s.depos[0],s.depos[1]];
     const deEU=(es&&es.cont==="EU")||(es&&es.cont==="AF"&&depos&&depos[1]>27)||(!es&&depos&&depos[1]>35&&depos[0]>-25&&depos[0]<45);

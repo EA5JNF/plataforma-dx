@@ -215,7 +215,7 @@ function listRow(o){const strip0=h=>String(h||"").replace(/<[^>]+>/g," ").replac
   let en=null;try{en=callEnt(o.call)}catch(_){}
   const cty=en?(en.mm?T("móvil marítimo","maritime mobile"):en.name):"",fu=en&&!en.mm&&en.cc?flagURL(en.cc):"";
   const sa=String(ago(o.a)||"").replace(/^hace\s+/,"").replace(/\s+ago$/,"").replace(/^más de un día$/,T("+1 día","1 d+")).replace(/^over a day$/,"1 d+");
-  const byc=[...String(o.by||"").matchAll(/data-call="([^"]+)"/g)].map(m=>m[1]);const byTx=byc.length?byc[0]+(byc.length>1?` +${byc.length-1}`:""):String(o.by||"").replace(/<[^>]+>/g,"");
+  const byc=[...String(o.by||"").matchAll(/data-call="([^"]+)"/g)].map(m=>m[1]);const byTx=byc.length?byc[0]+(byc.length>1?` +${byc.length-1}`:""):(()=>{const t=String(o.by||"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();/* 2.15.31: autospot: sin nadie que lo oiga, «él mismo» */return !t||/^(v[ií]a)\b/i.test(t)?T("él mismo","self"):t})();
   const strip=h=>String(h||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
   /* 2.11.11: sin la etiqueta que repite el país (p. ej. «Móvil marítimo» junto a «móvil marítimo») */
   /* 2.11.99: lo que dice el sufijo del indicativo (/P, /M, /MM…), como información adicional en una fila «Estación», solo si lo lleva */
@@ -906,7 +906,7 @@ function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS
   /* activaciones (POTA, SOTA, WWFF, IOTA, LLOTA y otros programas) con su probabilidad, para «Para ti» */
   const ps=PROGS.filter(p=>TYPES.has(p)),lg=window.ACRACB_eaclub||{},LS=window.ACRACB_earefList;
   const acts=ps.length?pa.filter(o=>ps.includes(catOf(o))&&inB(o.band)).map(o=>{let pp=0;try{const r=PC(o,o.a);pp=r.p!=null?r.p/100:0}catch(_){}
-    let club=false;try{club=!!(LS&&LS([o.prog,o.ref,o.c||"",o.cm||""].join(" "),o.call).some(x=>lg[x.p]))}catch(_){}return {o,pp,age:o.a??1e9,club}}):[];
+    let club=false;try{/* 2.15.31: también lo que dicen los otros spots de la misma estación (el activador suele poner todas sus referencias en su autospot) */const ceO=(L.spots||[]).filter(z=>z.call===o.call).map(z=>z.ce||z.c||"").join(" ");club=!!(LS&&LS([o.prog,o.ref,o.c||"",o.cm||"",ceO].join(" "),o.call).some(x=>lg[x.p]))}catch(_){}return {o,pp,age:o.a??1e9,club}}):[];
   if(ps.length)srcs.push((Array.isArray(L.acts)?T("Spothole","Spothole"):T("Spothole y los comentarios de los spots del clúster","Spothole and cluster spot comments"))+(L.actsUTC?T(` · revisado a las ${String(L.actsUTC).slice(11,16)} UTC`,` · checked at ${String(L.actsUTC).slice(11,16)} UTC`):""));
   const useful=x=>x.age<=30&&x.pp>=.1;
   const IT0=grp.map(g=>({k:"dx",age:g.age,pp:g.pp,g,c:SK(g.best.s.call)})).concat(acts.map(x=>({k:"act",age:x.age,pp:x.pp,x,club:x.club,c:SK(x.o.call)})));

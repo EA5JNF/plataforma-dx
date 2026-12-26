@@ -5,6 +5,22 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.31
+
+- Las activaciones que el propio activador anuncia (autospot de POTA, SOTA, diplomas…) ya cuentan. Antes se descartaban y, con ellas, sus referencias: un socio en un DMVE solo con autospot no salía en «Diplomas ACRACB».
+- «Diplomas ACRACB» tiene en cuenta todas las referencias que se han dado de esa estación en la última hora, no solo las del último spot.
+- Spothole a veces pone una referencia de diploma español bajo otro programa («POTA MVBI-0817», «HISTORY DME-48071»); ahora se corrige por la forma de la referencia (DMVE MVBI-0817, DME DME-48071).
+- Aviso de llamarada: ya no repite la unidad («160 m m»).
+- En un autospot, «Publica» dice «él mismo».
+
+---
+
+- Activations announced by the activator themselves (POTA, SOTA, award self-spots…) now count. They used to be dropped along with their references, so a member on a DMVE with only a self-spot did not show under «ACRACB awards».
+- «ACRACB awards» uses every reference given for that station in the last hour, not just the latest spot's.
+- Spothole sometimes files a Spanish award reference under another program («POTA MVBI-0817», «HISTORY DME-48071»); it is now corrected from the reference's shape (DMVE MVBI-0817, DME DME-48071).
+- Flare notice: the unit is no longer repeated («160 m m»).
+- On a self-spot, «Spotter» says «self».
+
 ## 2.15.30
 
 - Semáforo de bandas y V-UHF de la franja del Sol: los números de banda quedan exactamente centrados bajo cada cuadro (sobraba un espacio invisible al final).
