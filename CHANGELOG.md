@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.34
+
+- Ahora › V-UHF: arriba, las mismas celdas del semáforo de Resumen (6 m, 4 m, 2 m, 70 cm, 23 cm y SHF). Al pulsar una se abre su explicación. Fuera los puntos de color de banda en la lista.
+- Aviso DX: una línea por estación (indicativo, frecuencia, modo, banda y %). El resto (país, motivo, quién lo publica) está en «Ver en Avisos».
+
+---
+
+- Now › V-UHF: on top, the same cells as the Summary traffic light (6 m, 4 m, 2 m, 70 cm, 23 cm and SHF). Tapping one opens its explanation. Band colour dots removed from the list.
+- DX alert: one line per station (call, frequency, mode, band and %). The rest (country, reason, spotter) is under «See in Alerts».
+
 ## 2.15.33
 
 - Ahora › Resumen ya no repite el clúster: solo decide la banda (semáforo, mejor banda, rumbo, previsión y «Después»). Las estaciones están solo en el clúster.

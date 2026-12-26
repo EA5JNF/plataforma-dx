@@ -368,3 +368,21 @@ document.addEventListener("toggle",ev=>{const d=ev.target;if(!d||!d.matches||!d.
 
 /* 2.15.32: Resumen enseña solo unas pocas estaciones; la lista entera está en el clúster */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#evbt [data-gocl]");if(!b)return;e.preventDefault();try{const n=+b.dataset.gocl;window.ACRACB_clBand&&ACRACB_clBand(n>=0?n:null)}catch(_){}try{go("dx")}catch(_){}try{selTab("dx","f_cl",true)}catch(_){}try{const f=document.getElementById("f_cl");if(f){f.open=true;setTimeout(()=>{const hd=document.querySelector("header");const y=f.getBoundingClientRect().top+scrollY-((hd&&getComputedStyle(hd).position==="sticky")?hd.offsetHeight:0)-8;scrollTo({top:Math.max(0,y)})},250)}}catch(_){}});
+
+/* 2.15.34: Ahora › V-UHF: arriba, las mismas celdas del semáforo (6 m … SHF); al pulsar una, se abre su explicación */
+(()=>{const T=(a,b)=>window.ACRACB_LANG==="en"?b:a;const VL=["6","4","2","70","23","S"];
+const nm=t=>String(t||"").replace(/[\s\u00a0]+/g," ").trim();
+const key=lab=>({"6":"6 m","4":"4 m","2":"2 m","70":"70 cm","23":"23 cm","S":"SHF"})[lab];
+function sync(){const f=document.getElementById("f_vhf"),vu=document.getElementById("vuhf");if(!f||!vu)return;
+  const src=[...document.querySelectorAll("#evbt .btc")].filter(c=>VL.includes(nm((c.querySelector("b")||{}).textContent)));
+  let w=document.getElementById("vusem");if(!src.length){if(w)w.remove();return}
+  const cells=VL.map(l=>src.find(c=>nm(c.querySelector("b").textContent)===l)).filter(Boolean).map(c=>{const d=c.cloneNode(true);d.removeAttribute("data-btsel");d.setAttribute("aria-pressed","false");d.dataset.vusel=nm(d.querySelector("b").textContent);return d.outerHTML}).join("");
+  const h=`<div class="evcard eva-bt"><div class="btgrp"><span class="btgl">V-UHF</span><div class="btrow" role="group" aria-label="V-UHF" style="--nb:10">${cells}</div></div></div>`;
+  if(!w){w=document.createElement("div");w.id="vusem";const first=f.querySelector("#vhfo")||vu;first.parentNode.insertBefore(w,first)}
+  if(w.__h!==h){w.innerHTML=h;w.__h=h}}
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#vusem [data-vusel]");if(!b)return;ev.preventDefault();const k=key(b.dataset.vusel);
+  const d=[...document.querySelectorAll("#f_vhf details.sxr")].find(x=>nm((x.querySelector("summary b")||{}).textContent).replace(/^●\s*/,"").startsWith(k+":"));
+  if(d){d.open=true;try{d.scrollIntoView({block:"center",behavior:"smooth"})}catch(_){d.scrollIntoView()}}});
+setInterval(()=>{try{const f=document.getElementById("f_vhf");if(f&&f.getClientRects().length)sync()}catch(_){}},1500);
+document.addEventListener("click",()=>setTimeout(()=>{try{sync()}catch(_){}},200),true);
+})();
