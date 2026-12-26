@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.35
+
+- Clúster: con «Oídos desde» en tu continente, las activaciones (POTA, SOTA, WWFF…) solo salen si hay pruebas de que se oyen desde ahí. Vale con una de tres: alguien de tu zona la ha anunciado, el activador está en tu continente, o en la última media hora se oyen desde tu zona al menos 2 estaciones de su continente en esa banda. Con la banda cerrada a América ya no se llena de POTA de EE. UU. Con «Oídos: todo el mundo» salen todas. Los diplomas del club salen siempre.
+
+---
+
+- Cluster: with «Heard from» set to your continent, activations (POTA, SOTA, WWFF…) only show if there is evidence they are heard from there. Any one of three counts: someone in your area spotted it, the activator is on your continent, or in the last half hour at least 2 stations from its continent were heard from your area on that band. With the band closed to the Americas it no longer fills up with US POTA. With «Heard: whole world» all show. Club awards always show.
+
 ## 2.15.34
 
 - Ahora › V-UHF: arriba, las mismas celdas del semáforo de Resumen (6 m, 4 m, 2 m, 70 cm, 23 cm y SHF). Al pulsar una se abre su explicación. Fuera los puntos de color de banda en la lista.

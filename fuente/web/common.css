@@ -4984,3 +4984,4 @@ html body #vusem{margin:0 0 12px}
 html body #vusem .btc{cursor:pointer}
 html body #f_vhf details.sxr summary b>span[style*="color"]{display:none!important}
 
+@media (min-width:700px){html body #albar .alc .sc .l-oh{flex:none!important;overflow:visible!important;max-width:none!important}html body #albar .alc .sc .l-oh *{text-overflow:clip!important}html body #albar .alc .sc .l-call{flex:none}}

@@ -910,8 +910,17 @@ function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS
   const acts=ps.length?pa.filter(o=>ps.includes(catOf(o))&&inB(o.band)).map(o=>{let pp=0;try{const r=PC(o,o.a);pp=r.p!=null?r.p/100:0}catch(_){}
     let club=false;try{/* 2.15.31: también lo que dicen los otros spots de la misma estación (el activador suele poner todas sus referencias en su autospot) */const ceO=(L.spots||[]).filter(z=>z.call===o.call).map(z=>z.ce||z.c||"").join(" ");club=!!(LS&&LS([o.prog,o.ref,o.c||"",o.cm||"",ceO].join(" "),o.call).some(x=>lg[x.p]))}catch(_){}return {o,pp,age:o.a??1e9,club}}):[];
   if(ps.length)srcs.push((Array.isArray(L.acts)?T("Spothole","Spothole"):T("Spothole y los comentarios de los spots del clúster","Spothole and cluster spot comments"))+(L.actsUTC?T(` · revisado a las ${String(L.actsUTC).slice(11,16)} UTC`,` · checked at ${String(L.actsUTC).slice(11,16)} UTC`):""));
+  /* 2.15.35: con «Oídos desde» puesto (Europa, por ejemplo), una activación solo sale si hay pruebas de que se oye desde ahí:
+     la ha anunciado alguien de esa zona, está en tu mismo continente, o en la última media hora se oyen desde ahí otras
+     estaciones de su continente en esa banda (2 o más). Así, con la banda cerrada, no se llena de POTA de EE. UU. Los diplomas del club salen siempre. */
+  const actsF=(()=>{let hc=null;try{const r=window.ACRACB_hfRaw?ACRACB_hfRaw():"auto";hc=r==="auto"?((window.ACRACB_myCont&&ACRACB_myCont())||"EU"):r}catch(_){}if(!hc)return acts;
+    const fromHc=z=>{const b=Array.isArray(z.by)?z.by.filter(Boolean):String(z.by||"").split(/[ ,]+/).filter(Boolean);return b.length>0&&window.ACRACB_spotFromCont&&ACRACB_spotFromCont(z)===hc};
+    const ag=z=>{try{return spotAge(z)}catch(_){return 0}};
+    const PATH={},HEARD=new Set();(L.spots||[]).forEach(z=>{if(!fromHc(z)||ag(z)>30)return;HEARD.add(SK(z.call));if(z.cont){const k=z.band+"|"+z.cont;PATH[k]=(PATH[k]||0)+1}});
+    return acts.filter(x=>{const o=x.o;if(x.club)return true;let ct=null;try{ct=contLL(o.dx)||contOf(o.call,o.dx,o.band)}catch(_){}
+      return ct===hc||HEARD.has(SK(o.call))||(ct&&(PATH[o.band+"|"+ct]||0)>=2)})})();
   const useful=x=>x.age<=30&&x.pp>=.1;
-  const IT0=grp.map(g=>({k:"dx",age:g.age,pp:g.pp,g,c:SK(g.best.s.call)})).concat(acts.map(x=>({k:"act",age:x.age,pp:x.pp,x,club:x.club,c:SK(x.o.call)})));
+  const IT0=grp.map(g=>({k:"dx",age:g.age,pp:g.pp,g,c:SK(g.best.s.call)})).concat(actsF.map(x=>({k:"act",age:x.age,pp:x.pp,x,club:x.club,c:SK(x.o.call)})));
   /* una fila por estación: si sale como DX y como activación, o en dos programas (POTA y PARC…), queda la más reciente
      (a igual hora, la activación, que lleva su referencia) */
   IT0.sort((u,v)=>(u.age-v.age)||((v.k==="act")-(u.k==="act")));const seenC=new Set(),IT=IT0.filter(x=>{if(seenC.has(x.c))return false;seenC.add(x.c);return true});
@@ -923,7 +932,7 @@ function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS
   h+=`<div class="seg clfor clview" role="group" aria-label="${T("Qué estaciones ver","Which stations to show")}">${vb("you","Para ti","For you")}${vb("all","Todos","All")}${ps.length?vb("act","Activaciones","Activations")+vb("acr","Diplomas ACRACB","ACRACB awards"):""}</div>`;
   const VN={you:T("<b>Para ti:</b> lo que puedes trabajar ahora, DX y activaciones juntos: oídas en la última media hora y con al menos un 10 % de fiabilidad desde tu estación.","<b>For you:</b> what you can work now, DX and activations together: heard in the last half hour and with at least 10 % reliability from your station."),
     all:T("<b>Todos:</b> todas las estaciones del clúster con tus filtros de modo y banda, DX y activaciones juntos, aunque ahora no te lleguen.","<b>All:</b> every station on the cluster with your mode and band filters, DX and activations together, even if it does not reach you now."),
-    act:T("<b>Activaciones:</b> POTA, SOTA, WWFF, IOTA, LLOTA y otros programas de todo el mundo en la última hora.","<b>Activations:</b> POTA, SOTA, WWFF, IOTA, LLOTA and other programs worldwide in the last hour."),
+    act:T("<b>Activaciones:</b> POTA, SOTA, WWFF, IOTA, LLOTA y otros programas en la última hora, solo las que se oyen desde la zona de «Oídos» (con «todo el mundo», todas).","<b>Activations:</b> POTA, SOTA, WWFF, IOTA, LLOTA and other programs in the last hour, only those heard from the «Heard» area (with «whole world», all of them)."),
     acr:T("<b>Diplomas ACRACB:</b> activaciones de DCE, DEFE y DMVE en la última hora.","<b>ACRACB awards:</b> DCE, DEFE and DMVE activations in the last hour.")};
   h+=`<p class="note clfn">${VN[CLVIEW]}${st.mode==="contest"&&CLVIEW==="you"?" "+T("En modo concursos pide más señal, porque tienen que copiarte a la primera.","In contest mode it asks for more signal, because they must copy you first time."):""}</p>`;
   {const sb=(k,es,en)=>`<button type="button" data-clsort="${k}" aria-pressed="${CLSORT===k}">${T(es,en)}</button>`;
