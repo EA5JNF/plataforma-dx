@@ -4836,3 +4836,4 @@ html body #evbt .bthx small{font:500 .8rem var(--f-b)!important;color:var(--mute
 html body #evbt details.recx{display:none!important}
 html body #evbt .btgo{margin:8px 0 0;text-align:left}
 html body #evbt .btgo .lnk{font-weight:600}
+html body #evbt .btl:empty{display:none!important}

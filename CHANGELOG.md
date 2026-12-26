@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.33
+
+- Ahora › Resumen ya no repite el clúster: solo decide la banda (semáforo, mejor banda, rumbo, previsión y «Después»). Las estaciones están solo en el clúster.
+- «Ver las estaciones de 40 m en el clúster» abre DX › Clúster con esa banda ya filtrada; con «Ver todas», el clúster muestra todas las bandas.
+
+---
+
+- Now › Summary no longer repeats the cluster: it only picks the band (traffic light, best band, heading, forecast and «Later»). Stations live only in the cluster.
+- «See 40 m stations in the cluster» opens DX › Cluster already filtered to that band; with «See all», the cluster shows every band.
+
 ## 2.15.32
 
 - Ahora › Resumen: debajo del semáforo, solo las 3 estaciones más útiles de la banda elegida y «Ver todas en el clúster». Se quita la lista desplegable larga, que repetía el clúster.

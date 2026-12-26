@@ -78,6 +78,8 @@ function wire(box){
   /* «Todas» quita la selección; marcar todas las bandas equivale a «Todas» */
   box.querySelectorAll("[data-clb]").forEach(b=>b.onclick=()=>{const v=b.dataset.clb;if(v==="")BSEL.clear();else{const n=+v;if(BSEL.has(n))BSEL.delete(n);else BSEL.add(n);const all=ORD.filter(x=>bandsOK().has(x));if(all.every(x=>BSEL.has(x)))BSEL.clear()}
     saveB();box.querySelectorAll("[data-clb]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.clb===""?!BSEL.size:BSEL.has(+x.dataset.clb))));clSoon(render)})}
+/* 2.15.33: desde Resumen: abrir el clúster con una sola banda (o todas) */
+window.ACRACB_clBand=n=>{BSEL.clear();if(n!=null)BSEL.add(n);saveB();clSoon(render)};
 /* 2.13.58: el trabajo pesado, después de pintar el botón; varios toques seguidos, un solo redibujado */
 let CLSN=0;function clSoon(f){const k=++CLSN;requestAnimationFrame(()=>setTimeout(()=>{if(k===CLSN)f()},0))}
 
