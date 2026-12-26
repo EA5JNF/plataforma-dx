@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.15.32
+
+- Ahora › Resumen: debajo del semáforo, solo las 3 estaciones más útiles de la banda elegida y «Ver todas en el clúster». Se quita la lista desplegable larga, que repetía el clúster.
+- Ayuda del mapa: ya no dice que se quitan los autoanuncios; los de activaciones sí salen.
+
+---
+
+- Now › Summary: below the traffic light, only the 3 most useful stations on the chosen band and «See all in the cluster». The long fold-out list, which repeated the cluster, is gone.
+- Map help: no longer says self-spots are removed; activation self-spots do show.
+
 ## 2.15.31
 
 - Las activaciones que el propio activador anuncia (autospot de POTA, SOTA, diplomas…) ya cuentan. Antes se descartaban y, con ellas, sus referencias: un socio en un DMVE solo con autospot no salía en «Diplomas ACRACB».

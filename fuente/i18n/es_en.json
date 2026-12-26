@@ -327,7 +327,7 @@
  "al empezar, el de la cabecera": "at first, the one in the header",
  "en el mapa y en DX puedes añadir más": "on the map and in DX you can add more",
  "fuera de Europa salvo entidades escasas": "outside Europe except for rare entities",
- "sin autoanuncios ni spotters del mismo continente que el DX.": "without self-spots or spotters on the same continent as the DX.",
+ "sin spotters del mismo continente que el DX. Los autoanuncios de activaciones sí salen.": "without spotters on the same continent as the DX. Activation self-spots do show.",
  "Fuentes y aviso legal": "Sources and legal notice",
  "Fuentes, agradecimientos y aviso legal": "Sources, acknowledgments and legal notice",
  "Solo datos públicos y gratuitos: NOAA, SILSO, BOM, GFZ, VOACAP, GIRO, HamQSL, clústeres DX y más": "Only free public data: NOAA, SILSO, BOM, GFZ, VOACAP, GIRO, HamQSL, DX clusters and more",

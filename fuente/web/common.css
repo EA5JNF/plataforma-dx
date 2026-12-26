@@ -4832,3 +4832,7 @@ html body #evbt .eva-bt .btc[aria-pressed="true"] .btcl{outline-offset:1px!impor
 html body details.sterr .sthvu3 .vc{display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end;min-width:16px;text-align:center!important}
 html body details.sterr .sthvu3 .vc i{margin:0 auto!important;display:block}
 html body #evbt .bthx small{font:500 .8rem var(--f-b)!important;color:var(--muted)}
+/* 2.15.32: Resumen: 3 estaciones y enlace al clúster, sin la lista larga repetida */
+html body #evbt details.recx{display:none!important}
+html body #evbt .btgo{margin:8px 0 0;text-align:left}
+html body #evbt .btgo .lnk{font-weight:600}
