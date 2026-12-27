@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.17.2
+
+- Lista de estaciones en el móvil, la tableta y las columnas estrechas: la frecuencia, más grande (del tamaño del indicativo). El país pasa a la segunda línea, junto a la referencia, y el comentario del spot va debajo, entero, en vez de dejar una línea solo para el país.
+
+---
+
+- Station list on phones, tablets and narrow columns: bigger frequency (same size as the call). The country moves to the second line, next to the reference, and the spot comment goes below it in full, instead of a line just for the country.
+
 ## 2.17.1
 
 - Examen: apuntes mucho más completos y organizados por bloques, con los apartados del temario oficial (1.1, 1.2…). Cada bloque trae su explicación, fórmulas, ejemplos resueltos y un recuadro «Recuerda». Hay 8 gráficos nuevos: rectificación, símbolos de componentes, curva de resonancia, frecuencia imagen, cable coaxial, vertical de λ/4, SOS en Morse y operación split. En la parte 2, tablas del alfabeto fonético, del código Q y de las abreviaturas.
