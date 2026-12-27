@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.18.1
+
+- Aprende › Examen: los botones «Practicar», «Simulacro» y «Mis resultados» no respondían. Al separar el examen quedó mal declarado el estado del simulacro y cualquier pulsación daba un error. Corregido y comprobado pulsando cada botón como en un móvil.
+
+---
+
+- Learn › Exam: the «Practise», «Mock exam» and «My results» buttons did not respond. When the exam was split out, the mock-exam state was declared wrongly and every tap raised an error. Fixed and checked by tapping each button as on a phone.
+
 ## 2.18.0
 
 - Nueva pestaña principal **Aprende**, con dos apartados: **Temario** y **Examen**. Sale de «Cómo funciona», que se queda con la guía, el cálculo, el acierto y los créditos.

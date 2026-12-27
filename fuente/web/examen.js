@@ -21,7 +21,7 @@ function draw(part,r){const ids=Q().map((q,i)=>[q,i]).filter(([q])=>q[0]===part)
   if(out.length<NQ){const left=shuffle(ids.map(x=>x[1]).filter(i=>!out.includes(i)),r);out=out.concat(left.slice(0,NQ-out.length))}
   return shuffle(out,r).map(i=>({i,o:shuffle([0,1,2,3],r)}))}
 /* ---------- estado ---------- */
-let TAB=LS.get("acracb_extab","pra");if(TAB==="est")TAB="pra",EX=null,PR=null,TIMER=0;
+let TAB=LS.get("acracb_extab","pra"),EX=null,PR=null,TIMER=0;if(TAB==="est")TAB="pra";
 const box=()=>document.getElementById("exabox");
 function head(){const n=Q().length;return `<div class="exhd"><p class="exlead">${T("El examen oficial tiene <b>dos partes de 30 preguntas</b> con cuatro respuestas. Cada parte se aprueba con <b>15 aciertos</b>. Dura <b>45 minutos por parte</b> (90 en total) y se hace por ordenador. Aquí lo puedes estudiar y simular igual.","The official exam has <b>two parts of 30 questions</b> with four answers. Each part is passed with <b>15 correct</b>. It takes <b>45 minutes per part</b> (90 in all) and is done on a computer. Here you can study it and simulate it the same way.")}</p>
  ${window.ACRACB_LANG==="en"?`<p class="note">${"Notes and questions are in Spanish, like the official exam."}</p>`:""}
