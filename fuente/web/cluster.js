@@ -47,10 +47,12 @@ window.ACRACB_actSpots=()=>{try{return progAll().filter(o=>o.band!=null&&(o.a==n
 function hfHC(){try{const r=window.ACRACB_hfRaw?ACRACB_hfRaw():"auto";return r==="auto"?((window.ACRACB_myCont&&ACRACB_myCont())||"EU"):(r||null)}catch(_){return null}}
 function hfByList(z){return Array.isArray(z.by)?z.by.filter(Boolean):String(z.by||"").split(/[ ,]+/).filter(Boolean)}
 let HFEV=null;function hfEv(hc){const sp=L.spots||[],k=[hc,sp.length,L.updatedUTC,L.spotsUTC,Math.floor(Date.now()/12e4)].join("|");if(HFEV&&HFEV.k===k)return HFEV;
-  const PATH={},HEARD=new Set();sp.forEach(z=>{if(!hfByList(z).length)return;let fc="";try{fc=ACRACB_spotFromCont(z)}catch(_){}if(fc!==hc)return;let a=0;try{a=spotAge(z)}catch(_){}if(a>30)return;HEARD.add(SK(z.call));if(z.cont){const q=z.band+"|"+z.cont;PATH[q]=(PATH[q]||0)+1}});
+  const PATH={},HEARD=new Set();sp.forEach(z=>{if(!hfByList(z).length)return;let fc="";try{fc=ACRACB_spotFromCont(z)}catch(_){}if(fc!==hc)return;let a=0;try{a=spotAge(z)}catch(_){}if(a>60)return;HEARD.add(SK(z.call));if(z.cont){const q=z.band+"|"+z.cont;PATH[q]=(PATH[q]||0)+1}});
   HFEV={k,PATH,HEARD};return HFEV}
 function dxCont(o){try{return o.cont||contLL(o.dx)||contOf(o.call,o.dx,o.band)}catch(_){return null}}
-function pathOK(hc,o){const ev=hfEv(hc),ct=dxCont(o);return ct===hc||ev.HEARD.has(SK(o.call))||(!!ct&&(ev.PATH[o.band+"|"+ct]||0)>=2)}
+/* 2.17.3: prueba por estación, no por banda: que haya «propagación» a América en 20 m no basta para que salgan todas las
+   activaciones de allí autoanunciadas o anunciadas desde fuera; solo las que alguien de tu zona ha anunciado en la última hora */
+function pathOK(hc,o){const ev=hfEv(hc),ct=dxCont(o);return ct===hc||ev.HEARD.has(SK(o.call))}
 function isClubAct(o){try{const lg=window.ACRACB_eaclub||{},LS=window.ACRACB_earefList;if(!LS)return false;const ce=(L.spots||[]).filter(z=>z.call===o.call).map(z=>z.ce||z.c||"").join(" ");return LS([o.prog,o.ref,o.c||"",o.cm||"",ce].join(" "),o.call).some(x=>lg[x.p])}catch(_){return false}}
 function actHeard(o){const hc=hfHC();if(!hc)return true;if(isClubAct(o))return true;return pathOK(hc,o)}
 /* spot sin nadie de zona conocida que lo oiga (autospot, spotter sin posición): solo con pruebas de camino */

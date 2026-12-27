@@ -5,6 +5,22 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.17.3
+
+- La sección de examen se llama ahora «Banda Abierta».
+- Apuntes ampliados en los 19 temas: tabla de bandas y potencias en España (anexo I del Reglamento y CNAF vigente, Orden TDF/732/2026), 60 m, 4 m y usos temporales, segmentos de la IARU Región 1, clases de emisión de la UIT, NVIS y horizonte radioeléctrico, medidas paso a paso, cómo actuar ante interferencias, primeros auxilios, indicativos temporales, estructura de una llamada de socorro y más detalles del Reglamento. Cada tema termina con «Trampas del examen».
+- 72 preguntas nuevas (546 en total) y correcciones en explicaciones (prefijos temporales, 475 kHz). En el gráfico de HF, 160 m ya muestra la banda permanente en España (1810–1850 kHz).
+- Clúster con «Oídos: Europa»: una activación de otro continente solo sale si alguien de tu zona la ha anunciado en la última hora. Antes bastaba con que se oyeran dos estaciones de ese continente en la banda, y 20 m se llenaba de activaciones POTA de EE. UU. autoanunciadas o anunciadas desde América.
+- Con la frecuencia más grande, el porcentaje ya no toca el icono de al lado y las etiquetas de la segunda línea se parten en vez de cortarse con letra grande.
+
+---
+
+- The exam section is now called «Banda Abierta».
+- Expanded notes in all 19 topics: table of Spanish bands and power limits (annex I of the regulation and the current CNAF, Orden TDF/732/2026), 60 m, 4 m and temporary uses, IARU Region 1 segments, ITU emission classes, NVIS and radio horizon, step-by-step measurements, handling interference complaints, first aid, temporary call signs, the structure of a distress call and more regulation details. Each topic ends with «Exam traps».
+- 72 new questions (546 in all) and fixes to explanations (temporary prefixes, 475 kHz). In the HF chart, 160 m now shows Spain's permanent band (1810–1850 kHz).
+- Cluster with «Heard: Europe»: an activation from another continent now only shows if someone in your area has spotted it in the last hour. Before, it was enough for two stations from that continent to be heard on the band, so 20 m filled up with self-spotted US POTA activations or ones spotted from America.
+- Bigger frequency: the percentage no longer touches the icon next to it, and the tags on the second line wrap instead of being cut off with large text.
+
 ## 2.17.2
 
 - Lista de estaciones en el móvil, la tableta y las columnas estrechas: la frecuencia, más grande (del tamaño del indicativo). El país pasa a la segunda línea, junto a la referencia, y el comentario del spot va debajo, entero, en vez de dejar una línea solo para el país.

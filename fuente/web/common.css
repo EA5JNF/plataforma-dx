@@ -5216,3 +5216,22 @@ html body .exa .apsvg{max-width:440px}
 }
 @container (max-width:16em){html.vl body .sc.scl.scl.scl.scl>.l-f{font-size:.9em!important}}
 @container (max-width:13.5em){html.vl body .sc.scl.scl.scl.scl>.l-r2>.r2cty{flex:1 0 100%!important}}
+/* 2.17.3: Banda Abierta: «Trampas del examen», tablas y pasos numerados de los apuntes */
+html body .exa .aptr{margin:10px 0;padding:8px 10px;border-radius:6px;line-height:1.5;background:var(--panel2);border-left:4px solid var(--warn,#b45309)}
+html body .exa .aptr>b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+html body .exa .aptr ul{margin:4px 0 0;padding-left:1.2em}
+html body .exa .aptr li{margin:2px 0}
+html body .exa .apt2w{max-width:100%;overflow-x:auto;margin:8px 0;-webkit-overflow-scrolling:touch}
+html body .exa .apt2{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.35}
+html body .exa .apt2 caption{text-align:left;font-weight:600;padding:0 0 4px}
+html body .exa .apt2 th,html body .exa .apt2 td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+html body .exa .apt2 th{background:var(--panel2);font-weight:600}
+html body .exa .apt2 td:first-child{white-space:nowrap}
+@media (max-width:420px){html body .exa .apt2{font-size:.84rem}html body .exa .apt2 td:first-child{white-space:normal}}
+html body .exa ol.apsteps{margin:6px 0;padding-left:1.4em}
+html body .exa ol.apsteps li{margin:3px 0}
+/* 2.17.3: con la frecuencia más grande, el porcentaje no se estrecha ni toca el icono de al lado (Aviso DX y listas) */
+html.vl body .sc.scl.scl.scl.scl>.l-p{min-width:max-content!important;overflow:visible!important}
+html.vl body .sc.scl.scl.scl.scl>.l-hx{margin-left:4px}
+/* 2.17.3: las etiquetas de la 2.ª línea (Indicativo especial, V-UHF a tu alcance…) se parten en vez de cortarse con letra grande */
+html.vl body .sc.scl.scl.scl.scl>.l-r2 .xtag{white-space:normal!important;text-overflow:clip!important;overflow:visible!important;max-width:100%;height:auto!important;overflow-wrap:anywhere}
