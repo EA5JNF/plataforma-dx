@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.18.5
+
+- Ahora y Sol: la franja plegada de arriba (Ahora · Noche · Día · V-UHF) lleva ahora el título «Previsión para tu estación», para que quede claro que es la previsión del modelo y no lo que se oye en el clúster. Si en V-UHF no hay nada abierto ni posible, dice «cerradas» en vez de mostrar seis casillas vacías.
+
+---
+
+- Now and Sun: the folded strip at the top (Now · Night · Day · V-UHF) is now titled «Forecast for your station», so it is clear that it is the model's forecast, not what is heard on the cluster. When nothing is open or possible on V-UHF it says «closed» instead of showing six empty boxes.
+
 ## 2.18.4
 
 - Libro de guardia: el split, más claro. Ahora es una casilla «Split: le llamé en otra frecuencia» que abre un campo para la frecuencia en la que transmitiste tú, con una explicación y un ejemplo. «Frecuencia» sigue siendo la del DX. En el ADIF se guarda como manda el formato: FREQ, tu transmisión; FREQ_RX, la del DX.
