@@ -5,6 +5,18 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.18.4
+
+- Libro de guardia: el split, más claro. Ahora es una casilla «Split: le llamé en otra frecuencia» que abre un campo para la frecuencia en la que transmitiste tú, con una explicación y un ejemplo. «Frecuencia» sigue siendo la del DX. En el ADIF se guarda como manda el formato: FREQ, tu transmisión; FREQ_RX, la del DX.
+- Sol › Balizas: «Ahora mismo, en cada banda» en filas horizontales (frecuencia, indicativo y entidad, lugar y probabilidad), que ocupan la mitad de alto.
+- Temario, parte 2: más teoría y 63 casos prácticos con la solución oculta (deletreo y Morse, código Q, hora UTC y locator, socorro, indicativos fuera de casa, plan de banda y p.i.r.e., split, normativa e inspección).
+
+---
+
+- Logbook: split is clearer. It is now a «Split: I called on another frequency» checkbox that opens a field for the frequency you transmitted on, with an explanation and an example. «Frequency» is still the DX's. The ADIF stores it as the format requires: FREQ, your transmit; FREQ_RX, the DX's.
+- Sun › Beacons: «Right now, on each band» in horizontal rows (frequency, callsign and entity, place and chance), half as tall.
+- Syllabus, part 2: more theory and 63 worked cases with hidden solutions (spelling and Morse, Q code, UTC and locator, distress, callsigns abroad, band plan and EIRP, split, regulations and inspection).
+
 ## 2.18.3
 
 - Ahora › Resumen: nuevo bloque «Destacadas ahora», con hasta cuatro estaciones del clúster (las mismas que cuenta el semáforo): primero las DXpediciones y las entidades que te faltan, si has subido tu log, y si no, las más lejanas de otros continentes. Al pulsar, su ficha completa.
