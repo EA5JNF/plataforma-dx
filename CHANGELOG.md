@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.16.2
+
+- Concursos en el aire aunque no estén en el calendario: la plataforma mira los comentarios de los spots de la última hora y, si 4 o más estaciones distintas nombran el mismo concurso (RAEM, RAC Winter, CQ WW, WPX, IARU…), lo avisa arriba y en Concursos como «en el aire según el clúster». Se revisa cada vez que llegan spots nuevos.
+- La hora de fin de los concursos sale como dicen sus bases: «termina a las 15:00 UTC» (antes ponía 14:59).
+
+---
+
+- Contests on the air even if they are not in the calendar: the platform reads the comments of the last hour's spots and, if 4 or more different stations name the same contest (RAEM, RAC Winter, CQ WW, WPX, IARU…), it shows it on top and in Contests as «on the air according to the cluster». It is checked whenever new spots arrive.
+- Contest end times now read as in their rules: «ends at 15:00 UTC» (it used to say 14:59).
+
 ## 2.16.1
 
 - Semáforo de bandas y su ficha: los números cuentan exactamente las estaciones que salen en DX › Clúster › Todos con esa banda (una por indicativo, con los mismos filtros, modos y criterio de «Oídos desde»). Antes contaban spots y salían más que en el clúster.

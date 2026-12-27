@@ -17,7 +17,7 @@ function win(c,sat){const tx=String(c[4]||"");const tk=[];/* 2.11.75: también c
   const times=tk.map((x,i)=>[x,i]).filter(([x])=>x.t!=null);if(!times.length)return null;
   const dayAfter=i=>{for(let j=i+1;j<tk.length;j++)if(tk[j].d!=null)return tk[j].d;for(let j=i-1;j>=0;j--)if(tk[j].d!=null)return tk[j].d;return 0};
   const [f,fi]=times[0],[l,li]=times[times.length-1];const base=Date.UTC(sat.getUTCFullYear(),sat.getUTCMonth(),sat.getUTCDate());
-  const st=new Date(base+dayAfter(fi)*864e5+f.t*6e4);let en=new Date(base+dayAfter(li)*864e5+l.t*6e4);if(l.t%60===59)en=new Date(+en+6e4);if(en<=st)en=new Date(+en+864e5);return {st,en}}
+  const st=new Date(base+dayAfter(fi)*864e5+f.t*6e4);let en=new Date(base+dayAfter(li)*864e5+l.t*6e4);let e59=false;if(l.t%60===59){en=new Date(+en+6e4);e59=true}if(en<=st)en=new Date(+en+864e5);/* 2.17.0: «termina a las 23:59» si las bases dicen 23:59; «a las 15:00» si dicen 15:00 (antes salía 14:59) */en.e59=e59;return {st,en}}
 function list(){const out=[];if(typeof CAL==="undefined"||typeof calDate!=="function")return out;const now=new Date();
   for(const c of CAL){for(const y of [now.getUTCFullYear()-1,now.getUTCFullYear()]){const sat=calDate(y,c[2],c[3],c[8]);if(!sat)continue;const w=win(c,sat);if(!w)continue;
     if(now>=w.st&&now<w.en)out.push({c,st:w.st,en:w.en,key:c[0]+"|"+w.st.toISOString(),plan:c[6]&&typeof CONTESTS!=="undefined"&&CONTESTS[c[6]]?c[6]:null})}}
@@ -27,7 +27,7 @@ const XB=()=>`<button type="button" class="ctx" data-ctclose aria-label="${T("Ce
 const hm=d=>d.toLocaleTimeString(EN()?"en-US":"es-ES",{hour:"2-digit",minute:"2-digit",timeZone:(window.ACRACB_TZ?ACRACB_TZ():"Europe/Madrid")});
 const utc=d=>d.toISOString().slice(11,16);
 /* 2.11.64: la hora real del final (23:59 UTC), no el minuto siguiente redondeado */
-function whenEnd(d){d=new Date(+d-6e4);const now=new Date(),same=d.toDateString()===now.toDateString(),tom=new Date(+now+864e5).toDateString()===d.toDateString();
+function whenEnd(d){d=d&&d.e59?new Date(+d-6e4):new Date(+d);const now=new Date(),same=d.toDateString()===now.toDateString(),tom=new Date(+now+864e5).toDateString()===d.toDateString();
   const day=same?T("hoy","today"):tom?T("mañana","tomorrow"):d.toLocaleDateString(EN()?"en-US":"es-ES",{weekday:"long",timeZone:(window.ACRACB_TZ?ACRACB_TZ():"Europe/Madrid")});
   return T(`termina ${day} a las ${hm(d)} (${utc(d)} UTC)`,`ends ${day} at ${hm(d)} (${utc(d)} UTC)`)}
 function inIt(x){try{return st.mode==="contest"&&$("contest")&&$("contest").value===x.plan}catch(e){return false}}
@@ -39,10 +39,30 @@ function join(x,user){if(!x.plan)return;const K=CONTESTS[x.plan];try{
 /* 2.11.14: si al entrar solo en un concurso se cambió tu modo (p. ej. de SSB a CW), al salir o al terminar vuelve el tuyo */
 function restoreMode(){const pm=LS.get("acracb_ctprevmode");if(!pm)return;LS.set("acracb_ctprevmode",null);const s=$("modesel");if(s&&s.value!==pm){s.value=pm;try{store.set("c_modesel",pm);store.set("c_modebase",pm)}catch(_){}s.dispatchEvent(new Event("change",{bubbles:true}))}}
 function leave(x){LS.set("acracb_ctdecl",x.key);LS.set("acracb_ctauto",null);try{restoreMode();setMode("dx",true);refresh()}catch(e){}draw()}
+/* 2.17.0: concursos detectados en el aire. El calendario fijo no los recoge todos (cambian de fecha, hay muchos pequeños):
+   se miran los comentarios de los spots de la última hora y, si 4 o más estaciones distintas nombran el mismo concurso,
+   sale como «en el aire» aunque no esté en el calendario. Se dice siempre que viene del clúster. */
+const LIVEK=[[/\bRAC\b/,"RAC",/WINTER/,"RAC Winter Contest"],[/\bRAEM\b/,"RAEM"],[/STEW\s?PERRY|\bSTEW\b/,"Stew Perry Topband"],[/\bOQRP\b|ORIGINAL\s?QRP/,"Original QRP"],[/\bCQ\s?-?WW\b/,"CQ WW"],[/\bWPX\b/,"CQ WPX"],[/\bIARU\b/,"IARU HF"],[/\bEU\s?DX\b/,"EU DX"],[/\bARRL\b/,"ARRL"],[/\bWAE\b/,"WAE DX"],[/\bHA\s?DX\b/,"HA DX"],[/\bYO\s?DX\b/,"YO DX"],[/\bLZ\s?DX\b/,"LZ DX"],[/\bSP\s?DX\b/,"SP DX"],[/\bRDXC\b|RUSSIAN\s?DX/,"Russian DX"],[/\bPACC\b/,"PACC"],[/\bUBA\b/,"UBA"],[/\bREF\b/,"REF"],[/\bOK\s?OM\b/,"OK/OM DX"],[/ALL\s?ASIAN|\bAA\s?DX\b/,"All Asian DX"],[/\bJIDX\b/,"JIDX"],[/\bCQ\s?160\b/,"CQ 160 m"],[/\bSAC\b/,"SAC"],[/\bWAG\b/,"WAG"],[/\bEA\s?DX\b|\bEA\s?RTTY\b|S\.?\s?M\.?\s?EL\s?REY/,"EA DX"],[/\bNAQP\b/,"NAQP"],[/\bSPRINT\b/,"Sprint"],[/\bQSO\s?PARTY\b|\bQP\b/,"QSO Party"],[/\bRTTY\s?(RU|ROUNDUP)\b/,"RTTY Roundup"],[/\bWWDIGI\b|WW\s?DIGI/,"WW Digi"]];
+function live(){const sp=(typeof L!=="undefined"&&L.spots)||[],M=new Map();for(const z of sp){let a=0;try{a=spotAge(z)}catch(_){}if(a>60)continue;const t=String((z.ce||"")+" "+(z.c||"")).toUpperCase();
+    for(const k of LIVEK){if(k[0].test(t)){let o=M.get(k[1]);if(!o){o={name:k[1],calls:new Set(),alt:false};M.set(k[1],o)}o.calls.add(String(z.call||"").toUpperCase());if(k[2]&&k[2].test(t))o.alt=k[3]}}}
+  return [...M.values()].filter(o=>o.calls.size>=4).map(o=>({name:o.alt||o.name,n:o.calls.size})).sort((a,b)=>b.n-a.n)}
+window.ACRACB_ctLive=live;
+function liveTxt(skip){const sk=String(skip||"").toUpperCase();const L1=live().filter(o=>!sk.includes(o.name.toUpperCase().split(" ")[0]));if(!L1.length)return "";
+  return ` <span class="ctoth ctlive">${T("En el aire según el clúster","On the air according to the cluster")}: ${e2(L1.map(o=>`${o.name} (${o.n} ${T("estaciones","stations")})`).join(", "))}</span>`}
+function liveBanner(){const L1=live();let b=document.getElementById("ctnowbn");if(!L1.length){if(b&&b.dataset.live)b.remove();renderLive(L1);return false}
+  if(LS.get("acracb_ctclose")==="live:"+L1.map(o=>o.name).join("|")){if(b)b.remove();renderLive(L1);return true}
+  if(!b){b=document.createElement("div");b.id="ctnowbn";b.className="ctnowbn";b.setAttribute("role","status");const ref=document.getElementById("albar")||document.querySelector(".updrow");if(!ref)return false;ref.insertAdjacentElement("beforebegin",b)}
+  b.dataset.live="1";const h=`<b>${T("Concurso en el aire","Contest on the air")}: ${e2(L1[0].name)}</b> · ${T(`${L1[0].n} estaciones lo nombran en el clúster en la última hora`,`${L1[0].n} stations mention it in the cluster in the last hour`)}`+(L1.length>1?` <span class="ctoth">${T("También","Also")}: ${e2(L1.slice(1).map(o=>`${o.name} (${o.n})`).join(", "))}</span>`:"")+` <span class="ctoth">${T("Aún no está en el calendario de la plataforma: consulta sus bases antes de participar.","It is not in the platform calendar yet: check its rules before taking part.")}</span>`+` <button type="button" class="ctx" data-ctlclose aria-label="${T("Cerrar","Close")}">×</button>`;
+  if(b.innerHTML!==h)b.innerHTML=h;renderLive(L1);return true}
+function renderLive(L1){const sec=document.querySelector('section.page[data-pg="concursos"]');if(!sec)return;let c=document.getElementById("ctlivec");
+  if(!L1.length){if(c)c.remove();return}if(!c){c=document.createElement("div");c.id="ctlivec";c.className="ctnowbn ctnowc";const r=document.getElementById("ctnowc");if(r)r.after(c);else sec.insertBefore(c,sec.firstChild)}
+  const h=`<b>${T("En el aire según el clúster","On the air according to the cluster")}</b><ul class="ctll">${L1.map(o=>`<li><b>${e2(o.name)}</b> · ${T(`${o.n} estaciones lo nombran en la última hora`,`${o.n} stations mention it in the last hour`)}</li>`).join("")}</ul><p class="note">${T("Se detecta por los comentarios de los spots. Consulta las bases de cada concurso antes de participar.","Detected from spot comments. Check each contest's rules before taking part.")}</p>`;
+  if(c.innerHTML!==h)c.innerHTML=h}
+document.addEventListener("click",ev=>{const t=ev.target.closest&&ev.target.closest("[data-ctlclose]");if(!t)return;LS.set("acracb_ctclose","live:"+live().map(o=>o.name).join("|"));const b=document.getElementById("ctnowbn");if(b)b.remove()});
 function draw(){const L0=list();let b=document.getElementById("ctnowbn");const x=L0[0];
   /* al terminar el concurso que se activó solo, vuelta a modo DX */
   const au=LS.get("acracb_ctauto");if(au&&!L0.some(y=>y.key===au)){LS.set("acracb_ctauto",null);try{if(st.mode==="contest"){restoreMode();setMode("dx",true);refresh()}}catch(e){}}
-  if(!x){if(b)b.remove();renderCt(null);week();return}
+  if(!x){if(b&&!b.dataset.live)b.remove();renderCt(null);if(!liveBanner())week();return}if(b)delete b.dataset.live;
   {const w=document.getElementById("ctweekbn");if(w)w.remove()}
   /* 2.11.75: ya no se pasa sola a modo concursos ni cambia tu modo (SSB, CW…): se queda lo último que elegiste.
      Para usar el concurso, «Participar» en el aviso. Si antes se había cambiado sola, se deshace una vez */
@@ -55,8 +75,8 @@ function draw(){const L0=list();let b=document.getElementById("ctnowbn");const x
     (x.plan?(on?` · <span>${T("La plataforma está trabajando para este concurso: bandas, puntos, multiplicadores y estrategia.","The platform is working for this contest: bands, points, multipliers and strategy.")}</span> <button type="button" class="lnk" data-ctgo>${T("Ver la estrategia","See the strategy")}</button> <button type="button" class="lnk" data-ctleave>${T("Volver a modo DX","Back to DX mode")}</button>`
       :` <button type="button" class="btn" data-ctjoin>${T("Participar","Take part")}</button>`)
       :` · <span>${T("La plataforma aún no tiene sus reglas, así que no calcula su estrategia.","The platform does not have its rules yet, so it does not calculate its strategy.")}</span>`)+
-    (others.length?` <span class="ctoth">${T("También en marcha","Also running")}: ${e2(others.join(", "))}</span>`:"")+XB();
-  if(b.innerHTML!==h)b.innerHTML=h;renderCt(x)}
+    (others.length?` <span class="ctoth">${T("También en marcha","Also running")}: ${e2(others.join(", "))}</span>`:"")+liveTxt(L0.map(y=>y.c[0]).join(" "))+XB();
+  if(b.innerHTML!==h)b.innerHTML=h;renderCt(x);try{renderLive(live().filter(o=>!L0.some(y=>String(y.c[0]).toUpperCase().includes(o.name.toUpperCase().split(" ")[0]))))}catch(e){}}
 /* 2.13.12: aviso con antelación. Desde 3 días antes, «Este fin de semana: …» con el día y la hora de cada concurso del calendario.
    Se puede cerrar y no vuelve hasta el fin de semana siguiente. Mientras hay un concurso en marcha manda el aviso de arriba */
 function soon(){const out=[];if(typeof CAL==="undefined"||typeof calDate!=="function")return out;const now=Date.now();
@@ -101,6 +121,8 @@ function notif(){try{if(!(window.ACRACB_notifOn&&ACRACB_notifOn())||!window.ACRA
   for(const x of upcoming()){if(S.has(x.key))continue;q=q.then(()=>ACRACB_notify(T("Concurso dentro de una hora: ","Contest in one hour: ")+x.c[0],x.c[1]+" · "+T("empieza a las ","starts at ")+hhmm(x.st),"ctpre|"+x.c[0])).then(ok=>{if(ok)markSent(x.key)}).catch(()=>{})}
   for(const x of list()){if(S.has(x.key)||LS.get("acracb_ctnotif")===x.key)continue;
     q=q.then(()=>ACRACB_notify(T("Concurso en marcha: ","Contest running: ")+x.c[0],x.c[1]+" · "+whenEnd(x.en)+(x.plan?" · "+T("la plataforma ya está preparada para él","the platform is set up for it"):""),"ctnow|"+x.c[0])).then(ok=>{if(ok)markSent(x.key)}).catch(()=>{})}}catch(e){}}
+/* 2.17.0: también al llegar spots nuevos, para los concursos detectados en el clúster */
+(window.ACRACB_afterDraw=window.ACRACB_afterDraw||[]).push(()=>{try{draw()}catch(_){}});
 function boot(){if(typeof CAL==="undefined"||typeof setMode!=="function"||!document.querySelector(".updrow"))return setTimeout(boot,400);
   try{draw();notif()}catch(e){console.error(e)}setInterval(()=>{if(!document.hidden)try{draw();notif()}catch(e){}},60000)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
