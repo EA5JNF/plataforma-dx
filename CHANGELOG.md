@@ -5,6 +5,20 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.16.1
+
+- Semáforo de bandas y su ficha: los números cuentan exactamente las estaciones que salen en DX › Clúster › Todos con esa banda (una por indicativo, con los mismos filtros, modos y criterio de «Oídos desde»). Antes contaban spots y salían más que en el clúster.
+- Las barras por continente usan la misma regla que el filtro «Continente DX» del clúster: al pulsar, el clúster enseña las mismas estaciones que la barra.
+- Al pulsar una barra o «Ver las estaciones…», el clúster se abre siempre en «Todos». Antes podía abrirse en «Diplomas ACRACB» o «Activaciones» y no mostrar nada.
+- Sin parpadeo al pasar al clúster: un solo repintado y un solo salto, debajo de la barra de secciones.
+
+---
+
+- Band traffic light and its card: numbers now count exactly the stations shown in DX › Cluster › All for that band (one per callsign, with the same filters, modes and «Heard from» rule). They used to count spots and showed more than the cluster.
+- The per-continent bars use the same rule as the cluster's «DX continent» filter: tapping one, the cluster shows the same stations as the bar.
+- Tapping a bar or «See … stations», the cluster always opens on «All». It could open on «ACRACB awards» or «Activations» and show nothing.
+- No flicker when moving to the cluster: one repaint and one jump, below the section bar.
+
 ## 2.16.0
 
 - Nueva sección Cómo funciona › Examen, «Hazte radioaficionado», para quien quiere sacarse la autorización en España. Tiene los cuatro pasos (temario, tasa con el modelo 790, examen por ordenador de 90 minutos y solicitud de la autorización) y el temario oficial resumido de las dos partes (anexo II de la Orden IET/1311/2013). Enlaza al Ministerio y al BOE, y a Aprende para el fonético y el código Q.

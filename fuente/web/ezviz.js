@@ -205,8 +205,12 @@ function bandTable(){let bands=[];try{bands=BI().filter(b=>b!=null)}catch(_){ret
   const S=(typeof SPOTS==="function"?SPOTS():[]).filter(s=>bands.includes(s.band));const by=new Map();
   for(const s of S){let e=null;try{e=spotEval(s,h)}catch(_){}if(!e)continue;const a=by.get(s.band)||{n:0,sec:new Array(16).fill(0),L:[]};a.n++;const az=e.lp?e.laz:e.az;if(isFinite(az))a.sec[Math.round((((az%360)+360)%360)/22.5)%16]++;let ag=null;try{ag=spotAge(s)}catch(_){}a.L.push({s,e,a:ag});by.set(s.band,a)}
   const R=bands.slice().sort((x,y)=>x-y).map(b=>{const a=by.get(b),z=fc.get(b)||0;let az=null;if(a){const i=a.sec.indexOf(Math.max(...a.sec));if(a.sec[i])az=i*22.5;a.L.sort((x,y)=>(y.e.p||0)-(x.e.p||0))}return {b,n:a?a.n:0,z,az,L:a?a.L:[],st:a&&a.n?"on":z?"fc":"off"}});
+  /* 2.16.1: el número de cada banda y la ficha cuentan exactamente las estaciones que salen en DX › Clúster › Todos con esa banda
+     (una por indicativo, con los mismos filtros); así, al pulsar, el clúster enseña lo mismo que se ha contado */
+  try{if(window.ACRACB_clPopAll){const P=ACRACB_clPopAll(),M=new Map();for(const x of P){if(x.band==null)continue;let m=M.get(x.band);if(!m){m=new Map();M.set(x.band,m)}const k=x.sk||String(x.call||"").toUpperCase();if(!m.has(k))m.set(k,x)}
+    for(const r of R){const m=M.get(r.b);r.P=m?[...m.values()]:[];r.n=r.P.length;if(r.st==="on"&&!r.n)r.st=r.z?"fc":"fc"}}}catch(e){console.error(e)}
   /* orden de las bandas: de la más baja a la más alta, como en la radio */const ORDB=R.slice().sort((x,y)=>{try{return BI().indexOf(x.b)-BI().indexOf(y.b)}catch(_){return 0}});
-  const ALL={b:-1,n:R.reduce((a,r)=>a+r.n,0),z:0,az:null,L:R.flatMap(r=>r.L).sort((x,y)=>(y.e.p||0)-(x.e.p||0)),st:"on"};
+  const ALL={b:-1,n:R.reduce((a,r)=>a+r.n,0),z:0,az:null,L:R.flatMap(r=>r.L).sort((x,y)=>(y.e.p||0)-(x.e.p||0)),P:R.flatMap(r=>r.P||[]),st:"on"};
   let sel=BTSEL===-1?ALL:R.find(r=>r.b===BTSEL);if(!sel)sel=R.slice().sort((x,y)=>(y.n-x.n)||(y.z-x.z))[0];
   /* 2.15.25: semáforo de verdad: una celda por banda en una sola fila (verde: se oye, con cuántas; ámbar: solo previsión; gris: cerrada) */
   /* 2.15.37: la banda con su unidad («160 m», «70 cm»), para no confundirla con el número de estaciones */const lab=b=>String(bn(b)).replace(/[\s\u00a0]+/g,"\u00a0").trim();
@@ -214,7 +218,7 @@ function bandTable(){let bands=[];try{bands=BI().filter(b=>b!=null)}catch(_){ret
   const lin0=sel?`<p class="btsel"><b style="color:${sel.b<0?"inherit":bc(sel.b)}">${sel.b<0?T("Todas las bandas","All bands"):bn(sel.b)}</b>${sel.n?` · ${T(`${sel.n} ${sel.n===1?"oída":"oídas"}`,`${sel.n} heard`)}`:""}${sel.az!=null?` · ${T("hacia","towards")} ${Math.round(sel.az)}° ${pt16(sel.az)}`:""}${!fc.ok||sel.b<0?"":sel.z>=40?T(" · previsión buena"," · good forecast"):sel.z?T(" · previsión regular"," · fair forecast"):T(" · previsión: cerrada"," · forecast: closed")}</p>`:"";
   /* 2.15.33: Resumen decide la banda; las estaciones están en el clúster */const det="";
   /* 2.15.37: al elegir una banda, una ficha pequeña desplegable: de dónde se oye, en qué modos y la previsión */
-  const info=(()=>{if(!sel)return "";const cnt=(f)=>{const m=new Map();sel.L.forEach(x=>{const k=f(x.s);if(k)m.set(k,(m.get(k)||0)+1)});return [...m].sort((a,b)=>b[1]-a[1])};
+  const info=(()=>{if(!sel)return "";const cnt=(f)=>{const m=new Map();(sel.P||sel.L.map(x=>({s:x.s,cont:x.s.cont}))).forEach(x=>{const k=f(Object.assign({},x.s,{cont:x.cont||(x.s&&x.s.cont)}));if(k)m.set(k,(m.get(k)||0)+1)});return [...m].sort((a,b)=>b[1]-a[1])};
     const cn=k=>{try{return window.ACRACB_contName?ACRACB_contName(k):k}catch(_){return k}};
     /* 2.15.38: ficha gráfica: una barra por continente (pulsa y vas al clúster con esa banda y ese continente), los modos y un medidor de previsión */
     const cl=cnt(s=>s.cont).slice(0,6),mx=Math.max(1,...cl.map(x=>x[1])),bb=sel.b>=0?sel.b:-1;
@@ -381,7 +385,7 @@ document.addEventListener("toggle",ev=>{const d=ev.target;if(!d||!d.matches||!d.
     c.innerHTML=window.ACRACB_recCards?ACRACB_recCards([{s,e,a}],[]):""}catch(_){c.innerHTML=""}},true);
 
 /* 2.15.32: Resumen enseña solo unas pocas estaciones; la lista entera está en el clúster */
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#evbt [data-gocl]");if(!b)return;e.preventDefault();try{const n=+b.dataset.gocl;window.ACRACB_clBand&&ACRACB_clBand(n>=0?n:null,b.dataset.gocont||"")}catch(_){}try{go("dx")}catch(_){}try{selTab("dx","f_cl",true)}catch(_){}try{const f=document.getElementById("f_cl");if(f){f.open=true;setTimeout(()=>{const hd=document.querySelector("header");const y=f.getBoundingClientRect().top+scrollY-((hd&&getComputedStyle(hd).position==="sticky")?hd.offsetHeight:0)-8;scrollTo({top:Math.max(0,y)})},250)}}catch(_){}});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#evbt [data-gocl]");if(!b)return;e.preventDefault();try{const n=+b.dataset.gocl;window.ACRACB_clBand&&ACRACB_clBand(n>=0?n:null,b.dataset.gocont||"")}catch(_){}try{go("dx")}catch(_){}try{selTab("dx","f_cl",true)}catch(_){}try{const f=document.getElementById("f_cl");if(f){f.open=true;/* 2.16.1: un solo salto, sin animación, en el fotograma siguiente */const jump=()=>{/* debajo de la barra de secciones fija */let top=0;document.querySelectorAll("header,.nav,.ptabs").forEach(e=>{const cs=getComputedStyle(e);if(cs.position==="sticky"||cs.position==="fixed"){const r=e.getBoundingClientRect();if(r.top<=1&&r.bottom>top)top=r.bottom}});const y=f.getBoundingClientRect().top+scrollY-top-8;window.scrollTo({top:Math.max(0,y),behavior:"instant"})};/* 2.16.1: el salto, antes de pintar (sin ver un momento el final de la página) y otra vez cuando todo está colocado */jump();requestAnimationFrame(jump);setTimeout(jump,300)}}catch(_){}});
 
 /* 2.15.34: Ahora › V-UHF: arriba, las mismas celdas del semáforo (6 m … SHF); al pulsar una, se abre su explicación */
 (()=>{const T=(a,b)=>window.ACRACB_LANG==="en"?b:a;const VL=["6 m","4 m","2 m","70 cm","23 cm","SHF"];

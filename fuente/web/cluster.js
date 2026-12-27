@@ -96,7 +96,12 @@ function wire(box){
   box.querySelectorAll("[data-clb]").forEach(b=>b.onclick=()=>{const v=b.dataset.clb;if(v==="")BSEL.clear();else{const n=+v;if(BSEL.has(n))BSEL.delete(n);else BSEL.add(n);const all=ORD.filter(x=>bandsOK().has(x));if(all.every(x=>BSEL.has(x)))BSEL.clear()}
     saveB();box.querySelectorAll("[data-clb]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.clb===""?!BSEL.size:BSEL.has(+x.dataset.clb))));clSoon(render)})}
 /* 2.15.33: desde Resumen: abrir el clúster con una sola banda (o todas) */
-window.ACRACB_clBand=(n,cont)=>{BSEL.clear();if(n!=null)BSEL.add(n);saveB();/* 2.15.38: y el continente del DX (vacío: todos) */try{if(cont!=null&&!$("srdx")){try{srchInit()}catch(_){}}const e=$("srdx");if(e&&cont!=null){const v=[...e.options].some(o=>o.value===cont)?cont:"";if(e.value!==v){e.value=v;e.dispatchEvent(new Event("change",{bubbles:true}))}}}catch(_){}clSoon(render)};
+window.ACRACB_clBand=(n,cont)=>{BSEL.clear();if(n!=null)BSEL.add(n);saveB();
+  /* 2.16.1: desde el semáforo: vista «Todos» (las mismas estaciones que ha contado la ficha) y el continente puesto sin disparar
+     eventos (antes se repintaba la página varias veces seguidas y se veía un parpadeo) */
+  CLVIEW="all";CLALL=true;CLOPEN=false;try{localStorage.setItem("acracb_clview","all");localStorage.setItem("acracb_clall","1")}catch(_){}
+  try{if(cont!=null&&!$("srdx")){try{srchInit()}catch(_){}}const e=$("srdx");if(e&&cont!=null){e.value=[...e.options].some(o=>o.value===cont)?cont:""}}catch(_){}
+  MSC=null;try{render()}catch(e){console.error(e)}};
 /* 2.13.58: el trabajo pesado, después de pintar el botón; varios toques seguidos, un solo redibujado */
 let CLSN=0;function clSoon(f){const k=++CLSN;requestAnimationFrame(()=>setTimeout(()=>{if(k===CLSN)f()},0))}
 
@@ -836,6 +841,13 @@ function buildHPOP(dxs,pa){let HPOP=[];
   return HPOP}
 function clPop(){const LH0=LH==null?st.mhour:LH;const sp=SPOTS().filter(s=>!isActSpot(s)).map(s=>({s,e:spotEval(s,LH0),a:spotAge(s)})).filter(x=>x.e&&(spotKind(x.s)==="dx"||spotKind(x.s)==="ind"));
   const bs=bandsOK(),pa=progAll().filter(o=>bs.has(o.band)&&modeOK(o)&&(o.a==null||o.a<=60));return buildHPOP(sp,pa)}
+/* 2.16.1: la población del clúster («Todos») en todas las bandas, para el semáforo de Ahora: mismos tipos, modos y criterio de «Oídos desde» */
+window.ACRACB_clPopAll=()=>{const LH0=LH==null?st.mhour:LH;let ms=null;try{ms=CMS()}catch(_){}
+  const sp=SPOTS().filter(s=>!isActSpot(s)&&(!ms||ms.includes(spotMode(s)))).map(s=>({s,e:spotEval(s,LH0),a:spotAge(s)})).filter(x=>x.e&&(spotKind(x.s)==="dx"||spotKind(x.s)==="ind"));
+  let pa=progAll().filter(o=>modeOK(o)&&(o.a==null||o.a<=60));let dx2=sp;
+  /* los mismos filtros del bloque «Filtros» (oído desde, país, antigüedad), salvo el continente DX, que es lo que se reparte */
+  try{const X=Object.assign({},xfQ(),{cont:""});if(X.scont||X.ent||X.age){dx2=sp.filter(x=>xfSpot(X,x.s,x.e,x.a));pa=pa.filter(o=>xfProg(X,o))}}catch(_){}
+  const keep=[...BSEL];BSEL.clear();try{/* el continente, con la misma regla que el filtro «Continente DX» del clúster */const ap=c=>window.ACRACB_areaPos&&ACRACB_areaPos(c);return buildHPOP(dx2,pa).map(x=>{let c=null;try{c=x.k==="act"?(contOf(x.call,x.s&&x.s.dx,x.band)||contLL((x.s&&x.s.dx)||ap(x.call))):((x.s&&x.s.cont)||contLL((x.s&&x.s.dx)||ap(x.call)))}catch(_){}return Object.assign(x,{sk:SK(x.call),cont:c||x.cont})})}finally{keep.forEach(b=>BSEL.add(b))}};
 /* en Ahora: la línea se calcula sin pintar el clúster entero (solo cuenta), cuando cambian los datos */
 function ezHeatUpd(){try{if(typeof st==="undefined"||st.page!=="ahora")return;const P=clPop(),N=new Map();
   for(const x of P){if(!HC.includes(x.cont))continue;const k=x.band+"|"+x.cont;let m=N.get(k);if(!m){m=new Set();N.set(k,m)}m.add(SK(x.call))}
