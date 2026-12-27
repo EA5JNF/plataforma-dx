@@ -5,6 +5,26 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.17.0
+
+- Cómo funciona › Examen se convierte en un centro de estudio y simulador del examen de radioaficionado:
+  - **Estudiar**: apuntes propios de los 19 temas del temario oficial, con 17 gráficos dibujados para la plataforma (ley de Ohm, señal senoidal, modulaciones, filtros, receptor superheterodino, transmisor de BLU, dipolo, Yagi, ionosfera, ROE, decibelios, bandas, código Q, distritos, socorro…), y «Practicar este tema» en cada uno.
+  - **Practicar**: 10 preguntas del tema que elijas, con corrección y explicación al momento; lo que falles se guarda en «Mis fallos».
+  - **Simulacro**: como el oficial, dos partes de 30 preguntas con cuatro respuestas, 45 minutos por parte con reloj, apto con 15 aciertos en cada parte; cuadrícula para moverte, marcar preguntas para revisar y, al final, la nota y la explicación de cada pregunta. Diez modelos fijos y uno al azar.
+  - **Mis resultados**: historial de simulacros y fallos guardados (solo en tu dispositivo).
+  - 205 preguntas propias, repartidas por los temas del temario.
+- Clúster y semáforo: las activaciones se sitúan por su posición real. Una DME de Valencia salía en «África» porque se tomaba la zona de propagación más cercana.
+
+---
+
+- How it works › Exam becomes a study centre and simulator for the Spanish amateur radio exam:
+  - **Study**: the platform's own notes for the 19 topics of the official syllabus, with 17 diagrams drawn for the platform, and «Practise this topic» on each.
+  - **Practise**: 10 questions on the chosen topic, marked and explained at once; mistakes are kept in «My mistakes».
+  - **Mock exam**: like the official one, two parts of 30 four-answer questions, 45 minutes per part with a clock, pass with 15 correct in each part; a grid to move around, flag questions and, at the end, the score and the explanation of every question. Ten fixed models and a random one.
+  - **My results**: mock exam history and saved mistakes (on your device only).
+  - 205 original questions spread across the syllabus topics.
+- Cluster and traffic light: activations are placed by their real position. A DME in Valencia showed under «Africa» because the nearest propagation zone was used.
+
 ## 2.16.2
 
 - Concursos en el aire aunque no estén en el calendario: la plataforma mira los comentarios de los spots de la última hora y, si 4 o más estaciones distintas nombran el mismo concurso (RAEM, RAC Winter, CQ WW, WPX, IARU…), lo avisa arriba y en Concursos como «en el aire según el clúster». Se revisa cada vez que llegan spots nuevos.

@@ -23,7 +23,9 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   const k=KEYS.find(x=>x[0].toLowerCase()===String(e.key).toLowerCase());if(!k)return;e.preventDefault();k[1]()});
 /* --- novedades para socios: lo último, en lenguaje llano, solo una vez por versión --- */
 /* 2.11.170: novedades cortas y sin tecnicismos: como mucho cuatro, en una línea cada una */
-const NEWS=[["2.16.0",T("Novedades","What's new"),[
+const NEWS=[["2.17.0",T("Novedades","What's new"),[
+  T("Cómo funciona › Examen: estudia el temario con apuntes y gráficos propios, practica por temas y haz simulacros como el examen oficial (30 + 30 preguntas, 45 minutos por parte, apto con 15).","How it works › Exam: study the syllabus with our own notes and diagrams, practise by topic and take mock exams like the official one (30 + 30 questions, 45 minutes per part, pass with 15).")]],
+ ["2.16.0",T("Novedades","What's new"),[
   T("Cómo funciona › Examen: para quien quiere sacarse la autorización de radioaficionado en España. Los pasos y el temario oficial resumido, con enlaces al Ministerio y al BOE.","How it works › Exam: for anyone who wants the Spanish amateur radio licence. The steps and the official syllabus in brief, with links to the Ministry and the BOE."),
   T("Cómo funciona › Aprende: términos de la radio, alfabeto fonético, código Q y Morse juntos.","How it works › Learn: radio terms, phonetic alphabet, Q code and Morse together."),
   T("Libro de guardia: arriba frecuencia (kHz) y hora UTC; la banda sale sola. Nuevos campos: frecuencia RX para el split e intercambio de concurso.","Logbook: frequency (kHz) and UTC time on top; the band follows. New fields: RX frequency for split and contest exchange."),

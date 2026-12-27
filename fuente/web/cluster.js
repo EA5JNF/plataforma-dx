@@ -847,7 +847,7 @@ window.ACRACB_clPopAll=()=>{const LH0=LH==null?st.mhour:LH;let ms=null;try{ms=CM
   let pa=progAll().filter(o=>modeOK(o)&&(o.a==null||o.a<=60));let dx2=sp;
   /* los mismos filtros del bloque «Filtros» (oído desde, país, antigüedad), salvo el continente DX, que es lo que se reparte */
   try{const X=Object.assign({},xfQ(),{cont:""});if(X.scont||X.ent||X.age){dx2=sp.filter(x=>xfSpot(X,x.s,x.e,x.a));pa=pa.filter(o=>xfProg(X,o))}}catch(_){}
-  const keep=[...BSEL];BSEL.clear();try{/* el continente, con la misma regla que el filtro «Continente DX» del clúster */const ap=c=>window.ACRACB_areaPos&&ACRACB_areaPos(c);return buildHPOP(dx2,pa).map(x=>{let c=null;try{c=x.k==="act"?(contOf(x.call,x.s&&x.s.dx,x.band)||contLL((x.s&&x.s.dx)||ap(x.call))):((x.s&&x.s.cont)||contLL((x.s&&x.s.dx)||ap(x.call)))}catch(_){}return Object.assign(x,{sk:SK(x.call),cont:c||x.cont})})}finally{keep.forEach(b=>BSEL.add(b))}};
+  const keep=[...BSEL];BSEL.clear();try{/* el continente, con la misma regla que el filtro «Continente DX» del clúster */const ap=c=>window.ACRACB_areaPos&&ACRACB_areaPos(c);return buildHPOP(dx2,pa).map(x=>{let c=null;try{c=x.k==="act"?(contLL((x.s&&x.s.dx)||ap(x.call))||contOf(x.call,x.s&&x.s.dx,x.band)):((x.s&&x.s.cont)||contLL((x.s&&x.s.dx)||ap(x.call)))}catch(_){}return Object.assign(x,{sk:SK(x.call),cont:c||x.cont})})}finally{keep.forEach(b=>BSEL.add(b))}};
 /* en Ahora: la línea se calcula sin pintar el clúster entero (solo cuenta), cuando cambian los datos */
 function ezHeatUpd(){try{if(typeof st==="undefined"||st.page!=="ahora")return;const P=clPop(),N=new Map();
   for(const x of P){if(!HC.includes(x.cont))continue;const k=x.band+"|"+x.cont;let m=N.get(k);if(!m){m=new Set();N.set(k,m)}m.add(SK(x.call))}
@@ -880,7 +880,7 @@ function xfSpot(X,s,e,a){if(X.age&&!(a!=null&&a<=X.age))return false;if(X.ent&&x
   if(X.scont){const fp=Array.isArray(s.from)&&s.from[0]?s.from[0]:null;const by0=(Array.isArray(s.by)?s.by:[s.by])[0];if(contLL(fp||(by0&&window.ACRACB_areaPos&&ACRACB_areaPos(by0)))!==X.scont)return false}return true}
 /* las activaciones llegan de sus propias redes (POTA, SOTA…): no se filtran por quién las oye */
 function xfProg(X,o){if(X.age&&!(o.a!=null&&o.a<=X.age))return false;if(X.ent&&xfEnt(o.call)!==X.ent)return false;
-  if(X.cont&&(contOf(o.call,o.dx,o.band)||contLL(o.dx||(window.ACRACB_areaPos&&ACRACB_areaPos(o.call))))!==X.cont)return false;return true}
+  /* 2.17.0: primero la posición real (lat/lon) de la activación; la zona de propagación más cercana solo si no hay posición (antes, una DME de Valencia salía en África) */if(X.cont&&(contLL(o.dx||(window.ACRACB_areaPos&&ACRACB_areaPos(o.call)))||contOf(o.call,o.dx,o.band))!==X.cont)return false;return true}
 function render(lh){if(lh!=null)LH=lh;const box=$("spots");if(!box||typeof SPOTS!=="function")return;if(LH==null)LH=st.mhour;try{clubStrip()}catch(e){console.error(e)}
   let bx=$("clbar");if(!bx){bx=document.createElement("div");bx.id="clbar";const cf=$("clfilt"),dm=$("dxmodes");if(cf&&dm&&dm.parentNode===cf)dm.after(bx);else if(cf)cf.appendChild(bx);else box.parentNode.insertBefore(bx,box)}
   const bs=bandsOK();
@@ -1330,7 +1330,7 @@ function srchRun(){const box=$("srchres"),inp=$("srchq");if(!box||!inp)return;co
   for(const s of (L.spots||[])){const ent=(s.dxcc||"")+" "+(()=>{try{return (callEnt(s.call)||{}).name||""}catch(_){return ""}})();
     if(!sMatch(Q,{call:s.call,f:s.f,band:s.band,mode:modeOf(s),prog:null,ent}))continue;if(Q.entn&&(()=>{try{return (callEnt(s.call)||{}).name}catch(_){return ""}})()!==Q.entn)continue;const a=spotAge(s);if(Q.age&&!(a!=null&&a<=Q.age))continue;const e=spotEval(s,lh);if(Q.cont&&(s.cont||contLL(s.dx||(window.ACRACB_areaPos&&ACRACB_areaPos(s.call)))||(e&&e.t&&e.t.cont))!==Q.cont)continue;
     if(Q.scont){const fp=Array.isArray(s.from)&&s.from[0]?s.from[0]:null;const by0=(Array.isArray(s.by)?s.by:[s.by])[0];if(contLL(fp||(by0&&window.ACRACB_areaPos&&ACRACB_areaPos(by0)))!==Q.scont)continue}out.push({a,h:spotKind(s)==="near"||!e?nearRow(s,a):dxRow(s,e,a)})}
-  try{for(const o of progAll()){let ent="";try{ent=(callEnt(o.call)||{}).name||""}catch(_){}if(!sMatch(Q,{call:o.call,f:o.f,band:o.band,mode:o.mode,prog:o.prog,ref:o.ref,ent}))continue;if(Q.entn&&ent!==Q.entn)continue;if(Q.age&&!(o.a!=null&&o.a<=Q.age))continue;if(Q.cont&&(contOf(o.call,o.dx,o.band)||contLL(o.dx||(window.ACRACB_areaPos&&ACRACB_areaPos(o.call))))!==Q.cont)continue;out.push({a:o.a,h:progRow(o)})}}catch(_){}
+  try{for(const o of progAll()){let ent="";try{ent=(callEnt(o.call)||{}).name||""}catch(_){}if(!sMatch(Q,{call:o.call,f:o.f,band:o.band,mode:o.mode,prog:o.prog,ref:o.ref,ent}))continue;if(Q.entn&&ent!==Q.entn)continue;if(Q.age&&!(o.a!=null&&o.a<=Q.age))continue;if(Q.cont&&(contLL(o.dx||(window.ACRACB_areaPos&&ACRACB_areaPos(o.call)))||contOf(o.call,o.dx,o.band))!==Q.cont)continue;out.push({a:o.a,h:progRow(o)})}}catch(_){}
   out.sort((x,y)=>(x.a??1e9)-(y.a??1e9));
   const onlyCall=Q.calls.filter(x=>x.c).map(x=>x.c);
   const by=onlyCall.length?(L.spots||[]).filter(s=>(Array.isArray(s.by)?s.by:[s.by]).some(b=>onlyCall.some(c=>String(b||"").toUpperCase().includes(c)))):[];

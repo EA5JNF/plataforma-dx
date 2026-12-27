@@ -5083,3 +5083,100 @@ html body .exa .exn{flex:none;display:inline-flex;align-items:center;justify-con
 html body .exa details.exi>p{margin:0;padding:0 12px 10px 46px;line-height:1.5;font-size:.92rem}
 html body .exa .exsrc{margin-top:14px}
 html body .exa .exlk{margin:4px 0 0;padding-left:1.2em;line-height:1.8}
+/* 2.17.0: centro de estudio y simulador del examen */
+html body .exa .exhd{margin:0 0 12px}
+html body .exa .exlead{margin:0 0 10px;line-height:1.5}
+html body .exa .extabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+html body .exa .extabs button{min-height:44px;flex:1 1 auto}
+html body .exa .exn0{margin:4px 0 0}
+html body .exa .exq{margin-left:auto;font-size:.78rem;color:var(--muted);white-space:nowrap}
+html body .exa details.exi>summary{flex-wrap:wrap}
+html body .exa .exap{padding:0 12px 12px;line-height:1.55;font-size:.93rem}
+html body .exa .exap ul{padding-left:1.2em;margin:8px 0}
+html body .exa .exap li{margin:3px 0}
+html body .exa .exgo{margin:10px 0 0}
+html body .exa .apf{margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+html body .exa .apf figcaption{font-size:.8rem;color:var(--muted);margin-top:6px;line-height:1.4}
+html body .exa .apsvg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;color:var(--fg);font:12px var(--f-b,sans-serif);fill:var(--fg)}
+html body .exa .apsvg text{fill:var(--fg)}
+html body .exa .apsvg .apsm{font-size:11px;fill:var(--muted)}
+html body .exa .apsvg .apbig{font-size:15px;font-weight:700}
+html body .exa .apsvg .apbt{font-size:11px;font-weight:600}
+html body .exa .apsvg .apb{fill:var(--panel2);stroke:var(--line);stroke-width:1.2}
+html body .exa .apsvg .apkey{fill:color-mix(in srgb,var(--accent) 18%,transparent);stroke:var(--accent)}
+html body .exa .apsvg .apfill{fill:var(--accent);opacity:.85}
+html body .exa .apsvg .apl{fill:none;stroke:var(--fg);stroke-width:1.6}
+html body .exa .apsvg .apl2{stroke:var(--accent);stroke-width:2.4}
+html body .exa .apsvg .apax{stroke:var(--muted);stroke-width:1}
+html body .exa .apsvg .apdash{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3}
+html body .exa .apsvg .apdim{stroke:var(--muted);stroke-width:1;marker-start:url(#apah);marker-end:url(#apah)}
+html body .exa .apsvg .apar{stroke:var(--fg);stroke-width:1.4}
+html body .exa .apsvg .apah{fill:var(--fg)}
+html body .exa .apsvg .apdot{fill:var(--accent)}
+html body .exa .apsvg .apband{fill:none;stroke:var(--accent);stroke-width:7;opacity:.35}
+html body .exa .apsvg .apband2{stroke:var(--muted)}
+html.redn body .exa .apsvg .apl2,html.redn body .exa .apsvg .apkey{stroke:#d70000}
+html.redn body .exa .apsvg .apfill,html.redn body .exa .apsvg .apdot{fill:#d70000}
+html body .exa .exprh{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:0 0 8px}
+html body .exa .exsel{display:grid;gap:4px;flex:1 1 16rem;min-width:0}
+html body .exa .exsel select{min-height:44px;max-width:100%}
+html body .exa .exgo1{min-height:44px}
+html body .exa .exprg{font-size:.82rem;color:var(--muted);margin:6px 0}
+html body .exa .exmuted{color:var(--muted)}
+html body .exa .exqq{font-size:1.02rem;font-weight:600;line-height:1.45;margin:6px 0 10px}
+html body .exa .exopts{display:grid;gap:6px}
+html body .exa .exo{all:unset;box-sizing:border-box;display:grid;grid-template-columns:2rem minmax(0,1fr);align-items:center;gap:10px;min-height:48px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);cursor:pointer;line-height:1.4;color:var(--fg)}
+html body .exa .exo:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html body .exa .exol{display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:4px;border:1px solid var(--line);font-weight:700;color:var(--muted)}
+html body .exa .exo.exs{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
+html body .exa .exo.exs .exol{background:var(--accent);color:#fff;border-color:var(--accent)}
+html body .exa .exo.exc{border-color:#2e7d32;background:color-mix(in srgb,#2e7d32 14%,var(--panel))}
+html body .exa .exo.exc .exol{background:#2e7d32;color:#fff;border-color:#2e7d32}
+html body .exa .exo.exw{border-color:#c62828;background:color-mix(in srgb,#c62828 12%,var(--panel))}
+html body .exa .exo.exw .exol{background:#c62828;color:#fff;border-color:#c62828}
+html body .exa .exo[disabled]{cursor:default}
+html body .exa .exexp{margin:10px 0;padding:10px;border-radius:6px;background:var(--panel2);line-height:1.5}
+html body .exa .exexp.exok{border-left:4px solid #2e7d32}
+html body .exa .exexp.exko{border-left:4px solid #c62828}
+html body .exa .exres1{font-size:1.1rem;margin:6px 0 12px}
+html body .exa .exmods{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+html body .exa .exmods .btn{min-height:44px;flex:1 1 7rem}
+html body .exa .exbar{position:sticky;top:var(--exsticky,0);z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px 10px;margin:0 0 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+html body .exa .extime{font:700 1.15rem var(--f-m,monospace);margin-left:auto}
+html body .exa .extime.exlow{color:#c62828}
+html body .exa .exgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:0 0 10px}
+html body .exa .exgrid button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:36px;border:1px solid var(--line);border-radius:4px;font-size:.8rem;font-weight:600;cursor:pointer;background:var(--panel);color:var(--fg)}
+html body .exa .exgrid button.exans{background:color-mix(in srgb,var(--accent) 22%,var(--panel));border-color:var(--accent)}
+html body .exa .exgrid button.exhere{outline:2px solid var(--fg);outline-offset:1px}
+html body .exa .exgrid button.exflag{box-shadow:inset 0 -4px 0 #e0a100}
+html body .exa .exnav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+html body .exa .exnav .btn{min-height:44px;flex:1 1 8rem}
+html body .exa .exend{margin:14px 0}
+html body .exa .exfin{padding:12px;border-radius:6px;margin:0 0 10px;font-size:1.05rem}
+html body .exa .exfin.exok{background:color-mix(in srgb,#2e7d32 16%,var(--panel));border:1px solid #2e7d32}
+html body .exa .exfin.exko{background:color-mix(in srgb,#c62828 12%,var(--panel));border:1px solid #c62828}
+html body .exa .exscs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+html body .exa .exsc{display:grid;gap:2px;padding:10px;border:1px solid var(--line);border-radius:6px;text-align:center}
+html body .exa .exsc b{font-size:1.5rem}
+html body .exa .exsc.exok{border-color:#2e7d32}
+html body .exa .exsc.exko{border-color:#c62828}
+html body .exa details.exrv{border:1px solid var(--line);border-radius:6px;margin:4px 0;background:var(--panel)}
+html body .exa details.exrv>summary{list-style:none;cursor:pointer;display:flex;gap:8px;align-items:flex-start;padding:8px 10px;line-height:1.4;font-size:.9rem}
+html body .exa details.exrv>summary::-webkit-details-marker{display:none}
+html body .exa details.exrv>:not(summary){margin-left:10px;margin-right:10px}
+html body .exa details.exrv.exko>summary{border-left:4px solid #c62828;border-radius:6px}
+html body .exa details.exrv.exok>summary{border-left:4px solid #2e7d32;border-radius:6px}
+html body .exa .extbl{width:100%;border-collapse:collapse;font-size:.88rem}
+html body .exa .extbl th,html body .exa .extbl td{padding:6px;border-bottom:1px solid var(--line);text-align:left}
+html body .exa .extbl td.exok{color:#2e7d32;font-weight:700}
+html body .exa .extbl td.exko{color:#c62828;font-weight:700}
+:root[data-theme="dark"] body .exa .extbl td.exok{color:#66bb6a}:root[data-theme="dark"] body .exa .extbl td.exko{color:#ef5350}
+@media (max-width:420px){html body .exa .exgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+html body .exa details.exi>summary{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:10px}
+html body .exa details.exi>summary>b{flex:1 1 auto;min-width:0}
+html body .exa .exbar{position:static!important}
+html body .exa .apsvg{font-size:13px}
+html body .exa .apsvg .apsm{font-size:12px;fill:var(--fg);opacity:.8}
+html body .exa .apsvg .apbig{font-size:16px}
+html body .exa .apsvg .apbt{font-size:11.5px}
+html body .exa .apsvg text{stroke:none!important}
