@@ -23,7 +23,12 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   const k=KEYS.find(x=>x[0].toLowerCase()===String(e.key).toLowerCase());if(!k)return;e.preventDefault();k[1]()});
 /* --- novedades para socios: lo último, en lenguaje llano, solo una vez por versión --- */
 /* 2.11.170: novedades cortas y sin tecnicismos: como mucho cuatro, en una línea cada una */
-const NEWS=[["2.15.13",T("Novedades","What's new"),[
+const NEWS=[["2.16.0",T("Novedades","What's new"),[
+  T("Cómo funciona › Examen: para quien quiere sacarse la autorización de radioaficionado en España. Los pasos y el temario oficial resumido, con enlaces al Ministerio y al BOE.","How it works › Exam: for anyone who wants the Spanish amateur radio licence. The steps and the official syllabus in brief, with links to the Ministry and the BOE."),
+  T("Cómo funciona › Aprende: términos de la radio, alfabeto fonético, código Q y Morse juntos.","How it works › Learn: radio terms, phonetic alphabet, Q code and Morse together."),
+  T("Libro de guardia: arriba frecuencia (kHz) y hora UTC; la banda sale sola. Nuevos campos: frecuencia RX para el split e intercambio de concurso.","Logbook: frequency (kHz) and UTC time on top; the band follows. New fields: RX frequency for split and contest exchange."),
+  T("Semáforo de bandas: ficha con barras por continente que llevan al clúster ya filtrado.","Band traffic light: a card with per-continent bars that open the cluster already filtered.")]],
+ ["2.15.13",T("Novedades","What's new"),[
   T("Libro de guardia: «Entidades por banda» (✓ confirmada, • trabajada) y búsqueda también por país.","Logbook: «Entities by band» (✓ confirmed, • worked) and search by country too."),
   T("Clúster: «Filtros» y «Más» en una sola barra. «Qué hacer ahora»: tres a la vista y el resto en «Ver más». Mapa: la leyenda, plegada.","Cluster: «Filters» and «More» in a single bar. «What to do now»: three in view and the rest under «Show more». Map: the legend, folded.")]],
  ["2.15.12",T("Novedades","What's new"),[

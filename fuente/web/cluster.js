@@ -96,7 +96,7 @@ function wire(box){
   box.querySelectorAll("[data-clb]").forEach(b=>b.onclick=()=>{const v=b.dataset.clb;if(v==="")BSEL.clear();else{const n=+v;if(BSEL.has(n))BSEL.delete(n);else BSEL.add(n);const all=ORD.filter(x=>bandsOK().has(x));if(all.every(x=>BSEL.has(x)))BSEL.clear()}
     saveB();box.querySelectorAll("[data-clb]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.clb===""?!BSEL.size:BSEL.has(+x.dataset.clb))));clSoon(render)})}
 /* 2.15.33: desde Resumen: abrir el clúster con una sola banda (o todas) */
-window.ACRACB_clBand=n=>{BSEL.clear();if(n!=null)BSEL.add(n);saveB();clSoon(render)};
+window.ACRACB_clBand=(n,cont)=>{BSEL.clear();if(n!=null)BSEL.add(n);saveB();/* 2.15.38: y el continente del DX (vacío: todos) */try{if(cont!=null&&!$("srdx")){try{srchInit()}catch(_){}}const e=$("srdx");if(e&&cont!=null){const v=[...e.options].some(o=>o.value===cont)?cont:"";if(e.value!==v){e.value=v;e.dispatchEvent(new Event("change",{bubbles:true}))}}}catch(_){}clSoon(render)};
 /* 2.13.58: el trabajo pesado, después de pintar el botón; varios toques seguidos, un solo redibujado */
 let CLSN=0;function clSoon(f){const k=++CLSN;requestAnimationFrame(()=>setTimeout(()=>{if(k===CLSN)f()},0))}
 

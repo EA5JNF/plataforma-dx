@@ -216,11 +216,14 @@ function bandTable(){let bands=[];try{bands=BI().filter(b=>b!=null)}catch(_){ret
   /* 2.15.37: al elegir una banda, una ficha pequeña desplegable: de dónde se oye, en qué modos y la previsión */
   const info=(()=>{if(!sel)return "";const cnt=(f)=>{const m=new Map();sel.L.forEach(x=>{const k=f(x.s);if(k)m.set(k,(m.get(k)||0)+1)});return [...m].sort((a,b)=>b[1]-a[1])};
     const cn=k=>{try{return window.ACRACB_contName?ACRACB_contName(k):k}catch(_){return k}};
-    const co=cnt(s=>s.cont).slice(0,4).map(([k,v])=>`${cn(k)} <b>${v}</b>`).join(" · ");
-    const mo=cnt(s=>String(s.mode||"").toUpperCase()).slice(0,4).map(([k,v])=>`${k} <b>${v}</b>`).join(" · ");
-    const fz=!fc.ok||sel.b<0?"":sel.z>=40?T(`buena: ${sel.z} zonas del mundo abiertas`,`good: ${sel.z} world zones open`):sel.z?T(`regular: ${sel.z} zonas abiertas`,`fair: ${sel.z} zones open`):T("cerrada","closed");
-    const rw=(k,v)=>v?`<div class="bti"><span>${k}</span><span>${v}</span></div>`:"";
-    const body=rw(T("Están en","Located in"),co)+rw(T("Modos","Modes"),mo)+rw(T("Previsión","Forecast"),fz);
+    /* 2.15.38: ficha gráfica: una barra por continente (pulsa y vas al clúster con esa banda y ese continente), los modos y un medidor de previsión */
+    const cl=cnt(s=>s.cont).slice(0,6),mx=Math.max(1,...cl.map(x=>x[1])),bb=sel.b>=0?sel.b:-1;
+    const co=cl.length?`<div class="btbars">${cl.map(([k,v])=>`<button type="button" class="btbar" data-gocl="${bb}" data-gocont="${k}" aria-label="${T(`${v} en ${cn(k)}: ver en el clúster`,`${v} in ${cn(k)}: see in the cluster`)}"><span class="btbn">${cn(k)}</span><span class="btbt"><i style="width:${Math.max(6,Math.round(v/mx*100))}%"></i></span><b>${v}</b><span class="btbg" aria-hidden="true">›</span></button>`).join("")}</div>`:"";
+    const mo=cnt(s=>String(s.mode||"").toUpperCase()).slice(0,5).map(([k,v])=>`<span class="btmc">${k} <b>${v}</b></span>`).join("");
+    let ng=0;try{ng=TG().filter(inMode).length}catch(_){}
+    const fz=!fc.ok||sel.b<0?"":(()=>{const q=sel.z>=40?T("buena","good"):sel.z?T("regular","fair"):T("cerrada","closed"),pc=ng?Math.min(100,Math.round(sel.z/ng*100)):0;return `<div class="btfz"><span class="btbt btfzb"><i style="width:${Math.max(sel.z?4:0,pc)}%"></i></span><span>${q}${ng?T(`: ${sel.z} de ${ng} zonas abiertas`,`: ${sel.z} of ${ng} zones open`):""}</span></div>`})();
+    const rw=(k,v)=>v?`<div class="bti"><span>${k}</span><div>${v}</div></div>`:"";
+    const body=rw(T("Dónde están","Where they are"),co)+rw(T("Modos","Modes"),mo?`<div class="btmcs">${mo}</div>`:"")+rw(T("Previsión","Forecast"),fz);
     return body||`<p class="note">${T("Ahora no se oye ninguna estación en esta banda.","No station heard on this band now.")}</p>`})();
   const lin=sel?`<details class="btdet"${BTOPEN?" open":""}><summary>${lin0.replace(/^<p class="btsel">/,'<span class="btsel">').replace(/<\/p>$/,"</span>")}</summary><div class="btinfo">${info}</div></details>`:"";
   /* 2.15.27: próximas horas en una línea: solo cuando cambia la mejor banda */
@@ -378,7 +381,7 @@ document.addEventListener("toggle",ev=>{const d=ev.target;if(!d||!d.matches||!d.
     c.innerHTML=window.ACRACB_recCards?ACRACB_recCards([{s,e,a}],[]):""}catch(_){c.innerHTML=""}},true);
 
 /* 2.15.32: Resumen enseña solo unas pocas estaciones; la lista entera está en el clúster */
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#evbt [data-gocl]");if(!b)return;e.preventDefault();try{const n=+b.dataset.gocl;window.ACRACB_clBand&&ACRACB_clBand(n>=0?n:null)}catch(_){}try{go("dx")}catch(_){}try{selTab("dx","f_cl",true)}catch(_){}try{const f=document.getElementById("f_cl");if(f){f.open=true;setTimeout(()=>{const hd=document.querySelector("header");const y=f.getBoundingClientRect().top+scrollY-((hd&&getComputedStyle(hd).position==="sticky")?hd.offsetHeight:0)-8;scrollTo({top:Math.max(0,y)})},250)}}catch(_){}});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#evbt [data-gocl]");if(!b)return;e.preventDefault();try{const n=+b.dataset.gocl;window.ACRACB_clBand&&ACRACB_clBand(n>=0?n:null,b.dataset.gocont||"")}catch(_){}try{go("dx")}catch(_){}try{selTab("dx","f_cl",true)}catch(_){}try{const f=document.getElementById("f_cl");if(f){f.open=true;setTimeout(()=>{const hd=document.querySelector("header");const y=f.getBoundingClientRect().top+scrollY-((hd&&getComputedStyle(hd).position==="sticky")?hd.offsetHeight:0)-8;scrollTo({top:Math.max(0,y)})},250)}}catch(_){}});
 
 /* 2.15.34: Ahora › V-UHF: arriba, las mismas celdas del semáforo (6 m … SHF); al pulsar una, se abre su explicación */
 (()=>{const T=(a,b)=>window.ACRACB_LANG==="en"?b:a;const VL=["6 m","4 m","2 m","70 cm","23 cm","SHF"];

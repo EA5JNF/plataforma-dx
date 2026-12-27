@@ -118,9 +118,11 @@ const z2=n=>String(n).padStart(2,"0");
 function nowF(){const d=new Date();return {d:`${d.getUTCFullYear()}-${z2(d.getUTCMonth()+1)}-${z2(d.getUTCDate())}`,t:`${z2(d.getUTCHours())}:${z2(d.getUTCMinutes())}`}}
 const PROPS=[["ES","E esporádica","Sporadic E"],["TR","Tropo","Tropo"],["F2","F2","F2"],["TEP","TEP (transecuatorial)","TEP (trans-equatorial)"],["MS","Meteor scatter","Meteor scatter"],["EME","Rebote lunar (EME)","Moonbounce (EME)"],["SAT","Satélite","Satellite"],["AUR","Aurora","Aurora"],["FAI","FAI","FAI"],["RS","Rain scatter","Rain scatter"],["RPT","Repetidor","Repeater"]];
 const REFK={POTA:"POTA_REF",SOTA:"SOTA_REF",WWFF:"WWFF_REF",IOTA:"IOTA"};
-const MORE=["QTH","TIME_OFF","TX_PWR","POTA_REF","SOTA_REF","WWFF_REF","IOTA","SIG","SIG_INFO","PROP_MODE","SAT_NAME","QSL_VIA"];
+const MORE=["FREQ_RX","BAND_RX","STX_STRING","SRX_STRING","QTH","TIME_OFF","TX_PWR","POTA_REF","SOTA_REF","WWFF_REF","IOTA","SIG","SIG_INFO","PROP_MODE","SAT_NAME","QSL_VIA"];
 const PHONE=/^(SSB|FM|AM)$/,CWL=/^(CW|RTTY|PSK31)$/;
 function rstDef(m){return PHONE.test(m)?"59":CWL.test(m)?"599":""}
+/* 2.15.39: en los campos del libro, la frecuencia siempre en kHz */
+function fKz(mhz){mhz=+mhz;return isFinite(mhz)&&mhz>0?String(+(mhz*1000).toFixed(1)):""}
 function fShowK(mhz){mhz=+mhz;const v=mhz<1000?mhz.toFixed(4):String(+mhz.toFixed(6));try{if(typeof fShow==="function")return fShow(v)}catch(e){}return v}
 /* frecuencia escrita → MHz. «14.205», «14205», «7,1» o «1.296.200» (kHz); «1296.2» o «10368.2» se entienden en MHz si en kHz no caen en ninguna banda */
 function fqMHz(v){let k=NaN;try{k=typeof fParse==="function"?fParse(v):NaN}catch(e){}if(!isFinite(k)||k<=0){const n=parseFloat(String(v).replace(",","."));if(!isFinite(n)||n<=0)return null;k=n<1000?n*1000:n}
@@ -129,19 +131,22 @@ function formHTML(){const bo=ORD.map(i=>`<option value="${i}">${e2(BNAME(i))}</o
   /* 2.15.12: arriba lo justo (indicativo, banda, modo y «Apuntar»); todo lo demás en «Todos los datos» */
   return `<form class="spfrm lbfrm3" id="lbf" novalidate autocomplete="off">
   <div class="lbr1"><label class="lbcall">${T("Indicativo","Callsign")}<input id="lbcall" maxlength="20" spellcheck="false" autocapitalize="characters" required placeholder="EA1ABC"></label>
-  <label class="lbsm">${T("Banda","Band")}<select id="lbb">${bo}</select></label>
+  <label class="lbsm lbfqw">${T("Frecuencia (kHz)","Frequency (kHz)")}<input id="lbfq" inputmode="decimal" placeholder="14205" spellcheck="false"><small class="lbbn" id="lbbn" aria-live="polite"></small></label>
   <label class="lbsm">${T("Modo","Mode")}<select id="lbm">${mo}</select></label>
+  <label class="lbsm lbtw">${T("Hora (UTC)","Time (UTC)")}<span class="lbtn"><input id="lbt" inputmode="numeric" maxlength="5" placeholder="HH:MM" spellcheck="false" data-auto="1"><button type="button" class="btn" id="lbnow">${T("Ahora","Now")}</button></span></label>
   <div class="lbact"><button type="submit" class="btn lbsave" id="lbsave">${T("Apuntar QSO","Log QSO")}</button><button type="button" class="btn" id="lbcan" hidden>${T("Cancelar","Cancel")}</button></div></div>
   <p class="lbwb" id="lbwb" aria-live="polite"></p>
   <details class="lbmore lbfold" id="lbmore"><summary><b>${T("Todos los datos","All details")}</b> <span class="lbms" id="lbms"></span></summary><div class="lbmg">
    <label>${T("Fecha (UTC)","Date (UTC)")}<input id="lbd" type="date" data-auto="1"></label>
-   <label>${T("Hora (UTC)","Time (UTC)")}<span class="lbtn"><input id="lbt" inputmode="numeric" maxlength="5" placeholder="HH:MM" spellcheck="false" data-auto="1"><button type="button" class="btn" id="lbnow">${T("Ahora","Now")}</button></span></label>
-   <label>${T("Frecuencia (MHz)","Frequency (MHz)")}<input id="lbfq" inputmode="decimal" placeholder="14.205" spellcheck="false"></label>
+   <label>${T("Banda","Band")}<select id="lbb">${bo}</select></label>
+   <label>${T("Frecuencia RX, si es split (kHz)","RX frequency, if split (kHz)")}<input id="lbfr" inputmode="decimal" placeholder="14210" spellcheck="false"></label>
    <label>${T("RST enviado","RST sent")}<input id="lbrs" maxlength="6" inputmode="numeric" data-auto="1"></label>
    <label>${T("RST recibido","RST rcvd")}<input id="lbrr" maxlength="6" inputmode="numeric" data-auto="1"></label>
    <label>${T("Nombre","Name")}<input id="lbn" maxlength="40" class="lbnc"></label>
    <label>${T("Locator","Locator")}<input id="lbg" maxlength="8" spellcheck="false"></label>
    <label>QTH<input id="lbqth" maxlength="60" class="lbnc"></label>
+   <label>${T("Intercambio enviado","Exchange sent")}<input id="lbxs" maxlength="30" spellcheck="false" class="lbnc"></label>
+   <label>${T("Intercambio recibido","Exchange rcvd")}<input id="lbxr" maxlength="30" spellcheck="false" class="lbnc"></label>
    <label>${T("Hora fin (UTC)","End time (UTC)")}<input id="lbto" inputmode="numeric" maxlength="5" placeholder="HH:MM" spellcheck="false"></label>
    <label>${T("Potencia (W)","Power (W)")}<input id="lbpw" inputmode="decimal" maxlength="7" spellcheck="false"></label>
    <label>${T("Referencia","Reference")}<select id="lbrt"><option value="">—</option><option>POTA</option><option>SOTA</option><option>WWFF</option><option>IOTA</option><option>WWBOTA</option><option value="SIG">${T("Otra","Other")}</option></select></label>
@@ -155,17 +160,19 @@ function formHTML(){const bo=ORD.map(i=>`<option value="${i}">${e2(BNAME(i))}</o
   </div></details>
   </form><p class="note lbmsg" id="lbmsg" role="status" aria-live="polite"></p>`}
 /* resumen de «Todos los datos»: lo que se va a guardar sin abrirlo */
+/* 2.15.39: la banda sale sola de la frecuencia, debajo del campo */
+function bnShow(){const el=$("lbbn");if(!el)return;const v=$("lbfq").value.trim();if(!v){el.textContent="";return}const m=fqMHz(v),bi=m?bIdx(m):null;el.textContent=bi!=null?BNAME(bi):T("fuera de banda","out of band");el.classList.toggle("lbbad",bi==null)}
 function msSum(){const el=$("lbms");if(!el)return;const d=$("lbd").value,t=$("lbt").value.trim(),rs=$("lbrs").value.trim(),rr=$("lbrr").value.trim(),fq=$("lbfq").value.trim();let ds="";
   try{if(/^\d{4}-\d{2}-\d{2}$/.test(d))ds=new Date(d+"T00:00:00Z").toLocaleDateString(EN()?"en-GB":"es-ES",{day:"numeric",month:"short",timeZone:"UTC"})}catch(e){}
-  el.textContent=[[ds,t?t+" UTC":""].filter(Boolean).join(" "),fq?fq+" MHz":"",(rs||rr)?(rs||"–")+"/"+(rr||"–"):""].filter(Boolean).join(" · ")}
+  el.textContent=[[ds,t?t+" UTC":""].filter(Boolean).join(" "),(()=>{if(!fq)return "";const m=fqMHz(fq);return m?(m<1000?String(+(m*1000).toFixed(2))+" kHz":String(+m.toFixed(3))+" MHz"):""})(),(()=>{const r=$("lbfr")&&$("lbfr").value.trim();const m=r?fqMHz(r):null;return m?"RX "+(m<1000?String(+(m*1000).toFixed(2))+" kHz":String(+m.toFixed(3))+" MHz"):""})(),(rs||rr)?(rs||"–")+"/"+(rr||"–"):""].filter(Boolean).join(" · ")}
 function setNow(force){const n=nowF();for(const [id,v] of [["lbd",n.d],["lbt",n.t]]){const el=$(id);if(el&&(force||el.dataset.auto==="1")){el.value=v;if(force)el.dataset.auto="1"}}msSum()}
 function setRst(){const m=$("lbm").value,d=rstDef(m);for(const id of ["lbrs","lbrr"]){const el=$(id);if(el.dataset.auto==="1")el.value=d;el.placeholder=d||(m==="CW"?"599":"-10")}msSum()}
 function selMode(v){const s=$("lbm");v=String(v||"").toUpperCase();if(v==="USB"||v==="LSB")v="SSB";if(!v)return;if(![...s.options].some(o=>o.value===v)){const o=document.createElement("option");o.value=v;o.textContent=v;s.appendChild(o)}s.value=v}
 function msg(t,bad){const m=$("lbmsg");if(m){m.textContent=t;m.classList.toggle("lbbad",!!bad)}}
-function clearForm(){EDIT=null;FORCE=null;OLDF=null;const f=$("lbf");if(!f)return;for(const id of ["lbcall","lbfq","lbn","lbg","lbc","lbqth","lbto","lbpw","lbrt","lbrf","lbpm","lbsat","lbvia"])$(id).value="";$("lbqs").checked=false;$("lbqr").checked=false;$("lbmore").open=false;wbSet("");for(const id of ["lbrs","lbrr","lbd","lbt"])$(id).dataset.auto="1";
+function clearForm(){EDIT=null;FORCE=null;OLDF=null;const f=$("lbf");if(!f)return;for(const id of ["lbcall","lbfq","lbfr","lbxs","lbxr","lbn","lbg","lbc","lbqth","lbto","lbpw","lbrt","lbrf","lbpm","lbsat","lbvia"])$(id).value="";try{bnShow()}catch(_){}$("lbqs").checked=false;$("lbqr").checked=false;$("lbmore").open=false;wbSet("");for(const id of ["lbrs","lbrr","lbd","lbt"])$(id).dataset.auto="1";
   $("lbsave").textContent=T("Apuntar QSO","Log QSO");$("lbcan").hidden=true;setNow(true);setRst()}
 function fill(o){/* o: {call,b,mode,mhz,rt,rf} */const f=$("lbf");if(!f)return;clearForm();$("lbcall").value=String(o.call||"").toUpperCase();
-  if(o.b!=null&&o.b!==""&&BK()[+o.b])$("lbb").value=String(+o.b);if(o.mhz)$("lbfq").value=fShowK(o.mhz);if(o.mode)selMode(o.mode);setRst();
+  if(o.b!=null&&o.b!==""&&BK()[+o.b])$("lbb").value=String(+o.b);if(o.mhz)$("lbfq").value=fKz(o.mhz);if(o.mode)selMode(o.mode);setRst();
   if(o.rt){$("lbrt").value=o.rt;$("lbrf").value=o.rf||"";$("lbmore").open=true}
   /* QO-100: bajada en 10489,5–10490 MHz */if(o.mhz>=10489.4&&o.mhz<=10490.1){$("lbpm").value="SAT";$("lbsat").value="QO-100";$("lbmore").open=true}
   wbSoon()}
@@ -186,7 +193,7 @@ function readForm(){const call=$("lbcall").value.toUpperCase().replace(/\s+/g,""
   if(mhz)f.FREQ=String(+mhz.toFixed(6));
   const put=(k,id,up)=>{let v=$(id).value.trim();if(up)v=v.toUpperCase();if(v)f[k]=v};put("RST_SENT","lbrs");put("RST_RCVD","lbrr");put("NAME","lbn");put("GRIDSQUARE","lbg",true);put("COMMENT","lbc");
   if(f.GRIDSQUARE&&!/^[A-R]{2}\d{2}([A-X]{2}(\d{2})?)?$/.test(f.GRIDSQUARE))return {err:T("El locator no es válido (ejemplo: IM98PP).","Invalid locator (example: IM98PP).")};
-  put("QTH","lbqth");const to=$("lbto").value.trim();if(to){const m=to.match(/^(\d{1,2})[:.h]?(\d{2})$/);if(!m||+m[1]>23||+m[2]>59)return {err:T("La hora de fin no es válida (24 h, por ejemplo 18:20).","Invalid end time (24-hour, for example 18:20).")};f.TIME_OFF=z2(+m[1])+m[2]}
+  put("QTH","lbqth");put("STX_STRING","lbxs");put("SRX_STRING","lbxr");{const rv=$("lbfr").value.trim();if(rv){const rm=fqMHz(rv);if(rm==null)return {err:T("No entiendo la frecuencia RX. Ejemplo: 14210.","RX frequency not understood. Example: 14210.")};const rb=bIdx(rm);if(rb==null)return {err:T("La frecuencia RX no está en ninguna banda de radioaficionado.","The RX frequency is not in any amateur band.")};f.FREQ_RX=String(+rm.toFixed(6));try{const bk=BK()[rb];if(bk&&bk!=="SHF")f.BAND_RX=bk.toLowerCase()}catch(_){}}}const to=$("lbto").value.trim();if(to){const m=to.match(/^(\d{1,2})[:.h]?(\d{2})$/);if(!m||+m[1]>23||+m[2]>59)return {err:T("La hora de fin no es válida (24 h, por ejemplo 18:20).","Invalid end time (24-hour, for example 18:20).")};f.TIME_OFF=z2(+m[1])+m[2]}
   const pw=$("lbpw").value.trim().replace(",",".");if(pw){if(!/^\d+(\.\d+)?$/.test(pw)||+pw<=0||+pw>2000)return {err:T("La potencia va en vatios (por ejemplo 100).","Power goes in watts (for example 100).")};f.TX_PWR=String(+pw)}
   const rt=$("lbrt").value,rf=$("lbrf").value.trim().toUpperCase();if(rf){if(!rt)return {err:T("Elige qué tipo de referencia es (POTA, SOTA…).","Choose the reference type (POTA, SOTA…).")};if(REFK[rt])f[REFK[rt]]=rf;else{if(rt!=="SIG")f.SIG=rt;f.SIG_INFO=rf}}
   const pm=$("lbpm").value;if(pm)f.PROP_MODE=pm;put("SAT_NAME","lbsat",true);if(f.SAT_NAME&&!f.PROP_MODE)f.PROP_MODE="SAT";put("QSL_VIA","lbvia");
@@ -212,9 +219,9 @@ let ADDED=null,FORCE=null,OLDF=null;async function save(ev){ev.preventDefault();
 async function edit(id){const {s}=await os("readonly");const r=await P(s.get(id));if(!r)return;clearForm();EDIT=id;const f=r.f;
   $("lbcall").value=callOf(f);const d=new Date(r.ts||Date.now());$("lbd").value=`${d.getUTCFullYear()}-${z2(d.getUTCMonth()+1)}-${z2(d.getUTCDate())}`;$("lbt").value=`${z2(d.getUTCHours())}:${z2(d.getUTCMinutes())}`;
   for(const id2 of ["lbd","lbt","lbrs","lbrr"])$(id2).dataset.auto="0";
-  const bk=bandKey(f),bi=BK().indexOf(bk);if(bi>=0)$("lbb").value=String(bi);$("lbfq").value=f.FREQ?fShowK(+f.FREQ):"";selMode(f.SUBMODE&&MODEL.some(m=>m[0]===String(f.SUBMODE).toUpperCase())?f.SUBMODE:f.MODE);
+  const bk=bandKey(f),bi=BK().indexOf(bk);if(bi>=0)$("lbb").value=String(bi);$("lbfq").value=f.FREQ?fKz(+f.FREQ):"";selMode(f.SUBMODE&&MODEL.some(m=>m[0]===String(f.SUBMODE).toUpperCase())?f.SUBMODE:f.MODE);
   $("lbrs").value=f.RST_SENT||"";$("lbrr").value=f.RST_RCVD||"";$("lbn").value=f.NAME||"";$("lbg").value=f.GRIDSQUARE||"";$("lbc").value=f.COMMENT||"";
-  $("lbqth").value=f.QTH||"";$("lbto").value=f.TIME_OFF?String(f.TIME_OFF).slice(0,2)+":"+String(f.TIME_OFF).slice(2,4):"";$("lbpw").value=f.TX_PWR||"";
+  $("lbqth").value=f.QTH||"";$("lbfr").value=f.FREQ_RX?fKz(+f.FREQ_RX):"";$("lbxs").value=f.STX_STRING||"";$("lbxr").value=f.SRX_STRING||"";try{bnShow()}catch(_){}$("lbto").value=f.TIME_OFF?String(f.TIME_OFF).slice(0,2)+":"+String(f.TIME_OFF).slice(2,4):"";$("lbpw").value=f.TX_PWR||"";
   const rk=Object.keys(REFK).find(x=>f[REFK[x]]);if(rk){$("lbrt").value=rk;$("lbrf").value=f[REFK[rk]]}else if(f.SIG_INFO){const sg=String(f.SIG||"").toUpperCase();$("lbrt").value=sg==="WWBOTA"?"WWBOTA":"SIG";$("lbrf").value=f.SIG_INFO}
   $("lbpm").value=PROPS.some(x=>x[0]===String(f.PROP_MODE||"").toUpperCase())?String(f.PROP_MODE).toUpperCase():"";$("lbsat").value=f.SAT_NAME||"";$("lbvia").value=f.QSL_VIA||"";
   $("lbqs").checked=String(f.QSL_SENT||"").toUpperCase()==="Y";$("lbqr").checked=String(f.QSL_RCVD||"").toUpperCase()==="Y";
@@ -334,8 +341,8 @@ function render(){const box=$("libro");if(!box||box.dataset.ok)return;box.datase
   $("lbf").addEventListener("submit",save);
   $("lbnow").onclick=()=>setNow(true);$("lbcan").onclick=()=>{clearForm();msg("")};
   $("lbm").onchange=setRst;
-  for(const id of ["lbd","lbt","lbrs","lbrr"])$(id).addEventListener("input",e=>{e.target.dataset.auto="0"});for(const id of ["lbd","lbt","lbrs","lbrr","lbfq"])$(id).addEventListener("input",msSum);
-  $("lbfq").addEventListener("input",()=>{const v=$("lbfq").value.trim();if(!v)return;const m=fqMHz(v);const bi=m?bIdx(m):null;if(bi!=null&&$("lbb").value!==String(bi)){$("lbb").value=String(bi);wbSoon()}});
+  for(const id of ["lbd","lbt","lbrs","lbrr"])$(id).addEventListener("input",e=>{e.target.dataset.auto="0"});for(const id of ["lbd","lbt","lbrs","lbrr","lbfq","lbfr"])$(id).addEventListener("input",msSum);
+  $("lbfq").addEventListener("input",()=>{bnShow();const v=$("lbfq").value.trim();if(!v)return;const m=fqMHz(v);const bi=m?bIdx(m):null;if(bi!=null&&$("lbb").value!==String(bi)){$("lbb").value=String(bi);wbSoon()}});
   $("lbcall").addEventListener("input",()=>{const el=$("lbcall"),p=el.selectionStart,v=el.value.toUpperCase();if(v!==el.value){el.value=v;try{el.setSelectionRange(p,p)}catch(e){}}});
   let qt=0;$("lbq").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(()=>{Q=$("lbq").value;PAGE=0;list()},200)});
   $("lbfb").onchange=()=>{FB=$("lbfb").value;PAGE=0;list()};$("lbfm").onchange=()=>{FM=$("lbfm").value;PAGE=0;list()};$("lbfs").onchange=()=>{FS=$("lbfs").value;PAGE=0;list()};

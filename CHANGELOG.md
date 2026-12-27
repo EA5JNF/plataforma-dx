@@ -5,6 +5,39 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.16.0
+
+- Nueva sección Cómo funciona › Examen, «Hazte radioaficionado», para quien quiere sacarse la autorización en España. Tiene los cuatro pasos (temario, tasa con el modelo 790, examen por ordenador de 90 minutos y solicitud de la autorización) y el temario oficial resumido de las dos partes (anexo II de la Orden IET/1311/2013). Enlaza al Ministerio y al BOE, y a Aprende para el fonético y el código Q.
+- La probabilidad de las tarjetas («100%») ya no se corta en iPad.
+
+- Nuevo apartado pedagógico, Cómo funciona › Aprende. Reúne los términos y expresiones que conviene saber, el alfabeto fonético, el código Q y el Morse. Los términos ya no salen al final de Ahora › Resumen.
+- Ficha de la banda más gráfica:
+  - una barra por continente con el número de estaciones; al pulsarla vas al clúster con esa banda y ese continente ya filtrados;
+  - los modos, en fichas;
+  - la previsión, con un medidor de las zonas abiertas.
+- «Ver las estaciones de … en el clúster» quita el filtro de continente que hubiera.
+
+- Libro de guardia, entrada sencilla:
+  - arriba van indicativo, frecuencia (kHz), modo y hora UTC con «Ahora»; la banda sale sola de la frecuencia, debajo del campo;
+  - la frecuencia se escribe y se muestra siempre en kHz (antes el campo decía MHz y el resumen podía poner «14200 MHz»);
+  - en «Todos los datos», nuevos campos: frecuencia RX para el split (se guarda como FREQ_RX y BAND_RX en ADIF) e intercambio enviado y recibido para concursos (STX_STRING y SRX_STRING); la banda queda ahí por si no hay frecuencia.
+
+---
+
+- New section How it works › Exam, «Become a radio amateur», for anyone who wants the Spanish licence. It has the four steps (syllabus, fee with form 790, 90-minute computer exam and licence application) and the official syllabus in brief for both parts (annex II of Orden IET/1311/2013). It links to the Ministry and the BOE, and to Learn for the phonetic alphabet and Q code.
+- Card probability («100%») is no longer cut off on iPad.
+- New learning section, How it works › Learn. It brings together the terms and expressions worth knowing, the phonetic alphabet, Q code and Morse. The terms no longer appear at the end of Now › Summary.
+- More graphic band card:
+  - one bar per continent with the station count; tapping it opens the cluster already filtered to that band and continent;
+  - modes as chips;
+  - the forecast with a meter of open zones.
+- «See … stations in the cluster» clears any continent filter.
+
+- Logbook, quick entry:
+  - on top: callsign, frequency (kHz), mode and UTC time with «Now»; the band follows from the frequency, shown under the field;
+  - frequency is always typed and shown in kHz (the field used to say MHz and the summary could read «14200 MHz»);
+  - under «All details», new fields: RX frequency for split (saved as ADIF FREQ_RX and BAND_RX) and exchange sent and received for contests (STX_STRING and SRX_STRING); the band stays there for when there is no frequency.
+
 ## 2.15.37
 
 - Semáforo de bandas más grande y fácil de tocar. En móvil van 5 bandas por fila y cada celda mide unos 60 × 58 px, y el nombre de la fila (HF, V-UHF) pasa arriba. En tableta y ordenador siguen 10 por fila, más altas.

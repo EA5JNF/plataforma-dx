@@ -907,7 +907,8 @@ body.noscroll{overflow:hidden}
 
   <section class="page" data-pg="metodo">
     <details class="card fold" id="f_guia" data-tab="Guía"><summary><h2>Primeros pasos y privacidad</h2><span class="fsum">Cómo empezar y qué pasa con tus datos</span></summary><div id="guia" class="guia"></div></details>
-    <details class="card fold" id="f_ref" data-tab="Consulta"><summary><h2>Fonético, código Q y Morse</h2><span class="fsum">Tablas de consulta para tus QSO</span></summary><div id="refbox"></div></details>
+    <details class="card fold" id="f_ref" data-tab="Aprende"><summary><h2>Aprende: términos, fonético, código Q y Morse</h2><span class="fsum">Las palabras de la radio y las tablas para tus QSO</span></summary><details class="glr glos0" open><summary>Términos y expresiones que conviene saber</summary><div class="ez ezg2" id="glos"></div></details><div id="refbox"></div></details>
+    <details class="card fold" id="f_exa" data-tab="Examen"><summary><h2>Hazte radioaficionado</h2><span class="fsum">El examen en España: qué entra y cómo prepararlo</span></summary><div id="exabox"></div></details>
     <details class="card fold" id="f_met" data-tab="Cálculo"><summary><h2>Cómo se calcula y sus límites</h2><span class="fsum">VOACAP para tu estación, corregido con medidas del día y datos cotejados</span></summary>
       <div class="note mlist2">
         <details class="mdet"><summary>VOACAP real</summary><p>(voacapl 16.1207W) desde el este de España (Alicante, IM98) a <b>266 zonas</b> (todas las entidades DXCC que importan en DX, con las grandes divididas por regiones), cada hora, en 1.840 · 3.700 · 7.100 · 14.200 · 18.130 · 21.300 · 24.950 · 28.500 MHz, con SSN 20, 40, 60, 80 y 100. Paso largo con el método 21 (forzado a paso largo) para las zonas a más de 9.000 km, que es donde el paso largo tiene sentido. Para el locator que escribas se recalculan rumbos, distancias, saltos, sol y línea gris exactos. La ionosfera es la del cálculo desde Alicante: válida para la Península y Baleares; si el locator está a más de 400 km, la web te avisa de que la previsión pierde precisión. La página interpola según el SFI (SSN ≈ 1,14 × SFI − 73).</p></details>
@@ -2782,7 +2783,7 @@ function renderEasyS(now,full){const e0=easyAt(now);let best=null,night=null;
   const dx=L.dx.filter(dxNew).map(d=>{const t=tFor(d);return t?{d,t,...bestAny(t,now)}:null}).filter(x=>x&&x.p>=.3).sort((a,b)=>b.p-a.p).slice(0,2);
   $("easy").innerHTML=`<div class="ezg">${easyCard("Ahora · "+hh(now)+":00",now,e0)}${full?(best?easyCard("Mejor hora próxima · "+hh(best.h)+":00",best.h,best.e):"")+(night&&(!best||night.h!==best.h)?easyCard("Noche o amanecer · "+hh(night.h)+":00",night.h,night.e):""):`<div class="ez"><div class="ezt">Próximas horas</div><p class="note">Calculando…</p></div>`}</div>`+
    (dx.length?`<div class="ez ezdx"><div class="ezt">Estaciones raras en el aire</div>${dx.map(x=>`<p><b>${CS(x.d.call)}</b> · ${BANDS[x.b]}${x.d.qsx?" · "+esc(x.d.qsx):""} · ${dirTxt(x.lp?x.t.laz:x.t.az)}</p>`).join("")}</div>`:"")+
-   `<details class="why"><summary>Términos y expresiones que conviene saber</summary><div class="ez ezg2" id="glos"></div></details>`}
+   ""/* 2.15.38: el glosario pasa a Cómo funciona › Aprende */}
 /* ---------- glosario que va cambiando ---------- */
 const GLOS=[["Banda","el «canal grande» de la radio (40 m, 20 m, 15 m…). 160 y 80 m dan el DX de noche; 40 m sirve de día a corta distancia y de noche para el DX; las altas (15, 12, 10), de día."],
  ["Pile-up","muchas estaciones llamando a la vez a una estación rara. Hay que esperar el turno y decir el indicativo una sola vez."],

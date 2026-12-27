@@ -5027,3 +5027,59 @@ html body #evbt .btgo .btall{order:2;font-size:.9rem;font-weight:500;float:none!
 /* ficha: dos columnas solo si cabe; con letra grande o pantalla estrecha, una */
 html body #evbt .btinfo{container-type:inline-size}
 @container (max-width:24rem){html body #evbt .btinfo .bti{grid-template-columns:1fr!important;gap:0!important}}
+/* 2.15.38: ficha de banda gráfica */
+html body #evbt .btinfo .bti{grid-template-columns:1fr!important;gap:4px!important;margin-top:6px}
+html body #evbt .btinfo .bti>span:first-child{font-size:.78rem;font-weight:600;letter-spacing:.02em}
+html body #evbt .btbars{display:grid;gap:4px}
+html body #evbt .btbar{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(5.5rem,9rem) minmax(0,1fr) 2.4em 1em;align-items:center;gap:10px;min-height:44px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);cursor:pointer;font-size:.86rem;color:var(--fg)}
+html body #evbt .btbar:hover,html body #evbt .btbar:focus-visible{border-color:var(--accent);outline:none}
+html body #evbt .btbar .btbn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #evbt .btbar b{text-align:right;font-variant-numeric:tabular-nums}
+html body #evbt .btbar .btbg{color:var(--muted);font-weight:700;text-align:center}
+html body #evbt .btbt{display:block;height:10px;border-radius:3px;background:color-mix(in srgb,var(--fg) 10%,transparent);overflow:hidden}
+html body #evbt .btbt i{display:block;height:100%;background:var(--accent);border-radius:3px}
+html.redn body #evbt .btbt i{background:#d70000}
+html body #evbt .btmcs{display:flex;flex-wrap:wrap;gap:6px}
+html body #evbt .btmc{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--panel);font-size:.84rem}
+html body #evbt .btfz{display:grid;grid-template-columns:minmax(4rem,9rem) minmax(0,1fr);align-items:center;gap:10px;font-size:.86rem}
+@container (max-width:14rem){html body #evbt .btbar{grid-template-columns:minmax(0,1fr) 2.4em 1em}html body #evbt .btbar .btbt{display:none}html body #evbt .btfz{grid-template-columns:1fr}}
+@container (max-width:26rem){html body #evbt .btbar{grid-template-columns:minmax(4.5rem,7rem) minmax(0,1fr) 2.2em .8em;gap:8px}}
+/* 2.15.39: libro de guardia: arriba indicativo, frecuencia (kHz; la banda sale sola), modo y hora UTC */
+html body .libro.lb3 .lbr1{grid-template-columns:minmax(8em,1.4fr) minmax(7em,1fr) minmax(6em,.9fr) minmax(9.5em,1.2fr) auto!important}
+html body .libro.lb3 .lbr1 .lbcall,html body .libro.lb3 .lbr1 .lbact{grid-column:auto!important}
+html body .libro.lb3 .lbr1 .lbfqw{position:relative}
+html body .libro.lb3 .lbbn{display:block;min-height:1.2em;margin-top:2px;font-size:.74rem;font-weight:600;color:var(--muted)}
+html body .libro.lb3 .lbbn.lbbad{color:var(--bad,#b00020)}
+html body .libro.lb3 .lbr1 .lbtn{display:flex;gap:6px}
+html body .libro.lb3 .lbr1 .lbtn input{min-width:0;flex:1}
+html body .libro.lb3 .lbr1 .lbtn .btn{flex:none;min-height:44px}
+html body .libro.lb3 .lbr1 .lbact{align-self:start;padding-top:1.35em}
+@media (max-width:900px){
+ html body .libro.lb3 .lbr1{grid-template-columns:1fr 1fr!important}
+ html body .libro.lb3 .lbr1 .lbcall,html body .libro.lb3 .lbr1 .lbtw,html body .libro.lb3 .lbr1 .lbact{grid-column:1/-1!important}
+ html body .libro.lb3 .lbr1 .lbact{padding-top:0}
+}
+html body .libro.lb3 .lbr1{align-items:start!important;row-gap:14px!important}
+html body .libro.lb3 .lbbn{position:absolute;left:0;top:100%;margin-top:1px;line-height:1.1}
+html body .libro.lb3 .lbr1 .lbact{display:flex;gap:8px}
+html body .libro.lb3 .lbr1 .lbact .lbsave{flex:1;min-height:44px}
+@media (min-width:901px){html body .libro.lb3 .lbr1 .lbact .lbsave{flex:none}}
+html body .libro.lb3 .lbr1{row-gap:22px!important}html body .libro.lb3 .lbf3sp{display:none}
+/* 2.16.0: la probabilidad («100%») nunca se corta, en ninguna vista */
+html body .sc .l-p{min-width:max-content!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important}
+/* Cómo funciona › Examen */
+html body .exa .exsteps{list-style:none;counter-reset:exs;margin:0 0 14px;padding:0;display:grid;gap:8px}
+html body .exa .exsteps li{counter-increment:exs;display:grid;grid-template-columns:2rem minmax(0,1fr);gap:2px 10px;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--panel2)}
+html body .exa .exsteps li::before{content:counter(exs);grid-row:1/3;display:flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:4px;background:var(--accent);color:#fff;font-weight:700}
+:root[data-theme="dark"] body .exa .exsteps li::before{color:#111}
+html.redn body .exa .exsteps li::before{background:#d70000;color:#000}
+html body .exa .exsteps li span{color:var(--muted);font-size:.9rem;line-height:1.4}
+html body .exa .exh{margin:16px 0 6px;font-size:1rem}
+html body .exa .exl{display:grid;gap:4px}
+html body .exa details.exi{border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+html body .exa details.exi>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 10px}
+html body .exa details.exi>summary::-webkit-details-marker{display:none}
+html body .exa .exn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:1.6rem;height:1.6rem;border-radius:4px;border:1px solid var(--line);font-size:.8rem;font-weight:700;color:var(--muted)}
+html body .exa details.exi>p{margin:0;padding:0 12px 10px 46px;line-height:1.5;font-size:.92rem}
+html body .exa .exsrc{margin-top:14px}
+html body .exa .exlk{margin:4px 0 0;padding-left:1.2em;line-height:1.8}
