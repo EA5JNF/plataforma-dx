@@ -23,8 +23,10 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   const k=KEYS.find(x=>x[0].toLowerCase()===String(e.key).toLowerCase());if(!k)return;e.preventDefault();k[1]()});
 /* --- novedades para socios: lo último, en lenguaje llano, solo una vez por versión --- */
 /* 2.11.170: novedades cortas y sin tecnicismos: como mucho cuatro, en una línea cada una */
-const NEWS=[["2.17.3",T("Novedades","What's new"),[
-  T("Banda Abierta (antes «Examen»): apuntes ampliados por bloques del temario, con tablas de bandas y potencias en España, pasos guiados y «Trampas del examen» en cada tema, y 546 preguntas propias revisadas contra la normativa vigente.","Banda Abierta (formerly «Exam»): expanded notes by syllabus block, with tables of Spanish bands and power limits, guided steps and «Exam traps» in every topic, and 546 original questions checked against current regulations.")]],
+const NEWS=[["2.18.0",T("Novedades","What's new"),[
+  T("Nueva sección Aprende: el temario del examen explicado tema a tema, los 19 temas, con ejemplos resueltos, tablas, trampas y resumen, junto con los términos, el alfabeto fonético, el código Q y el Morse, y el examen con práctica y simulacros en su propia pestaña.","New Learn section: the exam syllabus explained topic by topic, all 19 topics, with worked examples, tables, traps and summaries, together with radio terms, the phonetic alphabet, Q code and Morse, and the exam with practice and mock tests in its own tab.")]],
+ ["2.17.3",T("Novedades","What's new"),[
+  T("Examen: apuntes ampliados por bloques del temario, con tablas de bandas y potencias en España, pasos guiados y «Trampas del examen» en cada tema, y 546 preguntas propias revisadas contra la normativa vigente.","Exam: expanded notes by syllabus block, with tables of Spanish bands and power limits, guided steps and «Exam traps» in every topic, and 546 original questions checked against current regulations.")]],
  ["2.17.0",T("Novedades","What's new"),[
   T("Cómo funciona › Examen: estudia el temario con apuntes y gráficos propios, practica por temas y haz simulacros como el examen oficial (30 + 30 preguntas, 45 minutos por parte, apto con 15).","How it works › Exam: study the syllabus with our own notes and diagrams, practise by topic and take mock exams like the official one (30 + 30 questions, 45 minutes per part, pass with 15).")]],
  ["2.16.0",T("Novedades","What's new"),[

@@ -90,9 +90,9 @@ function render(){const box=document.getElementById("easy");if(!box||typeof L===
      El elemento queda vacío y oculto solo como punto de anclaje del glosario. */
   el.hidden=true;if(el.innerHTML){el.innerHTML=""}
   /* 2.4.9: «Palabras y expresiones que conviene saber» va al final del resumen, después del Sol */
-  /* 2.15.38: el glosario ya no se mueve al Resumen: vive en Cómo funciona › Aprende */
-  try{const rb=document.getElementById("refbox");if(rb&&!rb.firstChild){if(!REF)REF=refHTML();rb.innerHTML=REF;rb.querySelectorAll("details.glr").forEach(d=>d.open=true)}}catch(e){}}
-document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-goref]");if(!b)return;try{go("metodo");selTab("metodo","f_ref",true);const d=document.getElementById("f_ref");if(d){d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"})}}catch(e){}});
+  /* 2.15.38: el glosario ya no se mueve al Resumen: vive en Aprende › Temario */
+  try{const rb=document.getElementById("refbox");if(rb&&!rb.firstChild){if(!REF)REF=refHTML();rb.innerHTML=REF;/* 2.18.0: los desplegables de Aprende empiezan cerrados */rb.querySelectorAll("details.glr").forEach(d=>d.open=false)}}catch(e){}}
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-goref]");if(!b)return;try{go("aprende");selTab("aprende","f_tem",true);const d=document.getElementById("glos");const g0=d&&d.closest("details");if(g0)g0.open=true;if(d)d.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}});
 function hook(){if(window.__hkSol)return true;const o=window.renderEasyS;if(typeof o!=="function")return false;window.__hkSol=1;const w=function(){const r=o.apply(this,arguments);try{render()}catch(e){}return r};w.__sol=1;window.renderEasyS=w;return true}
 function boot(){let n=0;const t=setInterval(()=>{if(hook()||++n>75){clearInterval(t);try{render()}catch(e){}}},200)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();

@@ -155,4 +155,5 @@ B("4. Repetidores, balizas y potencias",`<ul><li>Repetidores analógicos: identi
 B("1. Inspección",`<p>La Administración del Estado (servicios de inspección de telecomunicaciones) comprueba que las estaciones cumplen la autorización y las condiciones técnicas. El titular <b>debe permitir la inspección</b>.</p>`)+
 B("2. Infracciones y sanciones",`<ul><li>Se rigen por la <b>Ley General de Telecomunicaciones</b> (hoy la Ley 11/2022), que las clasifica en <b>muy graves, graves y leves</b>.</li><li>Multas máximas: hasta 20 millones de euros (muy graves), 2 millones (graves) y 100 000 euros (leves), además de otras medidas.</li><li>Conductas típicas: emitir sin autorización o fuera de las bandas y condiciones, no identificarse o usar un indicativo ajeno, causar interferencias perjudiciales, impedir la inspección.</li></ul>${RC("Tres categorías: muy graves, graves y leves. La ley: la General de Telecomunicaciones.")}`)]
 ];
+window.EXAP_G=G;
 })();

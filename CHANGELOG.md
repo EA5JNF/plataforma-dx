@@ -5,6 +5,20 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.18.0
+
+- Nueva pestaña principal **Aprende**, con dos apartados: **Temario** y **Examen**. Sale de «Cómo funciona», que se queda con la guía, el cálculo, el acierto y los créditos.
+- Temario: los 19 temas reescritos como manual completo, con explicaciones desde cero, fórmulas, ejemplos resueltos paso a paso, tablas, gráficos, trampas del examen y un resumen por tema. Los términos de la radio, el alfabeto fonético, el código Q y el Morse pasan a un anexo del temario, cerrados al abrir.
+- Examen: práctica por temas, simulacros y resultados. El botón «Practicar este tema» del temario lleva a la práctica de ese tema.
+- La sección vuelve a llamarse «Hazte radioaficionado» (el nombre «Banda Abierta» era una propuesta para la plataforma).
+
+---
+
+- New main tab **Learn**, with two parts: **Syllabus** and **Exam**. It leaves «How it works», which keeps the guide, calculation, accuracy and credits.
+- Syllabus: all 19 topics rewritten as a full manual, with explanations from scratch, formulas, step-by-step worked examples, tables, diagrams, exam traps and a summary per topic. Radio terms, the phonetic alphabet, Q code and Morse move to an appendix of the syllabus, closed when opened.
+- Exam: practice by topic, mock exams and results. The «Practise this topic» button in the syllabus goes to that topic's practice.
+- The section is called «Become a radio amateur» again (the name «Banda Abierta» was a proposal for the platform).
+
 ## 2.17.3
 
 - La sección de examen se llama ahora «Banda Abierta».
