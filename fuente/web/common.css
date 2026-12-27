@@ -5203,7 +5203,7 @@ html body .exa .apsvg{max-width:440px}
    cuándo; el comentario del spot, si lo hay, en una línea propia debajo, entero */
 @container (max-width:700px) or (max-width:64em){
  html.vl body .sc.scl.scl.scl.scl>.l-f{font-size:1.06em!important}
- html.vl body .sc.scl.scl.scl.scl>.l-f>b{min-width:0!important}
+ /* 2.18.2: se mantiene el ancho mínimo de la frecuencia: los kHz de todas las filas quedan alineados y la décima («.8») sobresale a la derecha */
  html.vl body .sc.scl.scl.scl.scl>.l-r2{column-gap:8px;row-gap:2px!important;justify-content:flex-end!important}
  html.vl body .sc.scl.scl.scl.scl>.l-r2>.r2c{display:contents!important}
  html.vl body .sc.scl.scl.scl.scl>.l-r2>.r2c>*{order:0;flex:0 0 auto!important;max-width:100%}
@@ -5248,3 +5248,33 @@ html body #f_tem>.temref{min-width:0;max-width:100%}
 html body .exa details.exi>summary{flex-wrap:wrap!important;row-gap:2px}
 html body .exa details.exi>summary>b{flex:1 1 9em!important;min-width:0;overflow-wrap:break-word}
 html body .exa details.exi>summary>.exq{flex:0 0 auto;margin-left:auto;white-space:nowrap}
+/* 2.18.2: semáforo con el color de cada banda (el mismo del clúster, en tema claro y oscuro), distinto del color de la
+   plataforma; el número de estaciones en el centro; cada cuadrito lleva al clúster con esa banda */
+html body :is(#evbt,#vusem) .eva-bt .btc-on .btcl{background:var(--bc)!important;color:var(--bct,#fff)!important;border:0!important;box-shadow:none!important}
+html body :is(#evbt,#vusem) .eva-bt .btc-fc .btcl{background:color-mix(in srgb,var(--bc) 14%,transparent)!important;border:2px solid var(--bc)!important;color:var(--fg)!important}
+html body :is(#evbt,#vusem) .eva-bt .btc-off .btcl{background:none!important;border:1px dashed var(--line)!important}
+html body :is(#evbt,#vusem) .eva-bt .btc .btcl{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center}
+html body #evbt .eva-bt .btc{cursor:pointer}
+html body #evbt .eva-bt .btc:focus-visible .btcl{outline:2px solid var(--fg)!important;outline-offset:2px!important}
+html body #evbt .eva-bt .btc[aria-pressed] .btcl{outline:none}
+html body :is(#evbt,#vusem) .bthx{display:inline-flex;align-items:baseline;gap:4px;margin:0 10px 4px 0;padding:2px 8px;border-radius:4px;border-left:4px solid var(--bc,var(--line));background:var(--panel2)}
+html body :is(#evbt,#vusem) .bthx b{color:var(--fg)}
+html.redn body :is(#evbt,#vusem) .eva-bt .btc-on .btcl{background:#d70000!important;color:#000!important}
+html.redn body :is(#evbt,#vusem) .eva-bt .btc-fc .btcl{border-color:#d70000!important;background:none!important;color:#ff0000!important}
+html.redn body :is(#evbt,#vusem) .bthx{border-left-color:#d70000}
+/* 2.18.2: en modo nocturno rojo, las flechas de los desplegables también en rojo (el sistema las pintaba en blanco) */
+html.redn select{-webkit-appearance:none!important;appearance:none!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ff0000' stroke-width='2'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 10px center!important;background-size:12px 8px!important;padding-right:30px!important}
+html body :is(#evbt,#vusem) .btgrp.btnx{display:block!important}
+html body :is(#evbt,#vusem) .btgrp.btnx>.btgl{display:block!important;width:auto!important;margin:0 0 4px!important;white-space:nowrap}
+/* 2.18.2: la décima de kHz no cuenta para alinear: sobresale a la derecha de la frecuencia */
+html body .sc.scl .l-f .fq10{margin-right:-2ch;position:relative;z-index:1}
+html body .sc.scl.scl.scl.scl>.l-f{padding-right:calc(2ch * 1.05)!important}
+/* 2.18.2: tira V-UHF de la barra de propagación: la etiqueta centrada sobre sus casillas y las casillas con el color de cada banda, como el semáforo */
+html body details.sterr .sthvu3{display:inline-flex!important;flex-direction:column!important;align-items:center!important}
+html body details.sterr .sthvu3>small{display:block;text-align:center!important;width:100%}
+html body details.sterr .sthvu3 .vc-on i{background:var(--bc,var(--accent))!important}
+html body details.sterr .sthvu3 .vc-fc i{background:color-mix(in srgb,var(--bc,var(--accent)) 16%,transparent)!important;border:1px solid var(--bc,var(--accent))!important}
+html.redn body details.sterr .sthvu3 .vc-on i{background:#d70000!important}
+html.redn body details.sterr .sthvu3 .vc-fc i{background:none!important;border-color:#d70000!important}
+/* 2.18.2: en la vista de una línea (tableta y ordenador) el modo se arrima a la derecha de su columna para dejar sitio a la décima de kHz */
+@container (min-width:701px){html.vl body .sc.scl.scl.scl.scl>.l-m{justify-self:end!important;text-align:right!important}}

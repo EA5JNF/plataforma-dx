@@ -5,6 +5,26 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.18.2
+
+- Semáforo de bandas: cada cuadrito con el color de su banda (el mismo del clúster, en tema claro y oscuro) y el número de estaciones en el centro. Al pulsarlo se abre el clúster con esa banda. Debajo, la ficha resume todas las bandas.
+- «Después» pasa a «Próximas horas», con la hora y la banda en una etiqueta del color de la banda.
+- Modo nocturno rojo: las flechas de los desplegables también en rojo (salían en blanco).
+- Pie de página: se quita el enlace «Mis escuchas en ADIF».
+- Clúster: las frecuencias vuelven a estar alineadas por los kHz; la décima («7.130.8») sobresale a la derecha sin pisar el modo.
+- Concursos: RAC Canada Winter en el calendario y en las reglas (en 2026, domingo 27 de diciembre, 00:00–23:59 UTC; fecha que publica RAC cada año).
+- Barra de propagación: la etiqueta V-UHF, centrada sobre sus casillas, y las casillas con el color de cada banda.
+
+---
+
+- Band traffic light: each square in its band colour (the same as in the cluster, in light and dark themes) with the number of stations in the middle. Tapping it opens the cluster on that band. Below, the card summarises all bands.
+- «Later» becomes «Next hours», with the hour and band in a band-coloured tag.
+- Red night mode: drop-down arrows are now red too (they were white).
+- Footer: the «My listening reports as ADIF» link is removed.
+- Cluster: frequencies are aligned on the kHz again; the tenth («7.130.8») sticks out on the right without touching the mode.
+- Contests: RAC Canada Winter in the calendar and the rules (in 2026, Sunday 27 December, 00:00–23:59 UTC; date published by RAC every year).
+- Propagation bar: the V-UHF label is centred over its boxes, and the boxes use each band's colour.
+
 ## 2.18.1
 
 - Aprende › Examen: los botones «Practicar», «Simulacro» y «Mis resultados» no respondían. Al separar el examen quedó mal declarado el estado del simulacro y cualquier pulsación daba un error. Corregido y comprobado pulsando cada botón como en un móvil.
