@@ -340,7 +340,7 @@ function buildCluster(prev,res,dxcalls){const t0=Date.now(),raw=[],ok=[];for(con
   const UP=(typeof TXP!=="undefined"&&TXP)?TXP:[-0.5,38.4],RN=b=>b<=9?1000:b===10?600:300;
   /* 2.11.163: LoTW y eQSL del DX, según HamQTH (marcas «L» y «E» de su canal); es del indicativo, no de cada spot */
   const QF=new Map();for(const s of raw)if(s&&s.q){const c=clean(s.call);if(c)QF.set(c,[...new Set(((QF.get(c)||"")+s.q).split(""))].sort().join(""))}
-  for(const s of raw){const call=clean(s.call),by0=clean(s.by),f=s.f;let tt=s.t;if(!call||!f||!tt)continue;/* 2.15.31: el autospot (el activador se anuncia a sí mismo: POTA, SOTA, diplomas) sí cuenta, con su frecuencia, comentario y referencia; pero no como prueba de que se le oye */const by=call===by0?"":by0;if(tt>t0+6e5)tt=new Date(t0);
+  for(const s of raw){const call=clean(s.call),by0=clean(s.by),f=s.f;let tt=s.t;if(!call||!f||!tt)continue;/* 2.15.31: el autospot (el activador se anuncia a sí mismo: POTA, SOTA, diplomas) sí cuenta, con su frecuencia, comentario y referencia; pero no como prueba de que se le oye *//* 2.18.3: pasarelas (SMS, APRS…) no son estaciones: el spot lo manda el propio activador; antes «SMS» salía como un sueco que lo oía desde Europa */const by=(call===by0||/^(SMS|SOTAMAT|SOTAWATCH|SOTA|POTA|APRS|APRS2SOTA|RBNHOLE|HAMALERT|WEB|SPOTTER|UNKNOWN)$/.test(by0))?"":by0;if(tt>t0+6e5)tt=new Date(t0);
     const b=bandOf(f);if(b==null)continue;const age=(t0-tt)/6e4;const ed=ent(call),es=ent(by);let depos=es&&es.pos;
     if(s.depos&&s.depos[0]!=null&&s.depos[1]!=null)depos=[s.depos[0],s.depos[1]];
     const deEU=(es&&es.cont==="EU")||(es&&es.cont==="AF"&&depos&&depos[1]>27)||(!es&&depos&&depos[1]>35&&depos[0]>-25&&depos[0]<45);
@@ -351,7 +351,7 @@ function buildCluster(prev,res,dxcalls){const t0=Date.now(),raw=[],ok=[];for(con
     {/* 2.10.18: además de POTA, SOTA y WWFF, el resto de programas (IOTA, GMA, castillos, faros, diplomas españoles…) */const rm=String(s.ref||"").match(/^([A-Z][A-Z0-9]{1,7})\s+(\S+)/i)||String(s.c||"").match(/\b(POTA|SOTA|WWFF|IOTA|GMA|WCA|HEMA|WWBOTA|BOTA|LLOTA|ILLW|ARLHS|SIOTA|ZLOTA|DME|DVGE|DFE|DCE|DEFE|DIE|DMVE|DEE)[ :#-]*([A-Z0-9]{1,5}[\/-][A-Z0-9\/-]{1,12})\b/i);
       const rf0=rm?String(rm[2]).toUpperCase().match(/^[A-Z0-9][A-Z0-9\/-]{2,15}/):null;if(rm&&rf0&&age<=60){const pg=rm[1].toUpperCase(),rf=rf0[0],k=call+"|"+rf;let o=ACT.get(k);
         if(!o||tt>o._t){let dx=cmtPos(s.c)||refPos(pg+" "+rf+" "+String(s.c||""),call,ed);if(dx&&!posOK(dx,ed))dx=null;dx=dx||(s.dxpos&&s.dxpos[0]!=null&&s.dxpos[1]!=null&&posOK([s.dxpos[0],s.dxpos[1]],ed)?[s.dxpos[0],s.dxpos[1]]:(o&&o.dx)||areaPos(call,ed)||null);
-          o={call,prog:pg,ref:rf,f:fmtF(f),band:b,mode:modeFrom(f,s.c,s.mode),t:new Date(tt).toISOString().slice(11,16),utc:iso(tt),by:by||"",c:String(s.c||"").replace(/\s+/g," ").trim().slice(0,50),dx,dxcc:ed?ed.dxcc:null,_t:+tt};ACT.set(k,o)}
+          o={call,prog:pg,ref:rf,f:fmtF(f),band:b,mode:modeFrom(f,s.c,s.mode),t:new Date(tt).toISOString().slice(11,16),utc:iso(tt),by:by||"",c:String(s.c||"").replace(/^\s*\[[A-Z0-9\/]+\{[A-Z0-9]*\}\]:?\s*/i,"").replace(/\s+/g," ").trim().slice(0,50),dx,dxcc:ed?ed.dxcc:null,_t:+tt};ACT.set(k,o)}
         else if(!o.dx&&s.dxpos&&s.dxpos[0]!=null&&posOK([s.dxpos[0],s.dxpos[1]],ed))o.dx=[s.dxpos[0],s.dxpos[1]]}}
     if(age>(b>=10?120:60))continue;const key=call+"|"+Math.round(f*500);
     let g=groups.get(key);if(!g){g={call,f,band:b,t:tt,by:[],from:[],srcs:new Set(),c:[],ref:"",mode:null,ed,dxpos:null,skim:false,eu:false};groups.set(key,g)}

@@ -484,3 +484,10 @@ document.addEventListener("click",ev=>{if(ev.target.closest&&ev.target.closest("
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-gview]");if(!b)return;const v=b.dataset.gview;try{localStorage.setItem("acracb_goalview",v)}catch(_){}
   const g=b.closest(".gview");if(g)g.querySelectorAll("[data-gview]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
   const box=b.closest("#logbox")||document;box.querySelectorAll(".glist [data-gk]").forEach(x=>x.classList.toggle("ghid",v!=="all"&&x.dataset.gk!==v))});
+/* 2.18.3: la fila de la estación (locator, modo, bandas, potencia y «Más») en una sola línea: si no cabe, se quitan primero
+   las flechitas de los desplegables y después se aprietan los márgenes; solo cuando hace falta, en cualquier pantalla */
+(function(){function fit(){const s=document.querySelector(".sline");if(!s)return;const qs=[...s.querySelectorAll(".qsbar .qs")].filter(e=>e.offsetParent),mb=document.getElementById("stbtn");if(!qs.length||!mb)return;
+  const wrapped=()=>Math.abs(mb.getBoundingClientRect().top-qs[0].getBoundingClientRect().top)>4||qs.some(e=>Math.abs(e.getBoundingClientRect().top-qs[0].getBoundingClientRect().top)>4);
+  s.classList.remove("slfit1","slfit2");if(!wrapped())return;s.classList.add("slfit1");if(!wrapped())return;s.classList.add("slfit2")}
+ let t=0;const soon=()=>{clearTimeout(t);t=setTimeout(fit,60)};window.addEventListener("resize",soon);document.addEventListener("change",soon,true);document.addEventListener("click",soon,true);
+ const go=()=>{const s=document.querySelector(".sline");if(!s){setTimeout(go,300);return}try{new MutationObserver(soon).observe(s,{subtree:true,childList:true,characterData:true})}catch(_){}soon()};go();setTimeout(fit,1500)})();

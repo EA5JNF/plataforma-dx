@@ -5,6 +5,30 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.18.3
+
+- Ahora › Resumen: nuevo bloque «Destacadas ahora», con hasta cuatro estaciones del clúster (las mismas que cuenta el semáforo): primero las DXpediciones y las entidades que te faltan, si has subido tu log, y si no, las más lejanas de otros continentes. Al pulsar, su ficha completa.
+- Ahora › Resumen: menos hueco entre «Mi modo / Todos los modos» y el semáforo.
+- Fila de la estación (locator, modo, bandas, potencia y «Más»): siempre en una sola línea. Si no cabe, se quitan las flechitas y se aprietan los márgenes, solo cuando hace falta.
+- Mapa: la leyenda explica todos los símbolos (● zona o país, ★ DXpedición, ◆ DX, ▲ programas, ■ baliza).
+- Etiqueta «Concurso» de los avisos, sobria (antes con el degradado de las DXpediciones).
+- Versión inglesa: corregido un error en el gráfico de la ROE del temario.
+- Spots de SOTA enviados por SMS: «SMS» ya no se toma como una estación sueca que oye desde Europa (hacía salir activaciones de Nueva Zelanda como oídas desde Europa); cuenta como autospot.
+- «Próximas horas» siempre en una línea.
+- Temario, parte 1: más teoría y 56 problemas resueltos con la solución oculta, para intentarlos antes de mirar.
+
+---
+
+- Now › Summary: new «Highlights now» block, with up to four cluster stations (the same ones the traffic light counts): DXpeditions and entities you need first, if you uploaded your log, otherwise the most distant ones on other continents. Tap for the full card.
+- Now › Summary: less space between «My mode / All modes» and the traffic light.
+- Station row (locator, mode, bands, power and «More»): always on one line. If it does not fit, the small arrows go and the margins tighten, only when needed.
+- Map: the legend explains every symbol (● zone or country, ★ DXpedition, ◆ DX, ▲ programmes, ■ beacon).
+- «Contest» tag in alerts, now plain (it used the DXpedition gradient).
+- English version: fixed an error in the SWR chart of the syllabus.
+- SOTA spots sent by SMS: «SMS» is no longer taken as a Swedish station hearing from Europe (it showed New Zealand activations as heard from Europe); it counts as a self-spot.
+- «Next hours» always on one line.
+- Syllabus, part 1: more theory and 56 worked problems with hidden solutions, to try before looking.
+
 ## 2.18.2
 
 - Semáforo de bandas: cada cuadrito con el color de su banda (el mismo del clúster, en tema claro y oscuro) y el número de estaciones en el centro. Al pulsarlo se abre el clúster con esa banda. Debajo, la ficha resume todas las bandas.

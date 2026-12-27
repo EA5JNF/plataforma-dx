@@ -5278,3 +5278,40 @@ html.redn body details.sterr .sthvu3 .vc-on i{background:#d70000!important}
 html.redn body details.sterr .sthvu3 .vc-fc i{background:none!important;border-color:#d70000!important}
 /* 2.18.2: en la vista de una línea (tableta y ordenador) el modo se arrima a la derecha de su columna para dejar sitio a la décima de kHz */
 @container (min-width:701px){html.vl body .sc.scl.scl.scl.scl>.l-m{justify-self:end!important;text-align:right!important}}
+/* 2.18.3: etiqueta «Concurso» sobria (antes con el degradado y el brillo de las DXpediciones) */
+html body .xtag.xct{background:transparent!important;color:var(--fg)!important;border:1px solid var(--line)!important;border-radius:4px!important;box-shadow:none!important;font-weight:700}
+html body .xtag.xct::before{content:none!important}
+html.redn body .xtag.xct{color:#ff0000!important;border-color:#7a0000!important}
+/* 2.18.3: Resumen: menos hueco entre «Mi modo / Todos los modos» y el semáforo */
+html body #f_easy #easy{margin-bottom:6px!important}
+html body #f_easy #recw{margin-bottom:0!important}
+html body #f_easy #recw .rectb{margin-bottom:2px!important}
+html body #f_easy #recw .recm{margin-bottom:2px!important}
+/* 2.18.3: Resumen › Destacadas ahora */
+html body #evbt .bthl{margin:10px 0 6px}
+html body #evbt .bthl>.btgl{display:block;margin:0 0 4px}
+html body #evbt .bthlr{display:grid;gap:4px}
+html body #evbt .bthli{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:4px 10px;width:100%;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel2);color:var(--fg);text-align:left;cursor:pointer;font:inherit}
+html body #evbt .bthlc{white-space:nowrap;font-family:var(--f-m,monospace)}
+html body #evbt .bthlf{font:700 .95rem var(--f-m,monospace);white-space:nowrap}
+html body #evbt .bthle{color:var(--muted);font-size:.85rem;min-width:0;overflow-wrap:anywhere}
+html body #evbt .bthlt{font-size:.75rem;font-weight:700;padding:2px 6px;border:1px solid var(--line);border-radius:4px;white-space:nowrap}
+html body #evbt .bthli{grid-template-columns:auto auto minmax(0,1fr) auto!important;row-gap:0!important}
+html body #evbt .bthlt{grid-column:4;grid-row:1;justify-self:end}
+html body #evbt .bthle{grid-column:1/-1;grid-row:2}
+html.redn body #evbt .bthlf{color:#ff0000!important}
+html body .sline.slfit1 .qsbar .qs .qsc{display:none!important}
+html body .sline.slfit2 .qsbar .qs{padding-left:6px!important;padding-right:6px!important}
+html body .sline.slfit2{column-gap:4px!important}
+html body .sline.slfit2>#stbtn{padding:0 6px!important;gap:3px!important}
+/* 2.18.3: «Próximas horas» siempre en una línea: las etiquetas se reparten el ancho */
+html body :is(#evbt,#vusem) .btnxr{display:flex!important;flex-wrap:nowrap!important;gap:6px!important}
+html body :is(#evbt,#vusem) .btnxr>.bthx{flex:1 1 0!important;min-width:0!important;margin:0!important;justify-content:center;padding:4px 4px!important;white-space:nowrap}
+html body :is(#evbt,#vusem) .btnxr>.bthx small{font-size:.78rem!important}
+html body :is(#evbt,#vusem) .btnxr>.bthx b{font-size:.9rem}
+/* 2.18.3: problemas resueltos del temario */
+html body .exa ol.appr{margin:6px 0;padding-left:1.4em}
+html body .exa ol.appr>li{margin:0 0 10px}
+html body .exa ol.appr>li>p{margin:0 0 4px}
+html body .exa details.apsol>summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:32px;display:flex;align-items:center}
+html body .exa details.apsol>div{padding:6px 10px;border-left:3px solid var(--ok);background:var(--panel2);border-radius:4px;margin-top:2px}
