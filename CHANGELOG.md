@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.17.1
+
+- Examen: apuntes mucho más completos y organizados por bloques, con los apartados del temario oficial (1.1, 1.2…). Cada bloque trae su explicación, fórmulas, ejemplos resueltos y un recuadro «Recuerda». Hay 8 gráficos nuevos: rectificación, símbolos de componentes, curva de resonancia, frecuencia imagen, cable coaxial, vertical de λ/4, SOS en Morse y operación split. En la parte 2, tablas del alfabeto fonético, del código Q y de las abreviaturas.
+- El banco de preguntas pasa de 205 a 474 preguntas propias, repartidas por todos los temas: cada simulacro y cada práctica salen mucho más variados.
+
+---
+
+- Exam: much fuller notes organised in blocks, following the official syllabus sections (1.1, 1.2…). Each block has its explanation, formulas, worked examples and a «Remember» box. There are 8 new diagrams: rectification, component symbols, resonance curve, image frequency, coax cable, λ/4 vertical, SOS in Morse and split operation. In part 2, tables for the phonetic alphabet, Q code and abbreviations.
+- The question bank grows from 205 to 474 original questions across all topics: each mock exam and practice set is much more varied.
+
 ## 2.17.0
 
 - Cómo funciona › Examen se convierte en un centro de estudio y simulador del examen de radioaficionado:
