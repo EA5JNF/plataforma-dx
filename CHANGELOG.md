@@ -5,6 +5,18 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.18.10
+
+- Notificaciones: al tocar la de un indicativo se abre su ficha, con la plataforma abierta o cerrada. Llegan menos: como mucho una cada 10 minutos (las DXpediciones y las entidades raras avisan siempre), y si se juntan varias van en una sola, con los indicativos.
+- Concursos › En directo: manda el clúster. La banda recomendada es la que más multiplicadores tiene ahora en el clúster, oídos desde tu zona; la previsión solo decide si aún no hay spots, y se dice. El gráfico de barras y el próximo cambio se rotulan como previsión.
+- Concursos: «QSO por hora» en el móvil, 6 horas por fila, para que la hora, la cifra, la banda y «pausa» quepan enteras.
+
+---
+
+- Notifications: tapping one about a callsign opens its sheet, with the platform open or closed. Fewer arrive: at most one every 10 minutes (DXpeditions and rare entities always notify), and several at once go in a single one, with the callsigns.
+- Contests › Live: the cluster comes first. The recommended band is the one with the most multipliers on the cluster now, heard from your area; the forecast only decides when there are no spots yet, and says so. The bar chart and the next change are labelled as forecast.
+- Contests: «QSOs per hour» on phones shows 6 hours per row, so the hour, the figure, the band and «break» fit whole.
+
 ## 2.18.9
 
 - DXpediciones en la vista compacta del móvil: «hace … min» o «sin spots recientes» va en su propia línea y «¿Lo oyes?», «Anunciar» y «Apuntar» debajo. Antes se pisaban.

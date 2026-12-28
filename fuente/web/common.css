@@ -5511,3 +5511,12 @@ html body #contra details.cotabi[open]>summary::before{content:"▾"}
  html body .cpop>.cpan{padding-top:calc(14px + env(safe-area-inset-top,0px))!important;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))!important}
  html body .cpop .cph{position:sticky;top:0;z-index:2;background:var(--panel)!important;margin:calc(-14px - env(safe-area-inset-top,0px)) -14px 6px!important;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 12px!important;opacity:1!important;-webkit-mask-image:none!important;mask-image:none!important}
 }
+/* 2.18.10: «QSO por hora» del concurso en el móvil: 6 horas por fila (4 filas) en vez de 12 u 8, para que la hora, la cifra,
+   la banda y «pausa» quepan enteras en cada casilla, también con letra grande */
+@media (max-width:640px){
+ html body .crate{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:4px!important}
+ html body .crate .crh{padding:4px 2px 5px!important}
+ html body .crate .crh b{font-size:min(1.05rem,calc(6.4cqi - 2px))!important;letter-spacing:-.02em}
+ html body .crate .crh .bd{font-size:min(.72rem,calc(4.6cqi - 1px))!important}
+ html body .crate .crh .h{font-size:min(.72rem,calc(4.8cqi - 1px))!important}
+}

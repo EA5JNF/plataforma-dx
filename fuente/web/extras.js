@@ -221,7 +221,7 @@ window.ACRACB_notifOn=notifOn;
    en el iPhone, el iPad y Android eso fallaba en silencio y el aviso se perdía). Se guarda el motivo del último fallo. */
 let NERR="";
 async function swReg(){if(!canSW)return null;if(SWR&&SWR.active)return SWR;try{const r=await Promise.race([navigator.serviceWorker.ready,new Promise(ok=>setTimeout(()=>ok(null),10000))]);if(r)SWR=r;return r}catch(e){return null}}
-async function notify(title,body,tag){const ic=(document.querySelector('link[rel="apple-touch-icon"]')||{}).href;const o={body,tag:tag||("acracb-"+title),icon:ic,badge:ic,lang:window.ACRACB_LANG==="en"?"en":"es",renotify:true,data:{url:location.href.split("#")[0]}};
+async function notify(title,body,tag,call){const ic=(document.querySelector('link[rel="apple-touch-icon"]')||{}).href;const o={body,tag:tag||("acracb-"+title),icon:ic,badge:ic,lang:window.ACRACB_LANG==="en"?"en":"es",renotify:true,data:{url:location.href.split("#")[0],call:call||""}};
   NERR="";try{const r=await swReg();if(r&&r.showNotification){await r.showNotification(title,o);return true}if(canSW)NERR=TT("el service worker no se ha activado","the service worker did not activate")}catch(e){NERR=String(e&&e.message||e)}
   try{new Notification(title,o);return true}catch(e){if(!NERR)NERR=String(e&&e.message||e)}return false}
 window.ACRACB_notify=notify;
@@ -268,8 +268,14 @@ const SEEN={has:k=>{const t=SEENM.get(k);return t!=null&&Date.now()-t<SEENH},add
 let NLAST=(()=>{try{return JSON.parse(S.get("acracb_nlast")||"null")}catch(e){return null}})(),NCHK=null,NBUSY=false;
 function checkNotify(){if(!notifOn()||NBUSY)return;if(window.ACRACB_alMuted&&ACRACB_alMuted())return;const al=L.alert;if(!al||!al.items)return;
   const ok=al.items.filter(x=>!window.ACRACB_alOK||ACRACB_alOK(x)),fresh=ok.filter(x=>!SEEN.has(x.call+"|"+x.band));NCHK={at:Date.now(),n:ok.length,f:fresh.length};
-  if(!fresh.length)return;const x=fresh[0];const EN=window.ACRACB_LANG==="en";NBUSY=true;
-  Promise.resolve(notify(`${x.call} ${EN?"on":"en"} ${BANDS[x.band]||""} ${x.mode||""}`.trim(),`${x.f} · ${x.t} UTC · ${/* 2.13.38: si además es una DXpedición, se dice */x.dxp&&x.sub!=="dxp"?(EN?"DXpedition · ":"DXpedición · "):""}${(x.sub==="rare"||x.sub==="cur"||x.sub==="far"||x.sub==="dxp")?(EN?(x.whyEn||x.why):x.why):(EN?"you need it":"te falta")+(x.why?" ("+(EN?(x.whyEn||x.why):x.why)+")":"")}${x.auto?(EN?" · not spotted yet, be first":" · sin anunciar aún, llega el primero"):""}${fresh.length>1?(EN?` · and ${fresh.length-1} more`:` · y ${fresh.length-1} más`):""}`,"acracb-"+x.call+"-"+x.band))
+  if(!fresh.length)return;const x=fresh[0];const EN=window.ACRACB_LANG==="en";
+  /* 2.18.10: menos notificaciones: como mucho una cada 10 minutos (las DXpediciones y entidades raras avisan siempre), y si se han
+     juntado varias, van todas en la misma, con los indicativos */
+  const urgent=fresh.some(y=>y.sub==="dxp"||y.sub==="rare"||y.dxp);if(!urgent&&NLAST&&Date.now()-NLAST.at<10*6e4)return;NBUSY=true;
+  if(fresh.length>1){const L4=fresh.slice(0,4).map(y=>`${y.call} ${BANDS[y.band]||""}`.trim());
+   Promise.resolve(notify(EN?`${fresh.length} DX you are interested in`:`${fresh.length} DX que te interesan`,L4.join(" · ")+(fresh.length>4?" …":""),"acracb-dxn",x.call))
+    .then(sent=>{if(sent){fresh.forEach(y=>SEEN.add(y.call+"|"+y.band));SEEN.save();NLAST={at:Date.now(),call:x.call,band:x.band};S.set("acracb_nlast",JSON.stringify(NLAST))}try{notifUI()}catch(e){}}).finally(()=>{NBUSY=false});return}
+  Promise.resolve(notify(`${x.call} ${EN?"on":"en"} ${BANDS[x.band]||""} ${x.mode||""}`.trim(),`${x.f} · ${x.t} UTC · ${/* 2.13.38: si además es una DXpedición, se dice */x.dxp&&x.sub!=="dxp"?(EN?"DXpedition · ":"DXpedición · "):""}${(x.sub==="rare"||x.sub==="cur"||x.sub==="far"||x.sub==="dxp")?(EN?(x.whyEn||x.why):x.why):(EN?"you need it":"te falta")+(x.why?" ("+(EN?(x.whyEn||x.why):x.why)+")":"")}${x.auto?(EN?" · not spotted yet, be first":" · sin anunciar aún, llega el primero"):""}${fresh.length>1?(EN?` · and ${fresh.length-1} more`:` · y ${fresh.length-1} más`):""}`,"acracb-"+x.call+"-"+x.band,x.call))
    .then(sent=>{if(sent){fresh.forEach(y=>SEEN.add(y.call+"|"+y.band));SEEN.save();NLAST={at:Date.now(),call:x.call,band:x.band};S.set("acracb_nlast",JSON.stringify(NLAST))}else NMSG=TT("No se ha podido mostrar la última notificación","The last notification could not be shown")+(NERR?": "+NERR:"")+".";try{notifUI()}catch(e){}})
    .finally(()=>{NBUSY=false})}
 /* al volver a la plataforma se comprueba enseguida lo pendiente */

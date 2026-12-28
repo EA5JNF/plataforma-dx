@@ -63,9 +63,14 @@ self.addEventListener("fetch", e => {
 });
 self.addEventListener("notificationclick", e => {
   e.notification.close();
-  const url = (e.notification.data && e.notification.data.url) || "./";
+  /* 2.18.10: si la notificación es de un indicativo, se abre su ficha (con la plataforma abierta, se le pide; si no, se abre con #call=) */
+  const d = e.notification.data || {};
+  let call = d.call || "";
+  if (!call) { const m = String(e.notification.title || "").match(/\b([A-Z0-9]{1,4}\/)?[A-Z0-9]{1,3}[0-9][A-Z0-9]{0,4}[A-Z](\/[A-Z0-9]{1,4})?\b/); if (m) call = m[0]; }
+  const base = (d.url || self.registration.scope || "./").split("#")[0];
+  const url = call ? base.split("?")[0] + "?call=" + encodeURIComponent(call) : base;
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(ws => {
-    for (const w of ws) if ("focus" in w) return w.focus();
+    for (const w of ws) if ("focus" in w) { try { if (call) w.postMessage({ type: "acracb-opencall", call }); } catch (_) {} return w.focus(); }
     return self.clients.openWindow(url);
   }));
 });

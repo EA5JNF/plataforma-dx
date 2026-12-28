@@ -522,3 +522,10 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
   setTimeout(()=>{fix();requestAnimationFrame(fix)},0);
   /* algunos listados se repintan un poco después (con datos o al siguiente ciclo): se sigue corrigiendo durante 0,8 s */
   try{const mo=new MutationObserver(()=>requestAnimationFrame(fix));mo.observe(host,{childList:true,subtree:true});setTimeout(()=>mo.disconnect(),800)}catch(_){}},false)})();
+/* 2.18.10: al tocar la notificación de un indicativo se abre su ficha: con la plataforma abierta llega un mensaje del service worker;
+   con ella cerrada, se abre con #call=INDICATIVO */
+(function(){const open=c=>{c=String(c||"").toUpperCase().replace(/[^A-Z0-9\/]/g,"").slice(0,20);if(!c)return;let n=0;const go1=()=>{if(typeof window.openCall==="function"){try{openCall(c)}catch(_){}}else if(++n<60)setTimeout(go1,250)};go1()};
+ try{navigator.serviceWorker&&navigator.serviceWorker.addEventListener("message",e=>{const d=e.data||{};if(d.type==="acracb-opencall")open(d.call)})}catch(_){}
+ const Q0=(()=>{try{return new URLSearchParams(location.search).get("call")||""}catch(_){return ""}})();
+ const h=()=>{let c=Q0;if(!c){const m=location.hash.match(/^#call=([^&]+)/);if(m){try{c=decodeURIComponent(m[1])}catch(_){c=m[1]}}}if(!c)return;try{history.replaceState(null,"",location.pathname+location.hash.replace(/^#call=[^&]*/,""))}catch(_){}setTimeout(()=>open(c),1500)};
+ if(document.readyState==="complete")h();else addEventListener("load",h)})();
