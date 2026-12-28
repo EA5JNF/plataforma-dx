@@ -5585,3 +5585,8 @@ html.redn #qrpx .qhc>i.qhnow{outline-color:#ff0000}
 #f_qrp details.qrpd[open]{padding-bottom:10px}
 #f_qrp details.qrpd .qrpn{color:var(--muted);font-weight:400;margin-left:-6px}
 html.redn #f_qrp details.qrpd>summary::before{border-color:#ff0000}
+
+/* 2.18.18: concursos semanales en el calendario */
+details.calwk{margin:8px 0 10px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--panel)}
+details.calwk>summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+details.calwk .calwl{margin:0 0 10px;padding-left:1.1em}details.calwk .calwl li{margin:3px 0}

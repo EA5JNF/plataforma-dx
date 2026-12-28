@@ -11,9 +11,9 @@ if(window.__hkCtNow)return;window.__hkCtNow=1;
 const EN=()=>window.ACRACB_LANG==="en",T=(es,en)=>EN()?en:es;
 const e2=x=>String(x==null?"":x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
-const DOFF={vie:-1,"sáb":0,dom:1,fri:-1,sat:0,sun:1};
+const DOFF={vie:-1,"sáb":0,dom:1,lun:2,fri:-1,sat:0,sun:1,mon:2};
 /* ventana exacta: primera hora y su día, última hora y su día («12:00 sáb – 12:00 dom», «12:00–22:59 sáb y 05:00–11:59 dom»…) */
-function win(c,sat){const tx=String(c[4]||"");const tk=[];/* 2.11.75: también con los días en inglés (la versión inglesa traduce «sáb» y «dom»: antes el final salía un día antes) */const re=/(\d{1,2}):(\d{2})|(vie|sáb|dom|fri|sat|sun)/gi;let m;while((m=re.exec(tx)))tk.push(m[1]!=null?{t:+m[1]*60+ +m[2]}:{d:DOFF[m[3].toLowerCase()]});
+function win(c,sat){const tx=String(c[4]||"");const tk=[];/* 2.11.75: también con los días en inglés (la versión inglesa traduce «sáb» y «dom»: antes el final salía un día antes) */const re=/(\d{1,2}):(\d{2})|(vie|sáb|dom|lun|fri|sat|sun|mon)/gi;let m;while((m=re.exec(tx)))tk.push(m[1]!=null?{t:+m[1]*60+ +m[2]}:{d:DOFF[m[3].toLowerCase()]});
   const times=tk.map((x,i)=>[x,i]).filter(([x])=>x.t!=null);if(!times.length)return null;
   const dayAfter=i=>{for(let j=i+1;j<tk.length;j++)if(tk[j].d!=null)return tk[j].d;for(let j=i-1;j>=0;j--)if(tk[j].d!=null)return tk[j].d;return 0};
   const [f,fi]=times[0],[l,li]=times[times.length-1];const base=Date.UTC(sat.getUTCFullYear(),sat.getUTCMonth(),sat.getUTCDate());
@@ -80,7 +80,7 @@ function draw(){const L0=list();let b=document.getElementById("ctnowbn");const x
 /* 2.13.12: aviso con antelación. Desde 3 días antes, «Este fin de semana: …» con el día y la hora de cada concurso del calendario.
    Se puede cerrar y no vuelve hasta el fin de semana siguiente. Mientras hay un concurso en marcha manda el aviso de arriba */
 function soon(){const out=[];if(typeof CAL==="undefined"||typeof calDate!=="function")return out;const now=Date.now();
-  for(const c of CAL){for(const y of [new Date().getUTCFullYear(),new Date().getUTCFullYear()+1]){const sat=calDate(y,c[2],c[3],c[8]);if(!sat)continue;const w=win(c,sat);if(!w)continue;
+  for(const c of CAL){if(c[8]&&c[8].r==="w")continue;/* 2.18.18: los semanales no se anuncian como «próximos» */for(const y of [new Date().getUTCFullYear(),new Date().getUTCFullYear()+1]){const sat=calDate(y,c[2],c[3],c[8]);if(!sat)continue;const w=win(c,sat);if(!w)continue;
     const d=+w.st-now;if(d>0&&d<=3*864e5)out.push({c,st:w.st,en:w.en})}}return out.sort((a,b)=>a.st-b.st)}
 const dayT=d=>{try{const now=new Date(),dd=Math.round((new Date(d.toDateString())-new Date(now.toDateString()))/864e5);
   const dn=dd===0?T("hoy","today"):dd===1?T("mañana","tomorrow"):d.toLocaleDateString(EN()?"en-GB":"es-ES",{weekday:"long"});return dn+" "+hhmm(d)+" ("+d.toISOString().slice(11,16)+" UTC)"}catch(e){return hhmm(d)}};
@@ -111,7 +111,7 @@ document.addEventListener("click",ev=>{const t=ev.target;if(!t.closest)return;co
 /* 2.11.14: avisa de TODOS los concursos del calendario: una hora antes de empezar y al empezar (cada uno una vez),
    también si coinciden varios a la vez */
 function upcoming(){const out=[];if(typeof CAL==="undefined"||typeof calDate!=="function")return out;const now=Date.now();
-  for(const c of CAL){for(const y of [new Date().getUTCFullYear(),new Date().getUTCFullYear()+1]){const sat=calDate(y,c[2],c[3],c[8]);if(!sat)continue;const w=win(c,sat);if(!w)continue;
+  for(const c of CAL){if(c[8]&&c[8].r==="w")continue;/* 2.18.18: los semanales no se anuncian como «próximos» */for(const y of [new Date().getUTCFullYear(),new Date().getUTCFullYear()+1]){const sat=calDate(y,c[2],c[3],c[8]);if(!sat)continue;const w=win(c,sat);if(!w)continue;
     const d=+w.st-now;if(d>0&&d<=36e5)out.push({c,st:w.st,en:w.en,key:"pre|"+c[0]+"|"+w.st.toISOString()})}}return out}
 function sentSet(){try{return new Set(JSON.parse(LS.get("acracb_ctnotif2")||"[]"))}catch(e){return new Set()}}
 function markSent(k){const s=[...sentSet(),k].slice(-80);LS.set("acracb_ctnotif2",JSON.stringify(s))}

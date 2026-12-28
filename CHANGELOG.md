@@ -5,6 +5,20 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.18.18
+
+- Concursos › Calendario: 67 concursos más (136 en total). Entran los de V-UHF y 6 m (IARU Región 1, ARRL, CQ WW VHF, Marconi Memorial), los NAQP, Sweepstakes, Field Day, Rookie Roundup, North American Sprint, los de AGCW, DARC y QRP ARCI y otros de HF.
+- Concursos semanales y mensuales: CWops CWT, K1USN SST, NCCC, OK1WC Memorial, Run for the Bacon… Los semanales van aparte, en «Cada semana», para no llenar el calendario, y también avisan cuando están en marcha.
+- Filtros nuevos «V-UHF» y «Cortos». Si falta menos de un día, «Faltan» dice las horas.
+- Aviso de concurso: también los que acaban en lunes (Sweepstakes, VHF de ARRL) se dan por terminados a su hora.
+
+---
+
+- Contests › Calendar: 67 more contests (136 in all). Added: V-UHF and 6 m (IARU Region 1, ARRL, CQ WW VHF, Marconi Memorial), the NAQPs, Sweepstakes, Field Day, Rookie Roundup, North American Sprint, the AGCW, DARC and QRP ARCI contests and other HF ones.
+- Weekly and monthly contests: CWops CWT, K1USN SST, NCCC, OK1WC Memorial, Run for the Bacon… The weekly ones are listed apart, under “Every week”, so they do not fill the calendar, and they also notify you while they are running.
+- New “V-UHF” and “Short” filters. When it is less than a day away, “In” shows the hours.
+- Contest notice: those ending on a Monday (Sweepstakes, ARRL VHF) now end at their real time too.
+
 ## 2.18.17
 
 - DX › QRP, más ordenada: primero lo de ahora (QRP en el aire, mejor hora para cada banda, tu QRP real y concursos QRP) y después la guía (frecuencias, antenas, cómo operar y lugares), cada grupo en una sola caja con separadores, con las mismas flechas que el resto de la plataforma.
