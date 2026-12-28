@@ -5633,3 +5633,7 @@ html.redn .ksbar .ksb .btn[aria-pressed="true"],html.redn .ksbar .ksb .btn[aria-
 html body details.foot.footmore{opacity:1!important}
 /* 2.19.0: frecuencias muy largas (10489.540, QO-100) en las filas del clúster: un poco más pequeñas en pantallas estrechas */
 @media (max-width:600px){html.vl .sc.scl .l-f.lfl b{font-size:.86em;letter-spacing:-.01em}}
+/* 2.19.2: pie: las dos cajas cerradas, del ancho de su texto (las dos iguales, la más larga manda) y centradas */
+html body :is(#syncw.syncw,details.footmore).ftmeas{width:max-content!important;max-width:calc(100% - 32px)!important}
+html body :is(#syncw.syncw,details.footmore).ftmeas>summary{width:max-content!important}
+html body :is(#syncw.syncw,details.footmore).ftfit:not([open]){width:min(var(--ftw),calc(100% - 32px))!important;max-width:calc(100% - 32px)!important}

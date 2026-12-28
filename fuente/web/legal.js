@@ -48,3 +48,28 @@ function fill(){const g=document.getElementById("legal");if(g&&!g.dataset.ok){g.
   const k=document.getElementById("copyl");if(k&&EN())k.textContent="© 2026 ACRACB. Original idea, design and development: Alfredo, EA5JNF. All rights reserved."}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fill);else fill();
 })();
+/* 2.19.2: las dos cajas del pie («Tus ajustes en otros dispositivos» y «Aviso legal, fuentes y privacidad») cerradas miden lo que
+   su texto, las dos iguales (las dos ocupan lo mismo que la más larga) y centradas. Al abrir cualquiera de las dos, se ensanchan
+   las dos a su ancho normal para que quepa lo de dentro. */
+(function(){
+"use strict";
+if(window.__hkFTW)return;window.__hkFTW=1;
+let Q=0;
+function fit(){cancelAnimationFrame(Q);Q=requestAnimationFrame(()=>{const a=document.getElementById("syncw"),b=document.querySelector("details.footmore");const bx=[a,b].filter(Boolean);if(!bx.length)return;
+  const R=document.documentElement;
+  if(bx.some(x=>x.open)){bx.forEach(x=>x.classList.remove("ftfit"));R.style.removeProperty("--ftw");return}
+  /* se mide cada caja a su tamaño natural (el del texto) y se usa la más ancha para las dos */
+  bx.forEach(x=>{x.classList.remove("ftfit");x.classList.add("ftmeas")});
+  const w=Math.ceil(Math.max(...bx.map(x=>x.getBoundingClientRect().width)));
+  bx.forEach(x=>x.classList.remove("ftmeas"));
+  if(w>0){R.style.setProperty("--ftw",w+"px");bx.forEach(x=>x.classList.add("ftfit"))}})}
+window.ACRACB_ftFit=fit;
+document.addEventListener("toggle",ev=>{const t=ev.target;if(t&&(t.id==="syncw"||(t.classList&&t.classList.contains("footmore"))))fit()},true);
+window.addEventListener("resize",fit,{passive:true});
+try{document.fonts&&document.fonts.ready.then(fit)}catch(e){}
+/* la caja de ajustes se crea más tarde y los textos cambian con el idioma: se vuelve a medir cuando cambia algo del pie */
+try{const mo=new MutationObserver(ms=>{if(ms.some(m=>{const n=m.target.nodeType===1?m.target:m.target.parentElement;return n&&n.closest&&n.closest("#syncw>summary,details.footmore>summary")||[...m.addedNodes].some(x=>x.id==="syncw")}))fit()});
+  const go=()=>{const f=document.querySelector("details.footmore");mo.observe(f&&f.parentElement||document.body,{childList:true,subtree:true,characterData:true});fit()};
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()}catch(e){}
+setTimeout(fit,1500);setTimeout(fit,5000);
+})();

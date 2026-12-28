@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.2
+
+- Pie de página: las cajas «Tus ajustes en otros dispositivos» y «Aviso legal, fuentes y privacidad» miden ahora lo que su texto, las dos iguales y centradas. Al abrir una, se ensanchan para que quepa lo de dentro.
+
+---
+
+- Page footer: the «Your settings on other devices» and «Legal notice, sources and privacy» boxes are now as wide as their text, both the same and centred. When you open one, they widen so the contents fit.
+
 ## 2.19.1
 
 - Pantalla del cuarto de radio: cada página baja solo hasta el final de su contenido, justo encima de la barra; ya no se va al pie de página ni deja un hueco vacío debajo. En el iPhone y el iPad, la pantalla ya no se oscurece ni se bloquea mientras está en marcha, también abierta desde el icono de inicio.
