@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.18.16
+
+- Concursos: el YOTA Contest (IARU Región 1, para jóvenes) ya está en el calendario y en los avisos, con sus tres rondas de 2026 en las fechas que publica el organizador. Hoy, 28 de diciembre, es la 3.ª ronda, de 10:00 a 22:00 UTC.
+- Aviso de concurso en curso: la hora de final sale exacta cuando las bases acaban en punto (antes decía 22:59 en vez de 23:00).
+
+---
+
+- Contests: the YOTA Contest (IARU Region 1, for young operators) is now in the calendar and the alerts, with its three 2026 rounds on the dates the organiser publishes. Today, 28 December, is round 3, from 10:00 to 22:00 UTC.
+- Contest in progress notice: the end time is exact when the rules end on the hour (it used to say 22:59 instead of 23:00).
+
 ## 2.18.15
 
 - DX › QRP, ampliada con cuatro apartados nuevos:

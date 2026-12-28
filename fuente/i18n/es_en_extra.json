@@ -866,5 +866,9 @@
 "¿Falta un concurso o hay una fecha mal": "Is a contest missing or a date wrong",
 "Aquí sale la estrategia en directo de un concurso: qué banda trabajar ahora, hacia dónde y qué multiplicadores buscar. Para verla, pasa a modo concurso o pulsa «ver plan» en un concurso del Calendario.": "This shows a contest's live strategy: which band to work now, in which direction and which multipliers to look for. To see it, switch to contest mode or press «see plan» on a contest in the Calendar.",
 "Pasar a modo concurso": "Switch to contest mode",
-"Qué significa cada columna": "What each column means"
+"Qué significa cada columna": "What each column means",
+"1.ª ronda": "round 1",
+"2.ª ronda": "round 2",
+"3.ª ronda": "round 3",
+"tu edad a 1 de enero": "your age on 1 January"
 }
