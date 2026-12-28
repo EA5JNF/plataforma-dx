@@ -5,6 +5,22 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.18.6
+
+- Ahora › Resumen: «Próximas horas» pasa a «Previsión para las próximas horas». Sol › Propagación: «HF para tu estación» pasa a «Previsión HF para tu estación». Así queda claro que salen del modelo, igual que la franja de arriba, y no del clúster.
+- Detalle por banda: en 6 m, 4 m, 2 m, 70 cm y superiores, las columnas de más tarde muestran «—» en vez de «·», y una nota explica que en V-UHF solo se da el estado de ahora, porque sus aperturas no se pueden prever por horas.
+- Resumen → clúster: al tocar una banda o un continente, el clúster se abre con los mismos modos que el Resumen. Antes, con «Todos los modos» en el Resumen, el clúster seguía solo en tu modo y salía vacío o con menos estaciones de las contadas.
+- Al saltar del Resumen al clúster, la página ya no da un segundo salto: el botón «Anunciar spot» se colocaba hasta 4 s tarde y empujaba la lista hacia abajo.
+- Explicaciones más claras: «Zona de silencio» dice qué significa y cada banda pone «nadie hasta ≈… km» o «solo DX»; «Tus bandas ahora» explica sus tres columnas (Plataforma, Spots 1 h y WSPR 1 h); en la vista compacta del clúster vuelve a salir, en una línea, qué enseña «Para ti», «Todos», «Activaciones» o «Diplomas ACRACB».
+
+---
+
+- Now › Summary: «Next hours» becomes «Forecast for the next hours». Sun › Propagation: «HF for your station» becomes «HF forecast for your station». This makes clear that they come from the model, like the strip at the top, not from the cluster.
+- Band detail: on 6 m, 4 m, 2 m, 70 cm and up, the later columns show «—» instead of «·», and a note explains that V-UHF shows only the current state, because its openings cannot be forecast by the hour.
+- Summary → cluster: tapping a band or a continent opens the cluster with the same modes as the Summary. Before, with «All modes» in the Summary, the cluster stayed on your mode only and came up empty or with fewer stations than counted.
+- When jumping from the Summary to the cluster, the page no longer jumps a second time: the «Post spot» button appeared up to 4 s late and pushed the list down.
+- Clearer explanations: «Skip zone» says what it means and each band shows «nobody up to ≈… km» or «DX only»; «Your bands now» explains its three columns (Platform, Spots 1 h and WSPR 1 h); in the compact cluster view, one line again says what «For you», «All», «Activations» or «ACRACB awards» show.
+
 ## 2.18.5
 
 - Ahora y Sol: la franja plegada de arriba (Ahora · Noche · Día · V-UHF) lleva ahora el título «Previsión para tu estación», para que quede claro que es la previsión del modelo y no lo que se oye en el clúster. Si en V-UHF no hay nada abierto ni posible, dice «cerradas» en vez de mostrar seis casillas vacías.

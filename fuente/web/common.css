@@ -5333,3 +5333,7 @@ html body .bnow .cs .cty{display:inline!important;margin-left:6px;font-weight:40
 html body details.sterr>summary{flex-wrap:wrap!important;row-gap:2px!important}
 html body details.sterr .sth2 .sth-t{font:600 .74rem var(--f-m,monospace)!important;line-height:1.3!important;color:var(--muted)!important;flex:1 1 100%!important;order:0;letter-spacing:.02em}
 html body details.sterr .sthvu0{align-items:center;text-align:center}
+/* 2.18.6: explicación del botón elegido del clúster: corta en la vista compacta, completa en la normal */
+html body .clfns{display:none}
+html.vc body .clfn.clfns{display:block!important}
+html.vc body .clfn.clfnl{display:none!important}

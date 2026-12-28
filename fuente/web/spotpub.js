@@ -230,6 +230,6 @@ function top(){const r=document.querySelector(".updrow");if(!r)return false;if($
 /* 2.11.51: antes se dejaba de intentar a los 15 s; en un iPad con la carga lenta el buscador de DX aparece más tarde
    y se quedaba sin botón. Ahora se comprueba después de cada dibujado y cada segundo (es solo mirar si existe) */
 /* 2.11.247: cada 4 s (antes cada segundo): también se comprueba tras cada dibujado, que es cuando pueden faltar */
-const ens=()=>{if(document.hidden)return;try{btn();top();mbtn()}catch(e){}};ens();setInterval(ens,4000);
+const ens=()=>{if(document.hidden)return;try{btn();top();mbtn()}catch(e){}};ens();setInterval(ens,4000);/* 2.18.6: los botones, en cuanto se abre una página (antes podían tardar hasta 4 s y empujaban el clúster hacia abajo) */window.ACRACB_spotEns=ens;document.addEventListener("click",()=>setTimeout(ens,0),true);
 window.ACRACB_afterDraw=window.ACRACB_afterDraw||[];window.ACRACB_afterDraw.push(ens);
 })();

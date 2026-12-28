@@ -34,6 +34,8 @@
   window.toggleCM=toggleCM=function(k){const AL=Object.keys(MODES);let s=CMS().slice();
     if(s.length===AL.length)s=[k];else if(s.includes(k)){s=s.filter(x=>x!==k);if(!s.length)s=all()}else s.push(k);
     st.cms=s;if(st.page==="mapa")st.mapOn=true;after()};
+  /* 2.18.6: copia la elección de modos de una sección a otra (del Resumen al clúster al tocar una banda o un continente) */
+  window.ACRACB_cmsCopy=(a,b)=>{const o=OV[a];if(o&&o.k===key())OV[b]={v:o.v.slice(),k:o.k};else delete OV[b]};
   window.setAllCM=setAllCM=function(w){if(scope()==="g"){after();return}st.cms=w?all():[MOD()];if(st.page==="mapa")st.mapOn=true;after()};
   window.toggleAllCM=toggleAllCM=function(){st.cms=CMS().length===Object.keys(MODES).length?[MOD()]:all();if(st.page==="mapa")st.mapOn=true;after()};
   /* el aviso DX de arriba es de toda la plataforma: siempre con el modo de arriba */

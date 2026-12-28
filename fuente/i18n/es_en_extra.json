@@ -847,5 +847,13 @@
 "Ninguna DXpedición activa es de una entidad que te falte, y ahora mismo no hay en el clúster nada que te falte.": "No active DXpedition is from an entity you need, and right now there is nothing on the cluster that you need.",
 "Llegada y Kp: previsión de NASA con el modelo WSA-Enlil. El Kp depende de cómo venga orientado el campo magnético de la eyección, por eso se da un intervalo.": "Arrival and Kp: NASA forecast with the WSA-Enlil model. Kp depends on how the ejection's magnetic field is oriented, which is why a range is given.",
 "¿Falta un concurso o hay una fecha mal?": "Is a contest missing or a date wrong?",
-"Avísame por Telegram": "Tell me on Telegram"
+"Avísame por Telegram": "Tell me on Telegram",
+"solo DX: nadie a menos de 4.000 km": "DX only: nobody closer than 4,000 km",
+"La señal sube a la ionosfera y baja lejos: entre la zona que cubre la onda de tierra, unas decenas de km, y esa distancia no oirás a nadie en esa banda. «Solo DX» quiere decir que ahora esa banda solo sirve para contactos a más de 4.000 km.": "The signal goes up to the ionosphere and comes down far away: between the area the ground wave covers, a few tens of km, and that distance you will hear nobody on that band. «DX only» means that right now that band is only good for contacts beyond 4,000 km.",
+"nadie hasta": "nobody up to",
+"Tres fuentes que no dependen unas de otras:": "Three sources that do not depend on each other:",
+", la previsión del modelo para tu estación": ", the model's forecast for your station",
+", las estaciones oídas desde Europa en los clústeres en la última hora": ", the stations heard from Europe on the clusters in the last hour",
+", las señales de más de 2.500 km que se han recibido en Europa en la última hora. La": ", the signals over 2,500 km received in Europe in the last hour. The",
+"las junta: si coinciden, la banda está abierta seguro.": "puts them together: if they agree, the band is definitely open."
 }
