@@ -5536,3 +5536,12 @@ html body p.foot.note:has(#copyl) :is(#copyl,.fver){font-weight:400!important}
 html body #ajf{margin:14px auto 0!important;line-height:1.2}
 html body #syncw.syncw.syncw{margin-top:2px!important}
 html body p.foot.note:has(#copyl){margin-top:4px!important}
+/* 2.18.14: la décima de kHz («.9») ya no ensancha la columna en Safari: va fuera del flujo, a la derecha de la frecuencia,
+   así la frecuencia y el modo quedan en la misma línea vertical en todas las filas y en todos los navegadores */
+html body .sc.scl .l-f>b{position:relative}
+html body .sc.scl .l-f .fq10{position:absolute!important;left:100%;top:0;margin:0!important}
+/* en la barra de avisos la frecuencia tiene su propio hueco: la décima va dentro, sin pisar el modo */
+html body :is(#albar,.alc) .sc .l-f .fq10{position:static!important}
+html body :is(#albar,.alc) .sc .l-f{min-width:8.6ch!important}
+html body :is(#evbt,#vusem) .bthx.bthw{border-left-color:var(--line)!important;justify-content:center}
+html body :is(#evbt,#vusem) .bthx.bthw small{font-style:italic}

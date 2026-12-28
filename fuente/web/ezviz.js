@@ -112,6 +112,8 @@ const HFC=new Map();
 /* 2.13.16: mientras se recalculan las horas tras llegar datos nuevos, cada hora conserva lo último calculado (hasta una hora):
    antes la franja se quedaba un momento con una sola fila y volvía a crecer, y movía la página */
 const STC=new Map();
+/* 2.18.14: las «próximas horas» solo se escriben con los datos ya cargados (previsión del mes y fuentes en directo) */
+const EZT0=Date.now();function ezReady(){try{/* sin datos en directo (sin conexión), a los 10 s vale lo que haya */if(!window.ACRACB_liveAt&&Date.now()-EZT0<1e4)return false;if(window.ACRACB_hubLoading&&ACRACB_hubLoading())return false;if(typeof MF==="object"&&MF&&!Object.keys(MF).length)return false}catch(_){}return true}
 function hfAt(lh){const e=easyAt(lh);if(!e||HFB(e.b))return e;const k=lh+"|"+MOD()+"|"+st.mode+"|"+BI().join(",")+"|"+Math.floor(Date.now()/36e5);if(HFC.has(k))return HFC.get(k);let best=null;
   for(const b of BI().filter(HFB)){const ts=TG().filter(inMode).map(t=>{const a=prob(t,lh,b,false),c=prob(t,lh,b,true);return c.p>a.p?{t,p:c.p,lp:true}:{t,p:a.p,lp:false}}).filter(x=>x.p>=.3).sort((a,c)=>c.p-a.p);
     const sc=ts.reduce((q,x)=>q+x.p,0);if(!best||sc>best.sc)best={b,ts,sc}}const v=best&&best.ts.length?best:null;if(HFC.size>200)HFC.clear();HFC.set(k,v);return v}
@@ -231,7 +233,12 @@ function bandTable(){let bands=[];try{bands=BI().filter(b=>b!=null)}catch(_){ret
     return body||`<p class="note">${T("Ahora no se oye ninguna estación en esta banda.","No station heard on this band now.")}</p>`})();
   const lin=sel?`<details class="btdet"${BTOPEN?" open":""}><summary>${lin0.replace(/^<p class="btsel">/,'<span class="btsel">').replace(/<\/p>$/,"</span>")}</summary><div class="btinfo">${info}</div></details>`:"";
   /* 2.15.27: próximas horas en una línea: solo cuando cambia la mejor banda */
-  let nh="";try{const out=[];let last=null;for(let i=1;i<12;i++){const hh=(h+i)%24,c=STC.get(hh);const e=c&&c.e;if(!e||e.b==null)continue;if(e.b!==last){out.push(`<span class="bthx" style="--bc:${bc(e.b)}"><small>${String(hh).padStart(2,"0")} h</small> <b>${bn(e.b)}</b></span>`);last=e.b}if(out.length>=4)break}if(out.length)nh=`<div class="btgrp btnx"><span class="btgl">${T("Previsión para las próximas horas","Forecast for the next hours")}</span><div class="btnxr">${out.join(" ")}</div></div>`}catch(_){}
+  /* 2.18.14: sin saltos: solo se escribe cuando están calculadas las 11 horas siguientes (si falta alguna, se queda lo último que se mostró),
+     y un cambio de banda que dura una sola hora no cuenta (era ruido del modelo que hacía bailar las horas) */
+  let nh="";try{const hs=[];let miss=false;for(let i=1;i<12;i++){const hh=(h+i)%24,c=STC.get(hh),e=c&&c.e;if(!c||Date.now()-c.at>=36e5)miss=true;hs.push({hh,b:e&&e.b!=null?e.b:null})}
+    if(!ezReady())miss=true;const out=[];let last=null;if(!miss){
+    for(let i=0;i<hs.length;i++){const x=hs[i];if(x.b==null||x.b===last)continue;const nx=hs[i+1];if(nx&&nx.b!==x.b)continue;out.push(`<span class="bthx" style="--bc:${bc(x.b)}"><small>${String(x.hh).padStart(2,"0")} h</small> <b>${bn(x.b)}</b></span>`);last=x.b;if(out.length>=4)break}}
+    if(miss&&window.__nhLast&&window.__nhLast.h===h)nh=window.__nhLast.v;else if(miss)nh=`<div class="btgrp btnx"><span class="btgl">${T("Previsión para las próximas horas","Forecast for the next hours")}</span><div class="btnxr"><span class="bthx bthw"><small>${T("Calculando…","Working it out…")}</small><b aria-hidden="true">​</b></span></div></div>`;else if(out.length)nh=`<div class="btgrp btnx"><span class="btgl">${T("Previsión para las próximas horas","Forecast for the next hours")}</span><div class="btnxr">${out.join(" ")}</div></div>`;if(!miss)window.__nhLast={h,v:nh}}catch(_){}
   /* 2.18.3: «Destacadas ahora»: hasta cuatro estaciones del clúster (las mismas que cuenta el semáforo): primero las DXpediciones
      y las entidades que te faltan (si has subido tu log) y, si no, las más lejanas de otros continentes; al pulsar, su ficha */
   let hl="";try{if(window.ACRACB_clPopAll&&typeof tFor==="function"){const seen=new Set(),L0=[];let my="";try{my=ACRACB_myCont?ACRACB_myCont():""}catch(_){}

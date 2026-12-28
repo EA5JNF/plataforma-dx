@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.18.14
+
+- Ahora › «Bandas ahora»: «Previsión para las próximas horas» ya no cambia sola al abrir la plataforma. Espera a tener los datos en directo (mientras, pone «Calculando…» sin mover la página) y no cuenta los cambios de banda que duran una sola hora.
+- Clúster en lista: en Safari, una frecuencia con décima de kHz (21.252.9) ya no desplaza la frecuencia ni el modo de su fila; todas quedan alineadas.
+
+---
+
+- Now › “Bands now”: “Forecast for the next hours” no longer changes by itself when the platform opens. It waits for the live data (meanwhile it shows “Working it out…” without moving the page) and ignores band changes that last a single hour.
+- Cluster list: in Safari, a frequency with a tenth of a kHz (21.252.9) no longer shifts the frequency and mode of its row; all rows stay aligned.
+
 ## 2.18.13
 
 - Pie de página más limpio: flechas iguales en todos los sistemas, textos más ligeros y el copyright y la versión más discretos.
