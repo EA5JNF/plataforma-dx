@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.18.20
+
+- Concursos › Calendario: Mexico RTTY (FMRE), BARTG HF RTTY, CQ-M International DX, Alessandro Volta RTTY, DARC RTTY corto (cada trimestre) y SKCC Weekend Sprintathon (cada mes). Ya son 152 concursos.
+
+---
+
+- Contests › Calendar: Mexico RTTY (FMRE), BARTG HF RTTY, CQ-M International DX, Alessandro Volta RTTY, DARC RTTY short (each quarter) and SKCC Weekend Sprintathon (each month). That makes 152 contests.
+
 ## 2.18.19
 
 - Concursos › Calendario: los concursos de V-UHF de la URE (Combinado, Costa del Sol, Segovia EA1RCS, QSL, Atlántico, Nacional y los cuatro periodos del Invierno V-UHF), con las fechas que publica la URE. Ya son 146 concursos.
