@@ -297,7 +297,7 @@ if 'id="f_prop"' not in s:
 if 'id="f_qrp"' not in s:
     # 2.13.41: QRP pasa de «Países y log» a «DX», donde se opera; va al final, después de DXpediciones
     i = s.index('  </section>\n\n  <section class="page" data-pg="concursos">')
-    s = s[:i] + '    <details class="card fold" id="f_qrp" data-tab="QRP"><summary><h2>QRP: frecuencias y consejos</h2><span class="fsum" id="s_qrp"></span></summary><div id="qrpbox"></div><div id="qrpx"></div></details>\n' + s[i:]
+    s = s[:i] + '    <details class="card fold" id="f_qrp" data-tab="QRP"><summary><h2>QRP: frecuencias y consejos</h2><span class="fsum" id="s_qrp"></span></summary><div class="qrpwrap"><div id="qrpbox"></div><div id="qrpx"></div></div></details>\n' + s[i:]
 R('${(()=>{const m=String(s.c||"").match(/(POTA|SOTA|WWFF|GMA)[ :]*[A-Z0-9/-]+|skimmer|PSK Reporter|escucha[^,;.]*|up ?\\d*/i);return m?" · "+esc(m[0]):""})()}',
   '${window.ACRACB_tags?ACRACB_tags(s):""}')
 R('<td><b>${esc(c[0])}</b>${c[7]?', '<td><b>${esc(c[0])}</b>${window.ACRACB_exch?ACRACB_exch(c[0]):""}${c[7]?')

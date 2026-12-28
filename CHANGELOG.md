@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.18.17
+
+- DX › QRP, más ordenada: primero lo de ahora (QRP en el aire, mejor hora para cada banda, tu QRP real y concursos QRP) y después la guía (frecuencias, antenas, cómo operar y lugares), cada grupo en una sola caja con separadores, con las mismas flechas que el resto de la plataforma.
+
+---
+
+- DX › QRP, tidier: first what matters now (QRP on the air, best time for each band, your real QRP and QRP contests) and then the guide (frequencies, antennas, how to operate and places), each group in a single box with dividers and the same arrows as the rest of the platform.
+
 ## 2.18.16
 
 - Concursos: el YOTA Contest (IARU Región 1, para jóvenes) ya está en el calendario y en los avisos, con sus tres rondas de 2026 en las fechas que publica el organizador. Hoy, 28 de diciembre, es la 3.ª ronda, de 10:00 a 22:00 UTC.

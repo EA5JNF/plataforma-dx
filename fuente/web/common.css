@@ -5565,3 +5565,23 @@ html body :is(#evbt,#vusem) .bthx.bthw small{font-style:italic}
 #qrpx .qcon{color:var(--ok)}
 html.redn #qrpx .qhc>i::after{background:#d70000}
 html.redn #qrpx .qhc>i.qhnow{outline-color:#ff0000}
+
+/* 2.18.17: QRP ordenado: primero lo de ahora (en el aire, mejor hora, tu QRP real, concursos) y después la guía
+   (frecuencias, antenas, operativa, lugares); cada grupo es una sola caja con separadores, como el pie de página */
+#f_qrp .qrpwrap{display:flex;flex-direction:column}
+#f_qrp #qrpbox{display:contents}
+#f_qrp #qrpx{order:1;margin:12px 0 0}
+#f_qrp #qrpbox>details.qrpd{order:2}
+#f_qrp #qrpbox>details.qrpd:first-of-type{margin-top:12px!important}
+#f_qrp details.qrpd{margin:0!important;border:1px solid var(--line);border-radius:0;padding:0 12px;background:var(--panel)}
+#f_qrp details.qrpd+details.qrpd{border-top:0}
+#f_qrp #qrpx>details.qrpd:first-child,#f_qrp #qrpbox>details.qrpd:first-of-type{border-radius:10px 10px 0 0}
+#f_qrp #qrpx>details.qrpd:last-child,#f_qrp #qrpbox>details.qrpd:last-of-type{border-radius:0 0 10px 10px}
+#f_qrp details.qrpd>summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 2px;cursor:pointer;list-style:none;font:600 .95rem var(--f-b,inherit);color:var(--fg)}
+#f_qrp details.qrpd>summary::-webkit-details-marker{display:none}
+#f_qrp details.qrpd>summary::marker{content:""}
+#f_qrp details.qrpd>summary::before{content:"";flex:0 0 auto;width:6px;height:6px;margin:0 2px 0 1px;border:solid var(--muted);border-width:0 1.6px 1.6px 0;transform:rotate(-45deg);transition:transform .15s}
+#f_qrp details.qrpd[open]>summary::before{transform:rotate(45deg) translate(-1px,-1px)}
+#f_qrp details.qrpd[open]{padding-bottom:10px}
+#f_qrp details.qrpd .qrpn{color:var(--muted);font-weight:400;margin-left:-6px}
+html.redn #f_qrp details.qrpd>summary::before{border-color:#ff0000}

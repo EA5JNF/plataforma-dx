@@ -169,7 +169,7 @@ function qrpPow(){const eq=$("eq");return Math.max(1,+(eq&&eq.value)||100)}
 function qrpX(){const box=$("qrpx");if(!box)return;const T=QX.T;
   if(!box.dataset.ok){box.dataset.ok="1";
     const d=(id,sum)=>`<details class="qrpd" id="${id}d"><summary>${sum}<span class="qrpn" id="${id}n"></span></summary><div id="${id}"></div></details>`;
-    box.innerHTML=d("qrpa",T("QRP en el aire ahora","QRP on the air now"))+d("qrph",T("Mejor hora para cada banda","Best time for each band"))+d("qrpr",T("Tu QRP real: quién te oye y kilómetros por vatio","Your real QRP: who hears you and kilometres per watt"))+d("qrpc",T("Concursos QRP","QRP contests"));
+    box.innerHTML=d("qrpa",T("QRP en el aire ahora","QRP on the air now"))+d("qrph",T("Mejor hora para cada banda","Best time for each band"))+d("qrpr",T("Tu QRP real","Your real QRP"))+d("qrpc",T("Concursos QRP","QRP contests"));
     box.querySelectorAll("details").forEach(x=>x.addEventListener("toggle",()=>{if(x.open)qrpX()}))}
   try{qrpAir()}catch(e){console.error(e)}try{qrpCt()}catch(e){console.error(e)}
   try{if($("qrphd").open)qrpHours()}catch(e){console.error(e)}try{if($("qrprd").open)qrpReal()}catch(e){console.error(e)}}
