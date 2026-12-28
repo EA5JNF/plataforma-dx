@@ -932,5 +932,10 @@
 "14:00 sáb – 03:59 dom": "14:00 Sat – 03:59 Sun",
 "16:00 sáb – 22:00 dom": "16:00 Sat – 22:00 Sun",
 "15:00 sáb – 05:00 dom": "15:00 Sat – 05:00 Sun",
-"17:00 dom – 01:00 lun": "17:00 Sun – 01:00 Mon"
+"17:00 dom – 01:00 lun": "17:00 Sun – 01:00 Mon",
+"00:01 sáb – 23:59 dom": "00:01 Sat – 23:59 Sun",
+"20:00 sáb – 07:00 dom": "20:00 Sat – 07:00 Sun",
+"fonía": "phone",
+"noviembre": "November",
+"qué fin de semana, qué día del mes o qué día de la semana": "which weekend, which day of the month or which day of the week"
 }

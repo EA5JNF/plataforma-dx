@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.18.24
+
+- Concursos › Calendario: las ocho QSO parties de 10-10 International (fonía, CW, digitales, PSK y Weak Signal) y su sprint del 10 de octubre, los dos High Speed Club CW (febrero y noviembre), EUCW 160 m y SCC RTTY Championship. Ya son 203 concursos.
+
+---
+
+- Contests › Calendar: the eight 10-10 International QSO parties (phone, CW, digital, PSK and Weak Signal) plus their 10 October sprint, both High Speed Club CW contests (February and November), EUCW 160 m and the SCC RTTY Championship. That makes 203 contests.
+
 ## 2.18.23
 
 - Pie de página: «Tus ajustes en otros dispositivos» y «Aviso legal, fuentes y privacidad» se ven con el mismo color y el mismo grosor en todos los navegadores (en Safari la segunda salía en gris).
