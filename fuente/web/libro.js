@@ -110,6 +110,8 @@ async function importTxt(txt,stEl){const recs=parse(txt);if(!recs.length)return 
 const impMsg=r=>!r.n?T("No he encontrado QSO en ese archivo. ¿Es un ADIF?","No QSOs found in that file. Is it an ADIF?"):
   T(`Libro de guardia: ${fk(r.add)} ${r.add===1?"QSO nuevo":"QSO nuevos"}`,`Logbook: ${fk(r.add)} new ${r.add===1?"QSO":"QSOs"}`)+(r.mrg?T(`, ${fk(r.mrg)} ${r.mrg===1?"completado":"completados"} (confirmaciones u otros datos)`,`, ${fk(r.mrg)} updated (confirmations or other data)`):"")+(r.same?T(`, ${fk(r.same)} ya ${r.same===1?"estaba":"estaban"}`,`, ${fk(r.same)} already there`):"")+".";
 /* el botón de siempre («Elegir archivo ADIF», en «Mi log») también llena el libro */
+/* 2.18.15: recorrido de solo lectura para QRP › kilómetros por vatio (todo en el dispositivo) */
+window.ACRACB_libroEach=async fn=>{await each(r=>{try{fn(r.f||{},r.ts)}catch(_){}})};
 window.ACRACB_libroImport=async txt=>{try{const r=await importTxt(txt);window.ADIFMSG=impMsg(r)+(r.n?T(" Guardado solo en este dispositivo: nadie más lo ve."," Stored only on this device: nobody else sees it."):"");const a=$("adifst");if(a)a.textContent=window.ADIFMSG;list()}catch(e){}};
 
 /* ---------- formulario ---------- */

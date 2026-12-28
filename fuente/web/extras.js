@@ -147,7 +147,108 @@ function qrpCard0(){const el=$("qrpbox");if(!el)return;if(!QWS().includes(QW))QW
    <li>${T("<b>Lejos del ruido</b>: en ciudad, el ruido local (S7–S9) se come tu recepción; en el campo oyes señales que en casa no existen.","<b>Away from noise</b>: in town, local noise (S7–S9) eats your reception; in the country you hear signals that do not exist at home.")}</li></ul>
    <p class="note">${T("Los activadores de SOTA, POTA y WWFF están en DX › Clúster.","SOTA, POTA and WWFF activators are in DX › Cluster.")}</p></details>`;
   el.querySelectorAll("details>summary").forEach(x=>{if(OPN.has(x.textContent.trim()))x.parentElement.open=true});
-  el.querySelectorAll("[data-qw]").forEach(b=>b.onclick=()=>{QW=+b.dataset.qw;qrpCard()})}
+  el.querySelectorAll("[data-qw]").forEach(b=>b.onclick=()=>{QW=+b.dataset.qw;qrpCard()});try{qrpX()}catch(e){console.error(e)}}
+
+/* =================== 2.18.15: QRP ampliado: en el aire ahora, mejor hora por banda, tu QRP real y concursos =================== */
+/* Concursos QRP que se repiten cada año, con su regla habitual (mes 0-11, día de la semana 0=domingo, n.º de ese día en el mes).
+   Comprobado con las bases y calendarios de AGCW-DL, QRP ARCI y RU-QRP; la fecha exacta, siempre en sus bases. */
+const QRPCT=[
+ {n:"AGCW QRP Contest",u:"https://www.agcw.de/",m:"CW",b:["80–10 m","80–10 m"],r:{mo:[2],wd:6,nth:2},h:[14,20]},
+ {n:"AGCW QRP/QRP Party",u:"https://www.agcw.de/",m:"CW",b:["80 y 40 m","80 and 40 m"],r:{mo:[4],day:1},h:[13,19]},
+ {n:"QRP ARCI Spring QSO Party",u:"https://qrparci.org/contest",m:"CW",b:["HF","HF"],r:{mo:[3],wd:6,nth:2},h:[0,6]},
+ {n:"QRP ARCI Hoot Owl Sprint",u:"https://qrparci.org/contest",m:"CW",b:["HF","HF"],r:{mo:[4],wd:1,nth:4},h:[0,1]},
+ {n:"QRP ARCI Summer Homebrew Sprint",u:"https://qrparci.org/contest",m:"CW",b:["HF","HF"],r:{mo:[6],wd:0,nth:2},h:[20,23]},
+ {n:"QRP ARCI Fall QSO Party",u:"https://qrparci.org/contest",m:"CW",b:["HF","HF"],r:{mo:[9],wd:6,nth:2},h:[0,24]},
+ {n:"QRP ARCI Top Band Sprint",u:"https://qrparci.org/contest",m:"CW · SSB",b:["160 m","160 m"],r:{mo:[11],wd:4,nth:1},h:[0,3]},
+ {n:"QRP ARCI Holiday Spirits Homebrew Sprint",u:"https://qrparci.org/contest",m:"CW",b:["HF","HF"],r:{mo:[11],wd:0,nth:2},h:[20,23]},
+ {n:"Wake-Up! QRP Sprint",u:"https://qrp.ru/contest/wakeup",m:"CW",b:["40 y 20 m","40 and 20 m"],r:{mo:[2,5,8,11],wd:6,nth:1},h:[6,8]}];
+function qcDay(y,mo,r){if(r.day)return r.day;const f=new Date(Date.UTC(y,mo,1)).getUTCDay();return 1+((r.wd-f+7)%7)+7*(r.nth-1)}
+function qcNext(c,now){let best=null;const y0=new Date(now).getUTCFullYear();for(const y of [y0,y0+1])for(const mo of c.r.mo){const s=Date.UTC(y,mo,qcDay(y,mo,c.r),c.h[0]),e=s+(c.h[1]-c.h[0])*36e5;if(e>now&&(!best||s<best.s))best={s,e}}return best}
+const QX={T:(a,b)=>window.ACRACB_LANG==="en"?b:a};
+function qrpPow(){const eq=$("eq");return Math.max(1,+(eq&&eq.value)||100)}
+function qrpX(){const box=$("qrpx");if(!box)return;const T=QX.T;
+  if(!box.dataset.ok){box.dataset.ok="1";
+    const d=(id,sum)=>`<details class="qrpd" id="${id}d"><summary>${sum}<span class="qrpn" id="${id}n"></span></summary><div id="${id}"></div></details>`;
+    box.innerHTML=d("qrpa",T("QRP en el aire ahora","QRP on the air now"))+d("qrph",T("Mejor hora para cada banda","Best time for each band"))+d("qrpr",T("Tu QRP real: quién te oye y kilómetros por vatio","Your real QRP: who hears you and kilometres per watt"))+d("qrpc",T("Concursos QRP","QRP contests"));
+    box.querySelectorAll("details").forEach(x=>x.addEventListener("toggle",()=>{if(x.open)qrpX()}))}
+  try{qrpAir()}catch(e){console.error(e)}try{qrpCt()}catch(e){console.error(e)}
+  try{if($("qrphd").open)qrpHours()}catch(e){console.error(e)}try{if($("qrprd").open)qrpReal()}catch(e){console.error(e)}}
+/* ---- QRP en el aire: spots con /QRP, «QRP» o 5 W o menos en el comentario, o en una frecuencia QRP ---- */
+function qrpWhy(s){const T=QX.T,call=String(s.call||"").toUpperCase(),c=String(s.c||""),md=String(s.mode||"").toUpperCase(),f=+s.f;
+  if(/\bFT[48]\b|\bJS8\b/i.test(md+" "+c))return null;
+  if(/\/QRPP?$/.test(call))return T("«/QRP» en el indicativo","“/QRP” in the callsign");
+  const w=c.match(/(?:^|[^\d.,])(\d{1,3}(?:[.,]\d+)?)\s?(M?W)(?:ATTS?)?\b/i);let ww=null;if(w){ww=+w[1].replace(",",".");if(/^mw$/i.test(w[2]))ww/=1000}
+  const lim=/SSB|USB|LSB|PH/.test(md)?10:5;
+  if(ww!=null&&ww>0&&ww<=lim)return T(`«${w[1]} ${w[2].toUpperCase()}» en el comentario`,`“${w[1]} ${w[2].toUpperCase()}” in the comment`);
+  if(/\bQRPP?\b/i.test(c)&&!(ww>lim))return T("«QRP» en el comentario","“QRP” in the comment");
+  if(isFinite(f)&&f>0){const fm=f>1000?f/1000:f,ph=/SSB|USB|LSB|PH/.test(md),cw=/CW/.test(md)||!md;
+    for(const r of QRPF){for(const [k,ok] of [[1,cw],[2,ph]]){const q=parseFloat(r[k]);if(ok&&isFinite(q)&&Math.abs(fm-q)<=0.0015)return T(`en la frecuencia QRP de ${r[0]} (${r[k]})`,`on the ${r[0]} QRP frequency (${r[k]})`)}}}
+  return null}
+function qrpAir(){const box=$("qrpa");if(!box)return;const T=QX.T;let sp=[];try{sp=(typeof L==="object"&&Array.isArray(L.spots))?L.spots:[]}catch(_){}
+  let my="";try{my=window.ACRACB_myCont?ACRACB_myCont():""}catch(_){}
+  const seen=new Map();
+  for(const s of sp){let a=null;try{a=spotAge(s)}catch(_){}if(a==null||a>30)continue;const why=qrpWhy(s);if(!why)continue;
+    try{if(my&&window.ACRACB_spotFromCont){const k=ACRACB_spotFromCont(s);if(k&&k!==my)continue}}catch(_){}
+    const k=String(s.call).toUpperCase()+"|"+s.band;const o=seen.get(k);if(!o||a<o.a)seen.set(k,{s,a,why})}
+  const L0=[...seen.values()].sort((x,y)=>x.a-y.a).slice(0,10);let lh=0;try{lh=localNow()}catch(_){}
+  const rows=L0.map(x=>{let e=null;try{e=spotEval(x.s,lh)}catch(_){}let h="";try{h=e&&window.ACRACB_dxRow?ACRACB_dxRow(x.s,e,x.a):""}catch(_){}return h?`<p class="note qrpwhy">${esc(x.why)}</p>${h}`:""}).filter(Boolean);
+  const n=$("qrpan");if(n)n.textContent=rows.length?" · "+rows.length:"";
+  const html=(rows.length?`<div class="qrpsl">${rows.join("")}</div>`:`<p class="note">${T("Ahora no hay en el clúster ninguna estación que se anuncie en QRP ni que esté en una frecuencia QRP.","There is no station on the cluster right now announcing QRP or sitting on a QRP frequency.")}</p>`)+
+    `<p class="note">${T("Spots de los últimos 30 minutos oídos desde tu continente: con «/QRP» en el indicativo, con «QRP» o una potencia de 5 W o menos (10 W en SSB) en el comentario, o a menos de 1,5 kHz de una frecuencia QRP. Sin FT8 ni FT4, que no tienen frecuencia QRP.","Spots from the last 30 minutes heard from your continent: with “/QRP” in the callsign, with “QRP” or a power of 5 W or less (10 W on SSB) in the comment, or within 1.5 kHz of a QRP frequency. No FT8 or FT4, which have no QRP frequency.")}</p>`;
+  if(box.innerHTML!==html)box.innerHTML=html}
+/* ---- mejor hora para cada banda con la potencia QRP elegida (el mismo modelo que el resto de la plataforma) ---- */
+let QH=null,QHG=0;
+function qrpHours(){const box=$("qrph");if(!box)return;const T=QX.T;let lh=0;try{lh=localNow()}catch(_){}
+  const P=qrpPow(),key=[($("loc")||{}).value,MOD(),QW,P,lh,BI().join(",")].join("|");
+  if(QH&&QH.k===key)return qrpHoursDraw();
+  const bands=BI().filter(b=>b<=10),TGM=TG().filter(t=>t.km>=800),dP=P>QW?-10*Math.log10(P/QW):0,res={};bands.forEach(b=>res[b]=new Array(24).fill(0));
+  if(!box.innerHTML)box.innerHTML=`<p class="note">${T("Calculando…","Working it out…")}</p>`;
+  const g=++QHG;let bi=0,h=0,ti=0;
+  const step=()=>{if(g!==QHG)return;const t0=performance.now();while(bi<bands.length&&TGM.length){if(performance.now()-t0>8)return setTimeout(step,0);const t=TGM[ti];try{const r=prob(t,h,bands[bi],false,dP);if(r&&r.p>=.3)res[bands[bi]][h]++}catch(_){}if(++ti>=TGM.length){ti=0;if(++h>=24){h=0;bi++}}}
+    QH={k:key,res,bands,lh};qrpHoursDraw()};step()}
+function qrpHoursDraw(){const box=$("qrph");if(!box||!QH)return;const T=QX.T,{res,bands,lh}=QH;let mx=1;bands.forEach(b=>res[b].forEach(v=>{if(v>mx)mx=v}));
+  const md=(typeof MD==="function"&&MD().s)||"";
+  const rows=bands.map(b=>{const a=res[b];let bh=-1,bv=0;for(let i=0;i<24;i++){const hh=(lh+i)%24;if(a[hh]>bv){bv=a[hh];bh=hh}}
+    const cells=a.map((v,hh)=>`<i class="${hh===lh?"qhnow":""}" style="--o:${v?(0.18+0.82*v/mx).toFixed(2):0}" title="${String(hh).padStart(2,"0")} h: ${v}"></i>`).join("");
+    return `<div class="qhr"><b class="qhb">${BANDS[b]}</b><span class="qhc" aria-hidden="true">${cells}</span><span class="qhv">${bh<0?"—":`${String(bh).padStart(2,"0")} h · ${bv}`}</span></div>`}).join("");
+  const n=$("qrphn");if(n)n.textContent=` · ${QW} W`;
+  const html=`<div class="qhs"><div class="qhr qhh"><b class="qhb"></b><span class="qhc qhax"><span>0</span><span>6</span><span>12</span><span>18</span></span><span class="qhv">${T("mejor","best")}</span></div>${rows}</div>
+   <p class="note">${T(`Para cada banda, las 24 horas (hora local; el recuadro es ahora): cuanto más intenso, más zonas a más de 800 km con al menos un 30 % de fiabilidad con ${QW} W en ${md}, tu antena y la previsión de hoy. A la derecha, la mejor hora de las próximas 24 y cuántas zonas abre.`,`For each band, the 24 hours (local time; the box is now): the stronger, the more zones beyond 800 km with at least 30 % reliability with ${QW} W on ${md}, your antenna and today's forecast. On the right, the best hour of the next 24 and how many zones it opens.`)}</p>`;
+  if(box.innerHTML!==html)box.innerHTML=html}
+/* ---- tu QRP real: quién te ha oído y cuánto margen te quedaría con la potencia QRP; kilómetros por vatio del libro de guardia ---- */
+let QK=null,QKB=false;
+function qrpReal(){const box=$("qrpr");if(!box)return;const T=QX.T,P=qrpPow();let hl=null;try{hl=window.ACRACB_heardList&&ACRACB_heardList()}catch(_){}
+  let a="";const li=(hl&&Array.isArray(hl.list)?hl.list:[]).filter(x=>x&&x.pos&&x.snr!=null).map(x=>{let km=0;try{km=Math.round(distJS(TXP,x.pos))}catch(_){}return Object.assign({km},x)}).sort((x,y)=>y.km-x.km).slice(0,6);
+  if(li.length){const dl=P>QW?10*Math.log10(P/QW):0;
+    a=`<h4>${T("Quién te ha oído","Who has heard you")}</h4><ul class="stl qrprl">${li.map(x=>{const est=Math.round(x.snr-dl),ws=/WSPR/i.test(x.src||"");
+      const q=dl?T(` → con ${QW} W, unos ${est} dB`,` → with ${QW} W, about ${est} dB`)+(ws?(est>=-28?T(": aún se descodificaría",": would still decode"):T(": ya no se descodificaría",": would no longer decode")):""):"";
+      return `<li><b>${esc(x.rx)}</b> · ${String(x.km).replace(/\B(?=(\d{3})+(?!\d))/g,window.ACRACB_LANG==="en"?",":".")} km · ${BANDS[x.band]||""} · ${esc(x.src||"")}: ${x.snr} dB${q}</li>`}).join("")}</ul>
+      <p class="note">${dl?T(`Si transmitiste con tus ${P} W, con ${QW} W llegas ${dl.toFixed(1).replace(".",",")} dB más débil. WSPR descodifica hasta unos −28 dB.`,`If you transmitted with your ${P} W, with ${QW} W you arrive ${dl.toFixed(1)} dB weaker. WSPR decodes down to about −28 dB.`):T("Ya transmites con potencia QRP: estas son tus escuchas reales.","You already transmit at QRP power: these are your real reports.")}</p>`}
+  else a=`<h4>${T("Quién te ha oído","Who has heard you")}</h4><p class="note">${T("Aún no lo has comprobado. Llama CQ o transmite en WSPR unos minutos y pulsa «Comprobar» en DX › ¿Me oyen?: aquí verás a qué distancia te oyen y cuánto margen te quedaría en QRP.","You have not checked yet. Call CQ or transmit WSPR for a few minutes and tap “Check” in DX › Who hears me?: here you will see how far away you are heard and how much margin you would have at QRP.")}</p>`;
+  box.innerHTML=a+`<div id="qrprk">${QK?qrpKmHTML(QK):`<p class="note">${T("Buscando en tu libro de guardia…","Searching your logbook…")}</p>`}</div>`;
+  const n=window.ACRACB_libroN||0;if(!QKB&&(!QK||QK.n0!==n)&&window.ACRACB_libroEach){QKB=true;qrpKm(n).then(r=>{QK=r;const k=$("qrprk");if(k)k.innerHTML=qrpKmHTML(r)}).catch(()=>{const k=$("qrprk");if(k)k.innerHTML=""}).finally(()=>{QKB=false})}
+  else if(!window.ACRACB_libroEach){const k=$("qrprk");if(k)k.innerHTML=""}}
+async function qrpKm(n0){const my0=($("loc")||{}).value||"";let n=0,nq=0,best=null,k1=0;
+  await ACRACB_libroEach(f=>{n++;const pw=parseFloat(String(f.TX_PWR||"").replace(",","."));if(!(pw>0&&pw<=10))return;const md=String(f.MODE||"").toUpperCase();if(pw>5&&md!=="SSB")return;
+    const g=String(f.GRIDSQUARE||"").trim(),m=String(f.MY_GRIDSQUARE||my0).trim();if(g.length<4||m.length<4)return;let km=0;try{if(!normLoc(g)||!normLoc(m))return;km=distJS(locToLL(m),locToLL(g))}catch(_){return}if(!(km>0))return;
+    nq++;const kw=km/pw;if(kw>=1609.344)k1++;if(!best||kw>best.kw)best={kw,km,pw,call:String(f.CALL||""),band:String(f.BAND||""),d:String(f.QSO_DATE||"")}});
+  return {n0,n,nq,best,k1}}
+function qrpKmHTML(r){const T=QX.T,EN=window.ACRACB_LANG==="en",fk=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,EN?",":".");
+  const h=`<h4>${T("Kilómetros por vatio","Kilometres per watt")}</h4>`;
+  if(!r.nq)return h+`<p class="note">${T("En tu libro de guardia no hay QSO en QRP con potencia y locator de los dos lados. Apunta la potencia al registrar el QSO (o impórtalo en ADIF con TX_PWR y GRIDSQUARE) y aquí verás tus kilómetros por vatio.","Your logbook has no QRP QSOs with power and both locators. Enter the power when you log the QSO (or import ADIF with TX_PWR and GRIDSQUARE) and you will see your kilometres per watt here.")}</p>`;
+  const b=r.best,d=b.d.length===8?`${b.d.slice(6,8)}/${b.d.slice(4,6)}/${b.d.slice(0,4)}`:"";
+  return h+`<p>${T(`${r.nq===1?"1 QSO":fk(r.nq)+" QSO"} en QRP con locator. El mejor: <b>${esc(b.call)}</b>${b.band?" en "+esc(b.band.toLowerCase().replace(/(\d)\s*(c?m)$/,"$1 $2")):""}${d?" el "+d:""}, ${fk(b.km)} km con ${b.pw} W: <b>${fk(b.kw)} km por vatio</b> (${fk(b.kw/1.609344)} millas por vatio).`,`${r.nq===1?"1 QRP QSO":fk(r.nq)+" QRP QSOs"} with a locator. The best: <b>${esc(b.call)}</b>${b.band?" on "+esc(b.band.toLowerCase().replace(/(\d)\s*(c?m)$/,"$1 $2")):""}${d?" on "+d:""}, ${fk(b.km)} km with ${b.pw} W: <b>${fk(b.kw)} km per watt</b> (${fk(b.kw/1.609344)} miles per watt).`)}</p>
+   <p class="note">${r.k1?T(`${r.k1===1?"Uno de ellos supera":fk(r.k1)+" de ellos superan"} las 1.000 millas por vatio (1.609 km/W), lo que pide el diploma <a href="https://www.qrparci.org/awards/77-qrp-awards" target="_blank" rel="noopener noreferrer" data-ext>1000 Miles Per Watt de QRP ARCI</a>.`,`${r.k1===1?"One of them exceeds":fk(r.k1)+" of them exceed"} 1,000 miles per watt (1,609 km/W), what the <a href="https://www.qrparci.org/awards/77-qrp-awards" target="_blank" rel="noopener noreferrer" data-ext>QRP ARCI 1000 Miles Per Watt award</a> asks for.`):T(`Ninguno llega aún a las 1.000 millas por vatio (1.609 km/W) del diploma <a href="https://www.qrparci.org/awards/77-qrp-awards" target="_blank" rel="noopener noreferrer" data-ext>1000 Miles Per Watt de QRP ARCI</a>.`,`None reaches the 1,000 miles per watt (1,609 km/W) of the <a href="https://www.qrparci.org/awards/77-qrp-awards" target="_blank" rel="noopener noreferrer" data-ext>QRP ARCI 1000 Miles Per Watt award</a> yet.`)} ${T("Distancia entre los locators; potencia, la que apuntaste. Se calcula en tu dispositivo.","Distance between the locators; power, the one you logged. Worked out on your device.")}</p>`}
+/* ---- concursos QRP: la próxima edición de cada uno ---- */
+function qrpCt(){const box=$("qrpc");if(!box)return;const T=QX.T,EN=window.ACRACB_LANG==="en",now=Date.now();
+  const L0=QRPCT.map(c=>Object.assign({c},qcNext(c,now))).filter(x=>x.s).sort((a,b)=>a.s-b.s);
+  const fd=t=>new Date(t).toLocaleDateString(EN?"en-GB":"es-ES",{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+  const z=v=>String(v).padStart(2,"0");
+  const when=x=>{if(x.s<=now)return `<b class="qcon">${T("en marcha","on now")}</b>`;const hrs=(x.s-now)/36e5;if(hrs<24)return T(`en ${Math.max(1,Math.round(hrs))} h`,`in ${Math.max(1,Math.round(hrs))} h`);const dd=Math.round(hrs/24);return T(`en ${dd} días`,`in ${dd} days`)};
+  const html=`<ul class="stl qrpcl">${L0.map(x=>`<li><a href="${x.c.u}" target="_blank" rel="noopener noreferrer" data-ext><b>${esc(x.c.n)}</b></a> <span class="qcw">${when(x)}</span><br><span class="note">${fd(x.s)}, ${z(x.c.h[0])}:00–${x.c.h[1]===24?"23:59":z(x.c.h[1])+":00"} UTC · ${x.c.m} · ${(EN?x.c.b[1]:x.c.b[0]).replace(/ m$/,"&nbsp;m")}</span></li>`).join("")}</ul>
+   <p class="note">${T("Fechas calculadas con la regla de cada concurso (por ejemplo, «segundo sábado de marzo»). Antes de participar, comprueba siempre sus bases en su web.","Dates worked out from each contest's rule (for example, “second Saturday of March”). Before taking part, always check its rules on its website.")}</p>`;
+  const n=$("qrpcn");if(n){const on=L0.filter(x=>x.s<=now).length;n.textContent=on?T(" · en marcha"," · on now"):""}
+  if(box.innerHTML!==html)box.innerHTML=html}
 
 /* =================== ¿Me oyen? =================== */
 let HR=null,HBUSY=false,HLAST=0;window.ACRACB_heardList=()=>HR?{at:HR.at,band:null,list:HR.list}:null;

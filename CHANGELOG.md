@@ -5,6 +5,22 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.18.15
+
+- DX › QRP, ampliada con cuatro apartados nuevos:
+  - QRP en el aire ahora: los spots de los últimos 30 minutos con «/QRP» en el indicativo, con «QRP» o 5 W o menos (10 W en SSB) en el comentario, o en una frecuencia QRP, con las mismas tarjetas del clúster.
+  - Mejor hora para cada banda: las 24 horas de cada banda con la potencia QRP elegida, tu modo y tu antena, y la mejor hora de las próximas 24.
+  - Tu QRP real: quién te ha oído (de «¿Me oyen?»), con el margen que te quedaría con la potencia QRP, y tus kilómetros por vatio sacados del libro de guardia, en tu dispositivo, con los QSO que superan las 1.000 millas por vatio.
+  - Concursos QRP: la próxima edición de los de AGCW, QRP ARCI y el Wake-Up! QRP Sprint, con su enlace.
+
+---
+
+- DX › QRP, expanded with four new parts:
+  - QRP on the air now: spots from the last 30 minutes with “/QRP” in the callsign, with “QRP” or 5 W or less (10 W on SSB) in the comment, or on a QRP frequency, with the same cards as the cluster.
+  - Best time for each band: the 24 hours of each band at the chosen QRP power, your mode and your antenna, and the best hour of the next 24.
+  - Your real QRP: who has heard you (from “Who hears me?”), with the margin you would have at QRP power, and your kilometres per watt from the logbook, on your device, with the QSOs above 1,000 miles per watt.
+  - QRP contests: the next edition of the AGCW, QRP ARCI and Wake-Up! QRP Sprint ones, with their link.
+
 ## 2.18.14
 
 - Ahora › «Bandas ahora»: «Previsión para las próximas horas» ya no cambia sola al abrir la plataforma. Espera a tener los datos en directo (mientras, pone «Calculando…» sin mover la página) y no cuenta los cambios de banda que duran una sola hora.

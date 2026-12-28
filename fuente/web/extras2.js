@@ -23,7 +23,9 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   const k=KEYS.find(x=>x[0].toLowerCase()===String(e.key).toLowerCase());if(!k)return;e.preventDefault();k[1]()});
 /* --- novedades para socios: lo último, en lenguaje llano, solo una vez por versión --- */
 /* 2.11.170: novedades cortas y sin tecnicismos: como mucho cuatro, en una línea cada una */
-const NEWS=[["2.18.8",T("Novedades","What's new"),[
+const NEWS=[["2.18.15",T("Novedades","What's new"),[
+  T("DX › QRP, mucho más completa: estaciones QRP en el aire ahora, la mejor hora de cada banda con tu potencia QRP, quién te oye y cuánto margen te quedaría, tus kilómetros por vatio y los próximos concursos QRP.","DX › QRP, far more complete: QRP stations on the air now, the best time for each band at your QRP power, who hears you and how much margin you would have, your kilometres per watt and the next QRP contests.")]],
+ ["2.18.8",T("Novedades","What's new"),[
   T("La plataforma abre antes, sobre todo en el móvil, y al cambiar de página ya no da saltos.","The platform opens faster, above all on phones, and no longer jumps when you change page."),
   T("Libro de guardia: si el spot dice «UP 5» o «QSX», al apuntar se marca el split y se rellena tu frecuencia.","Logbook: if the spot says «UP 5» or «QSX», split is ticked and your frequency filled in when you log it."),
   T("Aprende › Examen: practica también con los 119 casos prácticos del temario y repasa los que falles.","Learn › Exam: also practise with the syllabus's 119 worked cases and review the ones you miss.")]],
