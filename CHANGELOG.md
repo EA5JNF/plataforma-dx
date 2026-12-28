@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.18.26
+
+- Concursos › Calendario: UK/EI DX Contest CW (último fin de semana completo de abril) y UKSMG Summer Es en 6 m (19 y 20 de junio de 2027). Ya son 215 concursos.
+
+---
+
+- Contests › Calendar: UK/EI DX Contest CW (last full weekend of April) and UKSMG Summer Es on 6 m (19–20 June 2027). That makes 215 contests.
+
 ## 2.18.25
 
 - Concursos › Calendario: SKCC Sprint Europe (el primer jueves de cada mes), DRCG WW RTTY, Russian WW RTTY, Makrothen RTTY y las QSO parties de West Virginia, Alabama, Ohio, Hawaii y Texas. Ya son 213 concursos.
