@@ -5520,3 +5520,9 @@ html body #contra details.cotabi[open]>summary::before{content:"▾"}
  html body .crate .crh .bd{font-size:min(.72rem,calc(4.6cqi - 1px))!important}
  html body .crate .crh .h{font-size:min(.72rem,calc(4.8cqi - 1px))!important}
 }
+
+/* 2.18.11: caja del pie (ajustes en otros dispositivos + aviso legal) más compacta */
+html body :is(#syncw.syncw,details.footmore){max-width:600px!important;padding:0 12px!important}
+html body :is(#syncw.syncw,details.footmore)>summary{min-height:38px!important;font-size:.85rem!important;gap:6px!important}
+html body :is(#syncw.syncw,details.footmore)[open]{padding-bottom:8px!important}
+html body details.footmore[open] :is(p,li){font-size:.82rem}

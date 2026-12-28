@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.18.11
+
+- Pie de página: la caja de «Tus ajustes en otros dispositivos» y «Aviso legal, fuentes y privacidad» es más compacta.
+
+---
+
+- Page footer: the “Your settings on other devices” and “Legal notice, sources and privacy” box is more compact.
+
 ## 2.18.10
 
 - Notificaciones: al tocar la de un indicativo se abre su ficha, con la plataforma abierta o cerrada. Llegan menos: como mucho una cada 10 minutos (las DXpediciones y las entidades raras avisan siempre), y si se juntan varias van en una sola, con los indicativos.
