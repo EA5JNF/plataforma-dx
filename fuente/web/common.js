@@ -491,3 +491,18 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
   s.classList.remove("slfit1","slfit2");if(!wrapped())return;s.classList.add("slfit1");if(!wrapped())return;s.classList.add("slfit2")}
  let t=0;const soon=()=>{clearTimeout(t);t=setTimeout(fit,60)};window.addEventListener("resize",soon);document.addEventListener("change",soon,true);document.addEventListener("click",soon,true);
  const go=()=>{const s=document.querySelector(".sline");if(!s){setTimeout(go,300);return}try{new MutationObserver(soon).observe(s,{subtree:true,childList:true,characterData:true})}catch(_){}soon()};go();setTimeout(fit,1500)})();
+/* 2.18.8: el temario y el examen se cargan aparte (lib/exam-*.js): al abrir Aprende o, si no, en un rato libre tras abrir la plataforma.
+   Así lo primero que se ve aparece antes, sobre todo en el móvil */
+(function(){const L=()=>{if(window.__exl||!window.ACRACB_EXURL)return;window.__exl=1;try{const s=document.createElement("script");s.src=window.ACRACB_EXURL;s.async=true;document.head.appendChild(s)}catch(_){window.__exl=0}};window.ACRACB_exLoad=L;
+ /* 2.18.8: al cambiar de página, el contenido nuevo se pinta en dos o tres pasos (buscador, lista, pie) y la página daba saltos.
+    Ahora la página nueva y el pie se muestran cuando han terminado de colocarse: sin pasos intermedios a la vista (máximo 0,4 s) */
+ const settle=prev=>{const sec=document.querySelector(".page.on");if(!sec||sec===prev)return;const b=document.body;sec.classList.add("pgin");b.classList.add("pgsw");
+  let done=0,tq=0;const fin=()=>{if(done)return;done=1;try{mo.disconnect()}catch(_){}clearTimeout(tq);clearTimeout(tmax);sec.classList.remove("pgin");b.classList.remove("pgsw")};
+  const quiet=()=>{clearTimeout(tq);tq=setTimeout(fin,90)};const mo=new MutationObserver(quiet);mo.observe(sec,{childList:true,subtree:true});
+  const tmax=setTimeout(fin,400);requestAnimationFrame(()=>setTimeout(quiet,0))};
+ const hook=()=>{const g=window.go;if(typeof g!=="function"){setTimeout(hook,50);return}if(g.__ex)return;const w=function(pg){if(pg==="aprende")L();const prev=document.querySelector(".page.on");const r=g.apply(this,arguments);try{settle(prev)}catch(_){}return r};w.__ex=1;window.go=w;
+  if(document.querySelector('.page.on[data-pg="aprende"]'))L()};
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hook);else hook();
+ document.addEventListener("click",e=>{const a=e.target&&e.target.closest&&e.target.closest('[data-pg="aprende"],a[href*="aprende"],[data-goref]');if(a)L()},true);
+ window.addEventListener("load",()=>setTimeout(()=>{(window.requestIdleCallback||(f=>setTimeout(f,1)))(L,{timeout:4000})},5000));
+})();

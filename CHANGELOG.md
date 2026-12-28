@@ -5,6 +5,20 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.18.8
+
+- La plataforma abre antes: el temario y el examen (unos 380 kB) se cargan aparte, al abrir Aprende o en un rato libre. En un móvil lento simulado, lo primero aparece en torno a un 30 % antes.
+- Cambio de página sin saltos: la página nueva y el pie se muestran cuando ya están colocados. Antes, al abrir DX, Fichas o Concursos, el pie aparecía un instante a media pantalla y el buscador del clúster empujaba la lista.
+- Libro de guardia: al pulsar «Apuntar» en un spot que dice «UP 5», «UP 5-10», «QSX 14.210» o «DOWN 2», se marca la casilla de split y se rellena tu frecuencia de transmisión, con un aviso para que la compruebes.
+- Aprende › Examen: nueva práctica de casos prácticos: los 119 problemas y casos resueltos del temario, de 10 en 10, por partes; piensas la respuesta, ves la solución y marcas si la sabías. Los que no, a «Mis casos fallados».
+
+---
+
+- The platform opens faster: the syllabus and the exam (about 380 kB) load separately, when you open Learn or in a quiet moment. On a simulated slow phone, the first content appears about 30 % sooner.
+- Page changes without jumps: the new page and the footer show once they are in place. Before, when opening DX, Sheets or Contests, the footer flashed in mid-screen and the cluster search box pushed the list down.
+- Logbook: pressing «Log» on a spot that says «UP 5», «UP 5-10», «QSX 14.210» or «DOWN 2» ticks split and fills in your transmit frequency, with a note to check it.
+- Learn › Exam: new worked-cases practice: the syllabus's 119 solved problems and cases, 10 at a time, by part; you think of the answer, see the solution and mark whether you knew it. The ones you did not go to «My missed cases».
+
 ## 2.18.7
 
 - Letra grande (Aa 125–200 %) y pantallas estrechas: nada se sale de su caja. «Previsión para las próximas horas» pasa a 2 × 2 cuando no caben las cuatro; también corregidos el panel de aperturas especiales, las barras de Kp, el ciclo solar, el explorador de entidades, los pasos del examen y las fichas de «Previsión HF». La revisión automática de cada versión comprueba ahora también el texto que se sale de su caja.

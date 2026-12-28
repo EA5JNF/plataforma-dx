@@ -372,13 +372,20 @@ function render(){const box=$("libro");if(!box||box.dataset.ok)return;box.datase
 let BMS=false;function bmStart(){if(BMS)return;memBuild().then(M=>{const x=M&&M[0];if(!x||EDIT||$("lbcall").value)return;BMS=true;const i=BK().indexOf(x.bk);if(i>=0&&[...$("lbb").options].some(o=>o.value===String(i)))$("lbb").value=String(i);if(x.mk)selMode(x.mk);setRst()}).catch(()=>{})}
 function onOpen(){render()}
 /* «Apuntar» en un spot: abre el libro con indicativo, banda, frecuencia y modo ya puestos */
-function fromSpot(call,b,mode){let mhz=null,rt="",rf="";try{const S=(typeof L!=="undefined"&&L.spots)||[];let best=null;for(const s of S){if(String(s.call||"").toUpperCase()!==call)continue;if(b!==""&&b!=null&&s.band!==+b)continue;if(!best||(s.t||"")>(best.t||""))best=s}
-    if(best){mhz=typeof toMHzB==="function"?toMHzB(best.f):null;const mr=String(best.c||"").match(/\b(POTA|SOTA|WWFF|IOTA|WWBOTA)\s+([A-Z0-9][A-Z0-9\/-]{2,})/i);if(mr){rt=mr[1].toUpperCase();rf=mr[2].toUpperCase()}if(mode==null||mode==="")mode=typeof spotMode==="function"?spotMode(best):""}}catch(e){}
+function fromSpot(call,b,mode){let mhz=null,rt="",rf="",txk=null,sptx="";try{const S=(typeof L!=="undefined"&&L.spots)||[];let best=null;for(const s of S){if(String(s.call||"").toUpperCase()!==call)continue;if(b!==""&&b!=null&&s.band!==+b)continue;if(!best||(s.t||"")>(best.t||""))best=s}
+    if(best){mhz=typeof toMHzB==="function"?toMHzB(best.f):null;const mr=String(best.c||"").match(/\b(POTA|SOTA|WWFF|IOTA|WWBOTA)\s+([A-Z0-9][A-Z0-9\/-]{2,})/i);if(mr){rt=mr[1].toUpperCase();rf=mr[2].toUpperCase()}if(mode==null||mode==="")mode=typeof spotMode==="function"?spotMode(best):"";
+    /* 2.18.8: si el spot dice que el DX está en split («UP 5», «UP 5-10», «QSX 14.210», «DOWN 2»), se marca la casilla y se rellena tu frecuencia de transmisión */
+    try{const cc=String(best.c||"")+(best.ce?" "+best.ce:"");const dk=mhz?mhz*1000:null;const sp=window.ACRACB_split?ACRACB_split(cc):null;
+     if(sp&&sp.abs){txk=+(parseFloat(sp.abs)*1000).toFixed(1);sptx="QSX "+sp.abs}
+     else if(sp&&sp.rel&&dk){txk=+(dk+parseFloat(sp.rel)).toFixed(1);sptx="UP "+sp.rel+(sp.rel2?"–"+sp.rel2:"")}
+     else{const dm=cc.match(/\bDOWN\s*(\d+(?:[.,]\d)?)\b/i);if(dm&&dk){const v=parseFloat(dm[1].replace(",","."));if(v>0&&v<=60){txk=+(dk-v).toFixed(1);sptx="DOWN "+dm[1]}}}
+     if(txk!=null&&!(txk>100&&txk<500000))txk=null}catch(_){}}}catch(e){}
   const MM={ssb:"SSB",cw:"CW",ft8:"FT8",ft4:"FT4",rtty:"RTTY",psk:"PSK31",jt65:"JT65",js8:"JS8",fm:"FM",am:"AM",sstv:"SSTV",q65:"Q65",msk144:"MSK144"};
   let m=String(mode||"").toLowerCase();m=MM[m]||String(mode||"").toUpperCase();if(m==="OTRO"||m==="MSEME")m="";
   try{go("fichas");selTab("fichas","f_libro",true)}catch(e){}const d=$("f_libro");if(d)d.open=true;render();
   if(b===""||b==null){const bi=mhz?bIdx(mhz):null;b=bi==null?"":bi}
-  fill({call,b,mode:m,mhz,rt,rf});msg(T(`Revisa los datos de ${call} y pulsa «Apuntar QSO». La hora es la de ahora.`,`Check the details for ${call} and press «Log QSO». The time is now.`));
+  fill({call,b,mode:m,mhz,rt,rf});if(txk!=null){try{spShow(true);$("lbfr").value=String(txk);const mo=$("lbmore");if(mo)mo.open=true;msSum()}catch(_){}}
+  msg(T(`Revisa los datos de ${call} y pulsa «Apuntar QSO». La hora es la de ahora.`,`Check the details for ${call} and press «Log QSO». The time is now.`)+(txk!=null?T(` El spot dice «${sptx}»: he marcado split con ${txk} kHz como tu frecuencia de transmisión; cámbiala si llamaste en otra.`,` The spot says «${sptx}»: split is ticked with ${txk} kHz as your transmit frequency; change it if you called elsewhere.`):""));
   setTimeout(()=>{try{$("lbf").scrollIntoView({block:"start",behavior:"smooth"});$("lbsave").focus({preventScroll:true})}catch(e){}},120)}
 window.ACRACB_libroFrom=fromSpot;
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-lbq]");if(!b)return;ev.preventDefault();fromSpot(String(b.dataset.lbq||"").toUpperCase(),b.dataset.b,b.dataset.mode)});

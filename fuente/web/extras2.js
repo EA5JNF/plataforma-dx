@@ -23,7 +23,11 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   const k=KEYS.find(x=>x[0].toLowerCase()===String(e.key).toLowerCase());if(!k)return;e.preventDefault();k[1]()});
 /* --- novedades para socios: lo último, en lenguaje llano, solo una vez por versión --- */
 /* 2.11.170: novedades cortas y sin tecnicismos: como mucho cuatro, en una línea cada una */
-const NEWS=[["2.18.0",T("Novedades","What's new"),[
+const NEWS=[["2.18.8",T("Novedades","What's new"),[
+  T("La plataforma abre antes, sobre todo en el móvil, y al cambiar de página ya no da saltos.","The platform opens faster, above all on phones, and no longer jumps when you change page."),
+  T("Libro de guardia: si el spot dice «UP 5» o «QSX», al apuntar se marca el split y se rellena tu frecuencia.","Logbook: if the spot says «UP 5» or «QSX», split is ticked and your frequency filled in when you log it."),
+  T("Aprende › Examen: practica también con los 119 casos prácticos del temario y repasa los que falles.","Learn › Exam: also practise with the syllabus's 119 worked cases and review the ones you miss.")]],
+ ["2.18.0",T("Novedades","What's new"),[
   T("Nueva sección Aprende: el temario del examen explicado tema a tema, los 19 temas, con ejemplos resueltos, tablas, trampas y resumen, junto con los términos, el alfabeto fonético, el código Q y el Morse, y el examen con práctica y simulacros en su propia pestaña.","New Learn section: the exam syllabus explained topic by topic, all 19 topics, with worked examples, tables, traps and summaries, together with radio terms, the phonetic alphabet, Q code and Morse, and the exam with practice and mock tests in its own tab.")]],
  ["2.17.3",T("Novedades","What's new"),[
   T("Examen: apuntes ampliados por bloques del temario, con tablas de bandas y potencias en España, pasos guiados y «Trampas del examen» en cada tema, y 546 preguntas propias revisadas contra la normativa vigente.","Exam: expanded notes by syllabus block, with tables of Spanish bands and power limits, guided steps and «Exam traps» in every topic, and 546 original questions checked against current regulations.")]],

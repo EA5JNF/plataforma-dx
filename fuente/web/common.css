@@ -5433,3 +5433,29 @@ html.vl body .sc.scl.scl.scl.scl>.l-r2>.r2c>.l-ct{order:6!important}
 html body .hft{min-width:0}
 html body .hft>:is(.hftb,.hftn,.hfto){overflow-wrap:anywhere;min-width:0}
 html.bigt body .hft0 .hftb{font-size:.95rem}
+/* 2.18.8: cambio de página sin saltos (ver common.js): la página nueva y el pie aparecen ya colocados */
+html body .page.on.pgin{opacity:0}
+html body .page.on{transition:opacity .12s ease-out}
+html body.pgsw :is(.foot,.syncw,.footmore,#ajf){visibility:hidden}
+@media (prefers-reduced-motion:reduce){html body .page.on{transition:none}}
+/* 2.18.8: casos prácticos en Aprende › Examen */
+html body .exa .excq{margin:8px 0 10px;font-size:1rem;line-height:1.5}
+html body .exa .excq p{margin:0 0 6px}
+html body .exa .excs{margin:0 0 10px;padding:8px 12px;border-left:3px solid var(--ok);background:var(--panel2);border-radius:4px;line-height:1.5;overflow-wrap:anywhere}
+html body .exa .excs>b{display:block;margin-bottom:4px}
+html body .exa .excbt{display:flex;flex-wrap:wrap;gap:8px}
+/* 2.18.8: balizas: el ancho mínimo de cada ficha crece con la letra; con letra grande en pantallas anchas ya no se pisa el porcentaje con el indicativo */
+html body .bnows{--gmin:21em}
+/* 2.18.8: Safari con letra grande: la hora de los avisos y las casillas del detalle por banda no se salen de su caja */
+html.bigt body .sc{overflow-wrap:anywhere}
+html.bigt body .sc :is(.sc-age,.dxh-r){white-space:normal!important;min-width:0}
+html.bigt body .sc>*{min-width:0}
+html body .hmc{min-width:0;overflow-wrap:anywhere}
+html.bigt body .hmc{font-size:.82em!important;letter-spacing:-.02em}
+/* 2.18.8: Safari con letra grande: la segunda línea de cada estación no ensancha la tarjeta (se salía 15 px por la derecha) */
+html body .sc.scl.scl>.l-r2{min-width:0!important;max-width:100%}
+html body .sc.scl.scl>.l-r2 :is(.nsb,.nwb,.xtag,.tag){max-width:100%}
+/* 2.18.8: letra grande en pantalla estrecha: el indicativo cede ancho antes de que la fila se salga de la tarjeta (avisos en Firefox, +4 px) */
+html.bigt body .sc.scl.scl>.l-call{min-width:0!important;overflow:hidden}
+html.bigt body .sc.scl.scl>.l-call .cs{overflow-wrap:anywhere}
+@container (max-width:700px) or (max-width:64em){html.bigt.vl body .sc.scl.scl.scl.scl{column-gap:2px!important}html.bigt.vl body .sc.scl.scl.scl.scl>.l-call{margin-left:2px}}
