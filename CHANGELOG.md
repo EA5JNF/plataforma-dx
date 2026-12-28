@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.18.22
+
+- Concursos › Calendario: UKEICC 80 m (SSB el primer miércoles y CW el último, de septiembre a abril), UK/EI DX SSB, ICWC Medium Speed Test (tres sesiones a la semana) y Worldwide Sideband Activity Contest (cada semana). Ya son 190 concursos.
+
+---
+
+- Contests › Calendar: UKEICC 80 m (SSB on the first Wednesday and CW on the last, September to April), UK/EI DX SSB, ICWC Medium Speed Test (three sessions a week) and Worldwide Sideband Activity Contest (weekly). That makes 190 contests.
+
 ## 2.18.21
 
 - Concursos › Calendario: 31 QSO parties de estados de EE. UU. y provincias de Canadá (Vermont, Minnesota, British Columbia, Carolina del Norte y del Sur, Idaho, Oklahoma, Wisconsin, Virginia, Michigan, Ontario, Quebec, Florida, 7th Call Area, Nueva Inglaterra, California…), con un filtro propio, «QSO parties». Ya son 183 concursos.
