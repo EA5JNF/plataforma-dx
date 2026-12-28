@@ -1,9 +1,9 @@
-/* ---- ACRACB 2.11.227: los mismos ajustes en todos tus aparatos y avisos con la plataforma cerrada ----
-   Ajustes: con «Crear código», este aparato guarda sus ajustes en el servidor de la plataforma con un código de 12 letras
-   y números que solo tú ves (allí solo queda su huella). En otro aparato, «Usar un código» los recupera. Desde entonces,
-   cada cambio se guarda solo y los demás aparatos con el mismo código lo reciben al abrir la plataforma.
-   No se guarda nunca el log ADIF, lo que oyes, tus spots ni tus calibraciones: eso se queda en cada aparato.
-   Avisos: con las notificaciones activadas, «Avisarme también con la plataforma cerrada» da de alta este aparato para
+/* ---- ACRACB 2.11.227: los mismos ajustes en todos tus dispositivos y avisos con la plataforma cerrada ----
+   Ajustes: con «Crear código», este dispositivo guarda sus ajustes en el servidor de la plataforma con un código de 12 letras
+   y números que solo tú ves (allí solo queda su huella). En otro dispositivo, «Usar un código» los recupera. Desde entonces,
+   cada cambio se guarda solo y los demás dispositivos con el mismo código lo reciben al abrir la plataforma.
+   No se guarda nunca el log ADIF, lo que oyes, tus spots ni tus calibraciones: eso se queda en cada dispositivo.
+   Avisos: con las notificaciones activadas, «Avisarme también con la plataforma cerrada» da de alta este dispositivo para
    recibir avisos del sistema (Web Push) de DXpediciones y de entidades que te faltan, en tus bandas y tu modo. */
 (function(){
 "use strict";
@@ -11,7 +11,7 @@ const T=(a,b)=>window.ACRACB_LANG==="en"?b:a,$=id=>document.getElementById(id);
 const API="https://acracb-dx.ea5jnf.workers.dev";
 const KS="acracb_sync",KST="acracb_sync_ts",KSH="acracb_sync_h",KP="acracb_push",KPH="acracb_push_h",KPT="acracb_push_t";
 const get=k=>{try{return localStorage.getItem(k)||""}catch(_){return ""}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}},del=k=>{try{localStorage.removeItem(k)}catch(_){}};
-/* lo que nunca sale del aparato */
+/* lo que nunca sale del dispositivo */
 const NOSYNC=/^(acracb_thman|acracb_theme_manual|adif|adifst|acracb_logpart|acracb_spothist|acracb_myspots2|acracb_verif|acracb_sociocod|acracb_sync|acracb_push|acracb_calib|calf|obs)|acracb_live|acracb_tle|acracb_tropo|acracb_glotec|acracb_nseen|acracb_nlast|acracb_errs|acracb_news|acracb_spotlast|acracb_vuhfseen|acracb_ctnotif|acracb_libro|cache|^fold:|^page$/i;
 function dump(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||NOSYNC.test(k))continue;const v=localStorage.getItem(k);if(v!=null&&v.length<20000)o[k]=v}}catch(_){}return o}
 const hash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return String(h)};
@@ -33,20 +33,20 @@ let SMSG="",SOPEN=false;
 let SSIG="";
 function syncUI(force){const host=$("ajf");if(!host)return;let w=$("syncw");const sig=get(KS)+"|"+SMSG+"|"+window.ACRACB_LANG;if(w&&!force&&sig===SSIG&&w.previousElementSibling===host)return;SSIG=sig;if(!w){w=document.createElement("details");w.id="syncw";w.className="syncw";host.insertAdjacentElement("afterend",w);w.addEventListener("toggle",()=>{SOPEN=w.open})}
   w.open=SOPEN;const c=get(KS);
-  /* 2.11.253: un solo bloque para llevar tus ajustes a otro aparato: con un código (recomendado, se mantienen al día solos)
+  /* 2.11.253: un solo bloque para llevar tus ajustes a otro dispositivo: con un código (recomendado, se mantienen al día solos)
      o con un archivo (una vez, sin pasar por el servidor). Antes eran dos sitios distintos en el pie */
-  const sum=`<summary>${T("Tus ajustes en otros aparatos","Your settings on other devices")}${c?` <span class="syok">${T("código activado","code on")}</span>`:""}</summary>`;
-  const h1=`<p class="syh"><b>${T("Con un código (recomendado):","With a code (recommended):")}</b> <span class="note">${T("los cambios llegan solos a todos tus aparatos","changes reach all your devices by themselves")}</span></p>`;
+  const sum=`<summary>${T("Tus ajustes en otros dispositivos","Your settings on other devices")}${c?` <span class="syok">${T("código activado","code on")}</span>`:""}</summary>`;
+  const h1=`<p class="syh"><b>${T("Con un código (recomendado):","With a code (recommended):")}</b> <span class="note">${T("los cambios llegan solos a todos tus dispositivos","changes reach all your devices by themselves")}</span></p>`;
   const fil=`<p class="syh syfile"><b>${T("Con un archivo:","With a file:")}</b> <span class="note">${T("una copia de una vez, sin pasar por el servidor","a one-off copy, without going through the server")}</span> <button type="button" class="lnk" id="ajexp">${T("Exportar","Export")}</button> · <button type="button" class="lnk" id="ajimp">${T("Importar","Import")}</button></p>`;
   const bindF=()=>{const e=$("ajexp"),i=$("ajimp");if(e)e.onclick=()=>{try{window.ACRACB_ajexp()}catch(_){}};if(i)i.onclick=()=>{try{window.ACRACB_ajimp()}catch(_){}}};
-  const priv=`<p class="note">${T("Si creas un código, tus ajustes (indicativo, locator, estación, bandas, avisos y cómo ves la plataforma) se guardan en el servidor del club en Cloudflare, sin tu nombre ni correo; el código no se guarda, solo su huella. Tu log ADIF, lo que oyes, tus spots y tus calibraciones no salen nunca del aparato. Se borran cuando pulses «Dejar de compartir y borrar del servidor», o solos tras 400 días sin usarlos.","If you create a code, your settings (callsign, locator, station, bands, alerts and view) are saved on the club’s server at Cloudflare, without your name or email; the code itself is not stored, only its hash. Your ADIF log, what you hear, your spots and your calibrations never leave the device. They are erased when you tap “Stop sharing and erase from the server”, or automatically after 400 days unused.")}</p>`;
+  const priv=`<p class="note">${T("Si creas un código, tus ajustes (indicativo, locator, estación, bandas, avisos y cómo ves la plataforma) se guardan en el servidor del club en Cloudflare, sin tu nombre ni correo; el código no se guarda, solo su huella. Tu log ADIF, lo que oyes, tus spots y tus calibraciones no salen nunca del dispositivo. Se borran cuando pulses «Dejar de compartir y borrar del servidor», o solos tras 400 días sin usarlos.","If you create a code, your settings (callsign, locator, station, bands, alerts and view) are saved on the club’s server at Cloudflare, without your name or email; the code itself is not stored, only its hash. Your ADIF log, what you hear, your spots and your calibrations never leave the device. They are erased when you tap “Stop sharing and erase from the server”, or automatically after 400 days unused.")}</p>`;
   const m=SMSG?`<p class="note symsg">${SMSG}</p>`:"";
-  if(c){w.innerHTML=sum+`<div class="syb">${h1}<p>${T("Tu código:","Your code:")} <b class="sycode">${fmt(c)}</b> <button type="button" class="btn" id="sycopy">${T("Copiar","Copy")}</button></p><p class="note">${T("En tu otro aparato: abre la plataforma, ve aquí abajo, «Usar un código» y escríbelo. Los cambios se guardan solos.","On your other device: open the platform, come down here, “Use a code” and type it. Changes are saved automatically.")}</p>${priv}<button type="button" class="lnk" id="syoff">${T("Dejar de compartir y borrar del servidor","Stop sharing and erase from the server")}</button>${m}${fil}</div>`;bindF();
+  if(c){w.innerHTML=sum+`<div class="syb">${h1}<p>${T("Tu código:","Your code:")} <b class="sycode">${fmt(c)}</b> <button type="button" class="btn" id="sycopy">${T("Copiar","Copy")}</button></p><p class="note">${T("En tu otro dispositivo: abre la plataforma, ve aquí abajo, «Usar un código» y escríbelo. Los cambios se guardan solos.","On your other device: open the platform, come down here, “Use a code” and type it. Changes are saved automatically.")}</p>${priv}<button type="button" class="lnk" id="syoff">${T("Dejar de compartir y borrar del servidor","Stop sharing and erase from the server")}</button>${m}${fil}</div>`;bindF();
     $("sycopy").onclick=async()=>{try{await navigator.clipboard.writeText(fmt(c));SMSG=T("Código copiado.","Code copied.")}catch(_){SMSG=T("Cópialo a mano: ","Copy it by hand: ")+fmt(c)}syncUI()};
     $("syoff").onclick=async()=>{SMSG=T("Borrando…","Erasing…");syncUI();let ok=false;try{const r=await api("/ajustes",{c,borrar:1});ok=r.ok}catch(_){}
       if(!ok){SMSG=T("No se ha podido borrar del servidor. Comprueba la conexión y vuelve a intentarlo.","It could not be erased from the server. Check the connection and try again.");syncUI();return}
-      del(KS);del(KST);del(KSH);SMSG=T("Hecho: tus ajustes se han borrado del servidor. En este aparato siguen como estaban.","Done: your settings have been erased from the server. On this device they stay as they were.");syncUI()};return}
-  w.innerHTML=sum+`<div class="syb">${h1}<p><button type="button" class="btn" id="synew">${T("Crear código","Create code")}</button> <span class="note">${T("en el aparato que ya tiene tus ajustes bien puestos","on the device that already has your settings right")}</span></p>
+      del(KS);del(KST);del(KSH);SMSG=T("Hecho: tus ajustes se han borrado del servidor. En este dispositivo siguen como estaban.","Done: your settings have been erased from the server. On this device they stay as they were.");syncUI()};return}
+  w.innerHTML=sum+`<div class="syb">${h1}<p><button type="button" class="btn" id="synew">${T("Crear código","Create code")}</button> <span class="note">${T("en el dispositivo que ya tiene tus ajustes bien puestos","on the device that already has your settings right")}</span></p>
 <p><label>${T("Usar un código","Use a code")} <input id="sycin" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX"></label> <button type="button" class="btn" id="syuse">${T("Usar","Use")}</button></p>${priv}${m}${fil}</div>`;bindF();
   $("synew").onclick=async()=>{const k=newCode();put(KS,k);SMSG=T("Guardando…","Saving…");syncUI();const ok=await pushSettings(true);
     if(!ok){del(KS);SMSG=T("No se ha podido guardar. Comprueba la conexión y vuelve a intentarlo.","It could not be saved. Check the connection and try again.")}else SMSG="";syncUI()};
@@ -69,7 +69,7 @@ function reglas(){const R={v:2,lang:window.ACRACB_LANG==="en"?"en":"es",b:[],m:[
   try{const cb=typeof CMBANDS==="function"?CMBANDS():null;for(let b=0;b<=10;b++){if(typeof BSEL!=="undefined"&&BSEL.size&&!BSEL.has(b))continue;if(cb&&!cb.has(b))continue;R.b.push(lab(b))}}catch(_){}
   try{const ms=typeof CMS==="function"?CMS():[];const g=new Set();for(const k of ms){const x=String((MODES[k]||{}).s||k).toUpperCase();if(/SSB|AM|FM|FON|PHONE/.test(x))g.add("PH");else if(/CW/.test(x))g.add("CW");else if(x)g.add("DG")}R.m=g.size&&g.size<3?[...g]:[]}catch(_){}
   try{let o={};try{o=JSON.parse(get("acracb_alx")||"{}")||{}}catch(_){}R.X={cur:o.cur!==0,far:o.far!==0,soc:o.soc!==0,act:o.act===1,vu:o.vu!==0}}catch(_){}
-  /* 2.11.284: «V-UHF a tu alcance» también con la plataforma cerrada: el aparato calcula hasta dónde llega tu estación en 2 m y 70 cm
+  /* 2.11.284: «V-UHF a tu alcance» también con la plataforma cerrada: el dispositivo calcula hasta dónde llega tu estación en 2 m y 70 cm
      (distancia a la que la probabilidad baja al 10 %, la misma regla que los avisos con la plataforma abierta) y el Worker solo compara distancias */
   try{if(R.X.vu&&typeof vhfProbD==="function"&&typeof vhfEIRPgain==="function"&&typeof TXP!=="undefined"&&TXP){const cb=typeof CMBANDS==="function"?CMBANDS():null,vu={};
     for(const b of [13,11,12,14,15]){if(cb&&!cb.has(b))continue;if(typeof BSEL!=="undefined"&&BSEL.size&&!BSEL.has(b))continue;if(vhfEIRPgain(b)<=-40)continue;
@@ -107,20 +107,20 @@ async function vkey(){if(VKEY)return VKEY;const v=await api("/vapid");if(v.ok&&v
 async function pushOn(){if(PBUSY)return;PBUSY=true;
   let perm="default";try{perm=Notification.permission;if(perm!=="granted")perm=await Notification.requestPermission()}catch(_){}
   PMSG=T("Activando…","Turning on…");pushUI();
-  try{if(perm==="denied")throw new Error(T("las notificaciones de la plataforma están bloqueadas en los ajustes del aparato (Ajustes › Notificaciones › ACRACB DX)","notifications for the platform are blocked in the device settings (Settings › Notifications › ACRACB DX)"));
+  try{if(perm==="denied")throw new Error(T("las notificaciones de la plataforma están bloqueadas en los ajustes del dispositivo (Ajustes › Notificaciones › ACRACB DX)","notifications for the platform are blocked in the device settings (Settings › Notifications › ACRACB DX)"));
     const reg=await swr();if(!reg||!reg.pushManager)throw new Error(T("el service worker no está listo","the service worker is not ready"));
     let sub=await reg.pushManager.getSubscription();if(!sub){const k=await vkey();if(!k)throw new Error(T("no se ha podido hablar con el servidor","could not reach the server"));sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b2u(k)})}
     const R=reglas(),r=await api("/suscribir",{sub:sub.toJSON(),reglas:R,prueba:1,lang:R.lang},20000);if(!r.ok||!r.j||!r.j.id)throw new Error((r.j&&r.j.status)||("HTTP "+r.status));
     put(KP,r.j.id);put(KPH,hash(JSON.stringify(R)));put(KPT,String(Date.now()));put("acracb_push_ep",sub.endpoint||"");await saveId(r.j.id);PMSG=T("Activado. Te llegará un aviso de prueba en unos segundos.","On. A test notification will arrive in a few seconds.")+(r.j.push?" ("+stTxt(await svcName(),r.j.push)+")":"");PDT=0}
   catch(e){PMSG=T("No se ha podido activar: ","Could not turn it on: ")+String(e&&e.message||e)}PBUSY=false;pushUI()}
 async function pushOff(){const id=get(KP);del(KP);del(KPH);del(KPT);del("acracb_push_ep");try{const reg=await swr();const s=reg&&reg.pushManager&&await reg.pushManager.getSubscription();if(s)await s.unsubscribe()}catch(_){}
-  try{if(id)await api("/baja",{id})}catch(_){}await saveId("");PMSG=T("Desactivado en este aparato.","Turned off on this device.");pushUI()}
+  try{if(id)await api("/baja",{id})}catch(_){}await saveId("");PMSG=T("Desactivado en este dispositivo.","Turned off on this device.");pushUI()}
 async function pushRefresh(){const id=get(KP);if(!id)return;const R=reglas(),h=hash(JSON.stringify(R));
   try{const reg=await swr();let s=reg&&reg.pushManager&&await reg.pushManager.getSubscription();
     /* 2.11.248: el iPhone y el iPad a veces borran la suscripción (al actualizar el sistema o la app): se renueva sola si el
        permiso sigue concedido; si no se puede, se avisa en DX › Avisos en vez de quedarse «activado» sin llegar nada */
     if(!s&&reg&&reg.pushManager){try{if(Notification.permission==="granted"){const k=await vkey();if(k)s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b2u(k)})}}catch(_){s=null}
-      if(!s){del(KP);del(KPH);del(KPT);PMSG=T("El aparato ha anulado los avisos con la plataforma cerrada: vuelve a activarlos.","The device cancelled the alerts with the platform closed: turn them on again.");PSIG="";pushUI();return}
+      if(!s){del(KP);del(KPH);del(KPT);PMSG=T("El dispositivo ha anulado los avisos con la plataforma cerrada: vuelve a activarlos.","The device cancelled the alerts with the platform closed: turn them on again.");PSIG="";pushUI();return}
       put(KPH,"")}
     const ep=s.endpoint||"";if(ep===get("acracb_push_ep")&&h===get(KPH)&&Date.now()-(+get(KPT)||0)<7*864e5)return;
     const r=await api("/suscribir",{sub:s.toJSON(),reglas:R},20000);if(r.ok&&r.j&&r.j.id){put(KP,r.j.id);put(KPH,h);put(KPT,String(Date.now()));put("acracb_push_ep",ep);saveId(r.j.id)}}catch(_){}}
@@ -133,19 +133,19 @@ async function svcName(){try{const reg=await swr();const s=reg&&await reg.pushMa
 async function pushDiag(force){const id=get(KP);if(!id||PDBUSY)return;if(!force&&Date.now()-PDT<60000)return;PDBUSY=true;PDT=Date.now();
   try{const r=await api("/aviso?id="+encodeURIComponent(id));const j=r.j||{},svc=await svcName(),L2=[];
     if(!r.ok){PDIAG=T("No se ha podido consultar el estado (","Could not check the status (")+r.status+").";return}
-    if(j.existe===false){PDIAG=T("El servidor no tiene este aparato dado de alta. Desactívalo y vuelve a activarlo.","The server does not have this device signed up. Turn it off and on again.");return}
+    if(j.existe===false){PDIAG=T("El servidor no tiene este dispositivo dado de alta. Desactívalo y vuelve a activarlo.","The server does not have this device signed up. Turn it off and on again.");return}
     if(j.existe===undefined){PDIAG=T("El servidor tiene una versión antigua del Worker: pega la última.","The server runs an old Worker version: paste the latest one.");return}
-    if(j.ult)L2.push(T("Último aviso: ","Last alert: ")+ago(j.ult.at)+" · "+stTxt(svc,j.ult));else L2.push(T("Todavía no se ha enviado ningún aviso a este aparato.","No alert has been sent to this device yet."));
+    if(j.ult)L2.push(T("Último aviso: ","Last alert: ")+ago(j.ult.at)+" · "+stTxt(svc,j.ult));else L2.push(T("Todavía no se ha enviado ningún aviso a este dispositivo.","No alert has been sent to this device yet."));
     const g=j.diag;if(!g)L2.push(T("El servidor aún no ha hecho ningún repaso: comprueba en Cloudflare el disparador de cada 2 minutos.","The server has not checked yet: check the every-2-minutes trigger in Cloudflare."));
     else if(Date.now()-g.at>10*6e4)L2.push(T("El último repaso del servidor fue ","The server last checked ")+ago(g.at)+T(": el disparador de cada 2 minutos no está funcionando.",": the every-2-minutes trigger is not working."));
     else L2.push(T("Repaso del servidor: ","Server check: ")+ago(g.at)+" · "+(g.err?g.err:T(`${g.spots} spots de los últimos 5 min`,`${g.spots} spots from the last 5 min`)));
     const R=j.reglas;if(R){const X=R.X||{},xs=[X.cur&&T("indicativos curiosos","unusual calls"),X.far&&T("DX lejano","far DX"),X.soc&&T("socios de ACRACB","ACRACB members"),X.act&&T("activaciones","activations")].filter(Boolean);
       L2.push(T("Te avisa de: ","Alerts you about: ")+[R.log?T("entidades, bandas y modos que te faltan","entities, bands and modes you need"):T("entidades nuevas (sin log cargado, no sabe cuáles tienes)","new entities (with no log loaded, it does not know which you have)"),R.d?T(`${R.d} DXpediciones`,`${R.d} DXpeditions`):"",...xs].filter(Boolean).join(", ")+T(` · ${R.b||"todas las"} bandas · ${R.m.length?R.m.join("/"):"todos los modos"}`,` · ${R.b||"all"} bands · ${R.m.length?R.m.join("/"):"all modes"}`))}
     PDIAG=L2.join("<br>")}catch(e){PDIAG=T("No se ha podido consultar el estado.","Could not check the status.")}finally{PDBUSY=false;PSIG="";try{pushUI()}catch(_){}}}
-async function pushTest(){const reg=await swr();const sub=reg&&await reg.pushManager.getSubscription();if(!sub){PMSG=T("Este aparato ya no tiene la suscripción: desactiva y vuelve a activar.","This device no longer has the subscription: turn it off and on again.");PSIG="";pushUI();return}
+async function pushTest(){const reg=await swr();const sub=reg&&await reg.pushManager.getSubscription();if(!sub){PMSG=T("Este dispositivo ya no tiene la suscripción: desactiva y vuelve a activar.","This device no longer has the subscription: turn it off and on again.");PSIG="";pushUI();return}
   PMSG=T("Enviando aviso de prueba…","Sending a test alert…");PSIG="";pushUI();
   try{const R=reglas(),r=await api("/suscribir",{sub:sub.toJSON(),reglas:R,prueba:1,lang:R.lang},20000);const svc=await svcName();
-    PMSG=r.j&&r.j.push?T("Aviso de prueba enviado: ","Test alert sent: ")+stTxt(svc,r.j.push)+(r.j.push.st>=200&&r.j.push.st<300?T(". Si no te llega, el bloqueo está en el aparato (permisos de notificaciones o modo Concentración).",". If it does not arrive, the block is on the device (notification permissions or Focus mode)."):"."):T("Respuesta del servidor: ","Server response: ")+(r.status||"?")}
+    PMSG=r.j&&r.j.push?T("Aviso de prueba enviado: ","Test alert sent: ")+stTxt(svc,r.j.push)+(r.j.push.st>=200&&r.j.push.st<300?T(". Si no te llega, el bloqueo está en el dispositivo (permisos de notificaciones o modo Concentración).",". If it does not arrive, the block is on the device (notification permissions or Focus mode)."):"."):T("Respuesta del servidor: ","Server response: ")+(r.status||"?")}
   catch(e){PMSG=T("No se ha podido enviar: ","Could not send: ")+String(e&&e.message||e)}PSIG="";pushDiag(true)}
 function pushUI(){const nw=$("notifw");let w=$("pushw");if(!nw){if(w)w.remove();return}
   const on=!!(window.ACRACB_notifOn&&ACRACB_notifOn());if(!on||!canPush()){if(w)w.remove();return}

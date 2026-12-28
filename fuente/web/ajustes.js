@@ -24,7 +24,9 @@ function foot(){if($("ajf"))return true;const lg=document.querySelector("details
   const p=document.createElement("div");p.id="ajf";p.className="foot note ajf";
   /* 2.11.253: «Exportar · Importar» pasa al bloque «Tus ajustes en otros aparatos» (sync.js), junto al código; aquí quedan tus escuchas */
   /* 2.18.2: sin el enlace «Mis escuchas en ADIF» */p.innerHTML=`<input type="file" id="ajfile" accept="application/json,.json" hidden><p id="ajmsg" class="note ajmsg" hidden aria-live="polite"></p>`;
-  lg.before(p);window.ACRACB_ajexp=exp;window.ACRACB_ajimp=()=>$("ajfile").click();$("ajfile").onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)imp(f);e.target.value=""};return true}
+  lg.before(p);
+  /* 2.18.9: pie ordenado: «Avisar de un fallo», luego los dos desplegables juntos (ajustes en otros dispositivos y aviso legal) y al final el copyright y la versión */
+  try{const cp=document.getElementById("copyl");const cpp=cp&&cp.closest("p.foot");if(cpp&&lg.nextElementSibling!==cpp)lg.after(cpp)}catch(_){}window.ACRACB_ajexp=exp;window.ACRACB_ajimp=()=>$("ajfile").click();$("ajfile").onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)imp(f);e.target.value=""};return true}
 /* primera visita: solo si no hay ajustes guardados de antes */
 function welcome(){let seen=true;try{seen=!!localStorage.getItem("acracb_welcome")||!!localStorage.getItem("acracb_loc")||!!localStorage.getItem("acracb_stopen")}catch(_){}
   if(seen||$("welc"))return true;const sl=document.querySelector(".sline");if(!sl)return false;

@@ -862,5 +862,9 @@
 ": lo que dicen las tres juntas. Si coinciden, la banda está abierta seguro.": ": what the three say together. If they agree, the band is definitely open.",
 "señal": "signal",
 "señales": "signals",
-": son balizas automáticas de muy poca potencia que emiten radioaficionados de todo el mundo. Quien las recibe lo publica en internet al momento. Aquí se cuentan las de más de 2.500 km recibidas en Europa en la última hora: si llegan, la banda está abierta aunque nadie haga contactos.": ": automatic very low power beacons transmitted by radio amateurs all over the world. Whoever receives them publishes it on the internet at once. Here we count those over 2,500 km received in Europe in the last hour: if they arrive, the band is open even if nobody is making contacts."
+": son balizas automáticas de muy poca potencia que emiten radioaficionados de todo el mundo. Quien las recibe lo publica en internet al momento. Aquí se cuentan las de más de 2.500 km recibidas en Europa en la última hora: si llegan, la banda está abierta aunque nadie haga contactos.": ": automatic very low power beacons transmitted by radio amateurs all over the world. Whoever receives them publishes it on the internet at once. Here we count those over 2,500 km received in Europe in the last hour: if they arrive, the band is open even if nobody is making contacts.",
+"¿Falta un concurso o hay una fecha mal": "Is a contest missing or a date wrong",
+"Aquí sale la estrategia en directo de un concurso: qué banda trabajar ahora, hacia dónde y qué multiplicadores buscar. Para verla, pasa a modo concurso o pulsa «ver plan» en un concurso del Calendario.": "This shows a contest's live strategy: which band to work now, in which direction and which multipliers to look for. To see it, switch to contest mode or press «see plan» on a contest in the Calendar.",
+"Pasar a modo concurso": "Switch to contest mode",
+"Qué significa cada columna": "What each column means"
 }

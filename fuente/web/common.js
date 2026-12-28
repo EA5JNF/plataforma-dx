@@ -81,7 +81,9 @@ function clampAll(){CT=null;const R=visRoots();try{longVals();R.forEach(x=>glue(
   if(el.querySelector("details,ul,ol,table,p,div,h2,h3,h4,dl"))return;
   if((el.textContent||"").trim().length<LIM)return;el.dataset.cl="1";el.classList.add("clamp");if(OPENED.has(ckey(el))){el.classList.add("open");el.title=""}else el.title=window.ACRACB_LANG==="en"?"Tap to read it all":"Toca para leer todo"})}
 document.addEventListener("click",ev=>{const el=ev.target.closest(".clamp");if(!el||ev.target.closest("a,button,input,select,.cs"))return;el.classList.toggle("open");const op=el.classList.contains("open");if(op)OPENED.add(ckey(el));else OPENED.delete(ckey(el));el.title=op?"":(window.ACRACB_LANG==="en"?"Tap to read it all":"Toca para leer todo")},true);
-new MutationObserver(ms=>{if(!CT&&window.ACRACB_mut(ms))CT=setTimeout(clampAll,120)}).observe(document.documentElement,{childList:true,subtree:true});
+/* 2.18.9: los retoques de texto (cortar «CW/SSB», unir cifra y unidad, recortar párrafos largos) se hacen antes del siguiente
+   fotograma y no 120 ms después: así un listado que se repinta no se ve primero de una forma y luego de otra (el contenido «saltaba») */
+new MutationObserver(ms=>{if(!CT&&window.ACRACB_mut(ms))CT=requestAnimationFrame(clampAll)}).observe(document.documentElement,{childList:true,subtree:true});
 /* ---------- nombres de entidad cuando el dato llega solo con el número DXCC ---------- */
 const MESX={ene:0,feb:1,mar:2,abr:3,may:4,jun:5,jul:6,ago:7,sep:8,oct:9,nov:10,dic:11,jan:0,apr:3,aug:7,dec:11};
 function dxVigente(d){let m=String(d.until||"").toLowerCase().match(/(\d{1,2})\s*([a-zñ]{3})/);if(!m){const k=String(d.until||"").toLowerCase().match(/([a-z]{3})[a-z]*\.?\s*(\d{1,2})/);if(k)m=[k[0],k[2],k[1]]}if(!m||MESX[m[2]]==null)return true;const now=new Date(),y=now.getFullYear();
@@ -500,9 +502,23 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
   let done=0,tq=0;const fin=()=>{if(done)return;done=1;try{mo.disconnect()}catch(_){}clearTimeout(tq);clearTimeout(tmax);sec.classList.remove("pgin");b.classList.remove("pgsw")};
   const quiet=()=>{clearTimeout(tq);tq=setTimeout(fin,90)};const mo=new MutationObserver(quiet);mo.observe(sec,{childList:true,subtree:true});
   const tmax=setTimeout(fin,400);requestAnimationFrame(()=>setTimeout(quiet,0))};
- const hook=()=>{const g=window.go;if(typeof g!=="function"){setTimeout(hook,50);return}if(g.__ex)return;const w=function(pg){if(pg==="aprende")L();const prev=document.querySelector(".page.on");const r=g.apply(this,arguments);try{settle(prev)}catch(_){}return r};w.__ex=1;window.go=w;
+ const hook=()=>{const g=window.go;if(typeof g!=="function"){setTimeout(hook,50);return}if(g.__ex)return;const w=function(pg){if(pg==="aprende")L();const prev=document.querySelector(".page.on");const r=g.apply(this,arguments);if(pg==="concursos")try{renderCLive()}catch(_){}try{settle(prev)}catch(_){}return r};w.__ex=1;window.go=w;
   if(document.querySelector('.page.on[data-pg="aprende"]'))L()};
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hook);else hook();
  document.addEventListener("click",e=>{const a=e.target&&e.target.closest&&e.target.closest('[data-pg="aprende"],a[href*="aprende"],[data-goref]');if(a)L()},true);
  window.addEventListener("load",()=>setTimeout(()=>{(window.requestIdleCallback||(f=>setTimeout(f,1)))(L,{timeout:4000})},5000));
 })();
+/* 2.18.9: «Ver más» / «Ver menos» en cualquier listado: lo que estabas mirando no se mueve. Al pulsar se anota la última fila visible
+   encima del botón y, cuando el listado se ha vuelto a pintar (a veces con columnas de otro ancho), se corrige el desplazamiento para
+   que esa fila quede donde estaba */
+(function(){const SEL="tr,.sc,li,[data-sck],.hrow,.bnow,.vtile,.satr,.sp";
+ const sig=e=>(e.tagName+"|"+(e.dataset&&e.dataset.sck||"")+"|"+(e.textContent||"").replace(/\s+/g," ").trim().slice(0,80));
+ document.addEventListener("click",ev=>{const b=ev.target&&ev.target.closest&&ev.target.closest(".llmore,[data-calall],[data-clmore],#dxmore");if(!b)return;
+  const top=b.getBoundingClientRect().top;let host=b.parentElement;for(let k=0;k<3&&host&&!host.id;k++)host=host.parentElement;if(!host)return;
+  const cand=[...host.querySelectorAll(SEL)].filter(e=>e.offsetParent!==null&&e.getBoundingClientRect().bottom<=top+1&&e.getBoundingClientRect().bottom>0);
+  const a=cand[cand.length-1];if(!a)return;const s=sig(a),y0=a.getBoundingClientRect().top,hid=host.id;
+  const fix=()=>{const h=document.getElementById(hid);if(!h)return;let best=null;for(const e of h.querySelectorAll(SEL)){if(e.offsetParent!==null&&sig(e)===s){const d=Math.abs(e.getBoundingClientRect().top-y0);if(!best||d<best.d)best={e,d}}}
+   if(best){const dy=best.e.getBoundingClientRect().top-y0;if(Math.abs(dy)>1)window.scrollBy(0,dy)}};
+  setTimeout(()=>{fix();requestAnimationFrame(fix)},0);
+  /* algunos listados se repintan un poco después (con datos o al siguiente ciclo): se sigue corrigiendo durante 0,8 s */
+  try{const mo=new MutationObserver(()=>requestAnimationFrame(fix));mo.observe(host,{childList:true,subtree:true});setTimeout(()=>mo.disconnect(),800)}catch(_){}},false)})();

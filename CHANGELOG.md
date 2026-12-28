@@ -5,6 +5,36 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.18.9
+
+- DXpediciones en la vista compacta del móvil: «hace … min» o «sin spots recientes» va en su propia línea y «¿Lo oyes?», «Anunciar» y «Apuntar» debajo. Antes se pisaban.
+- Pie de página ordenado: «Avisar de un fallo»; debajo, en una sola caja, «Tus ajustes en otros dispositivos» y «Aviso legal, fuentes y privacidad», con el mismo aspecto; al final, el copyright y la versión. En ese bloque se dice «dispositivo» en vez de «aparato».
+- Franja de previsión: las casillas de V-UHF con el mismo color de cada banda que el semáforo del Resumen, en modo claro, oscuro y rojo.
+- Clúster: «Oído desde» dice «Europa (tú)» en vez de «Tu continente (Europa)», que no cabía.
+- Concursos › En directo: fuera del modo concurso ya no sale vacío; explica qué hay ahí y tiene un botón para pasar a modo concurso.
+- Entidades: los selectores de zona, orden y modo ya no se cortan en el móvil.
+- Todas las tarjetas de estaciones muestran rumbo y distancia por los dos caminos. Antes el paso largo solo salía a más de 2.000 km, y las que no traían posición no tenían ni rumbo.
+- Clúster en lista: todos los indicativos del mismo tamaño en pantallas de 390 px o más (antes los largos se encogían hasta la mitad); la frecuencia sigue alineada en todas las filas.
+- «Tus bandas ahora»: la explicación de las tres columnas va en un desplegable, «Qué significa cada columna».
+- Ficha de una estación en el móvil (sobre todo con la plataforma instalada en el iPhone): el indicativo y «Cerrar» quedan fijos arriba, con fondo, y ya no se meten debajo de la hora y la batería.
+- «Ver más» y «Ver el resto» en cualquier listado: lo que estabas mirando ya no se mueve. Los retoques de texto se hacen antes de pintar y no un instante después.
+- Temario: cada figura tiene su propia punta de flecha (con el mismo identificador en 23 figuras, Safari y Firefox podían no dibujarlas). Versión inglesa: traducido «¿Falta un concurso o hay una fecha mal?».
+
+---
+
+- DXpeditions in the compact phone view: «… min ago» or «no recent spots» goes on its own line, with «Do you hear it?», «Post» and «Log» below. Before, they overlapped.
+- Tidier footer: «Report a problem»; below it, in a single box, «Your settings on other devices» and «Legal notice, sources and privacy», with the same look; at the end, the copyright and the version.
+- Forecast strip: the V-UHF boxes use each band's colour, as in the Summary's traffic light, in light, dark and red modes.
+- Cluster: «Heard from» shows «Europe (you)» instead of «Your continent (Europe)», which did not fit.
+- Contests › Live: outside contest mode it is no longer empty; it explains what goes there and has a button to switch to contest mode.
+- Entities: the zone, order and mode selectors are no longer cut off on phones.
+- All station cards show bearing and distance for both paths. Before, the long path only appeared beyond 2,000 km, and cards without a position had no bearing at all.
+- Cluster list: all callsigns the same size on screens of 390 px or more (long ones used to shrink to half); the frequency stays aligned in every row.
+- «Your bands now»: the explanation of the three columns goes in a fold-out, «What each column means».
+- Station sheet on phones (above all with the platform installed on an iPhone): the callsign and «Close» stay fixed at the top, with a background, and no longer slip under the clock and battery.
+- «Show more» in any list: what you were looking at no longer moves. Text adjustments are made before painting, not a moment later.
+- Syllabus: each figure has its own arrowhead (with the same id in 23 figures, Safari and Firefox could fail to draw them). English version: «Is a contest missing or a date wrong?» translated.
+
 ## 2.18.8
 
 - La plataforma abre antes: el temario y el examen (unos 380 kB) se cargan aparte, al abrir Aprende o en un rato libre. En un móvil lento simulado, lo primero aparece en torno a un 30 % antes.

@@ -155,7 +155,7 @@ const ageTag=(a,t)=>a!=null||t?`<span class="sc-age" title="${t?e2(t)+" UTC":""}
 function detOf(o){const g=o.geo;let rumbo="",dist="",pr="";
   /* 2.11.176: lenguaje llano: se muestra solo el camino por el que se oye (el corto, salvo que la previsión vaya por el largo);
      el otro camino queda al pasar el dedo o el ratón, para quien lo quiera */
-  /* 2.13.17: el paso largo solo se enseña si la estación está a más de 2.000 km (o si llega mejor por ahí) */if(g&&(o.lpb||g.km>=2000)){const lkm=g.lkm!=null?g.lkm:Math.max(0,40030-g.km),L=!!o.lpb;
+  /* 2.18.9: el paso largo, siempre (antes solo a más de 2.000 km, y unas tarjetas lo tenían y otras no) */if(g){const lkm=g.lkm!=null?g.lkm:Math.max(0,40030-g.km),L=!!o.lpb;
     const tip=L?T(`Paso corto: ${g.az}° ${cab(g.az)}, ${fk(g.km)} km`,`Short path: ${g.az}° ${cab(g.az)}, ${fk(g.km)} km`):T(`Paso largo: ${g.laz}° ${cab(g.laz)}, ${fk(lkm)} km`,`Long path: ${g.laz}° ${cab(g.laz)}, ${fk(lkm)} km`);
     rumbo=`<span class="nw" title="${tip}">${L?`${g.laz}° ${cab(g.laz)}`:`${g.az}° ${cab(g.az)}`}</span>`;
     dist=`<span class="nw" title="${tip}">${fk(L?lkm:g.km)} km</span>`}
@@ -166,7 +166,7 @@ function detOf(o){const g=o.geo;let rumbo="",dist="",pr="";
     if(why)pr=pr.replace("<b>",`<b title="${why}">`)}
   /* 2.11.188: «Ver más datos» en la misma tarjeta: el otro camino y la previsión del modelo, sin tener que abrir la estación */
   const X=[];
-  /* 2.13.17: el paso largo solo se enseña si la estación está a más de 2.000 km (o si llega mejor por ahí) */if(g&&(o.lpb||g.km>=2000)){const lkm=g.lkm!=null?g.lkm:Math.max(0,40030-g.km),L=!!o.lpb;
+  /* 2.18.9: el paso largo, siempre (antes solo a más de 2.000 km, y unas tarjetas lo tenían y otras no) */if(g){const lkm=g.lkm!=null?g.lkm:Math.max(0,40030-g.km),L=!!o.lpb;
     X.push([L?T("Paso corto","Short path"):T("Paso largo","Long path"),`<span class="nw">${L?`${g.az}° ${cab(g.az)}`:`${g.laz}° ${cab(g.laz)}`}</span> · <span class="nw">${fk(L?g.km:lkm)} km</span>`])}
   if(o.p!=null&&o.p0!=null&&Math.abs(o.p-o.p0)>=2)X.push([T("Previsión","Forecast"),`${o.p0} % <span class="sgnote">${o.p>o.p0?T("(solo con el cálculo; la probabilidad de arriba es mayor porque ahora se oyen estaciones por rutas parecidas a la tuya)","(calculation only; the chance above is higher because stations on paths like yours are being heard now)"):T("(solo con el cálculo; la probabilidad de arriba es menor por lo que se oye ahora o lo que has anotado)","(calculation only; the chance above is lower because of what is heard now or what you noted)")}</span>`]);
   /* 2.11.193: a la vista, solo lo imprescindible para hacer el contacto (split, hacia dónde apuntar, probabilidad y señal);
@@ -181,6 +181,8 @@ window.ACRACB_linkRef=linkRef;
 /* 2.11.188: las tarjetas abiertas con «Ver más datos» siguen abiertas cuando llegan datos nuevos */
 const SCMORE=new Set();
 function card(o){
+  /* 2.18.9: todas las tarjetas con rumbo y distancia: si el spot no trae posición, la de la zona del indicativo (como ya hacían algunas) */
+  if(!o.geo&&o.call){try{const ap=window.ACRACB_areaPos&&ACRACB_areaPos(o.call);if(ap)o.geo=geoOf(ap)}catch(_){}}
   if(o.call&&o.a==null&&!o.t)o=Object.assign({},o,{a:lastAge(o.call)});
   if(o.tags&&o.tags.length){const rs=String((o.ref||"")+" "+(o.cmt||"")).toUpperCase();
     o=Object.assign({},o,{tags:o.tags.map(t=>linkRef(String(t).replace(/<span class="(xtag[^"]*)"([^>]*)>\s*(POTA|SOTA|WWFF|IOTA|LLOTA|GMA)\s*<\/span>/gi,(m,cl,at,p)=>{const mm=rs.match(new RegExp(p.toUpperCase()+"[ :#-]*([A-Z0-9]{1,4}[/-][A-Z0-9/.-]{2,12})"));
@@ -864,7 +866,7 @@ const xfAuto=()=>{try{return contLL(TXP)||""}catch(_){return ""}};
 /* 2.13.60: para «Qué hacer ahora»: continente de quien anuncia un spot y continente de tu locator */
 window.ACRACB_spotFromCont=s=>{try{const fp=Array.isArray(s.from)&&s.from[0]?s.from[0]:null;const by0=(Array.isArray(s.by)?s.by:[s.by])[0];return contLL(fp||(by0&&window.ACRACB_areaPos&&ACRACB_areaPos(by0)))||""}catch(_){return ""}};
 window.ACRACB_myCont=()=>xfAuto();
-function xfSync(){const cs=$("srcs");if(cs){const r=window.ACRACB_hfRaw?ACRACB_hfRaw():"auto";if(cs.value!==r&&[...cs.options].some(o=>o.value===r))cs.value=r;const o=cs.querySelector('option[value="auto"]');if(o){const my=xfAuto();o.textContent=T("Tu continente","Your continent")+(my?" ("+contName(my)+")":"")}}}
+function xfSync(){const cs=$("srcs");if(cs){const r=window.ACRACB_hfRaw?ACRACB_hfRaw():"auto";if(cs.value!==r&&[...cs.options].some(o=>o.value===r))cs.value=r;const o=cs.querySelector('option[value="auto"]');if(o){const my=xfAuto();/* 2.18.9: más corto, igual que en «Oídos»: «Europa (tú)» en vez de «Tu continente (Europa)», que no cabía */o.textContent=my?contName(my)+T(" (tú)"," (you)"):T("Tu continente","Your continent")}}}
 /* 2.13.60: el mismo control en el clúster, el mapa y «Qué hacer ahora»: tu continente · todo el mundo · otro */
 window.ACRACB_contName=k=>contName(k);
 window.ACRACB_afterHF=()=>{MSC=null;try{if(window.ACRACB_ezviz)ACRACB_ezviz()}catch(_){}try{render()}catch(_){}try{heatRender()}catch(_){}try{mapCat()}catch(_){}try{srchRun()}catch(_){}};

@@ -5459,3 +5459,55 @@ html body .sc.scl.scl>.l-r2 :is(.nsb,.nwb,.xtag,.tag){max-width:100%}
 html.bigt body .sc.scl.scl>.l-call{min-width:0!important;overflow:hidden}
 html.bigt body .sc.scl.scl>.l-call .cs{overflow-wrap:anywhere}
 @container (max-width:700px) or (max-width:64em){html.bigt.vl body .sc.scl.scl.scl.scl{column-gap:2px!important}html.bigt.vl body .sc.scl.scl.scl.scl>.l-call{margin-left:2px}}
+/* 2.18.9: DXpediciones en la vista compacta del móvil: «hace … min» (o «sin spots recientes») ocupa su propia línea a todo el ancho
+   y «¿Lo oyes?», «Anunciar» y «Apuntar» van debajo. Antes «hace 11 min» iba en la columna de la estrella (31 px) y lo pisaba «¿Lo oyes?» */
+html.vl body :is(#dxl,.dxlg)>.dxc:not(#zz1):not(#zz2) .dxh-r>.sc-age,html.vc:not(.vl) body .sc.dxc.ohc.ohc.ohc>.sc-h>.dxh-r>.sc-age{grid-column:1/-1!important;grid-row:3!important;justify-self:start!important;white-space:normal!important;min-width:0}
+html.vl body :is(#dxl,.dxlg)>.dxc:not(#zz1):not(#zz2)>.ohbox,html.vc:not(.vl) body .sc.dxc.ohc.ohc.ohc>.ohbox{grid-column:1/-1!important;grid-row:4!important;justify-self:stretch!important;justify-content:flex-start!important}
+html.vl body :is(#dxl,.dxlg)>.dxc:not(#zz1):not(#zz2)>.ohbox>.ohr{flex-wrap:wrap!important}
+/* 2.18.9: pie de página agrupado: los dos desplegables con el mismo aspecto, uno debajo de otro en una sola caja */
+html body :is(.syncw,details.footmore){max-width:720px;margin:0 auto!important;background:var(--panel);border:1px solid var(--line);text-align:left;padding:0 14px}
+html body .syncw{border-radius:10px 10px 0 0;margin-top:14px!important}
+html body details.footmore{border-radius:0 0 10px 10px;border-top:0;margin-bottom:14px!important}
+html body :is(.syncw,details.footmore)>summary{display:flex!important;align-items:center;gap:8px;min-height:46px;cursor:pointer;list-style:none;text-align:left!important;font:600 .95rem var(--f-b,inherit)!important;color:var(--text)!important;border-left:0!important;padding:0!important;background:none!important}
+html body :is(.syncw,details.footmore)>summary::-webkit-details-marker{display:none}
+html body :is(.syncw,details.footmore)>summary::before{content:"▸"!important;color:var(--accent);font-size:.9em;width:1em;flex:0 0 1em}
+html body :is(.syncw,details.footmore)[open]>summary::before{content:"▾"!important}
+html body :is(.syncw,details.footmore)[open]{padding-bottom:10px}
+html body #ajf{text-align:center;margin:18px auto 0}
+html body p.foot.note:has(#copyl){margin:8px auto 28px;text-align:center}
+html body :is(.syncw,details.footmore){box-sizing:border-box;width:calc(100% - 32px)!important;display:block!important}
+html body :is(.syncw,details.footmore)[open]{background:var(--panel)!important;border-left:1px solid var(--line)!important;border-radius:inherit}
+html body .syncw[open]{border-radius:10px 10px 0 0!important}
+html body details.footmore[open]{border-radius:0 0 10px 10px!important}
+html body #syncw.syncw.syncw+details.foot.footmore.footmore{margin-top:0!important}
+html body #syncw.syncw.syncw{margin-bottom:0!important}
+/* el contenedor general separa sus bloques 12 px: aquí los dos desplegables van pegados, como una sola caja */
+html body #syncw.syncw.syncw+details.foot.footmore.footmore{margin-top:-12px!important}
+/* 2.18.9: entidades: los tres selectores (zona, orden y modo) se reparten el ancho y, si no caben, pasan a dos líneas; ya no se cortan en «M..» */
+html body .xhf.cltb{display:flex!important;flex-wrap:wrap!important;gap:6px!important}
+html body .xhf.cltb>label.clsel{flex:1 1 9.5em!important;min-width:0}
+html body .xhf.cltb>label.clsel>select{width:100%!important;max-width:none!important}
+/* 2.18.9: lista estrecha: todos los indicativos del mismo tamaño. Antes los largos (OK/OE1YLS/P, SM7/DM5RC/P) se encogían hasta la mitad.
+   Si el listado tiene sitio (≈ 330 px o más, como en un iPhone), la columna del indicativo se ensancha igual en todas las filas para que
+   quepan 11 caracteres: la frecuencia sigue alineada en todas. Solo en pantallas más estrechas, o con indicativos de 12 o más, se reduce algo */
+@container (min-width:21.6em) and (max-width:700px){
+ html.vl body .sc.scl.scl.scl.scl>.l-call[data-n] .cs{font-size:var(--csz,.93em)!important}
+ html.vl body .sc.scl.scl.scl.scl>.l-call>.stc{min-width:10.3ch!important}
+ html.vl body .sc.scl.scl.scl.scl>.l-call:is([data-n="10"],[data-n="11"]) .cs{letter-spacing:-.03em}
+ html.vl body .sc.scl.scl.scl.scl>.l-call[data-n="12"] .cs{font-size:calc(var(--csz,.93em) * .917)!important}
+ html.vl body .sc.scl.scl.scl.scl>.l-call[data-n="13"] .cs{font-size:calc(var(--csz,.93em) * .846)!important}
+ html.vl body .sc.scl.scl.scl.scl>.l-call[data-n="14"] .cs{font-size:calc(var(--csz,.93em) * .786)!important}
+}
+@container (min-width:401px) and (max-width:700px){html.vl body .sc.scl.scl.scl.scl>.l-call{--csz:1em}html.vl body .sc.scl.scl.scl.scl>.l-call>.stc{min-width:11ch!important}}
+}
+/* 2.18.9: la explicación de las columnas de «Tus bandas ahora», plegada en un desplegable */
+html body #contra details.cotabi>summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:36px;display:flex;align-items:center;gap:6px;list-style:none}
+html body #contra details.cotabi>summary::-webkit-details-marker{display:none}
+html body #contra details.cotabi>summary::before{content:"▸";width:1em}
+html body #contra details.cotabi[open]>summary::before{content:"▾"}
+/* 2.18.9: ficha de una estación en el móvil (sobre todo instalada como app en el iPhone): el indicativo y «Cerrar» no quedan debajo
+   de la hora y la batería; la cabecera fija tiene fondo opaco y respeta la zona segura de arriba */
+@media (max-width:640px){
+ html body .cpop>.cpan{padding-top:calc(14px + env(safe-area-inset-top,0px))!important;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))!important}
+ html body .cpop .cph{position:sticky;top:0;z-index:2;background:var(--panel)!important;margin:calc(-14px - env(safe-area-inset-top,0px)) -14px 6px!important;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 12px!important;opacity:1!important;-webkit-mask-image:none!important;mask-image:none!important}
+}
