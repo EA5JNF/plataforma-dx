@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.18.13
+
+- Pie de página más limpio: flechas iguales en todos los sistemas, textos más ligeros y el copyright y la versión más discretos.
+
+---
+
+- Cleaner page footer: the same arrows on every system, lighter text, and a more discreet copyright and version line.
+
 ## 2.18.12
 
 - Correcciones menores de textos.

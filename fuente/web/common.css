@@ -5526,3 +5526,13 @@ html body :is(#syncw.syncw,details.footmore){max-width:600px!important;padding:0
 html body :is(#syncw.syncw,details.footmore)>summary{min-height:38px!important;font-size:.85rem!important;gap:6px!important}
 html body :is(#syncw.syncw,details.footmore)[open]{padding-bottom:8px!important}
 html body details.footmore[open] :is(p,li){font-size:.82rem}
+/* 2.18.13: pie de página ordenado: flecha dibujada igual en todos los sistemas, textos ligeros y copyright discreto */
+html body :is(#syncw.syncw,details.footmore)>summary{font-weight:500!important;gap:10px!important;padding:0 2px!important}
+html body :is(#syncw.syncw,details.footmore)>summary::before{content:""!important;flex:0 0 auto!important;width:6px!important;height:6px!important;margin:0 2px 0 1px;border:solid var(--muted);border-width:0 1.6px 1.6px 0;transform:rotate(-45deg);transition:transform .15s}
+html body :is(#syncw.syncw,details.footmore)[open]>summary::before{content:""!important;transform:rotate(45deg) translate(-1px,-1px)}
+html body #ajf{margin:16px auto 10px!important}
+html body p.foot.note:has(#copyl){margin:14px auto 28px!important;max-width:600px;padding:0 16px;box-sizing:border-box;font-size:.75rem!important;line-height:1.55;color:var(--muted);text-wrap:balance}
+html body p.foot.note:has(#copyl) :is(#copyl,.fver){font-weight:400!important}
+html body #ajf{margin:14px auto 0!important;line-height:1.2}
+html body #syncw.syncw.syncw{margin-top:2px!important}
+html body p.foot.note:has(#copyl){margin-top:4px!important}
