@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.1
+
+- Pantalla del cuarto de radio: cada página baja solo hasta el final de su contenido, justo encima de la barra; ya no se va al pie de página ni deja un hueco vacío debajo. En el iPhone y el iPad, la pantalla ya no se oscurece ni se bloquea mientras está en marcha, también abierta desde el icono de inicio.
+- DX › Avisos: «Banda abierta hacia…» lleva la etiqueta NUEVO hasta que lo configures, para encontrarlo a la primera.
+
+---
+
+- Shack display: each page scrolls only to the end of its own content, just above the bar; it no longer runs into the page footer or leaves an empty gap below. On iPhone and iPad the screen no longer dims or locks while it is running, also when opened from the Home Screen icon.
+- DX › Alerts: «Band open to…» shows a NEW label until you set it up, so it is easy to find.
+
 ## 2.19.0
 
 - Nueva «Pantalla del cuarto de radio» (en Vista, o con la tecla P): para un monitor o una tele siempre encendidos. Va pasando sola por Ahora, Mapa, DX, Concursos y Sol, baja despacio por cada página, va a pantalla completa y evita que la pantalla se apague. Abajo, la hora UTC y local, el tiempo que queda y los botones Pausa, Siguiente, Ajustes (qué páginas y cada cuánto) y Salir. Si tocas o usas el teclado, se para un minuto.
