@@ -56,6 +56,14 @@ for(const pg of pages){try{go(pg)}catch(e){}await raf();const sec=document.query
       if((s.overflowX==="hidden"||s.overflow==="hidden")&&s.textOverflow!=="ellipsis"&&e.scrollWidth>e.clientWidth+2&&!e.classList.contains("hscr")&&e.tagName!=="DETAILS"&&!e.querySelector("svg,canvas")){
         const tx=[...e.childNodes].filter(x=>x.nodeType===3).map(x=>x.textContent).join("").trim();if(tx)iss.push("CLIP "+nm(e)+" «"+tx.slice(0,30)+"»")}}
     for(const e of vis){if(inClosed(e))continue;const s=getComputedStyle(e);if(s.textOverflow==="ellipsis"&&e.scrollWidth>e.clientWidth+2){const tx=(e.textContent||"").trim();if(tx)iss.push("ELL "+nm(e)+" «"+tx.slice(0,30)+"»")}}
+    /* 2.18.7: «DESBORDA»: texto que se sale de su caja visible (fondo o borde) sin estar recortado; con letra grande era lo que fallaba
+       (p. ej. «Próximas horas»: la cifra se salía de su etiqueta y pisaba la siguiente) */
+    {const boxed=e=>{const s=getComputedStyle(e);return (s.backgroundColor&&s.backgroundColor!=="rgba(0, 0, 0, 0)"&&s.backgroundColor!=="transparent")||parseFloat(s.borderLeftWidth)>0||parseFloat(s.borderRightWidth)>0};
+     const tw=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT);let tn,nd=0;const seenB=new Set();
+     while((tn=tw.nextNode())&&nd<6){if(!tn.textContent.trim())continue;const pe=tn.parentElement;if(!pe||pe.offsetParent===null||inClosed(pe)||pe.closest("svg,select,option,textarea,.leaflet-container,[aria-hidden=true]"))continue;
+      let bx=null;for(let a=pe;a&&a!==sec;a=a.parentElement){const cs=getComputedStyle(a);if(cs.overflowX!=="visible"||a.classList.contains("hscr")){bx=null;break}if(cs.display==="inline"){continue}if(boxed(a)){bx=a;break}}
+      if(!bx||seenB.has(bx))continue;const br=bx.getBoundingClientRect();if(br.width<8)continue;const rg=document.createRange();rg.selectNodeContents(tn);
+      for(const q of rg.getClientRects()){if(q.width<2)continue;if(q.right>br.right+2||q.left<br.left-2){seenB.add(bx);nd++;iss.push("DESBORDA "+nm(bx)+" «"+tn.textContent.trim().slice(0,24)+"» +"+Math.round(Math.max(q.right-br.right,br.left-q.left)));break}}}}
     iss.push(...solapes(sec));if(!hdone){hdone=true;const hd=document.querySelector("header");if(hd)iss.push(...solapes(hd))}
     if(iss.length)out.push(pg+(t?"/"+t:"")+": "+[...new Set(iss)].slice(0,8).join(" | "))}}
 return out})

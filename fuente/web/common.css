@@ -5337,3 +5337,99 @@ html body details.sterr .sthvu0{align-items:center;text-align:center}
 html body .clfns{display:none}
 html.vc body .clfn.clfns{display:block!important}
 html.vc body .clfn.clfnl{display:none!important}
+/* 2.18.7: «Tus bandas ahora»: explicación de las columnas y tabla alineada en todas las pantallas.
+   Cada celda: icono y cifra en la primera línea, la palabra debajo, alineada con la cifra */
+html body #contra .cotabi{margin:4px 0 10px;font-size:.88rem;line-height:1.45}
+html body #contra .cotabi p{margin:0 0 4px}
+html body #contra .cotabi ul{margin:0 0 6px;padding-left:1.2em}
+html body #contra .cotabi li{margin:0 0 2px}
+html body #contra .ctab td.ctv{white-space:normal}
+html body #contra .ctab td.ctv{display:grid!important;grid-template-columns:auto minmax(0,1fr);column-gap:6px;row-gap:0;align-items:center;justify-items:start}
+html body #contra .ctab td.ctv>:is(.dot,.qsw){grid-row:1;grid-column:1;margin:0!important}
+html body #contra .ctab td.ctv>b{grid-row:1;grid-column:2;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+html body #contra .ctab td.ctv>small{grid-row:2;grid-column:2;font-size:.78em;color:var(--muted);line-height:1.2;white-space:nowrap}
+html body #contra .ctab td.ctv>.note{grid-column:1/-1}
+html body #contra .ctab th{text-align:left;white-space:nowrap}
+@media (max-width:600px){
+ html body #contra .ctab tr{display:grid!important;grid-template-columns:minmax(3.6em,auto) repeat(3,minmax(0,1fr))!important;gap:4px 10px!important;align-items:center!important;padding:8px 0!important}
+ html body #contra .ctab th{font-size:.72rem!important;color:var(--muted)}
+ html body #contra .ctab th:last-child{display:none!important}
+ html body #contra .ctab td:first-child{grid-row:1/span 2;align-self:center}
+ html body #contra .ctab td.ctc{grid-column:2/-1!important;grid-row:2}
+ html body #contra .ctab td.ctc .agr{display:inline-block;margin:2px 0 0}
+}
+/* ---- 2.18.7: letra grande (Aa 125–200 %) y pantallas estrechas: nada se sale de su caja ---- */
+/* «Previsión para las próximas horas»: cuatro etiquetas en una fila si caben; si no (letra grande o pantalla estrecha), 2 × 2, nunca 3 + 1 */
+html body :is(#evbt,#vusem) .btgrp.btnx>.btgl{white-space:normal!important;line-height:1.3!important}
+html body :is(#evbt,#vusem) .btnxr{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(clamp(calc(25% - 6px),(22em - 100%) * 999,calc(50% - 6px)),1fr))!important;gap:6px!important}
+html body :is(#evbt,#vusem) .btnxr>.bthx{min-width:0!important;white-space:nowrap;justify-content:center;padding:4px 6px!important}
+/* panel de aperturas especiales: el texto de cada ficha se parte dentro de ella */
+html body .vtile{min-width:0}
+html body .vtile :is(.vtn,.vts,.vtt){overflow-wrap:anywhere;min-width:0}
+/* Kp cada 3 horas: la cifra de encima de cada barra no crece más que la barra */
+html body .kpg>div>span{font-size:clamp(9px,2.6vw,.72rem)!important;letter-spacing:-.04em}
+/* ciclo solar, pasos del examen y fichas en general: las palabras largas se parten antes de salirse */
+html body :is(.chip,.exa .exsteps li,.exa .exsteps li span,.sc,.hrow){overflow-wrap:anywhere}
+html body .exa .exsteps li>*{min-width:0}
+/* explorador de entidades con letra grande: la hora y los spots, en su propia línea */
+html.bigt body .hlist>.hrow.hrow>.ht{flex:1 1 100%!important;margin-left:0!important;text-align:left!important}
+/* 2.18.7: «Tus bandas ahora» cuando no caben las cuatro columnas (móvil estrecho o letra grande): cada banda es una ficha;
+   arriba la banda y la conclusión, debajo una línea por fuente con su nombre a la izquierda */
+html body #contra .scroll{container-type:inline-size}
+@container (max-width:26em){
+ html body #contra .ctab tr:first-child{display:none!important}
+ html body #contra .ctab tr{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:4px 10px!important;padding:10px 0!important}
+ html body #contra .ctab td:first-child{grid-row:1!important;grid-column:1!important;align-self:center}
+ html body #contra .ctab td.ctc{grid-row:1!important;grid-column:2!important;justify-self:end;text-align:right}
+ html body #contra .ctab td.ctc .agr{margin:0}
+ html body #contra .ctab td.ctv{grid-column:1/-1!important;grid-template-columns:6.5em auto minmax(0,1fr)!important;column-gap:8px!important}
+ html body #contra .ctab td.ctv::before{content:attr(data-l);grid-row:1;grid-column:1;color:var(--muted);font-size:.85em}
+ html body #contra .ctab td.ctv>:is(.dot,.qsw){grid-column:2!important}
+ html body #contra .ctab td.ctv>b{grid-column:3!important}
+ html body #contra .ctab td.ctv>small{grid-row:1!important;grid-column:3!important;margin-left:3.2em;white-space:normal}
+ html body #contra .ctab td.ctv>.note{grid-column:2/-1!important}
+}
+/* 2.18.7: balizas «ahora mismo» cuando no cabe la fila (móvil estrecho o letra grande): frecuencia y probabilidad arriba, indicativo y lugar debajo */
+html body .bnows{container-type:inline-size}
+@container (max-width:22em){
+ html body .bnow{grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto auto!important}
+ html body .bnow>.bf{grid-row:1!important;grid-column:1!important}
+ html body .bnow>.bp{grid-row:1!important;grid-column:2!important}
+ html body .bnow>b{grid-row:2!important;grid-column:1/-1!important;overflow-wrap:anywhere}
+ html body .bnow>.note{grid-row:3!important;grid-column:1/-1!important}
+}
+@container (max-width:26em){
+ html body #contra .ctab tr{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:4px 10px!important}
+ html body #contra .ctab td:first-child{flex:1 1 auto}
+ html body #contra .ctab td.ctc{flex:0 1 auto;margin-left:auto;text-align:right}
+ html body #contra .ctab td.ctc .agr{white-space:normal;text-align:center}
+ html body #contra .ctab td.ctv{display:flex!important;flex:1 1 100%;flex-wrap:wrap;align-items:baseline;column-gap:6px!important;row-gap:0!important}
+ html body #contra .ctab td.ctv::before{flex:0 0 6.5em;align-self:center}
+ html body #contra .ctab td.ctv>:is(.dot,.qsw){align-self:center}
+ html body #contra .ctab td.ctv>small{margin-left:0!important;font-size:.85em}
+}
+@container (max-width:26em){
+ html body #contra .ctab td:first-child{order:0}
+ html body #contra .ctab td.ctc{order:1}
+ html body #contra .ctab td.ctv{order:2}
+}
+/* 2.18.7: DXpediciones en tarjetas: «¿Lo oyes?», «Anunciar» y «Apuntar» siempre en su propia fila, al final de la tarjeta
+   (antes podían quedar arriba del todo o junto a «hace … min», pisándose) */
+html body .sc.dxc.ohc>.ohbox{order:20!important;flex:1 1 100%!important;width:100%;grid-column:1/-1!important;grid-row:auto!important;align-self:auto!important;margin-top:6px!important}
+html body .sc.dxc.ohc>.ohbox .ohr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+html.vc body .sc.dxc.ohc.ohc.ohc>.ohbox,html body .sc.dxc.ohc.ohc.ohc>.ohbox{justify-content:flex-start!important;flex-wrap:wrap!important}
+html.vc body .sc.dxc.ohc.ohc.ohc>.ohbox>.ohr,html body .sc.dxc.ohc.ohc.ohc>.ohbox>.ohr{flex-wrap:wrap!important;justify-content:flex-start!important;width:100%!important;max-width:100%!important}
+/* 2.18.7: segunda línea de cada estación del clúster, ordenada: primero país y «por … · hace …»; debajo, todas las etiquetas
+   juntas (clústeres, QSL, referencias de diplomas…) y al final el comentario. Antes las etiquetas se mezclaban con el país */
+html.vl body .sc.scl.scl.scl.scl>.l-r2{justify-content:flex-start!important;align-items:center}
+html.vl body .sc.scl.scl.scl.scl>.l-r2>.r2cty{order:1!important;flex:1 1 auto!important}
+html.vl body .sc.scl.scl.scl.scl>.l-r2>.r2by{order:2!important;margin-left:auto!important}
+html.vl body .sc.scl.scl.scl.scl>.l-r2>.r2p{order:2!important}
+html.vl body .sc.scl.scl.scl.scl>.l-r2>.r2a{order:3!important}
+html.vl body .sc.scl.scl.scl.scl>.l-r2::before{content:"";order:4;flex:1 1 100%;height:0}
+html.vl body .sc.scl.scl.scl.scl>.l-r2>.r2c>*{order:5!important}
+html.vl body .sc.scl.scl.scl.scl>.l-r2>.r2c>.l-ct{order:6!important}
+/* 2.18.7: «Previsión HF para tu estación» con letra grande: «cerrado» y la banda se parten dentro de su ficha */
+html body .hft{min-width:0}
+html body .hft>:is(.hftb,.hftn,.hfto){overflow-wrap:anywhere;min-width:0}
+html.bigt body .hft0 .hftb{font-size:.95rem}

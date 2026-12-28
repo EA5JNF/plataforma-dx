@@ -855,5 +855,12 @@
 ", la previsión del modelo para tu estación": ", the model's forecast for your station",
 ", las estaciones oídas desde Europa en los clústeres en la última hora": ", the stations heard from Europe on the clusters in the last hour",
 ", las señales de más de 2.500 km que se han recibido en Europa en la última hora. La": ", the signals over 2,500 km received in Europe in the last hour. The",
-"las junta: si coinciden, la banda está abierta seguro.": "puts them together: if they agree, the band is definitely open."
+"las junta: si coinciden, la banda está abierta seguro.": "puts them together: if they agree, the band is definitely open.",
+"Cada banda, vista de tres maneras que no dependen unas de otras:": "Each band, seen in three ways that do not depend on each other:",
+": qué parte del mundo debería oírse desde tu estación, según el modelo.": ": how much of the world should be heard from your station, according to the model.",
+": cuántas estaciones de esa banda se han anunciado desde Europa en la última hora.": ": how many stations on that band have been spotted from Europe in the last hour.",
+": lo que dicen las tres juntas. Si coinciden, la banda está abierta seguro.": ": what the three say together. If they agree, the band is definitely open.",
+"señal": "signal",
+"señales": "signals",
+": son balizas automáticas de muy poca potencia que emiten radioaficionados de todo el mundo. Quien las recibe lo publica en internet al momento. Aquí se cuentan las de más de 2.500 km recibidas en Europa en la última hora: si llegan, la banda está abierta aunque nadie haga contactos.": ": automatic very low power beacons transmitted by radio amateurs all over the world. Whoever receives them publishes it on the internet at once. Here we count those over 2,500 km received in Europe in the last hour: if they arrive, the band is open even if nobody is making contacts."
 }

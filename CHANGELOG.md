@@ -5,6 +5,26 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.18.7
+
+- Letra grande (Aa 125–200 %) y pantallas estrechas: nada se sale de su caja. «Previsión para las próximas horas» pasa a 2 × 2 cuando no caben las cuatro; también corregidos el panel de aperturas especiales, las barras de Kp, el ciclo solar, el explorador de entidades, los pasos del examen y las fichas de «Previsión HF». La revisión automática de cada versión comprueba ahora también el texto que se sale de su caja.
+- «Tus bandas ahora»: columnas Previsión, Clúster y WSPR, con una explicación de cada una (qué es WSPR incluido). En pantallas estrechas o con letra grande, cada banda es una ficha: arriba la banda y la conclusión, debajo una línea por fuente.
+- Balizas: con poco ancho, frecuencia y probabilidad arriba y el indicativo y el lugar debajo.
+- Ficha de una estación: el continente y la zona CQ son los de su entidad. Un EA7 salía «España · África · zona CQ 33».
+- Clúster: en la segunda línea de cada estación, primero el país y «por … · hace …»; debajo, todas las etiquetas juntas.
+- DXpediciones en tarjetas: «¿Lo oyes?», «Anunciar» y «Apuntar» siempre en su propia fila, sin pisar «hace … min».
+- DX: «Anunciar spot» y «Mis spots» aparecen a la vez que el buscador; la fila ya no salta al cargar.
+
+---
+
+- Large text (Aa 125–200 %) and narrow screens: nothing spills out of its box. «Forecast for the next hours» becomes 2 × 2 when the four do not fit; also fixed the special openings panel, the Kp bars, the solar cycle, the entity explorer, the exam steps and the «HF forecast» cards. Every release's automatic check now also looks for text spilling out of its box.
+- «Your bands now»: Forecast, Cluster and WSPR columns, each explained (including what WSPR is). On narrow screens or with large text each band is a card: band and conclusion on top, one line per source below.
+- Beacons: with little width, frequency and chance on top, callsign and place below.
+- Station sheet: the continent and CQ zone are those of its entity. An EA7 showed «Spain · Africa · CQ zone 33».
+- Cluster: on each station's second line, first the country and «by … · … ago»; below, all the tags together.
+- DXpeditions as cards: «Do you hear it?», «Post» and «Log» always on their own row, without overlapping «… min ago».
+- DX: «Post spot» and «My spots» appear together with the search box; the row no longer jumps while loading.
+
 ## 2.18.6
 
 - Ahora › Resumen: «Próximas horas» pasa a «Previsión para las próximas horas». Sol › Propagación: «HF para tu estación» pasa a «Previsión HF para tu estación». Así queda claro que salen del modelo, igual que la franja de arriba, y no del clúster.
