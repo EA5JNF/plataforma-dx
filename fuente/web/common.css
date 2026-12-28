@@ -5637,3 +5637,26 @@ html body details.foot.footmore{opacity:1!important}
 html body :is(#syncw.syncw,details.footmore).ftmeas{width:max-content!important;max-width:calc(100% - 32px)!important}
 html body :is(#syncw.syncw,details.footmore).ftmeas>summary{width:max-content!important}
 html body :is(#syncw.syncw,details.footmore).ftfit:not([open]){width:min(var(--ftw),calc(100% - 32px))!important;max-width:calc(100% - 32px)!important}
+/* 2.19.3: lista del clúster y avisos en el móvil, vista completa: la flecha de desplegar se montaba sobre el porcentaje («95%»):
+   su columna medía 6 px y la flecha 15. Ahora la columna mide lo que la flecha */
+
+/* 2.19.3: pie: sin cajas. Solo las dos líneas de texto desplegable, centradas; al abrir una, su contenido aparece debajo */
+html body :is(#syncw.syncw,details.footmore),html body :is(#syncw.syncw,details.footmore)[open]{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html body #syncw.syncw.syncw+details.foot.footmore.footmore{margin-top:0!important}
+/* 2.19.3: lista del clúster y de avisos en el móvil: la flecha de desplegar (y el botón «Ya la tengo» de los avisos) se montaban
+   sobre el porcentaje porque su columna medía 6 px. Ahora la columna mide lo que lleva y, en pantallas estrechas, se gana el
+   sitio juntando un poco las columnas y la frecuencia de los avisos */
+html.vl .sc.scl.scl.scl>.l-hx{min-width:1.15em!important}
+html.vl .sc.scl.scl.scl>.l-hx:has(.alhave){min-width:calc(1.15em + 22px)!important}
+@media (max-width:440px){html.vl .sc.scl.scl.scl{column-gap:4px!important}html.vl body .sc.scl.scl.scl.scl>.l-hx{margin-left:0}
+ html body .alc .sc .l-f{min-width:7.6ch!important;font-size:.92em}}
+@media (max-width:420px){html.vl body .sc.scl.scl.scl.scl>.l-f>b{min-width:4.2em}html body .sc.scl.scl.scl>.l-call{letter-spacing:-.01em}}
+@media (max-width:400px){html.vl .sc.scl.scl.scl{font-size:.94em}}
+@media (max-width:370px){html.vl .sc.scl.scl.scl{font-size:.9em}}
+/* en los avisos (barra de arriba y Avisos DX), en el móvil: «Ya la tengo» y la flecha bajan a la segunda línea, a la derecha,
+   y el porcentaje se queda solo al final de la primera: así cabe todo sin montarse */
+@media (max-width:440px){html.vl body :is(#albar,.alc) .sc.scl.scl.scl.scl{grid-template-areas:"cty call f m b . p p" "r2 r2 r2 r2 r2 r2 x x"!important}
+ html.vl body :is(#albar,.alc) .sc.scl.scl.scl.scl>.l-hx{grid-area:x!important;align-self:center;justify-self:end}
+ html.vl body :is(#albar,.alc) .sc.scl.scl.scl.scl>.l-p{justify-self:end}}
+/* 2.19.3: en tableta, el país partía la palabra por cualquier sitio («Eslov / aquia»): ahora se parte por sílabas, con guion */
+@media (min-width:561px) and (max-width:1100px){html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-cty{overflow-wrap:normal!important;word-break:normal!important;-webkit-hyphens:auto;hyphens:auto}}

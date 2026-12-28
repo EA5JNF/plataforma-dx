@@ -5,6 +5,20 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.3
+
+- Pie de página: sin cajas. Solo las dos líneas desplegables, «Tus ajustes en otros dispositivos» y «Aviso legal, fuentes y privacidad», centradas.
+- Avisos DX y barra de avisos, en el móvil: la flecha de desplegar y el botón «Ya la tengo» ya no tapan el porcentaje; pasan a la segunda línea, a la derecha.
+- Lista del clúster en el móvil: la flecha de desplegar ya no se monta sobre el porcentaje.
+- Lista del clúster en tableta: los países largos se parten por sílabas, con guion, y no a mitad de letra.
+
+---
+
+- Page footer: no boxes. Just the two fold-out lines, «Your settings on other devices» and «Legal notice, sources and privacy», centred.
+- DX alerts and the alert bar, on phones: the fold-out arrow and the «Got it already» button no longer cover the percentage; they move to the second line, on the right.
+- Cluster list on phones: the fold-out arrow no longer sits on top of the percentage.
+- Cluster list on tablets: long country names now break by syllable, with a hyphen, instead of mid-letter.
+
 ## 2.19.2
 
 - Pie de página: las cajas «Tus ajustes en otros dispositivos» y «Aviso legal, fuentes y privacidad» miden ahora lo que su texto, las dos iguales y centradas. Al abrir una, se ensanchan para que quepa lo de dentro.
