@@ -13,7 +13,7 @@ if(S.get("acracb_red")==="1")document.documentElement.classList.add("redn");
 const KEYS=[["A",()=>{const b=document.querySelector(".updrow button,#upd button,#updbtn");if(b)b.click()},T("Actualizar","Update")],
   ["1",()=>go("ahora"),T("Ahora","Now")],["2",()=>go("dx"),"DX"],["3",()=>go("mapa"),T("Mapa","Map")],["4",()=>go("sol"),T("Sol","Sun")],["5",()=>go("concursos"),T("Concursos","Contests")],
   ["/",()=>{go("dx");setTimeout(()=>{const q=document.getElementById("srchq");if(q){q.focus();q.select&&q.select()}},250)},T("Buscar en el clúster","Search the cluster")],
-  ["N",()=>red(!document.documentElement.classList.contains("redn")),T("Modo noche rojo","Red night mode")],["F",()=>{if(window.ACRACB_fs)ACRACB_fs()},T("Pantalla completa","Full screen")],["?",()=>help(),T("Esta ayuda","This help")]];
+  ["N",()=>red(!document.documentElement.classList.contains("redn")),T("Modo noche rojo","Red night mode")],["F",()=>{if(window.ACRACB_fs)ACRACB_fs()},T("Pantalla completa","Full screen")],["P",()=>{if(window.ACRACB_kiosk)ACRACB_kiosk(true)},T("Pantalla del cuarto de radio","Shack display")],["?",()=>help(),T("Esta ayuda","This help")]];
 function go(p){try{window.go?window.go(p):null}catch(_){}}
 function help(){let d=document.getElementById("kbhelp");if(d){d.remove();return}d=document.createElement("div");d.id="kbhelp";d.className="kbhelp";d.setAttribute("role","dialog");
   d.innerHTML=`<b>${T("Atajos de teclado","Keyboard shortcuts")}</b><dl>${KEYS.map(([k,,t])=>`<dt><kbd>${k}</kbd></dt><dd>${t}</dd>`).join("")}</dl><button type="button" class="lnk" id="kbx">${T("Cerrar","Close")}</button>`;
@@ -23,7 +23,10 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   const k=KEYS.find(x=>x[0].toLowerCase()===String(e.key).toLowerCase());if(!k)return;e.preventDefault();k[1]()});
 /* --- novedades para socios: lo último, en lenguaje llano, solo una vez por versión --- */
 /* 2.11.170: novedades cortas y sin tecnicismos: como mucho cuatro, en una línea cada una */
-const NEWS=[["2.18.15",T("Novedades","What's new"),[
+const NEWS=[["2.19.0",T("Novedades","What's new"),[
+  T("Pantalla del cuarto de radio (en Vista o con la tecla P): para un monitor o una tele siempre encendidos, va pasando sola por Ahora, Mapa, DX, Concursos y Sol, a pantalla completa y sin que se apague.","Shack display (in View or with the P key): for a monitor or TV that is always on, it moves by itself through Now, Map, DX, Contests and Sun, full screen and without the screen turning off."),
+  T("DX › Avisos › «Banda abierta hacia…»: elige bandas y zonas y te avisa cuando se abren de verdad, según lo que se está oyendo en el clúster y el Reverse Beacon.","DX › Alerts › «Band open to…»: choose bands and areas and it alerts you when they really open, based on what is being heard in the cluster and the Reverse Beacon.")]],
+ ["2.18.15",T("Novedades","What's new"),[
   T("DX › QRP, mucho más completa: estaciones QRP en el aire ahora, la mejor hora de cada banda con tu potencia QRP, quién te oye y cuánto margen te quedaría, tus kilómetros por vatio y los próximos concursos QRP.","DX › QRP, far more complete: QRP stations on the air now, the best time for each band at your QRP power, who hears you and how much margin you would have, your kilometres per watt and the next QRP contests.")]],
  ["2.18.8",T("Novedades","What's new"),[
   T("La plataforma abre antes, sobre todo en el móvil, y al cambiar de página ya no da saltos.","The platform opens faster, above all on phones, and no longer jumps when you change page."),

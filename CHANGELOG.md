@@ -5,6 +5,20 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.0
+
+- Nueva «Pantalla del cuarto de radio» (en Vista, o con la tecla P): para un monitor o una tele siempre encendidos. Va pasando sola por Ahora, Mapa, DX, Concursos y Sol, baja despacio por cada página, va a pantalla completa y evita que la pantalla se apague. Abajo, la hora UTC y local, el tiempo que queda y los botones Pausa, Siguiente, Ajustes (qué páginas y cada cuánto) y Salir. Si tocas o usas el teclado, se para un minuto.
+- DX › Avisos: nuevo «Banda abierta hacia…». Elige bandas y zonas (Norteamérica, Caribe y Centroamérica, Sudamérica, África, Japón, resto de Asia, Oceanía, Antártida) y te avisa cuando la banda se abre de verdad: dos estaciones distintas o más oyéndose en los últimos 20 minutos entre tu zona y esa otra, según el clúster y el Reverse Beacon. Con las notificaciones activadas, llega también al móvil o al ordenador.
+- Pie de página: «Aviso legal, fuentes y privacidad» ya se ve igual de claro que «Tus ajustes en otros dispositivos» (su caja era algo transparente).
+- Lista del clúster en el móvil: las frecuencias muy largas, como las de QO-100, ya no se salen de la fila.
+
+---
+
+- New «Shack display» (in View, or with the P key): for a monitor or TV that is always on. It moves by itself through Now, Map, DX, Contests and Sun, scrolls slowly down each page, goes full screen and keeps the screen from turning off. At the bottom, UTC and local time, the time left and the Pause, Next, Settings (which pages and how often) and Exit buttons. If you touch it or use the keyboard, it stops for a minute.
+- DX › Alerts: new «Band open to…». Choose bands and areas (North America, Caribbean and Central America, South America, Africa, Japan, rest of Asia, Oceania, Antarctica) and it alerts you when the band really opens: two different stations or more being heard in the last 20 minutes between your area and that other one, according to the cluster and the Reverse Beacon. With notifications on, it also reaches your phone or computer.
+- Page footer: «Legal notice, sources and privacy» now looks as bright as «Your settings on other devices» (its box was slightly transparent).
+- Cluster list on phones: very long frequencies, such as QO-100's, no longer stick out of the row.
+
 ## 2.18.26
 
 - Concursos › Calendario: UK/EI DX Contest CW (último fin de semana completo de abril) y UKSMG Summer Es en 6 m (19 y 20 de junio de 2027). Ya son 215 concursos.

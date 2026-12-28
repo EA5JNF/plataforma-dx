@@ -5595,3 +5595,41 @@ html body :is(#syncw.syncw,details.footmore)>summary{color:var(--fg)!important;f
 html body :is(#syncw.syncw,details.footmore)>summary::before{border-color:var(--muted)!important}
 @media (hover:hover){html body :is(#syncw.syncw,details.footmore)>summary:hover{color:var(--accent)!important}}
 html.redn body :is(#syncw.syncw,details.footmore)>summary{color:#ff0000!important}
+/* 2.19.0: «Banda abierta hacia…», dentro de Avisos DX */
+.bod .bobox{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.bod .bobox>.note{margin:0}
+.bod .bol{font:600 .72rem var(--f-m,monospace);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.bod .bosg{gap:4px}
+.bod .bolist{margin-top:4px}
+.bod .bost{margin:4px 0;line-height:1.45;overflow-wrap:anywhere}
+.bod .bost.bopen{padding:7px 10px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:6px;background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.bod .bok{display:inline-block;padding:0 6px;border-radius:4px;background:var(--accent);color:#fff;font-weight:600;font-size:.85em}
+html.redn .bod .bok{background:#ff0000;color:#000}
+/* 2.19.0: «Pantalla del cuarto de radio» */
+.vmks{width:100%;justify-content:center;margin:2px 0}
+html.kiosk body{padding-bottom:calc(var(--ksh,64px) + 8px)}
+.ksbar{position:fixed;left:0;right:0;bottom:0;z-index:9000;background:var(--panel,var(--bg));border-top:1px solid var(--line);color:var(--fg);padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));box-shadow:0 -4px 16px rgba(0,0,0,.18);transition:opacity .4s}
+.ksbar.ksdim{opacity:.35}.ksbar.ksdim:hover,.ksbar.ksdim:focus-within{opacity:1}
+.ksbar .ksrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ksbar .kst{font-size:1rem;white-space:nowrap}.ksbar .ksn{color:var(--muted);font:500 .85rem var(--f-m,monospace)}
+.ksbar .ksp{flex:1 1 120px;min-width:80px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--fg) 14%,transparent);overflow:hidden}
+.ksbar .ksp i{display:block;height:100%;width:0;background:var(--accent)}
+.ksbar .ksc{font:500 .85rem var(--f-m,monospace);color:var(--muted);white-space:nowrap;min-width:9ch}
+.ksbar .ksb{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.ksbar .ksb .btn{padding:5px 10px;font-size:.85rem}
+.ksbar .ksb .btn[aria-pressed="true"],.ksbar .ksb .btn[aria-expanded="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ksbar .kscfg{display:flex;flex-direction:column;gap:6px;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.ksbar .kscfg[hidden]{display:none}
+.ksbar .ksl{font:600 .72rem var(--f-m,monospace);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ksbar .kscfg small{line-height:1.4}
+html.redn .ksbar .ksp i{background:#ff0000}
+html.redn .ksbar .ksb .btn[aria-pressed="true"],html.redn .ksbar .ksb .btn[aria-expanded="true"]{background:#ff0000;color:#000;border-color:#ff0000}
+@media (max-width:520px){.ksbar .ksp{order:5;flex-basis:100%}.ksbar .ksb{margin-left:0}}
+@media print{.ksbar{display:none}}
+.ksbar .ksclk{font:500 .9rem var(--f-m,monospace);color:var(--muted);white-space:nowrap}.ksbar .ksclk b{color:var(--fg);font-size:1.1rem}
+@media (max-width:520px){.ksbar .ksclk{flex-basis:100%}}
+/* 2.19.0: la caja «Aviso legal, fuentes y privacidad» lleva también la clase general .foot, que la dejaba al 85 % de opacidad:
+   por eso se veía más apagada que «Tus ajustes en otros dispositivos» aunque el color fuera el mismo */
+html body details.foot.footmore{opacity:1!important}
+/* 2.19.0: frecuencias muy largas (10489.540, QO-100) en las filas del clúster: un poco más pequeñas en pantallas estrechas */
+@media (max-width:600px){html.vl .sc.scl .l-f.lfl b{font-size:.86em;letter-spacing:-.01em}}
