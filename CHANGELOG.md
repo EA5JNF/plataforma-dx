@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.18.21
+
+- Concursos › Calendario: 31 QSO parties de estados de EE. UU. y provincias de Canadá (Vermont, Minnesota, British Columbia, Carolina del Norte y del Sur, Idaho, Oklahoma, Wisconsin, Virginia, Michigan, Ontario, Quebec, Florida, 7th Call Area, Nueva Inglaterra, California…), con un filtro propio, «QSO parties». Ya son 183 concursos.
+
+---
+
+- Contests › Calendar: 31 US state and Canadian province QSO parties (Vermont, Minnesota, British Columbia, North and South Carolina, Idaho, Oklahoma, Wisconsin, Virginia, Michigan, Ontario, Quebec, Florida, 7th Call Area, New England, California…), with their own “QSO parties” filter. That makes 183 contests.
+
 ## 2.18.20
 
 - Concursos › Calendario: Mexico RTTY (FMRE), BARTG HF RTTY, CQ-M International DX, Alessandro Volta RTTY, DARC RTTY corto (cada trimestre) y SKCC Weekend Sprintathon (cada mes). Ya son 152 concursos.
