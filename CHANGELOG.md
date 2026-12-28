@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.18.25
+
+- Concursos › Calendario: SKCC Sprint Europe (el primer jueves de cada mes), DRCG WW RTTY, Russian WW RTTY, Makrothen RTTY y las QSO parties de West Virginia, Alabama, Ohio, Hawaii y Texas. Ya son 213 concursos.
+
+---
+
+- Contests › Calendar: SKCC Sprint Europe (first Thursday of every month), DRCG WW RTTY, Russian WW RTTY, Makrothen RTTY and the West Virginia, Alabama, Ohio, Hawaii and Texas QSO parties. That makes 213 contests.
+
 ## 2.18.24
 
 - Concursos › Calendario: las ocho QSO parties de 10-10 International (fonía, CW, digitales, PSK y Weak Signal) y su sprint del 10 de octubre, los dos High Speed Club CW (febrero y noviembre), EUCW 160 m y SCC RTTY Championship. Ya son 203 concursos.

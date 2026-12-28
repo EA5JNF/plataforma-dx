@@ -937,5 +937,10 @@
 "20:00 sáb – 07:00 dom": "20:00 Sat – 07:00 Sun",
 "fonía": "phone",
 "noviembre": "November",
-"qué fin de semana, qué día del mes o qué día de la semana": "which weekend, which day of the month or which day of the week"
+"qué fin de semana, qué día del mes o qué día de la semana": "which weekend, which day of the month or which day of the week",
+"16:00 sáb – 04:00 lun": "16:00 Sat – 04:00 Mon",
+"00:00 sáb – 16:00 dom": "00:00 Sat – 16:00 Sun",
+"15:00 sáb – 03:00 dom": "15:00 Sat – 03:00 Sun",
+"ene–mar, nov–dic": "Jan–Mar, Nov–Dec",
+"abr–oct": "Apr–Oct"
 }
