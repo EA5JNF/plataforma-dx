@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.18.19
+
+- Concursos › Calendario: los concursos de V-UHF de la URE (Combinado, Costa del Sol, Segovia EA1RCS, QSL, Atlántico, Nacional y los cuatro periodos del Invierno V-UHF), con las fechas que publica la URE. Ya son 146 concursos.
+
+---
+
+- Contests › Calendar: the URE V-UHF contests (Combinado, Costa del Sol, Segovia EA1RCS, QSL, Atlántico, Nacional and the four Winter V-UHF periods), on the dates URE publishes. That makes 146 contests.
+
 ## 2.18.18
 
 - Concursos › Calendario: 67 concursos más (136 en total). Entran los de V-UHF y 6 m (IARU Región 1, ARRL, CQ WW VHF, Marconi Memorial), los NAQP, Sweepstakes, Field Day, Rookie Roundup, North American Sprint, los de AGCW, DARC y QRP ARCI y otros de HF.
