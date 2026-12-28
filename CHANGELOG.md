@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.18.23
+
+- Pie de página: «Tus ajustes en otros dispositivos» y «Aviso legal, fuentes y privacidad» se ven con el mismo color y el mismo grosor en todos los navegadores (en Safari la segunda salía en gris).
+
+---
+
+- Page footer: “Your settings on other devices” and “Legal notice, sources and privacy” now share the same colour and weight in every browser (in Safari the second one was grey).
+
 ## 2.18.22
 
 - Concursos › Calendario: UKEICC 80 m (SSB el primer miércoles y CW el último, de septiembre a abril), UK/EI DX SSB, ICWC Medium Speed Test (tres sesiones a la semana) y Worldwide Sideband Activity Contest (cada semana). Ya son 190 concursos.
