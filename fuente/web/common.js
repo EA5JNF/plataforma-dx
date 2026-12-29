@@ -157,7 +157,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 
 /* ---- pantallas muy grandes y televisores: se amplía todo (nítido: todo es texto y SVG) ----
-   Automático: por encima de 2100 px se ve como en una pantalla de 1920 px, ocupando todo el ancho.
+   Automático: por encima de 2600 px se ve como en una pantalla de 2400 px, ocupando todo el ancho.
    Botón «Aa»: tamaño 100 %, 125 %, 150 %, 175 % o 200 % encima de lo automático, para ver la web de lejos (sede, TV, proyector). Se recuerda en el dispositivo. */
 (function(){var STEPS=[1,1.25,1.5,1.75,2],EN=window.ACRACB_LANG==="en";
  function uf(){try{var v=+localStorage.getItem("acracb_zoom");return STEPS.indexOf(v)>=0?v:1}catch(e){return 1}}
@@ -165,7 +165,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   /* 2.3.2: lo automático de las pantallas grandes sigue ampliando todo; lo que eliges con «Aa» agranda la letra
      (y con ella botones y etiquetas), pero la maquetación sigue siendo la del ancho real de la pantalla:
      así en el móvil no se sale nada por los lados y en el ordenador se siguen usando las columnas que caben */
-  var z=w>2100?Math.min(w/1920,h/900):1;z=Math.round(Math.max(1,z)*100)/100;var u=uf();
+  /* 2.19.6: la ampliación automática empieza en 2600 px y es más suave (antes, en 2560 px todo salía un 33 % más grande) */var z=w>2600?Math.min(w/2400,h/1100):1;z=Math.round(Math.max(1,z)*100)/100;var u=uf();
   if(z>1){de.classList.add("bigz");de.style.zoom=z}else{de.classList.remove("bigz");de.style.zoom=""}
   de.style.fontSize=u>1?(u*100)+"%":"";de.classList.toggle("bigt",u>1);de.dataset.tz=u>1?String(Math.round(u*100)):"";de.style.setProperty("--tz",String(u));
   /* el texto normal tiene un tamaño fijo en píxeles según el ancho de pantalla: se multiplica por lo mismo para que todo crezca igual */

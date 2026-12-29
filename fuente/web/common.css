@@ -4001,8 +4001,8 @@ html.bigt .chip .v .nw{white-space:normal;overflow-wrap:anywhere}
 /* listas estrechas de tableta (p. ej. «Qué hacer ahora» en el iPad mini): sin la columna «Publica» (sigue en el desplegable,
    «¿Quién la anuncia?»), para que las etiquetas no se queden sin sitio */
 @container (min-width:561px) and (max-width:719px) and (min-width:40em){
- html.vc.vl .sclh.sclh.sclh.sclh.sclh,html.vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch max-content 6ch 5ch minmax(9ch,12.5ch) 2.2em 5ch max-content minmax(0,1fr) 1.1em!important}
- html:lang(en).vc.vl .sclh.sclh.sclh.sclh.sclh,html:lang(en).vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch max-content 6ch 5ch minmax(9ch,11ch) 2.2em 5ch max-content minmax(0,1fr) 1.1em!important}
+ html.vc.vl .sclh.sclh.sclh.sclh.sclh,html.vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch max-content 6ch 5ch max-content 2.2em 5ch max-content minmax(0,1fr) 1.1em!important}
+ html:lang(en).vc.vl .sclh.sclh.sclh.sclh.sclh,html:lang(en).vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch max-content 6ch 5ch max-content 2.2em 5ch max-content minmax(0,1fr) 1.1em!important}
  html.vc.vl .sclh.sclh.sclh.sclh.sclh>.l-by,html.vc.vl .sc.scl.scl.scl.scl.scl.scl>.l-by{display:none!important}
  html.vc.vl .sclh.sclh.sclh.sclh.sclh>.l-p,html.vc.vl .sc.scl.scl.scl.scl.scl.scl>.l-p{grid-column:7!important}
  html.vc.vl .sclh.sclh.sclh.sclh.sclh>.l-oh,html.vc.vl .sc.scl.scl.scl.scl.scl.scl>.l-oh{grid-column:8!important}
@@ -5758,7 +5758,7 @@ html body .hm2 .hx.now:nth-child(25){justify-self:end!important}
    en vista completa y compacta: sin la columna «Publica» (sigue en el desplegable); la frecuencia y «¿Lo oyes?/Anunciar» toman
    el ancho que necesitan, así nada se pisa ni se sale de la fila */
 @container (min-width:680px) and (max-width:719px) and (min-width:40em){
- html.vl .sclh.sclh.sclh.sclh.sclh.sclh.sclh,html.vl .sc.scl.scl.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch max-content 6ch 5ch minmax(9ch,12.5ch) 2.2em 5ch max-content minmax(0,1fr) 1.1em!important}
+ html.vl .sclh.sclh.sclh.sclh.sclh.sclh.sclh,html.vl .sc.scl.scl.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch max-content 6ch 5ch max-content 2.2em 5ch max-content minmax(0,1fr) 1.1em!important}
  html.vl .sclh.sclh.sclh.sclh.sclh.sclh.sclh>.l-by,html.vl .sc.scl.scl.scl.scl.scl.scl.scl.scl>.l-by{display:none!important}
  html.vl .sclh.sclh.sclh.sclh.sclh.sclh.sclh>.l-cty,html.vl .sc.scl.scl.scl.scl.scl.scl.scl.scl>.l-cty{grid-column:6!important}
  html.vl .sclh.sclh.sclh.sclh.sclh.sclh.sclh>.l-p,html.vl .sc.scl.scl.scl.scl.scl.scl.scl.scl>.l-p{grid-column:7!important}
@@ -5796,3 +5796,12 @@ html body .bcnmap .lvland{vector-effect:non-scaling-stroke}
  html.vl body :is(#dxl,.dxlg)>.dxc.dxc.dxc:not(#zz1):not(#zz2):not(#zz3){grid-template-columns:minmax(0,15rem) minmax(0,1fr) auto auto auto!important}
  html.vl body :is(#dxl,.dxlg)>.dxc.dxc.dxc:not(#zz1):not(#zz2):not(#zz3)>.ohbox{grid-row:1!important;grid-column:5!important}
 }
+/* 2.19.6: tamaño de letra en tableta, ordenador y pantallas grandes: el texto normal baja a 14 px a partir de 700 px de
+   ancho (en el móvil sigue en 15 px) y ya no sube a 18 px a partir de 1800 px. La cabecera conserva su tamaño */
+@media (min-width:700px){html body{font-size:14px}html body header.top{font-size:15px}}
+@media (min-width:1800px){html body{font-size:15px}html body header.top{font-size:18px}html body .nav button{font-size:.92rem}}
+html.bigz body{font-size:15px}
+/* 2.19.6: lista del clúster con cabecera (ordenador): «Frec.» y «Modo» empiezan donde empiezan la frecuencia y la etiqueta
+   del modo, como el resto de columnas (antes «Modo» quedaba a la izquierda de SSB y «Frec.» a la derecha de la cifra) */
+html.vl body .sclh.sclh.sclh>:is(.l-f,.l-m){text-align:left!important;justify-self:start!important}
+html.vl body .sclh.sclh.sclh~.sc.scl.scl.scl>.l-m,html.vl body .sclh.sclh.sclh~* .sc.scl.scl.scl>.l-m{justify-self:start!important;text-align:left!important}

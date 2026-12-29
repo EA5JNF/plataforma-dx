@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.6
+
+- Tableta, ordenador y pantallas grandes: letra más pequeña. El texto normal pasa a 14 px desde 700 px de ancho y ya no sube a 18 px en pantallas de más de 1800 px; la ampliación automática empieza ahora en 2600 px y es más suave (en una pantalla de 2560 px todo salía un 33 % más grande). En el móvil no cambia nada.
+- Lista del clúster en el ordenador: «Frec.» y «Modo» quedan justo encima de la frecuencia y de la etiqueta del modo.
+
+---
+
+- Tablet, computer and large screens: smaller text. Normal text is now 14 px from 700 px wide and no longer rises to 18 px on screens over 1800 px; automatic enlargement now starts at 2600 px and is gentler (on a 2560 px screen everything was 33 % larger). Nothing changes on phones.
+- Cluster list on computer: «Freq.» and «Mode» sit right above the frequency and the mode label.
+
 ## 2.19.5
 
 - DXpediciones en ordenador: sin huecos grandes; el indicativo ocupa siempre el mismo ancho, así la fecha y la frecuencia empiezan en el mismo sitio en todas, y en pantallas anchas cada expedición cabe en una sola línea.
