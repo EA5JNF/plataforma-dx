@@ -161,3 +161,5 @@ let n=0;(function tick(){const a=news(),b=repBtn();if(a&&b)return;if(++n<60)setT
     ()=>{if(typeof st!=="undefined"&&st.page!=="dx"&&typeof renderSide==="function")renderSide()}];
   let i=0;const step=()=>{if(i>=jobs.length)return;if(document.hidden)return setTimeout(step,2000);try{jobs[i]()}catch(_){}i++;ric(step)};
   setTimeout(()=>ric(step),6000)})();
+/* 2.19.4: la gráfica del ciclo solar se dibuja al ancho real; si la ventana cambia mucho de ancho, se vuelve a dibujar */
+(function(){let t=0;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(()=>{try{const el=document.getElementById("cycle");if(el&&el.offsetParent&&typeof renderCycle==="function"&&Math.abs(el.clientWidth-(+el.dataset.cw||0))>60)renderCycle()}catch(e){}},300)})})();

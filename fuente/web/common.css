@@ -5741,6 +5741,8 @@ html body .sc.scl .l-f.lfl>b:not(:has(.fq10)){padding-right:0;min-width:0!import
  html.vl body :is(#dxl,.dxlg)>.dxc.dxc:not(#zz1):not(#zz2):not(#zz3)>.ohbox{grid-column:1/-1!important;grid-row:2!important;justify-self:end!important;justify-content:flex-end!important;margin-top:0!important}
  html.vl body :is(#dxl,.dxlg)>.dxc.dxc:not(#zz1):not(#zz2):not(#zz3)>.ohbox>.ohr{justify-content:flex-end!important;width:auto!important}
  html.vl body :is(#dxl,.dxlg)>.dxc.dxc:not(#zz1):not(#zz2):not(#zz3){row-gap:2px!important}
+ html.vl body :is(#dxl,.dxlg)>.dxc.dxc:not(#zz1):not(#zz2):not(#zz3){grid-template-columns:minmax(0,15rem) minmax(0,1fr) auto auto 0!important;column-gap:1.5rem!important}
+ html.vl body :is(#dxl,.dxlg)>.dxc.dxc:not(#zz1):not(#zz2):not(#zz3)>.sc-f{justify-self:start!important}
 }
 /* 2.19.4: Hora a hora: cada hora va centrada sobre su columna (antes iba pegada al borde izquierdo) y la hora de ahora
    lleva su número; su columna se resalta con un marco por dentro, sin agrandarse, para que no pise a las vecinas
@@ -5775,13 +5777,11 @@ html body .hm2 .hx.now:nth-child(25){justify-self:end!important}
  html.vl:not(.vc) .sc.scl.scl.scl.scl.scl.scl.scl.scl.scl{grid-template-columns:auto auto auto auto auto minmax(0,1fr) auto auto!important}
  html.vl:not(.vc) .sclh.sclh.sclh.sclh.sclh.sclh.sclh.sclh{display:none!important}
 }
-/* 2.19.4: Balizas: en pantallas anchas el mapa no pasa de 1200 px (los rótulos crecían con él hasta tapar medio mapa)
+/* 2.19.4: Balizas: el mapa se dibuja al ancho real (los rótulos ya no crecen con él)
    y el anillo de una baliza en el borde ya no se corta */
-html body .bcnmap{max-width:1200px;margin-inline:0}
 html body .bcnmap svg{overflow:visible}
-/* 2.19.4: pantallas anchas: la gráfica del ciclo solar no pasa de 1200 px (sus rótulos crecían con ella), los botones
+/* 2.19.4: pantallas anchas: los botones
    «Lo oigo / No lo oigo» no pasan de 640 px y el selector de «Qué practicar» del examen no ocupa toda la pantalla */
-html body .cychart{max-width:1200px}
 html body .ohd-b{max-width:640px}
 html body .exa .exsel{flex:0 1 32rem!important}
 /* 2.19.4: Libro de guardia: el aviso vacío bajo el formulario ya no deja un hueco */
@@ -5789,3 +5789,10 @@ html body .lbmsg:empty{display:none}
 /* 2.19.4: listado muy estrecho para su tamaño de letra (móvil con la letra al 150 %): la caja de la frecuencia baja a 6
    cifras para que la fila no se salga; sigue alineada por la derecha */
 @container (max-width:20em){html body .sc.scl.scl .l-f>b{min-width:6ch!important}}
+html body .bcnmap .lvland{vector-effect:non-scaling-stroke}
+/* 2.19.4: DXpediciones en pantallas anchas: toda la expedición en una sola línea (indicativo, frecuencia, último spot,
+   probabilidad y botones), sin huecos grandes entre medias */
+@media (min-width:1500px){
+ html.vl body :is(#dxl,.dxlg)>.dxc.dxc.dxc:not(#zz1):not(#zz2):not(#zz3){grid-template-columns:minmax(0,15rem) minmax(0,1fr) auto auto auto!important}
+ html.vl body :is(#dxl,.dxlg)>.dxc.dxc.dxc:not(#zz1):not(#zz2):not(#zz3)>.ohbox{grid-row:1!important;grid-column:5!important}
+}

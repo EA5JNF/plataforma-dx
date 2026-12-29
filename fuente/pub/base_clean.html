@@ -2165,7 +2165,7 @@ let BCNTBL=false,BMB=-1,BLAND=null;
 let BLANDN=null;function bcnLand(W,H,pr){if(BLAND)return BLAND;try{const topo=JSON.parse($("world").textContent);const land=topojson.feature(topo,topo.objects.countries||topo.objects.land);const pa=d3.geoPath(pr);
   const fix=g=>{if(!g)return g;const polys=g.type==="Polygon"?[g.coordinates]:g.type==="MultiPolygon"?g.coordinates:[];polys.forEach(q=>{if(d3.geoArea({type:"Polygon",coordinates:q})>2*Math.PI)q.forEach(r=>r.reverse())});return g};
   /* 2.11.139: coordenadas con un decimal (el mapa mide 720 px): el contorno pesa menos de la mitad */BLAND=(land.features||[land]).map(f=>{fix(f.geometry);return `<path d="${(pa(f)||"").replace(/(\.\d)\d+/g,"$1")}" class="lvland"/>`}).join("")}catch(e){BLAND=""}return BLAND}
-function bcnMapSvg(data){if(typeof d3==="undefined"||typeof topojson==="undefined")return "";const W=720,H=360;const pr=d3.geoEquirectangular().fitSize([W,H],{type:"Sphere"});
+function bcnMapSvg(data){if(typeof d3==="undefined"||typeof topojson==="undefined")return "";/* 2.19.4: en pantallas anchas el dibujo toma el ancho real, así los rótulos y anillos conservan su tamaño; las tierras (calculadas a 720) se escalan */const BW=(document.querySelector("#bcn .bcnmap")||{}).clientWidth||0;const W=Math.max(720,Math.round(BW/1.35)),H=W/2,BK=W/720;const pr=d3.geoEquirectangular().fitSize([W,H],{type:"Sphere"});
   const me=pr(TXP);const k=BMB>=0?BMB:null;
   const col=p=>p>=.7?"#22c55e":p>=.5?"#84cc16":p>=.3?"#eab308":p>=.15?"#f97316":p>=.05?"#b91c1c":"#475569";
   let dots="",ons="";data.forEach(d=>{const q=pr([d.b[2],d.b[3]]);if(!q)return;const p=k==null?d.best:(d.ps[k].na?0:d.ps[k].p);
@@ -2173,7 +2173,7 @@ function bcnMapSvg(data){if(typeof d3==="undefined"||typeof topojson==="undefine
     d.ps.forEach((x,j)=>{if(!x.on)return;const bi=BFQ[j][1];const lx=q[0]>W-150?q[0]-12:q[0]+12,an=q[0]>W-150?"end":"start";
       ons+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="11" fill="none" stroke="${BC[bi]}" stroke-width="3"/><text x="${lx.toFixed(1)}" y="${(q[1]+4).toFixed(1)}" text-anchor="${an}" class="bml" fill="${BC[bi]}">${esc(d.b[0])} ${BFQ[j][0]}</text>`})});
   const seg=`<div class="seg bmseg" role="group" aria-label="Color de los puntos"><span class="segl">Color</span><button data-bmb="-1" aria-pressed="${k==null}">Mejor banda</button>${BFQ.map(([f,bi],j)=>`<button data-bmb="${j}" aria-pressed="${k===j}"><i style="background:${BC[bi]}"></i>${BANDS[bi]}</button>`).join("")}</div>`;
-  return `<h3 class="bmh">Dónde están y cuáles emiten ahora</h3>${seg}<div class="bcnmap"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mapa de las balizas NCDXF"><g class="bcnlph"></g>${dots}${me?`<rect x="${(me[0]-5).toFixed(1)}" y="${(me[1]-5).toFixed(1)}" width="10" height="10" fill="#fff" stroke="#000"/>`:""}${ons}</svg></div>
+  return `<h3 class="bmh">Dónde están y cuáles emiten ahora</h3>${seg}<div class="bcnmap"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mapa de las balizas NCDXF"><g transform="scale(${BK})"><g class="bcnlph"></g></g>${dots}${me?`<rect x="${(me[0]-5).toFixed(1)}" y="${(me[1]-5).toFixed(1)}" width="10" height="10" fill="#fff" stroke="#000"/>`:""}${ons}</svg></div>
    <p class="bmleg"><span><i style="background:#22c55e"></i>≥70 %</span><span><i style="background:#84cc16"></i>50–70</span><span><i style="background:#eab308"></i>30–50</span><span><i style="background:#f97316"></i>15–30</span><span><i style="background:#b91c1c"></i>5–15</span><span><i style="background:#475569"></i>&lt;5</span><span><b class="bmring"></b>${window.ACRACB_LANG==="en"?"transmitting now, in its band color":"emite ahora, en el color de su banda"}</span><span><i style="background:#fff;border:1px solid #000"></i>tú</span></p>`}
 /* 2.10.32: las balizas pasan a ser una pestaña de Sol (son la prueba directa de la propagación) */
 function renderBcn(){if(st.page!=="sol"&&!st.ly.bcn)return;const {slot,left}=bcnNow(),lh=localNow();
@@ -2275,7 +2275,7 @@ function cycData(){if(!CYC)return null;return memo("cyc|"+(L.cycle?JSON.stringif
   let lastS=-1;ms.forEach((v,i)=>{if(v!=null)lastS=i});let lastM=-1;m.forEach((v,i)=>{if(v!=null)lastM=i});
   return {m,ms,pb,nb,lastS,lastM}})}
 function nowIdx(){const d=new Date();return (d.getUTCFullYear()-2008)*12+d.getUTCMonth()}
-function cycChart(D,W){W=W||800;const N=W<600,H=N?320:300,l=38,r=12,t=14,b=30,X0=0,X1=cIdx("2031-01"),Y1=220;
+function cycChart(D,W){W=W||800;const N=W<600,H=N?320:Math.max(300,Math.min(520,Math.round(W*.3))),l=38,r=12,t=14,b=30,X0=0,X1=cIdx("2031-01"),Y1=220;
   const x=i=>l+(i-X0)/(X1-X0)*(W-l-r),y=v=>t+(1-v/Y1)*(H-t-b);const now=nowIdx();
   const line=(arr,from,to)=>{let p="",on=false;for(let i=from;i<=to;i++){const v=arr[i];if(v==null){on=false;continue}p+=(on?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1);on=true}return p};
   let s=`<svg viewBox="0 0 ${W} ${H}" class="cycsvg" role="img" aria-label="Número de manchas solares de 2008 a 2030: observado, suavizado y previsiones">`;
@@ -2298,7 +2298,7 @@ function bandsForSSN(v){if(v>=100)return "10 y 12 m abren casi a diario de sol a
   if(v>=60)return "10 y 12 m abren muchos días a mediodía, sobre todo en otoño y primavera y hacia el sur. 15 y 17 m son las más fiables de día y 20 m aguanta de día y buena parte de la noche.";
   if(v>=30)return "10 m abre sobre todo hacia el sur y, en verano, por esporádica E. 15 y 17 m mandan de día, y 40 y 80 m ganan peso de noche.";
   return "Las bandas altas abren poco. 20 m es la banda del día, y 40, 80 y 160 m dan su mejor DX de noche por el bajo ruido y la poca absorción."}
-function renderCycle(){const el=$("cycle");if(!el)return;const CW=(el.clientWidth||800)<600?440:800;const D=cycData();if(!D){el.innerHTML="";return}
+function renderCycle(){const el=$("cycle");if(!el)return;const EW=el.clientWidth||800,CW=EW<600?440:Math.max(800,Math.round((EW-32)/1.35));el.dataset.cw=EW;const D=cycData();if(!D){el.innerHTML="";return}
   const now=nowIdx(),iMax=cIdx("2024-10"),iMin=cIdx("2019-12"),sinceMax=now-iMax,sinceMin=now-iMin;
   const sm=D.ms[D.lastS],pct=Math.round(sm/160.9*100);const nNow=D.nb[now]?D.nb[now][0]:null,n12=D.nb[now+12]?D.nb[now+12][0]:null,est=nNow??sm;
   const endI=cIdx("2030-12"),prog=Math.max(0,Math.min(100,Math.round(sinceMin/(endI-iMin)*100)));

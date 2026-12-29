@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.5
+
+- DXpediciones en ordenador: sin huecos grandes; el indicativo ocupa siempre el mismo ancho, así la fecha y la frecuencia empiezan en el mismo sitio en todas, y en pantallas anchas cada expedición cabe en una sola línea.
+- Ciclo solar y mapa de balizas: vuelven a ocupar todo el ancho de la tarjeta y se dibujan a la medida de la pantalla, con rótulos de tamaño normal (antes crecían con la pantalla o dejaban media tarjeta vacía).
+
+---
+
+- DXpeditions on computer: no large gaps; the call always takes the same width, so date and frequency start in the same place on every one, and on wide screens each expedition fits on a single line.
+- Solar cycle and beacon map: they use the full width of the card again and are drawn to the size of the screen, with normal-size labels (before, they grew with the screen or left half the card empty).
+
 ## 2.19.4
 
 - Lista del clúster en el móvil: las frecuencias vuelven a quedar alineadas (con 2.19.3 se descolocaban las de 20 m y más). En los avisos, los kHz de todas las filas terminan en el mismo sitio y la décima va aparte.
