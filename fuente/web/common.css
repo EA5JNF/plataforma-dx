@@ -5730,7 +5730,7 @@ html body .sc.scl .l-f>b .fq10{position:absolute!important;right:0!important;lef
 
 html body .sc.scl .l-f.lfl>b:not(:has(.fq10)){padding-right:0;min-width:0!important}
 @container (min-width:720px) and (max-width:1060px) and (min-width:40em){
- html.vl .sclh.sclh.sclh.sclh.sclh.sclh,html.vl .sc.scl.scl.scl.scl.scl.scl.scl{grid-template-columns:7ch var(--lfw,7.4em) 5.5ch 4.5ch 10ch minmax(7ch,12ch) minmax(6ch,8ch) 5ch var(--ohw,8.4em) minmax(0,1fr) 1.1em!important}
+ html.vl .sclh.sclh.sclh.sclh.sclh.sclh,html.vl .sc.scl.scl.scl.scl.scl.scl.scl{grid-template-columns:6.2ch var(--lfw,7.4em) 5.5ch 4.5ch 12ch minmax(6ch,10ch) minmax(6ch,7ch) 5ch var(--ohw,8.4em) minmax(0,1fr) 1.1em!important}
 }
 /* 2.19.4: Sol ahora: las tres imágenes se reparten el ancho de la tarjeta en tableta y ordenador (hasta 460 px cada una) */
 @media (min-width:700px){html body .swim{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:1420px!important}html body .swim+details.swhow,html body #sunnow .note{max-width:none}}
@@ -5812,7 +5812,7 @@ html.vl body .sclh.sclh.sclh~.sc.scl.scl.scl>.l-m,html.vl body .sclh.sclh.sclh~*
  html body .sc.scl.scl.scl .l-f>b,html body .sc.scl.scl.scl .l-f.lfl>b:not(:has(.fq10)){min-width:10ch!important;padding-right:2ch!important}
 }
 @container (min-width:1241px){
- html.vl body .sclh.sclh.sclh,html.vl body .sc.scl.scl.scl{--lcols:6ch 9.4em 5.6em 6ch 13ch minmax(9ch,17ch) minmax(8ch,12ch) 7.5ch 6.5ch 5ch 13.2em minmax(5em,1fr) var(--lx,1.1em)!important}
+ html.vl body .sclh.sclh.sclh,html.vl body .sc.scl.scl.scl{--lcols:6ch 9.4em 5.6em 6ch 13ch minmax(9ch,17ch) minmax(8ch,12ch) 7.5ch 6.5ch 5.5ch 14.6em minmax(5em,1fr) var(--lx,1.1em)!important}
 }
 @container (min-width:901px) and (max-width:1240px){
  html.vl body .sclh.sclh.sclh,html.vl body .sc.scl.scl.scl{--lcols:6ch 9.4em 5.6em 6ch 13ch minmax(9ch,17ch) 7ch 5ch 34px minmax(7em,1fr) var(--lx,1.1em)!important}
@@ -5871,3 +5871,22 @@ html body #ajf.ajf #repbtn{min-height:28px!important;padding:2px 6px!important;f
 /* 2.19.8: móvil, vista completa: menos margen tras la frecuencia (19 → 8 px); con indicativos largos y «100%» la flecha
    de la fila se salía 4 px por la derecha */
 @container (max-width:440px){html body .sc.scl.scl.scl:not(.alr)>.l-f{padding-right:8px!important}}
+/* 2.19.9: ordenador: más aire entre columnas y entre «Prob.», «¿Lo oyes?» y «Anunciar» (iban pegados) */
+@container (min-width:1241px){
+ html.vl body .sclh.sclh.sclh.sclh,html.vl body .sc.scl.scl.scl.scl{column-gap:12px!important}
+ html.vl body .sc.scl.scl.scl.scl>.l-p,html.vl body .sclh.sclh.sclh.sclh>.l-p{justify-self:end!important;text-align:right!important}
+ html.vl body .sc.scl.scl.scl.scl>.l-oh .ohr{gap:12px!important;column-gap:12px!important}
+ html.vl body .sc.scl.scl.scl.scl>.l-oh{padding-left:6px!important}
+}
+@container (min-width:1241px){html.vl body .sc.scl.scl.scl.scl>.l-oh .ohsp:not(.ohlg){margin-left:12px!important}}
+@container (min-width:901px) and (max-width:1240px){html.vl body .sclh.sclh.sclh.sclh,html.vl body .sc.scl.scl.scl.scl{column-gap:12px!important}}
+@container (min-width:901px){html.vl body .sclh.sclh.sclh.sclh.sclh:not(#zz),html.vl body .sc.scl.scl.scl.scl.scl:not(#zz){column-gap:12px!important}}
+/* 2.19.9: tableta: el título «Comentario» de la lista no se corta con puntos suspensivos */
+@container (min-width:561px) and (max-width:1060px){html.vl body .sclh.sclh.sclh.sclh>.l-tags{overflow:visible!important;text-overflow:clip!important;white-space:nowrap}}
+/* 2.19.9: Avisos en ordenador: el motivo del aviso («V-UHF a tu alcance · …») pasa a una segunda línea si no cabe,
+   en vez de cortarse con puntos suspensivos */
+@container (min-width:901px){html body .alc .sc.scl.scl.scl.alr>.l-tags,html body .alc .sc.scl.scl.scl.alr>.l-tags *{white-space:normal!important;text-overflow:clip!important;overflow:visible!important}
+html body .alc .sc.scl.scl.scl.alr>.l-tags{flex-wrap:wrap!important;min-width:0}}
+/* 2.19.9: Safari, avisos en el móvil con letra grande: la segunda línea (quién lo publica y las etiquetas) se montaba
+   sobre la frecuencia; Safari calculaba mal su altura con «display:contents», así que aquí las etiquetas van en su propio bloque */
+@container (max-width:440px){html.vl body .sc.scl.scl.scl.scl.alr>.l-r2>.r2c{display:flex!important;flex-wrap:wrap;gap:2px 8px;align-items:center;min-width:0}}

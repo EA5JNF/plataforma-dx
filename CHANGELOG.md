@@ -5,6 +5,18 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.9
+
+- Lista del clúster en el ordenador: más separación entre columnas; «Prob.», «¿Lo oyes?» y «Anunciar» ya no van pegados.
+- Lista del clúster en tableta: los indicativos largos (EA6/MW0MZM/P) ya no pisan el país.
+- Avisos: en el ordenador el motivo del aviso pasa a una segunda línea en vez de cortarse; en Safari del móvil con letra grande, la segunda línea ya no se monta sobre la frecuencia.
+
+---
+
+- Cluster list on computer: more room between columns; «Prob.», «Can you hear it?» and «Announce» no longer run together.
+- Cluster list on tablet: long calls (EA6/MW0MZM/P) no longer overlap the country.
+- Alerts: on computer the alert reason moves to a second line instead of being cut off; in Safari on phones with large text, the second line no longer sits on top of the frequency.
+
 ## 2.19.8
 
 - Pie de página agrupado: «Avisar de un fallo», «Tus ajustes en otros dispositivos» y «Aviso legal, fuentes y privacidad» van juntos, en letra pequeña y sin huecos; ocupan un tercio menos.
