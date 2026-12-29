@@ -5,6 +5,30 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.10
+
+- Revisión de todas las pestañas en modo claro, rojo y en inglés, del móvil a 2560 px.
+- Avisos en el móvil: la etiqueta «DXpedición» o «Indicativo especial» ya no sale aplastada o cortada; va debajo del país.
+- Entidades en el móvil: con un país de nombre largo, «hace … · spots» baja entero a la línea siguiente en vez de partirse palabra a palabra.
+- Clúster en tableta: «él mismo» y «G7PNF +2» ya no se parten en la columna Publica.
+- Inglés: «Do you hear it?» ya no se parte en dos líneas ni pisa el comentario, y las frecuencias con décima caben en tableta.
+- Balizas: los rótulos de balizas cercanas ya no se montan unos sobre otros.
+- Sol › Previsión: la gráfica de 27 días ya no deja un hueco vacío encima de las barras.
+- Pantallas anchas: las tablas de pocas columnas (Aciertos, QRP…), la botonera de Club, el formulario del libro de guardia y «Aprende» tienen un ancho cómodo.
+- Barra «Aviso DX» en ventanas de 700–900 px: la flecha ya no se sale.
+
+---
+
+- Review of every tab in light, red and English, from phone to 2560 px.
+- Alerts on phones: the «DXpedition» or «Special call» tag is no longer squashed or cut; it goes under the country.
+- Entities on phones: with a long country name, «… ago · spots» moves whole to the next line instead of breaking word by word.
+- Cluster on tablet: «self» and «G7PNF +2» no longer break in the Spotter column.
+- English: «Do you hear it?» no longer breaks into two lines or covers the comment, and frequencies with a tenth fit on tablets.
+- Beacons: labels of nearby beacons no longer sit on top of each other.
+- Sun › Forecast: the 27-day chart no longer leaves an empty gap above the bars.
+- Wide screens: tables with few columns (Accuracy, QRP…), the Club buttons, the logbook form and «Learn» have a comfortable width.
+- «DX alert» bar in 700–900 px windows: the arrow no longer sticks out.
+
 ## 2.19.9
 
 - Lista del clúster en el ordenador: más separación entre columnas; «Prob.», «¿Lo oyes?» y «Anunciar» ya no van pegados.

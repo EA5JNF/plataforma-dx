@@ -3880,10 +3880,10 @@ html.vl:not(.vc) .sc.scl>.l-oh,html.vl:not(.vc) .sclh>.l-oh{min-width:max-conten
 
 /* 2.13.36: en inglés «Do you hear it?» es más largo: un poco más de columna para que no se corte ni pise nada */
 @container (min-width:561px) and (max-width:1060px) and (min-width:40em){
- html:lang(en).vc.vl .sclh.sclh.sclh.sclh.sclh,html:lang(en).vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch 8.8ch 6ch 5ch 12.5ch 14ch 7ch 5ch 6.8rem minmax(0,1fr) 1.1em!important}
+ html:lang(en).vc.vl .sclh.sclh.sclh.sclh.sclh,html:lang(en).vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch var(--lfw,7.4em) 6ch 5ch 12.5ch 14ch 7ch 5ch var(--ohw,6.8rem) minmax(0,1fr) 1.1em!important}
 }
 @container (min-width:561px) and (max-width:960px) and (min-width:40em){
- html:lang(en).vc.vl .sclh.sclh.sclh.sclh.sclh,html:lang(en).vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch 8.8ch 6ch 5ch 11ch 2.2em 7ch 5ch 6.8rem minmax(0,1fr) 1.1em!important}
+ html:lang(en).vc.vl .sclh.sclh.sclh.sclh.sclh,html:lang(en).vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch var(--lfw,7.4em) 6ch 5ch 11ch 2.2em 7ch 5ch var(--ohw,6.8rem) minmax(0,1fr) 1.1em!important}
 }
 /* 2.13.36: en listas anchas (ordenador) un indicativo de 11 o más caracteres («OK/SP6WBL/P») salía cortado con «…»: se encoge la
    letra solo lo justo, como ya se hacía en las estrechas */
@@ -5730,7 +5730,7 @@ html body .sc.scl .l-f>b .fq10{position:absolute!important;right:0!important;lef
 
 html body .sc.scl .l-f.lfl>b:not(:has(.fq10)){padding-right:0;min-width:0!important}
 @container (min-width:720px) and (max-width:1060px) and (min-width:40em){
- html.vl .sclh.sclh.sclh.sclh.sclh.sclh,html.vl .sc.scl.scl.scl.scl.scl.scl.scl{grid-template-columns:6.2ch var(--lfw,7.4em) 5.5ch 4.5ch 12ch minmax(6ch,10ch) minmax(6ch,7ch) 5ch var(--ohw,8.4em) minmax(0,1fr) 1.1em!important}
+ html.vl .sclh.sclh.sclh.sclh.sclh.sclh,html.vl .sc.scl.scl.scl.scl.scl.scl.scl{grid-template-columns:6.2ch var(--lfw,7.4em) 5.5ch 4.5ch 12ch minmax(5ch,10ch) minmax(8.6ch,9ch) 5ch var(--ohw,8.4em) minmax(0,1fr) 1.1em!important}
 }
 /* 2.19.4: Sol ahora: las tres imágenes se reparten el ancho de la tarjeta en tableta y ordenador (hasta 460 px cada una) */
 @media (min-width:700px){html body .swim{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:1420px!important}html body .swim+details.swhow,html body #sunnow .note{max-width:none}}
@@ -5812,7 +5812,7 @@ html.vl body .sclh.sclh.sclh~.sc.scl.scl.scl>.l-m,html.vl body .sclh.sclh.sclh~*
  html body .sc.scl.scl.scl .l-f>b,html body .sc.scl.scl.scl .l-f.lfl>b:not(:has(.fq10)){min-width:10ch!important;padding-right:2ch!important}
 }
 @container (min-width:1241px){
- html.vl body .sclh.sclh.sclh,html.vl body .sc.scl.scl.scl{--lcols:6ch 9.4em 5.6em 6ch 13ch minmax(9ch,17ch) minmax(8ch,12ch) 7.5ch 6.5ch 5.5ch 14.6em minmax(5em,1fr) var(--lx,1.1em)!important}
+ html.vl body .sclh.sclh.sclh,html.vl body .sc.scl.scl.scl{--lcols:6ch 9.4em 5.6em 6ch 13ch minmax(9ch,17ch) minmax(8ch,12ch) 7.5ch 6.5ch 5.5ch var(--ohwd,14.6em) minmax(5em,1fr) var(--lx,1.1em)!important}
 }
 @container (min-width:901px) and (max-width:1240px){
  html.vl body .sclh.sclh.sclh,html.vl body .sc.scl.scl.scl{--lcols:6ch 9.4em 5.6em 6ch 13ch minmax(9ch,17ch) 7ch 5ch 34px minmax(7em,1fr) var(--lx,1.1em)!important}
@@ -5856,7 +5856,7 @@ html body :is(#evbt,#vusem) .eva-bt .btgrp{max-width:82rem!important}
 html body .agr.dif{column-gap:.3em}
 /* 2.19.8: «Aprende» y «Cómo funciona» en pantallas anchas: el contenido no pasa de 1150 px, para que el número de
    preguntas o cada explicación no queden a 2000 px del título que acompañan */
-@media (min-width:1400px){html body section.page:is([data-pg=aprende],[data-pg=metodo]) details.card>:not(summary){max-width:1150px}}
+@media (min-width:1300px){html body section.page:is([data-pg=aprende],[data-pg=metodo]) details.card>:not(summary){max-width:1150px!important}}
 /* 2.19.8: pie agrupado: «Avisar de un fallo», «Tus ajustes en otros dispositivos» y «Aviso legal…» van juntos, con la
    misma letra pequeña que el copyright y sin huecos entre ellos; antes ocupaban media pantalla del móvil */
 html body #ajf.ajf{margin:12px auto 0!important;min-height:0!important;height:auto!important;padding:0!important;line-height:1.3!important;font-size:.8rem!important}
@@ -5890,3 +5890,21 @@ html body .alc .sc.scl.scl.scl.alr>.l-tags{flex-wrap:wrap!important;min-width:0}
 /* 2.19.9: Safari, avisos en el móvil con letra grande: la segunda línea (quién lo publica y las etiquetas) se montaba
    sobre la frecuencia; Safari calculaba mal su altura con «display:contents», así que aquí las etiquetas van en su propio bloque */
 @container (max-width:440px){html.vl body .sc.scl.scl.scl.scl.alr>.l-r2>.r2c{display:flex!important;flex-wrap:wrap;gap:2px 8px;align-items:center;min-width:0}}
+/* 2.19.10: tablas de pocas columnas (Aciertos, QRP, fichas…): en pantallas anchas no pasan de unos 900 px, para que cada
+   cifra quede cerca de su título; las tablas grandes (calendario) siguen hasta 1500 px */
+@media (min-width:1000px){html body details.card table:not(.caltab):not(:has(tr>:nth-child(6))){max-width:56rem}}
+/* tableta: «él mismo» y «G7PNF +2» en la columna Publica sin partirse */
+@container (min-width:561px) and (max-width:1060px){html.vl body .sc.scl.scl.scl>.l-by{overflow-wrap:normal!important;word-break:normal!important;white-space:nowrap}}
+@container (max-width:440px){html.vl body .sc.scl.scl.scl.scl.alr>.l-r2>.r2c{flex:1 1 100%!important;order:9}html.vl body .sc.scl.scl.scl.scl.alr>.l-r2>.r2c>*{flex:0 0 auto!important;white-space:nowrap!important;max-width:100%}}
+/* 2.19.10: Club en pantallas anchas: la botonera Todos / Diplomas / Socios no se estira a todo el ancho */
+@media (min-width:1100px){html body .seg.cbview{max-width:40rem}}
+/* 2.19.10: Entidades en el móvil: con un país de nombre largo («Bahía de Guantánamo (EE. UU.)») el «hace … · spots»
+   ya no se parte palabra a palabra en una columna estrecha: baja entero a la línea siguiente */
+@container (max-width:700px) or (max-width:64em){html.vl body .hlist>.hrow.hrow>.ht{flex:0 1 auto!important;min-width:min(100%,15em)!important;max-width:100%}}
+/* Libro de guardia en pantallas anchas: el formulario no se estira a 2000 px */
+@media (min-width:1400px){html body form#lbf,html body #lbf~details,html body .lbdet{max-width:1100px}}
+/* 2.19.10: en inglés «Do you hear it?» es más largo: la columna de «¿Lo oyes?/Anunciar» es algo más ancha y no se parte en dos líneas */
+html:lang(en) body{--ohw:10.8em;--ohwd:16.6em}html:lang(en) body .alc{--ohw:12.6em}
+html:lang(en) body .sc.scl .l-oh .ohq{white-space:nowrap!important}
+/* 2.19.10: barra «Aviso DX» en ventanas de 700–900 px: sin «¿Lo oyes?» (sigue en Avisos) para que la flecha no se salga */
+@media (min-width:700px) and (max-width:900px){html body #albar .alc .sc.scl .l-oh .ohq{display:none!important}}
