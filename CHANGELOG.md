@@ -5,6 +5,50 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.4
+
+- Lista del clúster en el móvil: las frecuencias vuelven a quedar alineadas (con 2.19.3 se descolocaban las de 20 m y más). En los avisos, los kHz de todas las filas terminan en el mismo sitio y la décima va aparte.
+- iPad y ordenador: la barra «Aviso DX» volvía a poner cada dato en una línea; ahora es una fila por estación, con indicativo, frecuencia, modo y banda en columnas.
+- iPad: en Avisos DX, «Ya la tengo» va junto a «¿Lo oyes?» y la fila ya no se sale de la tarjeta.
+- Tarjetas (vista completa): la frecuencia ocupa siempre el mismo ancho, así el modo y la banda quedan en columna.
+- Ahora: la «Previsión para las próximas horas» y el desplegable de bandas ocupan todo el ancho de la tarjeta.
+- Satélites en lista (iPad y móvil): la altura, la hora local y SatNOGS terminan en el mismo borde, y el modo (FM) empieza siempre en el mismo sitio.
+- «por él mismo» ya no se parte en dos líneas.
+- Ahora › Hora a hora: cada hora va centrada sobre su columna, la hora actual lleva su número y su columna se marca sin agrandarse, así ya no se descuadra con las demás.
+- Lista del clúster en tableta y ordenador: los kHz de todas las filas quedan alineados y las columnas tienen anchos fijos.
+- Ahora › Bandas en ordenador: la tabla vuelve a tener sus cinco columnas (todo caía en la de Previsión) y su desplegable ya no muestra dos flechas.
+- «Previsión para tu estación» en tableta y ordenador: los datos se reparten a lo ancho en vez de amontonarse a la izquierda.
+- Sol › Previsión: los valores Kp encima de cada barra se leen en todos los modos de color.
+- Sol ahora: las tres imágenes se reparten el ancho de la tarjeta.
+- DXpediciones en ordenador: tarjetas más compactas, con la hora del último spot junto a la probabilidad.
+- Clúster en tableta pequeña o ventana estrecha (441–719 px de listado): en vista completa la frecuencia pisaba el modo y la banda, y «Llega aquí» y «NUEVO» tapaban «Anunciar»; ahora cada dato tiene su sitio, en vista completa y compacta.
+- Balizas: en el ordenador las cifras de probabilidad vuelven a leerse sobre su color, y el mapa ya no crece hasta tapar medio mapa con los rótulos.
+- Ciclo solar, «Lo oigo / No lo oigo» y el selector del examen ya no se estiran a todo el ancho en pantallas grandes.
+- Libro de guardia: sin hueco vacío bajo el formulario.
+- Indicativos con una letra tras la barra, como LU9CNS/I: si el spot trae una referencia de parque o un locator de otro país, se usa ese país (antes salía Italia para un argentino en un parque argentino).
+
+---
+
+- Cluster list on phones: frequencies are aligned again (2.19.3 put 20 m and higher out of line). In alerts, the kHz of every row end in the same place and the tenth sits apart.
+- iPad and computer: the «DX alert» bar put each item on its own line; it is now one row per station, with call, frequency, mode and band in columns.
+- iPad: in DX alerts, «Got it already» sits next to «Do you hear it?» and the row no longer sticks out of the card.
+- Cards (full view): the frequency always takes the same width, so mode and band line up.
+- Now: the «Forecast for the next hours» and the bands fold-out use the full width of the card.
+- Satellites as a list (iPad and phone): height, local time and SatNOGS end on the same edge, and the mode (FM) always starts in the same place.
+- «él mismo» (self-spot) no longer breaks over two lines.
+- Now › Hour by hour: each hour sits centred over its column, the current hour shows its number and its column is marked without growing, so it no longer breaks the grid.
+- Cluster list on tablet and computer: the kHz of every row line up and the columns have fixed widths.
+- Now › Bands on computer: the table has its five columns again (everything fell into Forecast) and its fold-out no longer shows two arrows.
+- «Forecast for your station» on tablet and computer: the figures spread across the width instead of piling up on the left.
+- Sun › Forecast: the Kp values above each bar can be read in every colour mode.
+- Sun now: the three images share the width of the card.
+- DXpeditions on computer: more compact cards, with the time of the last spot next to the probability.
+- Cluster on small tablets or narrow windows (441–719 px list): in full view the frequency overlapped mode and band, and «Reaches you» and «NEW» covered «Announce»; each item now has its own place, in full and compact view.
+- Beacons: on computer the probability figures can be read on their colour again, and the map no longer grows until its labels cover half of it.
+- Solar cycle, «I hear it / I don't» and the exam selector no longer stretch across the whole width on large screens.
+- Logbook: no empty gap under the form.
+- Calls with one letter after the slash, such as LU9CNS/I: if the spot carries a park reference or a locator from another country, that country is used (before, an Argentine in an Argentine park showed as Italy).
+
 ## 2.19.3
 
 - Pie de página: sin cajas. Solo las dos líneas desplegables, «Tus ajustes en otros dispositivos» y «Aviso legal, fuentes y privacidad», centradas.
@@ -1699,7 +1743,7 @@ In-depth review of errors and inconsistencies, and optimisation.
 - Próximas 12 horas: la hora elegida se marcaba con un recuadro grueso que se montaba sobre las casillas vecinas. Ahora es un borde fino por dentro.
 
 - Contests: the 9A DX Contest (Croatia) was missing. It runs on the third full weekend of December, from 14:00 Saturday to 13:59 Sunday (UTC), on CW and SSB. It is now in the calendar and flagged while it is running (dates per DX Zone and cq.sk).
-- «Can you hear it?» and «Post» now always stay together. With large text, inside «Bands now», «Post» used to drop to a line of its own. In such narrow rows the country now has its own line, with both buttons together below.
+- «Do you hear it?» and «Post» now always stay together. With large text, inside «Bands now», «Post» used to drop to a line of its own. In such narrow rows the country now has its own line, with both buttons together below.
 - The «Forecast» and «On the air» buttons no longer move when pressed: always on the left.
 - The Summary index no longer changes with the mode: «Next hours» is always there and goes to the 12-hour strip.
 - Next 12 hours: the selected hour was marked with a thick box that overlapped the neighbouring cells. It is now a thin inner border.
@@ -3003,31 +3047,31 @@ In-depth review of errors and inconsistencies, and optimisation.
 
 - «¿Lo oyes?» y «Anunciar» con medidas fijas e iguales en todas las vistas, secciones y navegadores: misma altura, centrados, sin márgenes negativos, sin encogerse y con 12 px entre ellos (38 px de alto en pantallas táctiles).
 
-- «Can you hear it?» and «Post» with fixed, identical sizes in every view, section and browser: same height, centred, no negative margins, no shrinking and 12 px between them (38 px high on touch screens).
+- «Do you hear it?» and «Post» with fixed, identical sizes in every view, section and browser: same height, centred, no negative margins, no shrinking and 12 px between them (38 px high on touch screens).
 
 ## 2.11.168
 
 - Vista de lista: más margen para «¿Lo oyes?» y «Anunciar» (16 em), para que no se monten aunque el sistema use otra letra más ancha.
 
-- List view: more room for «Can you hear it?» and «Post» (16 em), so they do not overlap even if the system uses a wider font.
+- List view: more room for «Do you hear it?» and «Post» (16 em), so they do not overlap even if the system uses a wider font.
 
 ## 2.11.167
 
 - Vista de lista: «¿Lo oyes?» y «Anunciar» ya no se montan uno encima de otro. Su columna es más ancha, los dos botones no se encogen y van centrados en altura. En móviles y tabletas, uno a cada lado de su línea.
 
-- List view: «Can you hear it?» and «Post» no longer overlap. Their column is wider, neither button shrinks and both are vertically centred. On phones and tablets, one on each side of their line.
+- List view: «Do you hear it?» and «Post» no longer overlap. Their column is wider, neither button shrinks and both are vertically centred. On phones and tablets, one on each side of their line.
 
 ## 2.11.166
 
 - «Anunciar», con su texto, en todas las vistas y en todos los aparatos. Vista compacta: abierta o cerrada, «¿Lo oyes?» a la izquierda y «Anunciar» a la derecha en su propia línea. Vista de lista: en pantallas anchas, en su columna; en móviles y tabletas, en una línea bajo cada fila, también con la fila cerrada.
 
-- «Post», with its label, in every view and on every device. Compact view: open or closed, «Can you hear it?» on the left and «Post» on the right on their own line. List view: on wide screens, in its column; on phones and tablets, on a line under each row, also with the row closed.
+- «Post», with its label, in every view and on every device. Compact view: open or closed, «Do you hear it?» on the left and «Post» on the right on their own line. List view: on wide screens, in its column; on phones and tablets, on a line under each row, also with the row closed.
 
 ## 2.11.165
 
 - Vista compacta, tarjeta abierta: «¿Lo oyes?» a la izquierda y «Anunciar» a la derecha, en la misma línea y centrados, como en la vista completa.
 
-- Compact view, open card: «Can you hear it?» on the left and «Post» on the right, on the same line and centred, as in the full view.
+- Compact view, open card: «Do you hear it?» on the left and «Post» on the right, on the same line and centred, as in the full view.
 
 ## 2.11.164
 

@@ -94,7 +94,21 @@ function longVals(){document.querySelectorAll(".chip .v").forEach(v=>{const l=(v
 const UNI=/(\d) (UTC|km|%|MHz|kHz|nT|km\/s|dB|W)(?![\w])/g;
 function glue(root){const w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.indexOf(" ")>=0&&/\d (UTC|km|%|MHz|kHz|nT|dB|W)/.test(n.nodeValue)&&!n.parentElement.closest("script,style,textarea,input,select,option")?1:3});
   const ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{const v=n.nodeValue.replace(UNI,"$1\u00a0$2");if(v!==n.nodeValue)n.nodeValue=v})}
-window.ACRACB_normEnt=function(){try{if(Array.isArray(L.dx))L.dx=L.dx.filter(dxVigente);(L.dx||[]).forEach(d=>{if(!d.ent){d.ent=(d.dxcc&&dxName(d.dxcc))||((callEnt(d.call)||{}).name)||""}});(L.heard||[]).forEach(h=>{if(!h.ent&&h.dxcc)h.ent=dxName(h.dxcc)})}catch(e){}};
+/* 2.19.4: indicativos con una sola letra detrás de la barra («LU9CNS/I»): esa letra puede ser también el prefijo de otro país
+   (I = Italia), y salía Italia para una estación argentina en un parque argentino. Si el spot trae una referencia de POTA, WWFF u
+   otro programa del país del indicativo base (AR-0098), o un locator, manda eso: país, bandera, posición y continente */
+const SFXGEO=(()=>{let G=null;return cc=>{try{if(!G){const e=document.getElementById("geolbl");G=e?JSON.parse(e.textContent).c||[]:[]}const r=G.find(x=>x[4]===cc);return r?[r[1],r[2]]:null}catch(e){return null}}})();
+window.__entFix=window.__entFix||{};
+function sfxFix(){const byCall={};(L.spots||[]).forEach(s=>{const m=String(s.call||"").toUpperCase().match(/^([A-Z0-9]+)\/([A-Z])$/);if(!m)return;(byCall[s.call]=byCall[s.call]||[]).push(s)});
+  for(const call in byCall){const m=call.toUpperCase().match(/^([A-Z0-9]+)\/([A-Z])$/);let be=null,se=null;try{be=callEnt(m[1]);se=__entFix[call.toUpperCase()]?null:callEnt(call)}catch(e){}
+    if(!be||!be.cc||(se&&se.dxcc===be.dxcc))continue;const arr=byCall[call],txt=arr.map(s=>(s.c||"")+" "+(s.ce||"")).join(" ").toUpperCase();
+    const refOk=new RegExp("\\b"+be.cc+"-(?:[A-Z]-)?\\d{3,5}\\b").test(txt);const lm=txt.match(/\b([A-R]{2}\d{2}(?:[A-X]{2})?)\b/);let lp=null;
+    if(lm){try{const p=locToLL(lm[1]);const q=Array.isArray(p)?p:p&&p.lon!=null?[p.lon,p.lat]:null;if(q&&q.length===2&&isFinite(q[0])&&isFinite(q[1])){const c=window.ACRACB_cont&&ACRACB_cont(q);lp=q;if(!refOk&&c&&window.ACRACB_cont&&ACRACB_cont(SFXGEO(be.cc)||q)!==c)lp=null}}catch(e){}}
+    if(!refOk&&!lp)continue;
+    __entFix[call.toUpperCase()]=be;const pos=lp||SFXGEO(be.cc);
+    arr.forEach(s=>{s.dxcc=be.dxcc;if(pos){s.dx=pos;try{const c=ACRACB_cont(pos);if(c)s.cont=c}catch(e){}}})}}
+try{const ce0=callEnt;callEnt=function(c){const k=String(c||"").toUpperCase().replace(/-\d+$/,"");if(window.__entFix&&__entFix[k])return __entFix[k];return ce0.apply(this,arguments)}}catch(e){}
+window.ACRACB_normEnt=function(){try{sfxFix()}catch(e){}try{if(Array.isArray(L.dx))L.dx=L.dx.filter(dxVigente);(L.dx||[]).forEach(d=>{if(!d.ent){d.ent=(d.dxcc&&dxName(d.dxcc))||((callEnt(d.call)||{}).name)||""}});(L.heard||[]).forEach(h=>{if(!h.ent&&h.dxcc)h.ent=dxName(h.dxcc)})}catch(e){}};
 /* ---------- log ADIF: solo en este dispositivo ---------- */
 function loadLog(){try{const s=S.get("db_owner/log");if(s){LOG=JSON.parse(s);CACHE.clear()}}catch(e){}}
 window.ACRACB_goals=function(){if(typeof LOG==="undefined"||!LOG)return "";const need=dx=>{const e=LOG.e[dx];return !(e&&Object.values(e).includes("C"))};

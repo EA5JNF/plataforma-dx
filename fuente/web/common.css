@@ -3017,7 +3017,7 @@ html body div#sw.sw.swwrap>.chip{min-width:0;border-bottom:1px solid color-mix(i
 :root:not([data-theme="light"]) .kpg>div>span{color:#06101c!important;text-shadow:none}
 :root:not([data-theme="light"]) button[data-recm][aria-pressed="true"]{color:#111!important}
 :root:not([data-theme="light"]) .sthstale{background:#c62828!important;color:#fff!important}
-:root:not([data-theme="light"]) .c0,:root:not([data-theme="light"]) .bp,:root:not([data-theme="light"]) .pill.c0{color:#8b9db0!important}
+:root:not([data-theme="light"]) .c0,:root:not([data-theme="light"]) .bp.c0,:root:not([data-theme="light"]) .pill.c0{color:#8b9db0!important}
 /* letras pequeñas: un poco más grandes */
 html body div#sw.sw>.chip .k{font-size:.72rem!important}
 header small{font-size:max(.7rem,11.5px)}
@@ -4001,8 +4001,8 @@ html.bigt .chip .v .nw{white-space:normal;overflow-wrap:anywhere}
 /* listas estrechas de tableta (p. ej. «Qué hacer ahora» en el iPad mini): sin la columna «Publica» (sigue en el desplegable,
    «¿Quién la anuncia?»), para que las etiquetas no se queden sin sitio */
 @container (min-width:561px) and (max-width:719px) and (min-width:40em){
- html.vc.vl .sclh.sclh.sclh.sclh.sclh,html.vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch 8.8ch 6ch 5ch 12.5ch 2.2em 5ch 6.6rem minmax(0,1fr) 1.1em!important}
- html:lang(en).vc.vl .sclh.sclh.sclh.sclh.sclh,html:lang(en).vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch 8.8ch 6ch 5ch 11ch 2.2em 5ch 6.8rem minmax(0,1fr) 1.1em!important}
+ html.vc.vl .sclh.sclh.sclh.sclh.sclh,html.vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch max-content 6ch 5ch minmax(9ch,12.5ch) 2.2em 5ch max-content minmax(0,1fr) 1.1em!important}
+ html:lang(en).vc.vl .sclh.sclh.sclh.sclh.sclh,html:lang(en).vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch max-content 6ch 5ch minmax(9ch,11ch) 2.2em 5ch max-content minmax(0,1fr) 1.1em!important}
  html.vc.vl .sclh.sclh.sclh.sclh.sclh>.l-by,html.vc.vl .sc.scl.scl.scl.scl.scl.scl>.l-by{display:none!important}
  html.vc.vl .sclh.sclh.sclh.sclh.sclh>.l-p,html.vc.vl .sc.scl.scl.scl.scl.scl.scl>.l-p{grid-column:7!important}
  html.vc.vl .sclh.sclh.sclh.sclh.sclh>.l-oh,html.vc.vl .sc.scl.scl.scl.scl.scl.scl>.l-oh{grid-column:8!important}
@@ -4843,6 +4843,7 @@ html body #albar .alc .sc{padding-top:6px!important;padding-bottom:6px!important
 html body #albar .alc .sc .l-az,html body #albar .alc .sc .l-km{display:none!important}
 @media (min-width:700px){
 html body #albar .alc .sc{display:flex!important;align-items:center!important;gap:14px!important;grid-template-columns:none!important}
+html body #albar .alc .sc.scl{flex-direction:row!important;flex-wrap:nowrap!important}
 html body #albar .alc .sc .l-call{order:-3;min-width:8.5em;overflow:visible!important}
 html body #albar .alc .sc .l-call *{overflow:visible!important;text-overflow:clip!important}
 html body #albar .alc .sc .l-f{order:-2;min-width:6em}
@@ -5650,7 +5651,7 @@ html.vl .sc.scl.scl.scl>.l-hx{min-width:1.15em!important}
 html.vl .sc.scl.scl.scl>.l-hx:has(.alhave){min-width:calc(1.15em + 22px)!important}
 @media (max-width:440px){html.vl .sc.scl.scl.scl{column-gap:4px!important}html.vl body .sc.scl.scl.scl.scl>.l-hx{margin-left:0}
  html body .alc .sc .l-f{min-width:7.6ch!important;font-size:.92em}}
-@media (max-width:420px){html.vl body .sc.scl.scl.scl.scl>.l-f>b{min-width:4.2em}html body .sc.scl.scl.scl>.l-call{letter-spacing:-.01em}}
+@media (max-width:420px){html body .sc.scl.scl.scl>.l-call{letter-spacing:-.01em}}
 @media (max-width:400px){html.vl .sc.scl.scl.scl{font-size:.94em}}
 @media (max-width:370px){html.vl .sc.scl.scl.scl{font-size:.9em}}
 /* en los avisos (barra de arriba y Avisos DX), en el móvil: «Ya la tengo» y la flecha bajan a la segunda línea, a la derecha,
@@ -5660,3 +5661,131 @@ html.vl .sc.scl.scl.scl>.l-hx:has(.alhave){min-width:calc(1.15em + 22px)!importa
  html.vl body :is(#albar,.alc) .sc.scl.scl.scl.scl>.l-p{justify-self:end}}
 /* 2.19.3: en tableta, el país partía la palabra por cualquier sitio («Eslov / aquia»): ahora se parte por sílabas, con guion */
 @media (min-width:561px) and (max-width:1100px){html.vl:not(.vc) .sc.scl.scl.scl.scl>.l-cty{overflow-wrap:normal!important;word-break:normal!important;-webkit-hyphens:auto;hyphens:auto}}
+/* 2.19.4: avisos (barra de arriba y Avisos DX): los kHz de todas las filas, alineados. La décima («.4») va en un hueco fijo
+   a la derecha; así «3.660.4» y «14.230» terminan sus kHz en el mismo sitio */
+html body :is(#albar,.alc) .sc.scl .l-f>b{display:inline-block;position:relative;box-sizing:content-box;min-width:6ch;padding-right:2ch;text-align:right}
+html body :is(#albar,.alc) .sc.scl .l-f>b .fq10{position:absolute!important;right:0;left:auto!important;top:0;margin:0!important}
+html body :is(#albar,.alc) .sc.scl.scl .l-f{min-width:max-content!important;justify-self:start}
+/* 2.19.4: barra «Aviso DX» en tableta y ordenador: columnas de ancho fijo, para que indicativo, frecuencia, modo y banda
+   queden alineados de una fila a otra aunque el indicativo sea largo */
+@media (min-width:700px){
+html body #albar .alc .sc.scl>.l-call{flex:0 0 10.5em!important;min-width:0!important;max-width:10.5em}
+html body #albar .alc .sc.scl>.l-f{flex:0 0 auto!important;min-width:0!important}
+html body #albar .alc .sc.scl>.l-m{flex:0 0 4em!important;margin-left:0!important}
+html body #albar .alc .sc.scl>.l-b{flex:0 0 3.8em!important}
+}
+/* 2.19.4: Ahora: la «Previsión para las próximas horas» y el desplegable de bandas ocupan todo el ancho de su tarjeta
+   (se quedaban en 42rem y dejaban un hueco a la derecha en el iPad y el ordenador) */
+html body :is(#evbt,#vusem) .eva-bt .btgrp,html body #evbt details.btdet,html body #evbt .btgo{max-width:none!important}
+/* 2.19.4: Satélites en lista, en tableta y móvil: columnas fijas. La altura, la hora local y SatNOGS terminan todas en el mismo
+   borde derecho (antes quedaban a distintas alturas según la fila), y el modo (FM) empieza siempre en el mismo sitio */
+@container (max-width:74em){
+ html body .satr>summary{grid-template-columns:6.6em minmax(0,1fr) auto 1.2em!important;grid-template-areas:"n w q x" "u u l ." "d k s ."!important}
+ html body .satr>summary>:is(.sr-q,.sr-l,.sr-s){justify-self:end!important;text-align:right!important;justify-content:flex-end!important}
+ html body .satr>summary>.sr-n{min-width:0;overflow:hidden;text-overflow:ellipsis}
+}
+/* 2.19.4: tarjetas: la frecuencia ocupa siempre el mismo ancho, así el modo (SSB, CW…) y la banda quedan en columna
+   de una tarjeta a otra y con aire tras la frecuencia */
+html:not(.vc) body .sc:not(.scl) .sc-f>.sc-fq.scfa{display:inline-block;min-width:8ch;margin-right:.35em}
+/* 2.19.4: avisos en lista, en tableta y ordenador: «Ya la tengo» va junto a «¿Lo oyes?» y la última columna solo lleva la flecha
+   (en el iPad se salía de la tarjeta). En el móvil sigue en la segunda línea, a la derecha */
+/* por defecto (móvil y ordenador) «Ya la tengo» va en la última columna; solo en la tabla de tableta pasa junto a «¿Lo oyes?» */
+html .sc.scl.alr .l-oh .alho{display:none!important}
+@container (min-width:561px) and (max-width:1060px) and (min-width:40em){html.vl .sc.scl.scl.scl.scl.scl.scl.alr .l-oh .alho{display:inline-flex!important}html.vl .sc.scl.scl.scl.scl.scl.scl.alr>.l-hx .alhave{display:none!important}html.vl .sc.scl.scl.scl.scl.scl.scl.alr>.l-hx{min-width:1.15em!important}}
+@container (min-width:561px) and (max-width:1060px) and (min-width:40em){html.vl .sc.scl.scl.scl.scl.scl.scl.alr>.l-hx{grid-column:-2/-1!important;grid-row:1!important;justify-self:end}html.vl .sc.scl.scl.scl.scl.scl.scl.alr{column-gap:3px!important}}
+/* 2.19.4: filas de lista dentro de tarjetas estrechas (QRP en el móvil): un poco menos de separación entre columnas para que quepan */
+@container (max-width:330px){html.vl body .sc.scl.scl.scl.scl{column-gap:3px!important}}
+html body :is(#albar,.alc) .sc.scl .l-f.lfl>b:not(:has(.fq10)){padding-right:0;min-width:0}
+/* 2.19.4: Ahora › Bandas en ordenador y tableta: las celdas de Previsión, Clúster y WSPR eran rejillas y el navegador las metía
+   todas en la columna «Previsión» (Clúster, WSPR y Conclusión salían vacías). En pantallas anchas vuelven a ser celdas de tabla:
+   el icono y la cifra en una línea y la palabra debajo */
+@container (min-width:26.01em){@media (min-width:601px){
+ html body #contra .ctab td.ctv{display:table-cell!important;vertical-align:top}
+ html body #contra .ctab td.ctv>:is(.dot,.qsw){display:inline-block;vertical-align:middle;margin:0 6px 0 0!important}
+ html body #contra .ctab td.ctv>b{display:inline}
+ html body #contra .ctab td.ctv>small{display:block;padding-left:calc(.75em + 6px)}
+}}
+@media (min-width:700px){html body #albar .alc .sc.scl>.l-p{margin-left:auto!important}}
+/* 2.19.4: «Previsión para tu estación» (tira de arriba) en tableta y ordenador: los cuatro datos se reparten todo el ancho
+   en columnas iguales, alineados arriba y a la izquierda (antes se apiñaban a la izquierda y V-UHF quedaba más bajo) */
+@media (min-width:700px){
+ html body details.sterr .sthx{align-items:flex-start!important}
+ html body details.sterr .sthx>.sthi{flex:1 1 0!important;min-width:7rem}
+ html body details.sterr .sthx>.sthi.sthvu3{align-items:flex-start!important;text-align:left!important;justify-content:flex-start!important}
+ html body details.sterr .sthx>.sthi.sthvu3>small{text-align:left!important;align-self:flex-start!important}
+}
+/* 2.19.4: Ahora › Bandas: «Qué significa cada columna» con una sola flecha */
+html body #contra details.cotabi>summary::-webkit-details-marker{display:none}
+html body #contra details.cotabi>summary::marker{content:""}
+/* 2.19.4: Sol › Previsión: las cifras de Kp van encima de cada barra, sobre el fondo: en el color del texto (antes, casi negras
+   en modo oscuro y blancas en claro, y no se leían) */
+html body .kpg>div>span,:root:not([data-theme="light"]) body .kpg>div>span{color:var(--fg)!important;text-shadow:none!important}
+html.redn body .kpg>div>span{color:#ff0000!important}
+/* 2.19.4: Próximos 27 días: la gráfica usa el ancho disponible (se quedaba en 560 px y dejaba media tarjeta vacía en ordenador) */
+html body .o27{max-width:min(100%,760px)!important}
+/* 2.19.4: lista del clúster en todas las pantallas: los kHz de todas las filas terminan en el mismo sitio, tengan 5, 6 o 7 cifras
+   («7.161.6», «14.284», «435.411.8»): la frecuencia va alineada a la derecha en un hueco fijo y la décima, en su propio hueco */
+html body .sc.scl .l-f>b{display:inline-block!important;position:relative;box-sizing:content-box;min-width:7ch!important;padding-right:2ch;text-align:right!important}
+html body .sc.scl .l-f>b .fq10{position:absolute!important;right:0!important;left:auto!important;top:0;margin:0!important}
+
+html body .sc.scl .l-f.lfl>b:not(:has(.fq10)){padding-right:0;min-width:0!important}
+@container (min-width:720px) and (max-width:1060px) and (min-width:40em){
+ html.vl .sclh.sclh.sclh.sclh.sclh.sclh,html.vl .sc.scl.scl.scl.scl.scl.scl.scl{grid-template-columns:7ch 11.2ch 5.5ch 4.5ch 10ch minmax(7ch,12ch) minmax(6ch,8ch) 5ch max-content minmax(0,1fr) 1.1em!important}
+}
+/* 2.19.4: Sol ahora: las tres imágenes se reparten el ancho de la tarjeta en tableta y ordenador (hasta 460 px cada una) */
+@media (min-width:700px){html body .swim{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:1420px!important}html body .swim+details.swhow,html body #sunnow .note{max-width:none}}
+/* 2.19.4: DXpediciones en ordenador: más compactas. La hora del último spot va en la primera línea, junto a la probabilidad,
+   y «¿Lo oyes?», «Anunciar» y «Apuntar» en la segunda; antes cada cosa ocupaba su propia línea con mucho hueco */
+@media (min-width:1100px){
+ html.vl body :is(#dxl,.dxlg)>.dxc.dxc:not(#zz1):not(#zz2):not(#zz3) .dxh-r>.sc-age{grid-column:3!important;grid-row:1!important;justify-self:end!important;align-self:center}
+ html.vl body :is(#dxl,.dxlg)>.dxc.dxc:not(#zz1):not(#zz2):not(#zz3)>.ohbox{grid-column:1/-1!important;grid-row:2!important;justify-self:end!important;justify-content:flex-end!important;margin-top:0!important}
+ html.vl body :is(#dxl,.dxlg)>.dxc.dxc:not(#zz1):not(#zz2):not(#zz3)>.ohbox>.ohr{justify-content:flex-end!important;width:auto!important}
+ html.vl body :is(#dxl,.dxlg)>.dxc.dxc:not(#zz1):not(#zz2):not(#zz3){row-gap:2px!important}
+}
+/* 2.19.4: Hora a hora: cada hora va centrada sobre su columna (antes iba pegada al borde izquierdo) y la hora de ahora
+   lleva su número; su columna se resalta con un marco por dentro, sin agrandarse, para que no pise a las vecinas
+   ni se descuadre con el resto de la tabla */
+html body .hm2 .hx{text-align:center!important;justify-self:stretch}
+html body .hm2 .hx.now{justify-self:center!important;padding:0 4px!important;line-height:1.5}
+html body .hm2 i.now,html body .hm2 i.now.sel{transform:none!important;box-shadow:inset 0 0 0 2px var(--accent),0 0 8px color-mix(in srgb,var(--accent) 45%,transparent)!important;outline:none!important;z-index:1}
+html body .hm2 i.sel:not(.now){transform:none!important}
+html body .hm2 .hx.now:nth-child(2){justify-self:start!important}
+html body .hm2 .hx.now:nth-child(25){justify-self:end!important}
+@media (max-width:700px){html body .hm2 .hx.now{padding:0 2px!important;font-size:.72em!important}}
+/* 2.19.4: lista estrecha de tableta (contenedor 561–719 px, p. ej. iPad mini o iPad en vertical con la tarjeta en dos columnas),
+   en vista completa y compacta: sin la columna «Publica» (sigue en el desplegable); la frecuencia y «¿Lo oyes?/Anunciar» toman
+   el ancho que necesitan, así nada se pisa ni se sale de la fila */
+@container (min-width:680px) and (max-width:719px) and (min-width:40em){
+ html.vl .sclh.sclh.sclh.sclh.sclh.sclh.sclh,html.vl .sc.scl.scl.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch max-content 6ch 5ch minmax(9ch,12.5ch) 2.2em 5ch max-content minmax(0,1fr) 1.1em!important}
+ html.vl .sclh.sclh.sclh.sclh.sclh.sclh.sclh>.l-by,html.vl .sc.scl.scl.scl.scl.scl.scl.scl.scl>.l-by{display:none!important}
+ html.vl .sclh.sclh.sclh.sclh.sclh.sclh.sclh>.l-cty,html.vl .sc.scl.scl.scl.scl.scl.scl.scl.scl>.l-cty{grid-column:6!important}
+ html.vl .sclh.sclh.sclh.sclh.sclh.sclh.sclh>.l-p,html.vl .sc.scl.scl.scl.scl.scl.scl.scl.scl>.l-p{grid-column:7!important}
+ html.vl .sclh.sclh.sclh.sclh.sclh.sclh.sclh>.l-oh,html.vl .sc.scl.scl.scl.scl.scl.scl.scl.scl>.l-oh{grid-column:8!important}
+ html.vl .sclh.sclh.sclh.sclh.sclh.sclh.sclh>.l-tags,html.vl .sc.scl.scl.scl.scl.scl.scl.scl.scl>.l-tags{grid-column:9!important;min-width:0}
+ html.vl .sclh.sclh.sclh.sclh.sclh.sclh.sclh>.l-x,html.vl .sc.scl.scl.scl.scl.scl.scl.scl.scl>.l-x{grid-column:10!important}
+}
+/* 2.19.4: listado de 441–560 px (tableta pequeña en vertical, ventana estrecha del ordenador): en vista completa una regla
+   de tableta le ponía 11 columnas a una fila de 8 y la frecuencia pisaba el modo y la banda; vuelve la fila de dos líneas */
+@container (min-width:441px) and (max-width:560px), (min-width:441px) and (max-width:39.99em){
+ html.vl .sc.scl.scl.scl.scl.scl.scl.scl.scl.scl{grid-template-columns:auto auto auto auto auto minmax(0,1fr) auto auto!important}
+ html.vl .sclh.sclh.sclh.sclh.sclh.sclh.sclh.sclh{display:none!important}
+}
+/* vista completa con listado de 441–679 px: la tabla no cabe; fila de dos líneas, como en el móvil */
+@container (min-width:441px) and (max-width:679px){
+ html.vl:not(.vc) .sc.scl.scl.scl.scl.scl.scl.scl.scl.scl{grid-template-columns:auto auto auto auto auto minmax(0,1fr) auto auto!important}
+ html.vl:not(.vc) .sclh.sclh.sclh.sclh.sclh.sclh.sclh.sclh{display:none!important}
+}
+/* 2.19.4: Balizas: en pantallas anchas el mapa no pasa de 1200 px (los rótulos crecían con él hasta tapar medio mapa)
+   y el anillo de una baliza en el borde ya no se corta */
+html body .bcnmap{max-width:1200px;margin-inline:0}
+html body .bcnmap svg{overflow:visible}
+/* 2.19.4: pantallas anchas: la gráfica del ciclo solar no pasa de 1200 px (sus rótulos crecían con ella), los botones
+   «Lo oigo / No lo oigo» no pasan de 640 px y el selector de «Qué practicar» del examen no ocupa toda la pantalla */
+html body .cychart{max-width:1200px}
+html body .ohd-b{max-width:640px}
+html body .exa .exsel{flex:0 1 32rem!important}
+/* 2.19.4: Libro de guardia: el aviso vacío bajo el formulario ya no deja un hueco */
+html body .lbmsg:empty{display:none}
+/* 2.19.4: listado muy estrecho para su tamaño de letra (móvil con la letra al 150 %): la caja de la frecuencia baja a 6
+   cifras para que la fila no se salga; sigue alineada por la derecha */
+@container (max-width:20em){html body .sc.scl.scl .l-f>b{min-width:6ch!important}}
