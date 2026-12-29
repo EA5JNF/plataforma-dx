@@ -5,6 +5,26 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.8
+
+- Pie de página agrupado: «Avisar de un fallo», «Tus ajustes en otros dispositivos» y «Aviso legal, fuentes y privacidad» van juntos, en letra pequeña y sin huecos; ocupan un tercio menos.
+- Avisos en tableta: la etiqueta del comentario ya no se monta encima de «Anunciar».
+- DXpediciones en tableta: «hace … min» y los botones van en la misma línea.
+- Pantallas muy anchas: las casillas de bandas del resumen, las tablas (calendario, QRP…) y el contenido de «Aprende» y «Cómo funciona» tienen un ancho máximo cómodo de leer; las casillas de «Hora a hora» ganan altura con el ancho.
+- Calendario: «2 días» ya no sale pegado («2días»).
+- Frecuencias de SHF de 10 cifras en móvil y tableta pequeña: caben en la misma caja y la fila no se corre.
+- Móvil: con indicativos largos y «100%», la flecha de la fila ya no se sale por la derecha.
+
+---
+
+- Footer grouped: «Report a problem», «Your settings on other devices» and «Legal notice, sources and privacy» sit together, in small type and without gaps; they take a third less room.
+- Alerts on tablet: the comment tag no longer sits on top of «Announce».
+- DXpeditions on tablet: «… min ago» and the buttons share one line.
+- Very wide screens: the band boxes in the summary, the tables (calendar, QRP…) and the content of «Learn» and «How it works» have a comfortable maximum width; the «Hour by hour» cells get taller with the width.
+- Calendar: «2 days» no longer runs together.
+- 10-digit SHF frequencies on phones and small tablets: they fit in the same box and the row no longer shifts.
+- Phones: with long calls and «100%», the row arrow no longer sticks out on the right.
+
 ## 2.19.7
 
 - Lista del clúster en tableta y ordenador: la caja de la frecuencia tiene sitio para las de 23 cm y SHF (1.296.200, 10.368.100) y los kHz de todas las filas terminan en el mismo sitio; las cifras de más crecen hacia la izquierda. En el móvil van en letra algo más pequeña para que quepan.
