@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.11
+
+- Etiquetas de cada spot en un orden fijo: «NUEVO» siempre la primera; después DXpedición o concurso, «Llega aquí» o «Rumbo abierto», las referencias (POTA, SOTA, IOTA, diplomas…), «en N clústeres», LoTW y eQSL, y al final el texto del comentario. Igual en el móvil, la tableta y el ordenador.
+
+---
+
+- Tags on each spot in a fixed order: «NEW» always first; then DXpedition or contest, «Reaches you» or «Heading open», the references (POTA, SOTA, IOTA, awards…), «in N clusters», LoTW and eQSL, and the comment text last. The same on phone, tablet and computer.
+
 ## 2.19.10
 
 - Revisión de todas las pestañas en modo claro, rojo y en inglés, del móvil a 2560 px.

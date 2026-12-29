@@ -5908,3 +5908,25 @@ html:lang(en) body{--ohw:10.8em;--ohwd:16.6em}html:lang(en) body .alc{--ohw:12.6
 html:lang(en) body .sc.scl .l-oh .ohq{white-space:nowrap!important}
 /* 2.19.10: barra «Aviso DX» en ventanas de 700–900 px: sin «¿Lo oyes?» (sigue en Avisos) para que la flecha no se salga */
 @media (min-width:700px) and (max-width:900px){html body #albar .alc .sc.scl .l-oh .ohq{display:none!important}}
+/* 2.19.11: orden de las etiquetas del spot: «NUEVO» siempre la primera; después DXpedición, concurso, «Llega aquí»/«Rumbo abierto»,
+   referencias (POTA, SOTA, diplomas…), «en N clústeres», LoTW/eQSL y, al final, el texto del comentario */
+html body .sc :is(.l-tags,.r2c,.sc-tags,.sc-d)>*{order:15!important}
+html body .sc :is(.l-tags,.r2c,.sc-tags,.sc-d)>.nwb{order:10!important}
+html body .sc :is(.l-tags,.r2c,.sc-tags,.sc-d)>.dxpt{order:11!important}
+html body .sc :is(.l-tags,.r2c,.sc-tags,.sc-d)>.xct{order:12!important}
+html body .sc :is(.l-tags,.r2c,.sc-tags,.sc-d)>.rxb{order:13!important}
+html body .sc :is(.l-tags,.r2c,.sc-tags,.sc-d)>.xr{order:14!important}
+html body .sc :is(.l-tags,.r2c,.sc-tags,.sc-d)>.nsb{order:16!important}
+html body .sc :is(.l-tags,.r2c,.sc-tags,.sc-d)>.qslt{order:17!important}
+html body .sc :is(.l-tags,.r2c,.sc-tags,.sc-d)>:not(.xtag):not(.tag):not(.nwb):not(.nsb):not(.qslt){order:18!important}
+/* mismo orden en la segunda línea del móvil */
+html.vl body .sc.scl.scl.scl.scl.scl>.l-r2>.r2c>*{order:15!important}
+html.vl body .sc.scl.scl.scl.scl.scl>.l-r2>.r2c>.nwb{order:10!important}
+html.vl body .sc.scl.scl.scl.scl.scl>.l-r2>.r2c>.dxpt{order:11!important}
+html.vl body .sc.scl.scl.scl.scl.scl>.l-r2>.r2c>.xct{order:12!important}
+html.vl body .sc.scl.scl.scl.scl.scl>.l-r2>.r2c>.rxb{order:13!important}
+html.vl body .sc.scl.scl.scl.scl.scl>.l-r2>.r2c>.xr{order:14!important}
+html.vl body .sc.scl.scl.scl.scl.scl>.l-r2>.r2c>.nsb{order:16!important}
+html.vl body .sc.scl.scl.scl.scl.scl>.l-r2>.r2c>.qslt{order:17!important}
+html.vl body .sc.scl.scl.scl.scl.scl>.l-r2>.r2c>:not(.xtag):not(.tag):not(.nwb):not(.nsb):not(.qslt):not(.l-ct){order:18!important}
+html.vl body .sc.scl.scl.scl.scl.scl>.l-r2>.r2c>.l-ct{order:30!important}
