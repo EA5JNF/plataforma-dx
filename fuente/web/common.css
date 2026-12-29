@@ -4001,8 +4001,8 @@ html.bigt .chip .v .nw{white-space:normal;overflow-wrap:anywhere}
 /* listas estrechas de tableta (p. ej. «Qué hacer ahora» en el iPad mini): sin la columna «Publica» (sigue en el desplegable,
    «¿Quién la anuncia?»), para que las etiquetas no se queden sin sitio */
 @container (min-width:561px) and (max-width:719px) and (min-width:40em){
- html.vc.vl .sclh.sclh.sclh.sclh.sclh,html.vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch max-content 6ch 5ch max-content 2.2em 5ch max-content minmax(0,1fr) 1.1em!important}
- html:lang(en).vc.vl .sclh.sclh.sclh.sclh.sclh,html:lang(en).vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch max-content 6ch 5ch max-content 2.2em 5ch max-content minmax(0,1fr) 1.1em!important}
+ html.vc.vl .sclh.sclh.sclh.sclh.sclh,html.vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch var(--lfw,7.4em) 6ch 5ch 8.2em 2.2em 5ch 103px minmax(0,1fr) 1.1em!important}
+ html:lang(en).vc.vl .sclh.sclh.sclh.sclh.sclh,html:lang(en).vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch var(--lfw,7.4em) 6ch 5ch 8.2em 2.2em 5ch 103px minmax(0,1fr) 1.1em!important}
  html.vc.vl .sclh.sclh.sclh.sclh.sclh>.l-by,html.vc.vl .sc.scl.scl.scl.scl.scl.scl>.l-by{display:none!important}
  html.vc.vl .sclh.sclh.sclh.sclh.sclh>.l-p,html.vc.vl .sc.scl.scl.scl.scl.scl.scl>.l-p{grid-column:7!important}
  html.vc.vl .sclh.sclh.sclh.sclh.sclh>.l-oh,html.vc.vl .sc.scl.scl.scl.scl.scl.scl>.l-oh{grid-column:8!important}
@@ -5730,7 +5730,7 @@ html body .sc.scl .l-f>b .fq10{position:absolute!important;right:0!important;lef
 
 html body .sc.scl .l-f.lfl>b:not(:has(.fq10)){padding-right:0;min-width:0!important}
 @container (min-width:720px) and (max-width:1060px) and (min-width:40em){
- html.vl .sclh.sclh.sclh.sclh.sclh.sclh,html.vl .sc.scl.scl.scl.scl.scl.scl.scl{grid-template-columns:7ch 11.2ch 5.5ch 4.5ch 10ch minmax(7ch,12ch) minmax(6ch,8ch) 5ch max-content minmax(0,1fr) 1.1em!important}
+ html.vl .sclh.sclh.sclh.sclh.sclh.sclh,html.vl .sc.scl.scl.scl.scl.scl.scl.scl{grid-template-columns:7ch var(--lfw,7.4em) 5.5ch 4.5ch 10ch minmax(7ch,12ch) minmax(6ch,8ch) 5ch 8.4em minmax(0,1fr) 1.1em!important}
 }
 /* 2.19.4: Sol ahora: las tres imágenes se reparten el ancho de la tarjeta en tableta y ordenador (hasta 460 px cada una) */
 @media (min-width:700px){html body .swim{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:1420px!important}html body .swim+details.swhow,html body #sunnow .note{max-width:none}}
@@ -5758,7 +5758,7 @@ html body .hm2 .hx.now:nth-child(25){justify-self:end!important}
    en vista completa y compacta: sin la columna «Publica» (sigue en el desplegable); la frecuencia y «¿Lo oyes?/Anunciar» toman
    el ancho que necesitan, así nada se pisa ni se sale de la fila */
 @container (min-width:680px) and (max-width:719px) and (min-width:40em){
- html.vl .sclh.sclh.sclh.sclh.sclh.sclh.sclh,html.vl .sc.scl.scl.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch max-content 6ch 5ch max-content 2.2em 5ch max-content minmax(0,1fr) 1.1em!important}
+ html.vl .sclh.sclh.sclh.sclh.sclh.sclh.sclh,html.vl .sc.scl.scl.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch var(--lfw,7.4em) 6ch 5ch 8.2em 2.2em 5ch 103px minmax(0,1fr) 1.1em!important}
  html.vl .sclh.sclh.sclh.sclh.sclh.sclh.sclh>.l-by,html.vl .sc.scl.scl.scl.scl.scl.scl.scl.scl>.l-by{display:none!important}
  html.vl .sclh.sclh.sclh.sclh.sclh.sclh.sclh>.l-cty,html.vl .sc.scl.scl.scl.scl.scl.scl.scl.scl>.l-cty{grid-column:6!important}
  html.vl .sclh.sclh.sclh.sclh.sclh.sclh.sclh>.l-p,html.vl .sc.scl.scl.scl.scl.scl.scl.scl.scl>.l-p{grid-column:7!important}
@@ -5805,3 +5805,29 @@ html.bigz body{font-size:15px}
    del modo, como el resto de columnas (antes «Modo» quedaba a la izquierda de SSB y «Frec.» a la derecha de la cifra) */
 html.vl body .sclh.sclh.sclh>:is(.l-f,.l-m){text-align:left!important;justify-self:start!important}
 html.vl body .sclh.sclh.sclh~.sc.scl.scl.scl>.l-m,html.vl body .sclh.sclh.sclh~* .sc.scl.scl.scl>.l-m{justify-self:start!important;text-align:left!important}
+/* 2.19.7: frecuencias de 23 cm y SHF (1.296.200, 10.368.100) en tableta y ordenador: la caja de la frecuencia tiene sitio
+   para 10 cifras y todas las filas terminan los kHz en el mismo sitio; las cifras de más crecen hacia la izquierda.
+   Además, País y Publica tienen un ancho máximo y el resto va al comentario: ya no queda un hueco grande tras el país */
+@container (min-width:800px){
+ html body .sc.scl.scl.scl .l-f>b,html body .sc.scl.scl.scl .l-f.lfl>b:not(:has(.fq10)){min-width:10ch!important;padding-right:2ch!important}
+}
+@container (min-width:1241px){
+ html.vl body .sclh.sclh.sclh,html.vl body .sc.scl.scl.scl{--lcols:6ch 9.4em 5.6em 6ch 13ch minmax(9ch,17ch) minmax(8ch,12ch) 7.5ch 6.5ch 5ch 13.2em minmax(5em,1fr) var(--lx,1.1em)!important}
+}
+@container (min-width:901px) and (max-width:1240px){
+ html.vl body .sclh.sclh.sclh,html.vl body .sc.scl.scl.scl{--lcols:6ch 9.4em 5.6em 6ch 13ch minmax(9ch,17ch) 7ch 5ch 34px minmax(7em,1fr) var(--lx,1.1em)!important}
+}
+@container (min-width:701px) and (max-width:900px){
+ html.vl body .sclh.sclh.sclh,html.vl body .sc.scl.scl.scl{--lcols:5.5ch var(--lfw,7.4em) 5.4em 6ch minmax(9ch,12ch) minmax(5em,1fr) 6.5ch 5ch minmax(5em,1fr) var(--lx,1.1em)!important}
+}
+@container (min-width:800px){html.vl body .sc.scl,html.vl body .sclh{--lfw:9.8em}}
+@container (min-width:561px){html.vl body .sc.scl.scl.scl>.l-m,html.vl body .sclh.sclh.sclh>.l-m{justify-self:start!important;text-align:left!important;margin-left:0!important;padding-left:0!important}}
+/* 2.19.7: tableta: la cabecera de la lista usa la misma separación entre columnas que las filas y «Prob.» va alineada por
+   la derecha como las cifras, así cada título queda justo encima de su columna */
+@container (min-width:561px) and (max-width:1060px){
+ html.vl body .sclh.sclh.sclh.sclh,html.vl body .sc.scl.scl.scl.scl:not(.alr){column-gap:6px!important}
+ html.vl body .sclh.sclh.sclh.sclh>.l-p{justify-self:end!important;text-align:right!important}
+}
+/* 2.19.7: listados estrechos (menos de 680 px, también el móvil): las frecuencias de 23 cm y SHF van en letra algo más
+   pequeña dentro de la misma caja, para que quepan sin pisar el modo y con los kHz en el mismo sitio que las demás */
+@container (max-width:799px){html body .sc.scl.scl.scl .l-f.lfl>b{font-size:.72em!important;min-width:9.72ch!important;padding-right:2.78ch!important}}

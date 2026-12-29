@@ -5,6 +5,18 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.7
+
+- Lista del clúster en tableta y ordenador: la caja de la frecuencia tiene sitio para las de 23 cm y SHF (1.296.200, 10.368.100) y los kHz de todas las filas terminan en el mismo sitio; las cifras de más crecen hacia la izquierda. En el móvil van en letra algo más pequeña para que quepan.
+- Ordenador: «País» y «Publica» tienen un ancho máximo y el sitio que sobra pasa al comentario; ya no queda un hueco grande detrás del país.
+- Tableta: los títulos de la lista quedan justo encima de su columna.
+
+---
+
+- Cluster list on tablet and computer: the frequency box has room for 23 cm and SHF frequencies (1.296.200, 10.368.100) and the kHz of every row end in the same place; extra digits grow to the left. On phones they use slightly smaller type so they fit.
+- Computer: «Country» and «Spotter» have a maximum width and the spare room goes to the comment; no more large gap after the country.
+- Tablet: the list headings sit right above their columns.
+
 ## 2.19.6
 
 - Tableta, ordenador y pantallas grandes: letra más pequeña. El texto normal pasa a 14 px desde 700 px de ancho y ya no sube a 18 px en pantallas de más de 1800 px; la ampliación automática empieza ahora en 2600 px y es más suave (en una pantalla de 2560 px todo salía un 33 % más grande). En el móvil no cambia nada.
