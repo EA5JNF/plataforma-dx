@@ -28,8 +28,8 @@ const inBK=k=>BRK.some(r=>k>=r[1]&&k<=r[2]);
 function khz(v){const k0=window.ACRACB_fParse?ACRACB_fParse(v):(()=>{const n=parseFloat(String(v||"").trim().replace(",","."));return n<1000?n*1000:n})();if(!isFinite(k0)||k0<=0)return null;let k=k0;if(!inBK(k)&&inBK(k*1000))k*=1000;return k>=1800&&k<=250000000?Math.round(k*10)/10:null}
 /* 2.13.55: modo del spot. Los clústeres no tienen un campo de modo: va al principio del comentario («FT8 -12dB»), que es de donde
    lo leen el intermediario y los demás clústeres. Si el comentario ya lo dice, no se repite; entre los dos, 30 caracteres */
-const SPM=["CW","SSB","FT8","FT4","RTTY","AM","FM","PSK31","JT65","MSK144","Q65","SSTV","DV"];
-const mOf=t=>{const m=String(t||"").toUpperCase().match(/\b(CW|SSB|USB|LSB|AM|FM|FT8|FT4|RTTY|PSK31|PSK|JT65|MSK144|Q65|SSTV|DV)\b/);return m?(m[1]==="USB"||m[1]==="LSB"?"SSB":m[1]==="PSK"?"PSK31":m[1]):""};
+const SPM=["CW","SSB","FT8","FT4","FT2","RTTY","AM","FM","PSK31","JT65","MSK144","Q65","SSTV","DV"];
+const mOf=t=>{const m=String(t||"").toUpperCase().match(/\b(CW|SSB|USB|LSB|AM|FM|FT8|FT4|FT2|RTTY|PSK31|PSK|JT65|MSK144|Q65|SSTV|DV)\b/);return m?(m[1]==="USB"||m[1]==="LSB"?"SSB":m[1]==="PSK"?"PSK31":m[1]):""};
 const spMode=()=>{const e=$("spm");return e?e.value:""};
 const infoOf=()=>{const c=$("spi").value.trim(),m=spMode();return ((m&&mOf(c)!==m?m+" ":"")+c).slice(0,30).trim()};
 const spLim=()=>{const m=spMode(),i=$("spi");if(!i)return;const n=m&&mOf(i.value)!==m?30-m.length-1:30;i.maxLength=n;if(i.value.length>n)i.value=i.value.slice(0,n)};
@@ -72,7 +72,7 @@ const estTxt=v=>{v=String(v||"");if(/^enviado/.test(v))return T(ESTX.enviado[0],
   const t=ESTX[v];return t?T(t[0],t[1]):esc(v)};
 function mkSpot(m){try{const b=(BRK.find(r=>m.f>=r[1]&&m.f<=r[2])||[])[0];if(b==null)return null;const dx=window.ACRACB_areaPos?ACRACB_areaPos(m.dx):null;if(!dx)return null;
   const e=(typeof callEnt==="function")?callEnt(m.dx):null,d=new Date(m.ts);let from=[0,0];try{if(typeof TXP!=="undefined"&&TXP)from=TXP}catch(_){}
-  const md=m.modo||(/\bCW\b/i.test(m.info)?"CW":/FT8/i.test(m.info)?"FT8":/FT4/i.test(m.info)?"FT4":/RTTY/i.test(m.info)?"RTTY":"");
+  const md=m.modo||(/\bCW\b/i.test(m.info)?"CW":/FT8/i.test(m.info)?"FT8":/FT4/i.test(m.info)?"FT4":/\bFT2\b/i.test(m.info)?"FT2":/RTTY/i.test(m.info)?"RTTY":"");
   return {call:m.dx,f:String(+(m.f/1000).toFixed(4)),band:b,mode:md,t:d.toISOString().slice(11,16),utc:d.toISOString(),
     by:[m.de],from:[from],dx,dxcc:e&&e.dxcc||null,kind:e&&+e.dxcc===281?"near":"dx",c:m.info||"",nw:true,ns:1,src:["ACRACB"],sid:m.id||null,dxp:false,mine:!!m.clave}}catch(_){return null}}
 let REC=[],recOK=false,recOff=false;
@@ -185,7 +185,7 @@ function dlg(){let d=$("spdlg");if(d)return d;d=document.createElement("dialog")
   document.body.appendChild(d);
   d.querySelector(".spfrm").addEventListener("input",()=>{$("spconf").hidden=true;$("sprev").hidden=false});
   /* el selector y el comentario dicen siempre el mismo modo */
-  const MRE=/\b(CW|SSB|USB|LSB|AM|FM|FT8|FT4|RTTY|PSK31|PSK|JT65|MSK144|Q65|SSTV|DV)\b/i;
+  const MRE=/\b(CW|SSB|USB|LSB|AM|FM|FT8|FT4|FT2|RTTY|PSK31|PSK|JT65|MSK144|Q65|SSTV|DV)\b/i;
   $("spm").addEventListener("change",()=>{const i=$("spi"),m=spMode(),c=mOf(i.value);if(c&&c!==m)i.value=m?i.value.replace(MRE,m):i.value.replace(MRE,"").replace(/\s{2,}/g," ").trim();spLim();$("spconf").hidden=true;$("sprev").hidden=false});
   $("spi").addEventListener("input",()=>{const c=mOf($("spi").value);if(c&&SPM.includes(c)&&c!==spMode())$("spm").value=c;spLim()});
   d.addEventListener("click",e=>{if(e.target===d)d.close()});

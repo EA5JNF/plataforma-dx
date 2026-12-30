@@ -944,5 +944,6 @@
 "ene–mar, nov–dic": "Jan–Mar, Nov–Dec",
 "abr–oct": "Apr–Oct",
 "actividad geomagnética del día (NOAA): menos de 16 tranquilo; de 16 a 29 activo; 30 o más, tormenta": "daily geomagnetic activity (NOAA): below 16 quiet; 16 to 29 active; 30 or more, storm",
-"Ahora no hay en el clúster ninguna estación que se anuncie en QRP.": "There is no station on the cluster right now announcing QRP."
+"Ahora no hay en el clúster ninguna estación que se anuncie en QRP.": "There is no station on the cluster right now announcing QRP.",
+"el FT2 (ciclos de 3,75 s, WSJT-X Improved y Decodium) decodifica hasta unos −12 dB en 2,5 kHz: unos 18 dB menos que la fonía, pero hace falta la hora del ordenador muy exacta. Hay poca actividad, casi toda en 14.084": "FT2 (3.75 s cycles, WSJT-X Improved and Decodium) decodes down to about −12 dB in 2.5 kHz: about 18 dB less than phone, but your computer clock must be very accurate. There is little activity, almost all on 14.084"
 }

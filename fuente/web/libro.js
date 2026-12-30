@@ -52,7 +52,7 @@ function bIdx(mhz){try{if(typeof bandOfMHz==="function"){const i=bandOfMHz(mhz);
 /* banda de la plataforma (clave de BKEY: «20M», «SHF»…) de un registro ADIF */
 function bandKey(f){let b=String(f.BAND||"").toUpperCase().trim();if(!b&&f.FREQ){const i=bIdx(+f.FREQ);b=i!=null?BK()[i]:""}
   if(/^(13|6|3|1\.25)CM$|^[\d.]+MM$/.test(b))b="SHF";return BK().includes(b)?b:""}
-const MODEL=[["SSB","SSB"],["CW","CW"],["FT8","FT8"],["FT4","MFSK","FT4"],["RTTY","RTTY"],["PSK31","PSK","PSK31"],["JT65","JT65"],["JS8","MFSK","JS8"],["Q65","MFSK","Q65"],["MSK144","MSK144"],["FM","FM"],["AM","AM"],["SSTV","SSTV"]];
+const MODEL=[["SSB","SSB"],["CW","CW"],["FT8","FT8"],["FT4","MFSK","FT4"],["FT2","MFSK","FT2"],["RTTY","RTTY"],["PSK31","PSK","PSK31"],["JT65","JT65"],["JS8","MFSK","JS8"],["Q65","MFSK","Q65"],["MSK144","MSK144"],["FM","FM"],["AM","AM"],["SSTV","SSTV"]];
 function modeKey(f){let m=String(f.SUBMODE||f.MODE||"").toUpperCase().trim();if(m==="USB"||m==="LSB")m="SSB";return m}
 function tsOf(f){const d=String(f.QSO_DATE||"").replace(/\D/g,""),t=String(f.TIME_ON||"").replace(/\D/g,"");if(d.length!==8)return 0;
   const v=Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8),+(t.slice(0,2)||0),+(t.slice(2,4)||0),+(t.slice(4,6)||0));return isFinite(v)?v:0}
@@ -382,7 +382,7 @@ function fromSpot(call,b,mode){let mhz=null,rt="",rf="",txk=null,sptx="";try{con
      else if(sp&&sp.rel&&dk){txk=+(dk+parseFloat(sp.rel)).toFixed(1);sptx="UP "+sp.rel+(sp.rel2?"–"+sp.rel2:"")}
      else{const dm=cc.match(/\bDOWN\s*(\d+(?:[.,]\d)?)\b/i);if(dm&&dk){const v=parseFloat(dm[1].replace(",","."));if(v>0&&v<=60){txk=+(dk-v).toFixed(1);sptx="DOWN "+dm[1]}}}
      if(txk!=null&&!(txk>100&&txk<500000))txk=null}catch(_){}}}catch(e){}
-  const MM={ssb:"SSB",cw:"CW",ft8:"FT8",ft4:"FT4",rtty:"RTTY",psk:"PSK31",jt65:"JT65",js8:"JS8",fm:"FM",am:"AM",sstv:"SSTV",q65:"Q65",msk144:"MSK144"};
+  const MM={ssb:"SSB",cw:"CW",ft8:"FT8",ft4:"FT4",ft2:"FT2",rtty:"RTTY",psk:"PSK31",jt65:"JT65",js8:"JS8",fm:"FM",am:"AM",sstv:"SSTV",q65:"Q65",msk144:"MSK144"};
   let m=String(mode||"").toLowerCase();m=MM[m]||String(mode||"").toUpperCase();if(m==="OTRO"||m==="MSEME")m="";
   try{go("fichas");selTab("fichas","f_libro",true)}catch(e){}const d=$("f_libro");if(d)d.open=true;render();
   if(b===""||b==null){const bi=mhz?bIdx(mhz):null;b=bi==null?"":bi}

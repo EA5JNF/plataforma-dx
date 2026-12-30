@@ -28,13 +28,13 @@ const minsFrom=u=>{const t=Date.parse(u||"");return isNaN(t)?null:Math.max(0,Mat
 const bandsOK=()=>new Set(ORD);
 const modeOK=s=>{try{return CMS().includes(spotMode(s))}catch(e){return true}};
 const lp=az=>(az+180)%360;
-/* modo con código de colores: CW ámbar, voz azul, FT8 verde, FT4 turquesa, RTTY morado, otros digitales rosa */
+/* modo con código de colores: CW ámbar, voz azul, FT8 verde, FT4 turquesa, FT2 lima, RTTY morado, otros digitales rosa */
 function mlab(m,f){let x=String(m||"").toUpperCase().trim();if(!x&&f!=null){try{x=String(spotMode({mode:"",f})).toUpperCase()}catch(e){}}
-  x={USB:"SSB",LSB:"SSB",PHONE:"SSB",FONIA:"SSB","FT-8":"FT8","FT-4":"FT4",JS8CALL:"JS8",BPSK31:"PSK31",PSK:"PSK31",OTRO:"",DATA:"DIGI",DIGITAL:"DIGI"}[x]??x;return x}
-function mcls(x){return x==="CW"?"cw":/^(SSB|AM|FM|DV|DSTAR|C4FM|DMR)$/.test(x)?"ph":x==="FT8"?"ft8":x==="FT4"?"ft4":x==="RTTY"?"rtty":x?"dg":"na"}
+  x={USB:"SSB",LSB:"SSB",PHONE:"SSB",FONIA:"SSB","FT-8":"FT8","FT-4":"FT4","FT-2":"FT2",JS8CALL:"JS8",BPSK31:"PSK31",PSK:"PSK31",OTRO:"",DATA:"DIGI",DIGITAL:"DIGI"}[x]??x;return x}
+function mcls(x){return x==="CW"?"cw":/^(SSB|AM|FM|DV|DSTAR|C4FM|DMR)$/.test(x)?"ph":x==="FT8"?"ft8":x==="FT4"?"ft4":x==="FT2"?"ft2":x==="RTTY"?"rtty":x?"dg":"na"}
 function mb(m){const x=mlab(m);if(!x)return "";return `<span class="mb mb-${mcls(x)}">${e2(x)}</span>`}
 window.ACRACB_mb=mb;
-function legend(){return `<div class="mleg" aria-label="${T("Colores de los modos","Mode colors")}">${T("Modo","Mode")}: ${["CW","SSB","FT8","FT4","RTTY"].map(mb).join("")}<span class="mb mb-dg" title="${T("Otros modos digitales: PSK31, JS8, SSTV, JT65…","Other digital modes: PSK31, JS8, SSTV, JT65…")}">${T("Otros","Other")}</span></div>`}
+function legend(){return `<div class="mleg" aria-label="${T("Colores de los modos","Mode colors")}">${T("Modo","Mode")}: ${["CW","SSB","FT8","FT4","FT2","RTTY"].map(mb).join("")}<span class="mb mb-dg" title="${T("Otros modos digitales: PSK31, JS8, SSTV, JT65…","Other digital modes: PSK31, JS8, SSTV, JT65…")}">${T("Otros","Other")}</span></div>`}
 const RX=/\b(POTA|SOTA|WWFF)[ :#-]*([A-Z0-9]{1,4}[\/-][A-Z0-9\/-]{2,10})\b/i;
 
 /* ---------- programas: POTA, SOTA, WWFF ---------- */
@@ -191,7 +191,7 @@ function card(o){
   {const st_=sufTag(o.call);if(st_&&!o.sufx)o=Object.assign({},o,{sufx:`<span class="sfx">${e2(st_[1])}</span>`})}
   /* 2.11.110: cómo entrar en el pile-up de una DXpedición (código de conducta DX, dx-code.org), según el modo y lo que dice el spot */
   if(!o.pu&&o.call&&isDxp(o.call)){const m=String(o.mode||"").toUpperCase(),c=String(o.cmt||o.c||"");const sp=split(c).replace(/^split,?\s*/i,"");let t;
-    if(/FT8|FT4/.test(m))t=T("Suele ir en modo Fox y Hound: llama por encima de 1000 Hz y nunca en la frecuencia de la Fox; ella te pasa a su lado cuando te contesta.","Usually in Fox and Hound mode: call above 1000 Hz and never on the Fox frequency; it moves you when it answers.");
+    if(/FT8|FT4|FT2/.test(m))t=T("Suele ir en modo Fox y Hound: llama por encima de 1000 Hz y nunca en la frecuencia de la Fox; ella te pasa a su lado cuando te contesta.","Usually in Fox and Hound mode: call above 1000 Hz and never on the Fox frequency; it moves you when it answers.");
     else if(m==="CW")t=T("Escucha primero dónde contesta. Tu indicativo completo una o dos veces, a su velocidad, y espera; no llames mientras trabaja a otro.","Listen first to where it answers. Your full call once or twice, at its speed, then wait; never call while it works someone else.");
     else t=T("Escucha primero dónde contesta. Tu indicativo completo una vez, en fonética estándar, y espera; no llames mientras trabaja a otro.","Listen first to where it answers. Your full call once, in standard phonetics, then wait; never call while it works someone else.");
     t=(sp?T(`<b>Trabaja en split</b>${o.xs?"":` (${sp})`}: transmite donde escucha, nunca en su frecuencia. `,`<b>Working split</b>${o.xs?"":` (${sp})`}: transmit where it listens, never on its frequency. `):"")+t;
@@ -312,7 +312,7 @@ function recCards(go,dxn,mx){const out=[];/* 2.15.20: primero las que de verdad 
     let hab=false;if(!mode&&Array.isArray(d.modes)&&d.modes.length){const mm=d.modes.map(z=>String(z).toUpperCase());mode=mm.includes(my)?my:(mm.find(z=>MYS.has(z))||(mm.includes("SSB")&&!/CW|FT/.test(my)?"SSB":mm[0]))}
     /* sin QSX ni spot en esa banda: la frecuencia habitual de las DXpediciones en ese modo */
     if(!f&&mode){const H={SSB:[1.845,3.790,7.090,14.195,18.145,21.295,24.945,28.495,null,null,50.110],CW:[1.826,3.523,7.023,14.023,18.073,21.023,24.893,28.023,5.354,10.106,50.090],
-      FT8:[1.840,3.573,7.074,14.074,18.100,21.074,24.915,28.074,5.357,10.136,50.313],FT4:[1.840,3.575,7.047,14.080,18.104,21.140,24.919,28.180,null,10.140,50.318],
+      FT8:[1.840,3.573,7.074,14.074,18.100,21.074,24.915,28.074,5.357,10.136,50.313],FT4:[1.840,3.575,7.047,14.080,18.104,21.140,24.919,28.180,null,10.140,50.318],FT2:[1.843,3.578,7.052,14.084,18.108,21.144,24.923,28.184,5.360,10.144,null],
       RTTY:[1.838,3.580,7.040,14.083,18.105,21.083,24.925,28.083,null,10.140,50.300]};const v=(H[mode]||[])[x.b];if(v){f=v.toFixed(3);hab=true}}
     /* 2.11.45: sin modo conocido ni spots en esa banda, la frecuencia habitual en tu modo; si hay spots, pero en otro modo,
        o no hay forma de saber la frecuencia, la tarjeta no sale (no diría dónde escuchar) */
@@ -377,7 +377,7 @@ function redraw(){if(DLG){const w=document.getElementById("ohdlg");if(w&&!w.hidd
 window.ACRACB_dlgRedraw=redraw;
 /* 2.11.110: tus escuchas «Lo oigo» en ADIF como informes de escucha (SWL=Y), para importarlas en tu programa de log.
    No son QSO: solo las estaciones que marcaste como oídas, con banda, fecha y hora UTC, modo y RS si los anotaste. */
-window.ACRACB_obsAdif=()=>{const F=(k,v)=>{v=String(v);return v?`<${k}:${v.length}>${v} `:""},MM={SSB:["SSB"],USB:["SSB"],LSB:["SSB"],CW:["CW"],FT8:["FT8"],FT4:["MFSK","FT4"],RTTY:["RTTY"],PSK31:["PSK","PSK31"],JS8:["MFSK","JS8"],FM:["FM"],AM:["AM"],MSK144:["MSK144"],Q65:["MFSK","Q65"],FST4:["MFSK","FST4"],FST4W:["MFSK","FST4W"],JT65:["JT65"],JT9:["JT9"],JT4:["JT4"],FSK441:["FSK441"],ISCAT:["ISCAT"],JT6M:["JT6M"]};
+window.ACRACB_obsAdif=()=>{const F=(k,v)=>{v=String(v);return v?`<${k}:${v.length}>${v} `:""},MM={SSB:["SSB"],USB:["SSB"],LSB:["SSB"],CW:["CW"],FT8:["FT8"],FT4:["MFSK","FT4"],FT2:["MFSK","FT2"],RTTY:["RTTY"],PSK31:["PSK","PSK31"],JS8:["MFSK","JS8"],FM:["FM"],AM:["AM"],MSK144:["MSK144"],Q65:["MFSK","Q65"],FST4:["MFSK","FST4"],FST4W:["MFSK","FST4W"],JT65:["JT65"],JT9:["JT9"],JT4:["JT4"],FSK441:["FSK441"],ISCAT:["ISCAT"],JT6M:["JT6M"]};
   const rows=(OBS||[]).filter(o=>o&&o.call&&o.h&&(o.dir||"rx")==="rx"&&o.at&&o.b!=null&&BANDS[o.b]).map(o=>{const d=new Date(o.at),z=n=>String(n).padStart(2,"0");const m=MM[o.md]||null;
     return F("CALL",String(o.call).toUpperCase())+F("QSO_DATE",d.getUTCFullYear()+z(d.getUTCMonth()+1)+z(d.getUTCDate()))+F("TIME_ON",z(d.getUTCHours())+z(d.getUTCMinutes()))+(o.b===15?(()=>{/* 2.13.58: «SHF» no es una banda ADIF: se saca de la frecuencia */const m=parseFloat(o.f)>1000?parseFloat(o.f):parseFloat(o.f)*1000,k=m>=2300&&m<=2450?"13cm":m>=5725&&m<=5850?"6cm":m>=10000&&m<=10500?"3cm":m>=24000&&m<=24250?"1.25cm":"";return k?F("BAND",k):""})():F("BAND",String(BANDS[o.b]).replace(/\s+/g,"").toLowerCase()))+(m?F("MODE",m[0])+(m[1]?F("SUBMODE",m[1]):""):"")+(o.r!=null&&o.s!=null?F("RST_RCVD",""+o.r+o.s):"")+F("SWL","Y")+(o.se&&o.se.loc?F("MY_GRIDSQUARE",o.se.loc):"")+F("COMMENT","ACRACB DX")+"<EOR>"});
   return {n:rows.length,txt:`ACRACB DX: escuchas (SWL) / listening reports\n${"<ADIF_VER:5>3.1.4 <PROGRAMID:9>ACRACB DX "}<EOH>\n`+rows.join("\n")+"\n"}};
@@ -1004,7 +1004,7 @@ window.ACRACB_dxon=function(d){const a=dxSpots(d);if(!a.length)return !(L.dxon&&
 
 /* ---------- avisos con la misma tarjeta ---------- */
 /* filtros de los avisos, acumulativos como los del clúster: varios modos y varias bandas a la vez */
-const AMODES=["SSB","AM","FM","CW","FT8","FT4","JT65","JS8","RTTY","PSK31","SSTV","OTROS"];
+const AMODES=["SSB","AM","FM","CW","FT8","FT4","FT2","JT65","JS8","RTTY","PSK31","SSTV","OTROS"];
 const ANAME={JS8:"JS8Call"};
 /* 2.10.19: los avisos ya no tienen filtros propios: usan el modo y las bandas comunes (estación, clúster y mapa) */
 const AM=new Set(),AB=new Set();
@@ -1263,8 +1263,8 @@ function dCard(card){if(card.dataset.ohc)return dOf(card);const bt=card.querySel
    Cada palabra se reconoce sola; si hay varias, se combinan (banda Y modo Y indicativo…). */
 const QT=x=>(window.ACRACB_LANG==="en"?"\u201c":"\u00ab")+x+(window.ACRACB_LANG==="en"?"\u201d":"\u00bb");
 const NOACC=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase();
-const MODEW={SSB:"SSB",LSB:"SSB",USB:"SSB",FONIA:"SSB",PHONE:"SSB",VOZ:"SSB",VOICE:"SSB",CW:"CW",MORSE:"CW",TELEGRAFIA:"CW",FT8:"FT8",FT4:"FT4",RTTY:"RTTY",PSK:"PSK",PSK31:"PSK",PSK63:"PSK",JS8:"JS8",AM:"AM",FM:"FM",SSTV:"SSTV",MSK144:"MSK144",Q65:"Q65",JT65:"JT65",FST4:"FST4",OLIVIA:"OLIVIA",DIGI:"DIGI",DIGITAL:"DIGI",DIGITALES:"DIGI",DATA:"DIGI",DV:"DV",DMR:"DV",DSTAR:"DV","D-STAR":"DV",C4FM:"DV",FREEDV:"DV"};
-const DIGIS=new Set(["FT8","FT4","RTTY","PSK","JS8","MSK144","Q65","JT65","FST4","OLIVIA","SSTV","DIGI"]);
+const MODEW={SSB:"SSB",LSB:"SSB",USB:"SSB",FONIA:"SSB",PHONE:"SSB",VOZ:"SSB",VOICE:"SSB",CW:"CW",MORSE:"CW",TELEGRAFIA:"CW",FT8:"FT8",FT4:"FT4",FT2:"FT2",RTTY:"RTTY",PSK:"PSK",PSK31:"PSK",PSK63:"PSK",JS8:"JS8",AM:"AM",FM:"FM",SSTV:"SSTV",MSK144:"MSK144",Q65:"Q65",JT65:"JT65",FST4:"FST4",OLIVIA:"OLIVIA",DIGI:"DIGI",DIGITAL:"DIGI",DIGITALES:"DIGI",DATA:"DIGI",DV:"DV",DMR:"DV",DSTAR:"DV","D-STAR":"DV",C4FM:"DV",FREEDV:"DV"};
+const DIGIS=new Set(["FT8","FT4","FT2","RTTY","PSK","JS8","MSK144","Q65","JT65","FST4","OLIVIA","SSTV","DIGI"]);
 const BANDW={"160":0,"80":1,"75":1,"60":8,"40":2,"30":9,"20":3,"17":4,"15":5,"12":6,"10":7,"6":10,"4":13,"2":11,"70CM":12,"70":12,"23CM":14,"23":14,"13CM":15,"9CM":15,"6CM":15,"3CM":15,"SHF":15};
 const FREQB=[[1800,2000,0],[3500,4000,1],[5250,5450,8],[7000,7300,2],[10100,10150,9],[14000,14350,3],[18068,18168,4],[21000,21450,5],[24890,24990,6],[28000,29700,7],[50000,54000,10],[69900,71500,13],[144000,148000,11],[430000,440000,12],[1240000,1300000,14],[2300000,2450000,15],[5725000,5850000,15],[10000000,10500000,15],[24000000,24250000,15],[47000000,47200000,15],[76000000,81000000,15],[134000000,141000000,15],[241000000,250000000,15]];
 function bandOfK(k){const r=FREQB.find(x=>k>=x[0]&&k<=x[1]);return r?r[2]:null}

@@ -5,6 +5,22 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.13
+
+- Nuevo modo FT2 (ciclos de 3,75 s; WSJT-X Improved y Decodium):
+  - Se puede elegir como «Mi modo», con sus frecuencias de 80 a 10 m (14.084, 7.052, 21.144…) y su sensibilidad en la previsión (unos −12 dB, 18 dB menos que la fonía).
+  - El clúster reconoce los spots en FT2, por el comentario o por la frecuencia, y les pone su propia etiqueta de color.
+  - Avisos, anunciar un spot y el libro de guardia (ADIF MFSK/FT2) ya lo incluyen.
+  - QRP: como FT8 y FT4, no cuenta para «QRP en el aire ahora».
+
+---
+
+- New FT2 mode (3.75 s cycles; WSJT-X Improved and Decodium):
+  - It can be chosen as «My mode», with its 80 to 10 m frequencies (14.084, 7.052, 21.144…) and its sensitivity in the forecast (about −12 dB, 18 dB less than phone).
+  - The cluster recognises FT2 spots, from the comment or the frequency, and gives them their own colour tag.
+  - Alerts, posting a spot and the logbook (ADIF MFSK/FT2) now include it.
+  - QRP: like FT8 and FT4, it does not count for «QRP on the air now».
+
 ## 2.19.12
 
 - QRP en el aire: solo aparecen las estaciones que se declaran QRP («/QRP» en el indicativo, o «QRP» o 5 W o menos —10 W en fonía— en el comentario). Estar en una frecuencia QRP ya no basta, porque muchas estaciones con potencia normal las usan.

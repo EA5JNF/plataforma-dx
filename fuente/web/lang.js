@@ -129,7 +129,7 @@ function trL(L){if(!L)return;try{
 const ES_LEFT=t=>/\b(?:en|de|del|la|las|los|el|con|unas?|unos?|ya|para|desde|hasta|sobre|equipo|estaciones|antenas|montadas|isla|también|oíd[ao]|según|activa|año|días?|semanas?|aparece|modos|sin|anunciar|estilo|vacaciones|hoy|lento|digitales|fonía|telegrafía)\b|ción\b/i.test(String(t||""));
 function dxInfoEn(d){const src=String(d.info||"")+" "+(d.qsx||"");let bands="";const r1=src.match(/(\d{1,3})\s*[–-]\s*(\d{1,3})\s*m\b/),r2=src.match(/\b(?:from|de)\s+(\d{1,3})\s+(?:to|a)\s+(\d{1,3})\s*m\b/i);
   if(r1)bands=`${r1[1]}–${r1[2]} m`;else if(r2)bands=`${r2[1]}–${r2[2]} m`;
-  const modes=(Array.isArray(d.modes)&&d.modes.length?d.modes:(src.match(/\b(CW|SSB|FT8|FT4|RTTY|PSK31|JT65|FM|AM)\b/g)||[])).filter((x,i,a)=>a.indexOf(x)===i);
+  const modes=(Array.isArray(d.modes)&&d.modes.length?d.modes:(src.match(/\b(CW|SSB|FT8|FT4|FT2|RTTY|PSK31|JT65|FM|AM)\b/g)||[])).filter((x,i,a)=>a.indexOf(x)===i);
   const ml=modes.length>1?modes.slice(0,-1).join(", ")+" and "+modes[modes.length-1]:modes[0]||"";
   const parts=[];if(d.until)parts.push("Active until "+UNTIL(d.until));if(bands||ml)parts.push([bands,ml].filter(Boolean).join(" in "));
   return parts.length?parts.join(" · ")+".":""}

@@ -129,13 +129,14 @@ const NEARDX=new Set([281]);
 const clean=c=>String(c||"").toUpperCase().trim().replace(/-\d+(-#)?$|-#$/,"").replace(/[^A-Z0-9/]/g,"");
 
 /* ---------------- modo por la frecuencia (plan IARU Región 1) ---------------- */
-function modeFrom(f,c,g){g=String(g||"").toUpperCase().trim();g={USB:"SSB",LSB:"SSB",PHONE:"SSB",PSK:"PSK31",BPSK31:"PSK31",JS8CALL:"JS8","FT-8":"FT8","FT-4":"FT4",DATA:"",DIGI:""}[g]??g;
-  if(["SSB","AM","FM","CW","FT8","FT4","JT65","JS8","RTTY","PSK31","SSTV"].includes(g))return g;
-  const u=" "+String(c||"").toUpperCase()+" ";for(const m of["FT8","FT4","JT65","JS8","RTTY","PSK31","SSTV","CW","SSB","USB","LSB"," AM "," FM "])if(u.includes(m))return({USB:"SSB",LSB:"SSB"," AM ":"AM"," FM ":"FM"})[m]||m;
+function modeFrom(f,c,g){g=String(g||"").toUpperCase().trim();g={USB:"SSB",LSB:"SSB",PHONE:"SSB",PSK:"PSK31",BPSK31:"PSK31",JS8CALL:"JS8","FT-8":"FT8","FT-4":"FT4","FT-2":"FT2",DATA:"",DIGI:""}[g]??g;
+  if(["SSB","AM","FM","CW","FT8","FT4","FT2","JT65","JS8","RTTY","PSK31","SSTV"].includes(g))return g;
+  const u=" "+String(c||"").toUpperCase()+" ";if(/[^A-Z0-9/]FT-?2[^A-Z0-9/]/.test(u))return "FT2";for(const m of["FT8","FT4","JT65","JS8","RTTY","PSK31","SSTV","CW","SSB","USB","LSB"," AM "," FM "])if(u.includes(m))return({USB:"SSB",LSB:"SSB"," AM ":"AM"," FM ":"FM"})[m]||m;
   const k=f*1000,nr=(c0,w)=>k>=c0&&k<=c0+(w||3);
   if([1840,3573,5357,7074,10136,14074,18100,21074,24915,28074,50313,144174,432174].some(x=>nr(x)))return "FT8";
   if([14090,18095,21091,24911,28091].some(x=>nr(x,2)))return "FT8";
   if([3575,7047.5,10140,14080,18104,21140,24919,28180,50318].some(x=>nr(x)))return "FT4";
+  if([3578,5360,7052,10144,14084,18108,21144,24923,28184].some(x=>k>=x+.5&&k<=x+3.2))return "FT2";
   if([7076,14076,21076,28076].some(x=>nr(x,2)))return "JT65";if([7078,14078,21078].some(x=>nr(x,2)))return "JS8";
   if([3735,7165,14230,21340,28680,144500].some(x=>Math.abs(k-x)<=3))return "SSTV";
   if((k>=29000&&k<=29200)||(k>=3615&&k<=3625)||Math.abs(k-14286)<2||Math.abs(k-21425)<2)return "AM";
@@ -492,7 +493,7 @@ async function updateAll(auto,merge){if(BUSY)return;BUSY=true;if(!merge)HTTPF=!a
   /* DXpediciones */
   const today=new Date(t0).toISOString().slice(0,10);let dxr=[].concat(R["Spothole avisos"]||[]);const seen=new Set();dxr=dxr.filter(d=>!seen.has(d.call)&&seen.add(d.call));
   try{S.del?S.del("acracb_mw"):localStorage.removeItem("acracb_mw")}catch(e){}const pd=new Map((L.dx||[]).map(d=>[d.call,d]));
-  if(dxr.length){N.dx=dxr.map(r=>{const e=ent(r.call),tx=(r.info+" "+r.qsl).toUpperCase(),md=["CW","SSB","RTTY","FT8","FT4"].filter(m=>tx.includes(m)),bb=tx.match(/(160|80|60|40|30|20|17|15|12|10|6)\s*-\s*(160|80|60|40|30|20|17|15|12|10|6)\s*M/);
+  if(dxr.length){N.dx=dxr.map(r=>{const e=ent(r.call),tx=(r.info+" "+r.qsl).toUpperCase(),md=["CW","SSB","RTTY","FT8","FT4","FT2"].filter(m=>tx.includes(m)),bb=tx.match(/(160|80|60|40|30|20|17|15|12|10|6)\s*-\s*(160|80|60|40|30|20|17|15|12|10|6)\s*M/);
       const end=new Date(r.end+"T00:00:00Z"),p=pd.get(r.call)||{};let q="";const m=tx.match(/QSL\s*(?:VIA|:)?\s*([A-Z0-9/]{3,})/);if(m)q=m[1];if(/LOTW/.test(tx))q=(q?q+" · ":"")+"LoTW";if(/OQRS|CLUB ?LOG/.test(tx))q=(q?q+" · ":"")+"OQRS";
       const bits=[];if(bb)bits.push(`${bb[1]}–${bb[2]} m`);if(md.length)bits.push(joinEs(md));
       return {new:true,call:r.call,ent:e?e.name:"",dxcc:e?e.dxcc:null,lat:e&&e.pos?e.pos[1]:null,lon:e&&e.pos?e.pos[0]:null,until:dm(end),end:r.end,start:r.start,
