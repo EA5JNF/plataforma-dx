@@ -942,5 +942,7 @@
 "00:00 sáb – 16:00 dom": "00:00 Sat – 16:00 Sun",
 "15:00 sáb – 03:00 dom": "15:00 Sat – 03:00 Sun",
 "ene–mar, nov–dic": "Jan–Mar, Nov–Dec",
-"abr–oct": "Apr–Oct"
+"abr–oct": "Apr–Oct",
+"actividad geomagnética del día (NOAA): menos de 16 tranquilo; de 16 a 29 activo; 30 o más, tormenta": "daily geomagnetic activity (NOAA): below 16 quiet; 16 to 29 active; 30 or more, storm",
+"Ahora no hay en el clúster ninguna estación que se anuncie en QRP.": "There is no station on the cluster right now announcing QRP."
 }

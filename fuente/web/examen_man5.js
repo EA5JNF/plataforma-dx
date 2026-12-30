@@ -30,7 +30,7 @@ X["2,1"]=B("3. El código Q en fonía",`<p>Nació para la telegrafía, pero en f
 ["La señal sube y baja cada pocos segundos. ¿Cómo lo dices?","QSB: tu señal se desvanece."],
 ["Vas a apagar la estación. ¿Qué grupo lo indica?","QRT."]]);
 
-X["2,2"]=B("5. La hora UTC paso a paso",`<p>La península y Baleares usan UTC + 1 en invierno y UTC + 2 en verano; Canarias, UTC en invierno y UTC + 1 en verano. Para pasar a UTC se <b>resta</b> la diferencia. Si la resta pasa de medianoche, también cambia la <b>fecha</b>: el libro debe llevar la fecha UTC, no la local.</p>`)
+X["2,2"]=B("5. La hora UTC paso a paso",`<p>La península y Baleares usan UTC + 1 en invierno y UTC + 2 en verano; Canarias, UTC en invierno y UTC + 1 en verano. Para pasar a UTC se <b>resta</b> la diferencia. Si la resta pasa de medianoche, también cambia la <b>fecha</b>: el libro de guardia debe llevar la fecha UTC, no la local.</p>`)
 +B("6. Cómo se calcula un locator",`<p>Se suma 180 a la longitud (oeste negativa) y 90 a la latitud. Luego:</p>
 <ol><li><b>Campo</b> (letras A–R): longitud entre 20 y latitud entre 10; la parte entera da la letra (0 = A).</li>
 <li><b>Cuadrado</b> (cifras 0–9): lo que sobra de la longitud entre 2 y lo que sobra de la latitud entre 1.</li>
@@ -83,7 +83,7 @@ X["2,5"]=B("5. El plan de HF banda a banda (IARU Región 1)",`<p>Los límites ex
 
 X["2,6"]=B("7. Cómo se trabaja un DX en split",`<p>Una estación muy llamada transmite en su frecuencia y escucha en otra para que los que la llaman no la tapen. Lo anuncia así: «UP 5» (escucha 5 kHz más arriba), «UP 5 to 10» (escucha entre 5 y 10 kHz más arriba), «QSX 14.200» (escucha en esa frecuencia).</p>
 <ol><li>Escucha al DX en su frecuencia y lee el anuncio.</li><li>Pon el equipo en split: recibes en la del DX y transmites en la que indica.</li><li>Escucha también dónde contesta: así sabrás dónde está escuchando ahora.</li><li>Da tu indicativo una vez y escucha.</li></ol>
-<p>En el libro se anota la frecuencia del DX y, si quieres, la tuya de transmisión.</p>`)
+<p>En el libro de guardia se anota la frecuencia del DX y, si quieres, la tuya de transmisión.</p>`)
 +PR([
 ["El DX está en 14195 kHz y dice «UP 5 to 10». ¿Dónde transmites y dónde escuchas?","Transmites entre 14200 y 14205 kHz; escuchas en 14195 kHz."],
 ["El DX no te contesta y otros siguen llamándole en su frecuencia. ¿Qué haces?","Nada sobre su frecuencia. Como mucho, un «UP» breve si hace falta; nunca discutir en el aire."],

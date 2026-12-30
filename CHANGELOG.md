@@ -5,6 +5,32 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.12
+
+- QRP en el aire: solo aparecen las estaciones que se declaran QRP («/QRP» en el indicativo, o «QRP» o 5 W o menos —10 W en fonía— en el comentario). Estar en una frecuencia QRP ya no basta, porque muchas estaciones con potencia normal las usan.
+- Índices solares con los colores de la escala de la NOAA, iguales en todas las secciones: Kp verde hasta 3, amarillo en 4 y rojo desde 5 (G1); índice A verde por debajo de 16, amarillo de 16 a 29 y rojo desde 30; rayos X de clase C en verde, M en amarillo y X en rojo; protones en verde por debajo de 10 pfu.
+- «Apuntar QSO en el log»; donde se habla del libro, «libro de guardia».
+- País con nombre largo (Kaliningrado (Rusia), Bosnia y Herzegovina): la segunda línea va sangrada bajo el texto, alineada a la izquierda.
+- Logo más pequeño en tableta, ordenador y pantallas grandes.
+- Porcentajes de la lista con el mismo formato que en el resto de la plataforma («96 %»).
+- Avisos en móviles de 320 px o con letra grande: «Ya la tengo» y la flecha ya no se salen por la derecha.
+- Resumen › Destacadas ahora: con letra grande, la distancia baja junto al país en vez de salirse.
+- Tableta: los indicativos de 12 o más caracteres (EA7/CT7BHA/P) caben enteros, sin «…».
+- DXpediciones en tableta, vista compacta: «hace … min» ya no pisa el botón «Apuntar».
+- Tu QTH: el locator grande ya no roza el título ni las coordenadas.
+
+---
+
+- QRP on the air: only stations that declare QRP are listed (“/QRP” in the callsign, or “QRP” or 5 W or less —10 W on phone— in the comment). Being on a QRP frequency is no longer enough, because many full-power stations use them.
+- Solar indices use the NOAA scale colours, the same in every section: Kp green up to 3, yellow at 4 and red from 5 (G1); A index green below 16, yellow 16 to 29 and red from 30; class C X-rays green, M yellow and X red; protons green below 10 pfu.
+- Long country names (Kaliningrad (Russia), Bosnia-Herzegovina): the second line is indented under the text, aligned left.
+- Smaller logo on tablet, computer and large screens.
+- Alerts on 320 px phones or with large text: «Got it» and the arrow no longer stick out on the right.
+- Summary › Highlights: with large text, the distance moves next to the country instead of sticking out.
+- Tablet: callsigns of 12 or more characters (EA7/CT7BHA/P) fit in full, without “…”.
+- DXpeditions on tablet, compact view: “… min ago” no longer overlaps the «Log it» button.
+- Your QTH: the large locator no longer touches the title or the coordinates.
+
 ## 2.19.11
 
 - Etiquetas de cada spot en un orden fijo: «NUEVO» siempre la primera; después DXpedición o concurso, «Llega aquí» o «Rumbo abierto», las referencias (POTA, SOTA, IOTA, diplomas…), «en N clústeres», LoTW y eQSL, y al final el texto del comentario. Igual en el móvil, la tableta y el ordenador.

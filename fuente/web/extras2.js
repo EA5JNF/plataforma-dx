@@ -23,7 +23,10 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   const k=KEYS.find(x=>x[0].toLowerCase()===String(e.key).toLowerCase());if(!k)return;e.preventDefault();k[1]()});
 /* --- novedades para socios: lo último, en lenguaje llano, solo una vez por versión --- */
 /* 2.11.170: novedades cortas y sin tecnicismos: como mucho cuatro, en una línea cada una */
-const NEWS=[["2.19.0",T("Novedades","What's new"),[
+const NEWS=[["2.19.12",T("Novedades","What's new"),[
+  T("DX › QRP: «QRP en el aire ahora» solo muestra estaciones que se declaran QRP (en el indicativo o en el comentario); estar en una frecuencia QRP ya no basta.","DX › QRP: «QRP on the air now» only shows stations that declare QRP (in the callsign or the comment); being on a QRP frequency is no longer enough."),
+  T("Los índices solares (Kp, A, rayos X, protones) usan los colores de la escala de la NOAA en toda la plataforma.","Solar indices (Kp, A, X-rays, protons) use the NOAA scale colours across the platform.")]],
+ ["2.19.0",T("Novedades","What's new"),[
   T("Pantalla del cuarto de radio (en Vista o con la tecla P): para un monitor o una tele siempre encendidos, va pasando sola por Ahora, Mapa, DX, Concursos y Sol, a pantalla completa y sin que se apague.","Shack display (in View or with the P key): for a monitor or TV that is always on, it moves by itself through Now, Map, DX, Contests and Sun, full screen and without the screen turning off."),
   T("DX › Avisos › «Banda abierta hacia…»: elige bandas y zonas y te avisa cuando se abren de verdad, según lo que se está oyendo en el clúster y el Reverse Beacon.","DX › Alerts › «Band open to…»: choose bands and areas and it alerts you when they really open, based on what is being heard in the cluster and the Reverse Beacon.")]],
  ["2.18.15",T("Novedades","What's new"),[

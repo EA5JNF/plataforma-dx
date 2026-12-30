@@ -2592,7 +2592,7 @@ html.vc .sc.ohc:not(.scx)>.ohbox .ohsp svg{width:16px;height:16px}
 }
 @container (min-width:701px) and (max-width:900px){
  html.vl .sclh,html.vl .sc.scl{--lcols:5.5ch 7.5ch 4.2em 5.5ch 12.5ch 22px 5.5ch 4.5ch 34px minmax(4em,1fr) var(--lx,1.1em)!important;column-gap:6px!important}
- html.vl .sc.scl.scl>.l-cty{font-size:0!important;overflow:hidden!important}
+ html.vl .sc.scl.scl>.l-cty{font-size:0!important;overflow:hidden!important}html.vl .sc.scl.scl>.l-cty>.ctyt{display:none!important}
  html.vl .sc.scl.scl>.l-cty .fl{margin:0!important}
  html.vl .sclh>.l-cty{font-size:0!important}
  html.vl .sclh>.l-oh,html.vl .sc.scl.scl>.l-oh{display:flex!important}
@@ -3875,7 +3875,7 @@ html.vl:not(.vc) .sc.scl>.l-oh,html.vl:not(.vc) .sclh>.l-oh{min-width:max-conten
 @container (min-width:561px) and (max-width:960px) and (min-width:40em){
  html.vc.vl .sclh.sclh.sclh.sclh.sclh,html.vc.vl .sc.scl.scl.scl.scl.scl.scl{grid-template-columns:6.5ch 8.8ch 6ch 5ch 12.5ch 2.2em 7ch 5ch 6.6rem minmax(0,1fr) 1.1em!important}
  html.vc.vl .sclh.sclh.sclh.sclh.sclh>.l-cty{font-size:0!important}
- html.vc.vl .sc.scl.scl.scl.scl.scl.scl>.l-cty{font-size:0!important;gap:0!important}
+ html.vc.vl .sc.scl.scl.scl.scl.scl.scl>.l-cty{font-size:0!important;gap:0!important}html.vc.vl .sc.scl.scl.scl.scl.scl.scl>.l-cty>.ctyt{display:none!important}
 }
 
 /* 2.13.36: en inglés «Do you hear it?» es más largo: un poco más de columna para que no se corte ni pise nada */
@@ -5930,3 +5930,39 @@ html.vl body .sc.scl.scl.scl.scl.scl>.l-r2>.r2c>.nsb{order:16!important}
 html.vl body .sc.scl.scl.scl.scl.scl>.l-r2>.r2c>.qslt{order:17!important}
 html.vl body .sc.scl.scl.scl.scl.scl>.l-r2>.r2c>:not(.xtag):not(.tag):not(.nwb):not(.nsb):not(.qslt):not(.l-ct){order:18!important}
 html.vl body .sc.scl.scl.scl.scl.scl>.l-r2>.r2c>.l-ct{order:30!important}
+
+/* 2.19.12: país con bandera: si el nombre ocupa dos líneas («Kaliningrado (Rusia)»), la segunda queda sangrada bajo el texto, no bajo la bandera, y todo alineado a la izquierda */
+html body .sc.scl.scl>.l-cty:has(>.ctyt){display:flex!important;align-items:center;justify-content:flex-start;gap:6px;text-align:left}
+html body .sc.scl.scl>.l-cty>.fl{flex:0 0 auto;margin-right:0!important}
+html body .sc.scl.scl>.l-cty>.ctyt{display:block;min-width:0;text-align:left;line-height:1.2}
+html body .sc.scl.scl>.l-cty>.ctyt{overflow:hidden;text-overflow:ellipsis}
+/* 2.19.12: el locator grande de «Tu QTH» ya no pisa el título de encima ni las coordenadas de debajo */
+#qth .qhead .qloc{line-height:1.2;margin:2px 0}
+/* 2.19.12: avisos en el móvil estrecho (320 px o letra grande): «Ya la tengo» y la flecha se salían 11–28 px por la derecha.
+   Ahora ocupan el final de la segunda línea desde la columna del modo, y la flecha va en ese mismo hueco, a la derecha */
+@media (max-width:440px){html.vl body :is(#albar,.alc) .sc.scl.scl.scl.scl{grid-template-areas:"cty call f m b . p p" "r2 r2 r2 x x x x x"!important}
+ html.vl body :is(#albar,.alc) .sc.scl.scl.scl.scl>.l-x{grid-area:x!important;justify-self:end;align-self:center}
+ html.vl body :is(#albar,.alc) .sc.scl.scl.scl.scl>.l-hx{grid-area:x!important;justify-self:end;align-self:center;min-width:0!important;padding-right:calc(1.15em + 4px);box-sizing:border-box}
+ html.vl body :is(#albar,.alc) .sc.scl.scl.scl.scl>.l-r2{min-width:0}}
+/* 2.19.12: «Destacadas ahora» en el móvil con letra grande: la distancia se salía por la derecha. Si no cabe en la primera
+   línea, baja a la segunda, a la derecha del país */
+html body #evbt .bthl{container-type:inline-size}
+@container (max-width:24em){html body #evbt .bthli{grid-template-columns:auto minmax(0,1fr) auto!important}
+ html body #evbt .bthli>.bthlc{grid-column:1;grid-row:1}html body #evbt .bthli>.bthlf{grid-column:2;grid-row:1;justify-self:start}
+ html body #evbt .bthli>.bthle{grid-column:1/3!important;grid-row:2!important}html body #evbt .bthli>.bthlt{grid-column:3!important;grid-row:2!important;justify-self:end}}
+/* 2.19.12: tableta (lista de 701 a 1240 px): los indicativos de 12 o más caracteres (EA7/CT7BHA/P) salían cortados con «…».
+   Ahora se encogen un poco para caber enteros */
+@container (min-width:701px) and (max-width:1240px){
+ html.vl body .sc.scl.scl.scl.scl>.l-call:is([data-n="12"],[data-n="13"],[data-n="14"]) .cs{letter-spacing:-.03em}
+ html.vl body .sc.scl.scl.scl.scl>.l-call[data-n="12"] .cs{font-size:.8em!important}
+ html.vl body .sc.scl.scl.scl.scl>.l-call[data-n="13"] .cs{font-size:.74em!important}
+ html.vl body .sc.scl.scl.scl.scl>.l-call[data-n="14"] .cs{font-size:.69em!important}}
+/* 2.19.12: logo más pequeño en tableta, ordenador y pantallas grandes (en el móvil, igual) */
+@media (min-width:561px){html body .brand .brlogo{width:min(2.6em,96px);height:min(1.63em,60px);vertical-align:-.42em;margin-right:.45em;border-radius:.4em}}
+/* 2.19.12: cabecera «País» cuando la columna solo lleva la bandera: sin puntos suspensivos ocultos */
+@container (min-width:561px) and (max-width:1060px){html.vc.vl body .sclh>.l-cty{text-overflow:clip!important;overflow:hidden!important}}
+/* 2.19.12: DXpediciones en tableta (700–1099 px), vista compacta: «hace … min» pisaba el botón «Apuntar». Va a la izquierda
+   de la línea de los botones, en su propia columna */
+@media (min-width:700px) and (max-width:1099px){
+ html.vl body :is(#dxl,.dxlg)>.dxc.dxc:not(#zz1):not(#zz2):not(#zz3) .dxh-r>.sc-age{grid-column:1!important;grid-row:3!important;justify-self:start!important;align-self:center!important;margin:0!important;text-align:left!important}
+ html.vl body :is(#dxl,.dxlg)>.dxc.dxc:not(#zz1):not(#zz2):not(#zz3) .dxh-r>.sc-age>*{margin-left:0!important;justify-content:flex-start!important;text-align:left!important}}

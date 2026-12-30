@@ -173,7 +173,7 @@ function qrpX(){const box=$("qrpx");if(!box)return;const T=QX.T;
     box.querySelectorAll("details").forEach(x=>x.addEventListener("toggle",()=>{if(x.open)qrpX()}))}
   try{qrpAir()}catch(e){console.error(e)}try{qrpCt()}catch(e){console.error(e)}
   try{if($("qrphd").open)qrpHours()}catch(e){console.error(e)}try{if($("qrprd").open)qrpReal()}catch(e){console.error(e)}}
-/* ---- QRP en el aire: spots con /QRP, «QRP» o 5 W o menos en el comentario, o en una frecuencia QRP ---- */
+/* ---- QRP en el aire: solo spots que declaran QRP: «/QRP» en el indicativo, «QRP» o 5 W o menos (10 W en fonía) en el comentario ---- */
 function qrpWhy(s){const T=QX.T,call=String(s.call||"").toUpperCase(),c=String(s.c||""),md=String(s.mode||"").toUpperCase(),f=+s.f;
   if(/\bFT[48]\b|\bJS8\b/i.test(md+" "+c))return null;
   if(/\/QRPP?$/.test(call))return T("«/QRP» en el indicativo","“/QRP” in the callsign");
@@ -181,8 +181,7 @@ function qrpWhy(s){const T=QX.T,call=String(s.call||"").toUpperCase(),c=String(s
   const lim=/SSB|USB|LSB|PH/.test(md)?10:5;
   if(ww!=null&&ww>0&&ww<=lim)return T(`«${w[1]} ${w[2].toUpperCase()}» en el comentario`,`“${w[1]} ${w[2].toUpperCase()}” in the comment`);
   if(/\bQRPP?\b/i.test(c)&&!(ww>lim))return T("«QRP» en el comentario","“QRP” in the comment");
-  if(isFinite(f)&&f>0){const fm=f>1000?f/1000:f,ph=/SSB|USB|LSB|PH/.test(md),cw=/CW/.test(md)||!md;
-    for(const r of QRPF){for(const [k,ok] of [[1,cw],[2,ph]]){const q=parseFloat(r[k]);if(ok&&isFinite(q)&&Math.abs(fm-q)<=0.0015)return T(`en la frecuencia QRP de ${r[0]} (${r[k]})`,`on the ${r[0]} QRP frequency (${r[k]})`)}}}
+  /* 2.19.12: emitir en una frecuencia QRP ya no basta: casi nadie las respeta y podría ser una estación con potencia normal */
   return null}
 function qrpAir(){const box=$("qrpa");if(!box)return;const T=QX.T;let sp=[];try{sp=(typeof L==="object"&&Array.isArray(L.spots))?L.spots:[]}catch(_){}
   let my="";try{my=window.ACRACB_myCont?ACRACB_myCont():""}catch(_){}
@@ -193,8 +192,8 @@ function qrpAir(){const box=$("qrpa");if(!box)return;const T=QX.T;let sp=[];try{
   const L0=[...seen.values()].sort((x,y)=>x.a-y.a).slice(0,10);let lh=0;try{lh=localNow()}catch(_){}
   const rows=L0.map(x=>{let e=null;try{e=spotEval(x.s,lh)}catch(_){}let h="";try{h=e&&window.ACRACB_dxRow?ACRACB_dxRow(x.s,e,x.a):""}catch(_){}return h?`<p class="note qrpwhy">${esc(x.why)}</p>${h}`:""}).filter(Boolean);
   const n=$("qrpan");if(n)n.textContent=rows.length?" · "+rows.length:"";
-  const html=(rows.length?`<div class="qrpsl">${rows.join("")}</div>`:`<p class="note">${T("Ahora no hay en el clúster ninguna estación que se anuncie en QRP ni que esté en una frecuencia QRP.","There is no station on the cluster right now announcing QRP or sitting on a QRP frequency.")}</p>`)+
-    `<p class="note">${T("Spots de los últimos 30 minutos oídos desde tu continente: con «/QRP» en el indicativo, con «QRP» o una potencia de 5 W o menos (10 W en SSB) en el comentario, o a menos de 1,5 kHz de una frecuencia QRP. Sin FT8 ni FT4, que no tienen frecuencia QRP.","Spots from the last 30 minutes heard from your continent: with “/QRP” in the callsign, with “QRP” or a power of 5 W or less (10 W on SSB) in the comment, or within 1.5 kHz of a QRP frequency. No FT8 or FT4, which have no QRP frequency.")}</p>`;
+  const html=(rows.length?`<div class="qrpsl">${rows.join("")}</div>`:`<p class="note">${T("Ahora no hay en el clúster ninguna estación que se anuncie en QRP.","There is no station on the cluster right now announcing QRP.")}</p>`)+
+    `<p class="note">${T("Spots de los últimos 30 minutos oídos desde tu continente que se declaran QRP: con «/QRP» en el indicativo, o con «QRP» o una potencia de 5 W o menos (10 W en SSB) en el comentario. Estar en una frecuencia QRP no basta, porque muchas estaciones con potencia normal las usan. Sin FT8 ni FT4.","Spots from the last 30 minutes heard from your continent that declare QRP: with “/QRP” in the callsign, or with “QRP” or a power of 5 W or less (10 W on SSB) in the comment. Being on a QRP frequency is not enough, because many full-power stations use them. No FT8 or FT4.")}</p>`;
   if(box.innerHTML!==html)box.innerHTML=html}
 /* ---- mejor hora para cada banda con la potencia QRP elegida (el mismo modelo que el resto de la plataforma) ---- */
 let QH=null,QHG=0;

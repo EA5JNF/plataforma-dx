@@ -288,7 +288,7 @@ let EQK="",EQS=null;function entIds(raw){const n=NRM(raw);if(n.length<3||/\d/.te
 function sel(M){const q=Q.toUpperCase().replace(/\s+/g,""),es=entIds(Q);return M.filter(x=>(!q||(x.c||"").includes(q)||(es&&es.has(entOfCall(x.c))))&&(!FB||x.bk===FB)&&(!FM||x.mk===FM)&&(!FS||(FS==="c"?x.cf:!x.cf)))}
 let LQ=0;async function list(){const box=$("lblist");if(!box)return;const my=++LQ;const rows=[];let tot=0;const q=Q.toUpperCase().replace(/\s+/g,"");const from=PAGE*PG;
   try{const M=await memBuild();const hit=filt()?sel(M):M;tot=hit.length;const ids=hit.slice(from,from+PG).map(x=>x.id);
-    if(ids.length){const {s}=await os("readonly");const got=await Promise.all(ids.map(id=>P(s.get(id))));got.forEach(r=>{if(r)rows.push(r)})}}catch(e){box.innerHTML=`<p class="note">${T("Este navegador no deja guardar el libro (quizá el modo privado). Prueba en una ventana normal.","This browser does not allow saving the logbook (maybe private mode). Try a normal window.")}</p>`;return}
+    if(ids.length){const {s}=await os("readonly");const got=await Promise.all(ids.map(id=>P(s.get(id))));got.forEach(r=>{if(r)rows.push(r)})}}catch(e){box.innerHTML=`<p class="note">${T("Este navegador no deja guardar el libro de guardia (quizá el modo privado). Prueba en una ventana normal.","This browser does not allow saving the logbook (maybe private mode). Try a normal window.")}</p>`;return}
   if(my!==LQ)return;
   const pages=Math.max(1,Math.ceil(tot/PG));if(PAGE>=pages&&PAGE>0){PAGE=pages-1;return list()}
   let st="";try{if(!filt()&&typeof LOG!=="undefined"&&LOG&&LOG.e){const E=Object.values(LOG.e),cf=E.filter(v=>Object.values(v).includes("C")).length;st=T(` · ${fk(E.length)} entidades, ${fk(cf)} confirmadas`,` · ${fk(E.length)} entities, ${fk(cf)} confirmed`)}}catch(e){}
@@ -302,14 +302,14 @@ let LQ=0;async function list(){const box=$("lblist");if(!box)return;const my=++L
 async function exportADIF(){const parts=[];let n=0;const d=new Date(),ver="";
   parts.push(`ACRACB Plataforma DX - libro de guardia\n<ADIF_VER:5>3.1.4 <PROGRAMID:6>ACRACB ${ver?`<PROGRAMVERSION:${blen(asc(ver))}>${asc(ver)} `:""}<CREATED_TIMESTAMP:15>${d.getUTCFullYear()}${z2(d.getUTCMonth()+1)}${z2(d.getUTCDate())} ${z2(d.getUTCHours())}${z2(d.getUTCMinutes())}${z2(d.getUTCSeconds())} <EOH>\n`);
   if(filt()){const ids=sel(await memBuild()).slice().reverse().map(x=>x.id);const {s}=await os("readonly");for(let i=0;i<ids.length;i+=500){const got=await Promise.all(ids.slice(i,i+500).map(id=>P(s.get(id))));got.forEach(r=>{if(r){parts.push(adifRec(r.f));n++}})}}
-  else await each(r=>{parts.push(adifRec(r.f));n++},"ts","next");if(!n){msg(T("El libro está vacío: no hay nada que exportar.","The logbook is empty: nothing to export."),true);return}
+  else await each(r=>{parts.push(adifRec(r.f));n++},"ts","next");if(!n){msg(T("El libro de guardia está vacío: no hay nada que exportar.","The logbook is empty: nothing to export."),true);return}
   let my="";try{my=(localStorage.getItem("acracb_mycall")||"").toUpperCase().replace(/[^A-Z0-9]/g,"")}catch(e){}
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(parts,{type:"text/plain;charset=utf-8"}));a.download=`libro${my?"_"+my:""}_${d.getUTCFullYear()}${z2(d.getUTCMonth()+1)}${z2(d.getUTCDate())}.adi`;
   document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
   if(!filt())ls.set(KX,String(Date.now()));safeTxt();
   msg(T(`Exportados ${fk(n)} QSO en ADIF${filt()?" (los del filtro)":""}. Súbelo a QRZ (Logbook → Settings → Import), LoTW o Club Log.`,`Exported ${fk(n)} ${n===1?"QSO":"QSOs"} as ADIF${filt()?" (the filtered ones)":""}. Upload it to QRZ (Logbook → Settings → Import), LoTW or Club Log.`))}
 async function clearAll(){const {t,s}=await os("readwrite");s.clear();await done(t);MEM=[];ls.set(KF,"1");ls.set(KB,null);clearForm();PAGE=0;await resum();await list();
-  msg(T("Libro borrado de este dispositivo.","Logbook deleted from this device."))}
+  msg(T("Libro de guardia borrado de este dispositivo.","Logbook deleted from this device."))}
 
 /* ---------- tarjeta ---------- */
 function sumTxt(){const s=$("s_libro");if(s)s.textContent=NQ?T(`${fk(NQ)} QSO`,`${fk(NQ)} ${NQ===1?"QSO":"QSOs"}`):T("Apunta tus QSO","Log your QSOs")}
@@ -329,7 +329,7 @@ function dxTab(){const S=$("lbdxs"),B=$("lbdx");let E={};try{E=(typeof LOG!=="un
 function iosTip(){const el=$("lbios3");if(!el)return;let off=false;try{off=localStorage.getItem("acracb_lbios")==="1"}catch(e){}
   const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),sa=navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
   const on=!!(NQ&&ios&&!sa&&!off&&!PERS);el.hidden=!on;if(!on){el.innerHTML="";return}if(el.dataset.ok)return;el.dataset.ok="1";
-  el.innerHTML=`<span>${T("Para que Safari no borre tu libro, añade la plataforma a la pantalla de inicio: botón Compartir › «Añadir a pantalla de inicio».","So Safari does not delete your logbook, add the platform to your home screen: Share button › «Add to Home Screen».")}</span><button type="button" class="btn" id="lbiosok">${T("Entendido","Got it")}</button>`;
+  el.innerHTML=`<span>${T("Para que Safari no borre tu libro de guardia, añade la plataforma a la pantalla de inicio: botón Compartir › «Añadir a pantalla de inicio».","So Safari does not delete your logbook, add the platform to your home screen: Share button › «Add to Home Screen».")}</span><button type="button" class="btn" id="lbiosok">${T("Entendido","Got it")}</button>`;
   $("lbiosok").onclick=()=>{try{localStorage.setItem("acracb_lbios","1")}catch(e){}el.hidden=true}}
 function render(){const box=$("libro");if(!box||box.dataset.ok)return;box.dataset.ok="1";
   box.classList.add("lb3");
@@ -343,7 +343,7 @@ function render(){const box=$("libro");if(!box||box.dataset.ok)return;box.datase
     `<section class="lbsec lbnew3" aria-label="${T("Nuevo QSO","New QSO")}"><h3>${T("Nuevo QSO","New QSO")}</h3>`+formHTML()+`</section>`+
     `<details class="lbfold lbio"><summary><b>${T("ADIF y copia","ADIF and backup")}</b> <span class="lbms" id="lbios">${T("importar · exportar","import · export")}</span></summary><div class="lbiob">`+
     `<div class="lbiobt"><label class="btn filebtn">${T("Importar ADIF","Import ADIF")}<input type="file" id="lbimp" class="vhide" accept=".adi,.adif,.txt,text/plain"></label><button type="button" class="btn" id="lbexp">${T("Exportar ADIF","Export ADIF")}</button></div>`+
-    `<p class="note lbsafe" id="lbsafe"></p><p class="lbfoot"><button type="button" class="lnk lbdel" id="lbclr">${T("Borrar todo el libro","Delete the whole logbook")}</button></p></div></details>`;
+    `<p class="note lbsafe" id="lbsafe"></p><p class="lbfoot"><button type="button" class="lnk lbdel" id="lbclr">${T("Borrar todo el libro de guardia","Delete the whole logbook")}</button></p></div></details>`;
   clearForm();
   $("lbf").addEventListener("submit",save);
   $("lbnow").onclick=()=>setNow(true);$("lbcan").onclick=()=>{clearForm();msg("")};
