@@ -23,7 +23,9 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   const k=KEYS.find(x=>x[0].toLowerCase()===String(e.key).toLowerCase());if(!k)return;e.preventDefault();k[1]()});
 /* --- novedades para socios: lo último, en lenguaje llano, solo una vez por versión --- */
 /* 2.11.170: novedades cortas y sin tecnicismos: como mucho cuatro, en una línea cada una */
-const NEWS=[["2.19.15",T("Novedades","What's new"),[
+const NEWS=[["2.19.16",T("Novedades","What's new"),[
+  T("DX › Noticias: los últimos titulares de DX-World.net. Al pulsar uno, se abre la noticia completa en su web.","DX › News: the latest headlines from DX-World.net. Tap one to open the full story on their site.")]],
+ ["2.19.15",T("Novedades","What's new"),[
   T("La plataforma comprueba la hora de tu dispositivo y te avisa si va más de 1 s adelantada o atrasada (importante en FT8, FT4 y FT2).","The platform checks your device clock and warns you if it is more than 1 s fast or slow (important for FT8, FT4 and FT2)."),
   T("Libro de guardia: ya puedes exportar en Cabrillo para enviar tu log a los concursos.","Logbook: you can now export in Cabrillo to send your log to contests.")]],
  ["2.19.14",T("Novedades","What's new"),[
@@ -205,4 +207,24 @@ let n=0;(function tick(){const a=news(),b=repBtn();if(a&&b)return;if(++n<60)setT
   const go=()=>setTimeout(check,4000);if(document.readyState==="complete")go();else addEventListener("load",go,{once:true});
   setInterval(()=>{if(!document.hidden)check()},30*60e3);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-last>30*60e3)check()});
+})();
+
+/* ---------- 2.19.16: Noticias DX, titulares de DX-World.net ----------
+   Una tarea de GitHub copia cada 4 horas el título, el enlace, la fecha y la región de las últimas noticias de DX-World.net
+   en datos/dxworld.json (nunca el texto de la noticia). Aquí se muestran con su crédito; cada titular abre la noticia en su web. */
+(function(){const T=(e,n)=>window.ACRACB_LANG==="en"?n:e;const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+  const RG={"DX Africa":["África","Africa"],"DX Asia":["Asia","Asia"],"DX Europe":["Europa","Europe"],"DX North America":["Norteamérica","North America"],"DX South America":["Sudamérica","South America"],"DX Oceania":["Oceanía","Oceania"],"DX Arctic/Antarctic":["Ártico y Antártida","Arctic and Antarctic"],"IOTA":["IOTA","IOTA"]};
+  const when=iso=>{const t=Date.parse(iso);if(!isFinite(t))return "";const d=new Date(t),n=new Date(),dd=Math.floor(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate())/864e5)-Math.floor(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())/864e5);
+    const hm=d.toISOString().slice(11,16)+" UTC";return dd<=0?T("hoy ","today ")+hm:dd===1?T("ayer ","yesterday ")+hm:d.toLocaleDateString(T("es-ES","en-GB"),{day:"numeric",month:"short",timeZone:"UTC"})};
+  /* titulares de una estación: los que nombran su indicativo (o su prefijo con barra, S79/OL1T) */
+  window.ACRACB_dxwFor=call=>{const D=window.ACRACB_DXW;if(!D||!call)return [];const c=String(call).toUpperCase().replace(/[^A-Z0-9/]/g,"");if(c.length<3)return [];
+    const re=new RegExp("(^|[^A-Z0-9/])"+c.replace(/\//g,"\\/")+"($|[^A-Z0-9/])","i");return D.items.filter(x=>re.test(x.t))};
+  function render(){const box=document.getElementById("dxn"),sm=document.getElementById("s_dxn");const D=window.ACRACB_DXW;if(!box)return;
+    if(!D||!D.items||!D.items.length){box.innerHTML=`<p class="note">${T("Aún no hay titulares de DX-World. Vuelve a mirar en un rato.","No DX-World headlines yet. Check again later.")}</p>`;if(sm)sm.textContent="";return}
+    const td=D.items.filter(x=>Date.now()-Date.parse(x.d)<24*3600e3).length;if(sm)sm.textContent=td?T(`${td} en las últimas 24 h`,`${td} in the last 24 h`):when(D.items[0].d);
+    box.innerHTML=`<ul class="dxnl">${D.items.map(x=>{const r=RG[x.c];return `<li><span class="dxnt">${E(when(x.d))}</span><a href="${E(x.u)}" target="_blank" rel="noopener">${E(x.t)}</a>${r?`<span class="dxnr">${E(T(r[0],r[1]))}</span>`:""}</li>`}).join("")}</ul>`+
+      `<p class="note dxnc">${T("Titulares de","Headlines from")} <a href="https://www.dx-world.net/" target="_blank" rel="noopener">DX-World.net</a> (© DX-World). ${T("Al pulsar uno se abre la noticia completa en su web. Se ponen al día cada 4 horas.","Tap one to open the full story on their site. Updated every 4 hours.")}</p>`}
+  let at=0;async function load(){try{const r=await fetch("datos/dxworld.json",{cache:"no-cache"});if(!r.ok)throw 0;const j=await r.json();if(j&&Array.isArray(j.items)){window.ACRACB_DXW=j;at=Date.now()}}catch(e){}render()}
+  const go=()=>setTimeout(load,2500);if(document.readyState==="complete")go();else addEventListener("load",go,{once:true});
+  setInterval(()=>{if(!document.hidden)load()},2*3600e3);document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-at>2*3600e3)load()});
 })();

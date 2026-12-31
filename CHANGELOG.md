@@ -5,6 +5,18 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.16
+
+- DX › Noticias: los últimos titulares de DX-World.net (fecha, región y enlace). Al pulsar uno se abre la noticia completa en su web. Se ponen al día cada 4 horas; se guardan solo títulos y enlaces, con su crédito.
+- DXpediciones: cada una lleva una fila «Noticias» con los titulares de DX-World que la nombran o, si no hay, un enlace para buscarla allí.
+- Inglés: tres textos que salían en español (índice A, descripción de FT2 y nombre del selector de entidad) ya salen traducidos.
+
+---
+
+- DX › News: the latest headlines from DX-World.net (date, region and link). Tap one to open the full story on their site. Updated every 4 hours; only titles and links are stored, with credit.
+- DXpeditions: each one has a «News» row with the DX-World headlines that name it or, if there are none, a link to search for it there.
+- English: three texts that still showed in Spanish (A index, FT2 description and the entity selector label) are now translated.
+
 ## 2.19.15
 
 - Comprobación de la hora del dispositivo: al abrir la plataforma, y cada 30 minutos, se compara tu reloj con la hora real. Si va más de 1 s adelantado o atrasado (FT8, FT4 y FT2 no decodifican bien), sale un aviso con lo que hay que hacer, y la hora UTC de la cabecera se muestra ya corregida. Pasando el dedo o el ratón por la hora UTC se ve la diferencia medida.
