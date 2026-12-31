@@ -23,6 +23,10 @@ function list(){const out=[];if(typeof CAL==="undefined"||typeof calDate!=="func
     if(now>=w.st&&now<w.en)out.push({c,st:w.st,en:w.en,key:c[0]+"|"+w.st.toISOString(),plan:c[6]&&typeof CONTESTS!=="undefined"&&CONTESTS[c[6]]?c[6]:null})}}
   return out.sort((a,b)=>(!!b.plan-!!a.plan)||(a.en-b.en))}
 window.ACRACB_ctNow=list;
+/* 2.19.21: para exportar en Cabrillo: la ventana (inicio y fin) del concurso «plan» en curso o del último que terminó (hasta 10 días) */
+window.ACRACB_ctWin=plan=>{try{if(typeof CAL==="undefined"||typeof calDate!=="function"||!plan)return null;const now=new Date();let best=null;
+  for(const c of CAL){if(c[6]!==plan)continue;for(const y of [now.getUTCFullYear()-1,now.getUTCFullYear()]){const sat=calDate(y,c[2],c[3],c[8]);if(!sat)continue;const w=win(c,sat);if(!w||w.st>now||now-w.en>10*864e5)continue;if(!best||w.st>best.st)best={st:w.st,en:w.en,name:c[0]}}}
+  return best}catch(e){return null}};
 const XB=()=>`<button type="button" class="ctx" data-ctclose aria-label="${T("Cerrar aviso del concurso","Close contest notice")}" title="${T("Cerrar","Close")}">×</button>`;
 const hm=d=>d.toLocaleTimeString(EN()?"en-US":"es-ES",{hour:"2-digit",minute:"2-digit",timeZone:(window.ACRACB_TZ?ACRACB_TZ():"Europe/Madrid")});
 const utc=d=>d.toISOString().slice(11,16);

@@ -5,6 +5,22 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.21
+
+- Examen › Resultados: nuevo «Por temas», con las preguntas vistas y el porcentaje de aciertos de cada tema (verde 70 % o más, rojo menos del 50 %). Pulsando un tema se practica. Se guarda solo en tu dispositivo.
+- Libro de guardia › Exportar Cabrillo: si estás en Modo Concursos (o hay un concurso en curso), se rellenan solos el nombre Cabrillo y las fechas y horas del concurso, en curso o el último de los 10 días anteriores.
+- Sin conexión o si no se puede descargar la previsión: en vez de resultados sin sentido, la plataforma dice «sin datos ahora».
+- Ahora › Resumen: nuevo botón «Imprimir la hoja del día (o guardarla en PDF)», con los índices, la mejor banda hora a hora de las próximas 24 h y los concursos de los próximos 7 días.
+- Privacidad: se indica que los resultados del examen se guardan solo en tu dispositivo.
+
+---
+
+- Exam › Results: new «By topic», with the questions seen and the percentage correct in each topic (green 70 % or more, red under 50 %). Tap a topic to practise it. Stored only on your device.
+- Logbook › Export Cabrillo: in Contest mode (or while a contest is running) the Cabrillo name and the contest's dates and times are filled in, for the running one or the last within 10 days.
+- Offline or if the forecast cannot be downloaded: instead of meaningless results, the platform says «no data now».
+- Now › Summary: new button «Print the daily sheet (or save it as PDF)», with the indices, the best band hour by hour for the next 24 h and the contests of the next 7 days.
+- Privacy: it now states that exam results are only stored on your device.
+
 ## 2.19.20
 
 - La copia de arranque que lleva la página (la que se ve un instante mientras llegan los datos en directo) ya no trae spots, DXpediciones ni textos de noviembre: solo índices solares de fuentes públicas citadas. Los datos de verdad siguen llegando en directo como siempre.
