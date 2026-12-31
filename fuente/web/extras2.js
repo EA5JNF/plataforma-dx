@@ -23,7 +23,9 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   const k=KEYS.find(x=>x[0].toLowerCase()===String(e.key).toLowerCase());if(!k)return;e.preventDefault();k[1]()});
 /* --- novedades para socios: lo último, en lenguaje llano, solo una vez por versión --- */
 /* 2.11.170: novedades cortas y sin tecnicismos: como mucho cuatro, en una línea cada una */
-const NEWS=[["2.19.13",T("Novedades","What's new"),[
+const NEWS=[["2.19.14",T("Novedades","What's new"),[
+  T("Las tarjetas que están dentro de una pestaña llevan arriba a la derecha «? Explicación»: al pulsarlo se ve cómo se lee cada dato.","Cards inside a tab now have «? Explanation» at the top right: press it to see how to read each figure.")]],
+ ["2.19.13",T("Novedades","What's new"),[
   T("Nuevo modo FT2: elígelo en «Mi modo» y verás sus frecuencias (14.084, 7.052, 21.144…) y la previsión con su sensibilidad. El clúster, los avisos, anunciar spots y el libro de guardia ya lo reconocen.","New FT2 mode: choose it in «My mode» to see its frequencies (14.084, 7.052, 21.144…) and the forecast with its sensitivity. The cluster, alerts, spot posting and the logbook now recognise it.")]],
  ["2.19.12",T("Novedades","What's new"),[
   T("DX › QRP: «QRP en el aire ahora» solo muestra estaciones que se declaran QRP (en el indicativo o en el comentario); estar en una frecuencia QRP ya no basta.","DX › QRP: «QRP on the air now» only shows stations that declare QRP (in the callsign or the comment); being on a QRP frequency is no longer enough."),

@@ -3117,7 +3117,9 @@ html.hicon a{text-decoration:underline}
    Se ve una de cada dos (la barra conserva su altura y su color, y al tocarla dice su valor) */
 @media (max-width:560px){
  .kpg{gap:2px}.kpg div span{font-size:.62rem;letter-spacing:-.04em!important}
- .kpg>div:nth-child(even)>span{display:none}
+ .kpg>div:nth-child(even):not(.kh)>span{display:none}
+ /* 2.19.14: con poco sitio, la cifra de los tramos con Kp 4 o más (amarillos y rojos) se ve siempre; antes, la de un tramo rojo podía quedar oculta junto a un «4+» */
+ .kpg>div.kh+div:nth-child(odd):not(.kh)>span{display:none}
  .kpx{gap:2px;font-size:.6rem}.kpx>*:nth-child(even){visibility:hidden}
 }
 /* 2.11.272: listas de ancho medio (tableta apaisada): «Anunciar» queda en su icono (con su texto al pasar el ratón y para
@@ -5966,3 +5968,26 @@ html body #evbt .bthl{container-type:inline-size}
 @media (min-width:700px) and (max-width:1099px){
  html.vl body :is(#dxl,.dxlg)>.dxc.dxc:not(#zz1):not(#zz2):not(#zz3) .dxh-r>.sc-age{grid-column:1!important;grid-row:3!important;justify-self:start!important;align-self:center!important;margin:0!important;text-align:left!important}
  html.vl body :is(#dxl,.dxlg)>.dxc.dxc:not(#zz1):not(#zz2):not(#zz3) .dxh-r>.sc-age>*{margin-left:0!important;justify-content:flex-start!important;text-align:left!important}}
+
+/* 2.19.14: «? Explicación» de las tarjetas que están dentro de una pestaña (su título, y con él el «?», está oculto) */
+.hlprow{display:none}
+details.intab[open]>.hlprow{display:flex;justify-content:flex-end;margin:0 0 6px}
+details.intab>summary .hlpb{display:none!important}
+.hlpb.hlpb2{width:auto;height:auto;min-height:26px;padding:2px 10px;margin:0;gap:6px;font:600 .78rem var(--f-m,monospace);white-space:nowrap}
+.hlpon>.hlprow>.hlpb2{border-color:var(--accent);color:var(--accent)}
+/* 2.19.14: «Países y log» en el móvil: con un país de nombre largo (Islas Vírgenes Estadounidenses) la columna de la hora
+   quedaba de 16 px y su texto se montaba sobre el nombre. Nombre y hora se reparten el ancho; con letra grande, la hora baja a su propia línea */
+@container (max-width:700px) or (max-width:64em){
+ html.vl body .hlist>.hrow.hrow.hrow{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)!important}
+ html.vl body .hlist>.hrow.hrow.hrow>.hn{min-width:0;overflow-wrap:anywhere}
+ html.vl body .hlist>.hrow.hrow.hrow>.ht{min-width:0!important;max-width:100%;white-space:normal!important;text-align:right!important}
+ html.vl.bigt body .hlist>.hrow.hrow.hrow{grid-template-columns:minmax(0,1fr)!important}
+ html.vl.bigt body .hlist>.hrow.hrow.hrow>.ht{grid-column:1/-1!important;grid-row:2!important;justify-self:start!important;text-align:left!important}
+ html.vl.bigt body .hlist>.hrow.hrow.hrow>.hb{grid-row:3!important}
+ html.vl.bigt body .hlist>.hrow.hrow.hrow>.hc{grid-row:4!important}
+ html.vl.bigt body .hlist>.hrow.hrow.hrow>.hp{grid-row:5!important}
+}
+/* 2.19.14: contraste en el tema claro: las cifras de la franja de «Hora a hora» (sobre fondos de color oscuros) van en blanco,
+   y «hace … min» de las tarjetas, un poco más oscuro (antes, por debajo del mínimo de legibilidad) */
+:root[data-theme="light"] .hm2 i.bst{color:#fff!important}
+:root[data-theme="light"] body .sc-age,:root[data-theme="light"] body .sc-age *{color:#4b5563!important;opacity:1!important}

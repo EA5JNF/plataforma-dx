@@ -13,7 +13,10 @@ function groups(el){const out=[];let g=[];for(const c of el.children){if(c.match
    cómo trabajarlo» en un satélite) crece solo esa tarjeta y las demás no se estiran como si se hubieran abierto también */
 function hC(c){let h=c.getBoundingClientRect().height;c.querySelectorAll("details[open]").forEach(d=>{if(d.parentElement&&d.parentElement.closest("details[open]")&&d.parentElement.closest("details[open]")!==d&&c.contains(d.parentElement.closest("details[open]")))return;const sm=d.querySelector(":scope>summary");h-=d.getBoundingClientRect().height-(sm?sm.getBoundingClientRect().height:0)});return h}
 function fit(){const z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;document.querySelectorAll(LISTS).forEach(el=>{if(!el.getClientRects().length)return;
-  const gs=groups(el);gs.flat().forEach(c=>c.style.minHeight="");if(cols(el)<2)return;
+  /* 2.19.14: en una sola columna (móvil) no hay nada que igualar: solo se quitan las alturas puestas antes, sin medir cada tarjeta.
+     Antes se medían todas en cada cambio de la página y el móvil iba más lento */
+  if(cols(el)<2){if(el.dataset.eqh){el.querySelectorAll(":scope>.sp,:scope>.dx,:scope>.sc").forEach(c=>{if(c.style.minHeight)c.style.minHeight=""});delete el.dataset.eqh}return}
+  el.dataset.eqh="1";const gs=groups(el);gs.flat().forEach(c=>c.style.minHeight="");
   /* 2.4.1: se igualan las tarjetas de la misma fila, no las de toda la lista: así ninguna queda medio vacía al desplegar «Mostrar más» */
   for(const cs of gs){if(cs.length<2)continue;const rows=new Map();cs.forEach(c=>{const k=Math.round(c.getBoundingClientRect().top);if(!rows.has(k))rows.set(k,[]);rows.get(k).push(c)});
     /* 2.11.31: las tarjetas de estación miden todas lo mismo, también de una fila a otra (en la vista compacta, por filas) */

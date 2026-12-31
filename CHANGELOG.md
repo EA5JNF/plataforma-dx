@@ -5,6 +5,22 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.14
+
+- Las explicaciones («?») vuelven a estar a mano en las tarjetas que están dentro de una pestaña: Resumen, Hora a hora, Aciertos, Avisos, ¿Me oyen?, Calendario, Propagación, Sol ahora, Previsión, Fuentes, Entidades, Mi log y Libro de guardia. Antes el botón quedaba oculto junto al título de la tarjeta y no se podía pulsar. Ahora sale arriba a la derecha como «? Explicación».
+- Previsión del Kp en el móvil: la cifra de los tramos de Kp 4 o más se ve siempre. Antes, la de un tramo rojo podía quedar oculta y solo se leía el «4+» de al lado.
+- Países y log en el móvil: un país de nombre largo (Islas Vírgenes Estadounidenses) ya no se monta sobre «hace … min».
+- Accesibilidad: más contraste en las etiquetas verdes de probabilidad, en las cifras de la franja de «Hora a hora» y en «hace … min» (tema claro); el selector de entidad y los botones del examen se anuncian bien con lector de pantalla; las tablas que se desplazan de lado se pueden mover con el teclado.
+- Menos trabajo en el móvil al redibujar las listas de tarjetas.
+
+---
+
+- The explanations («?») are within reach again on the cards inside a tab: Summary, Hour by hour, Accuracy, Alerts, Do they hear me?, Calendar, Propagation, Sun now, Forecast, Sources, Entities, My log and Logbook. The button used to be hidden next to the card title and could not be pressed. It now sits at the top right as «? Explanation».
+- Kp forecast on phones: the figure of the Kp 4 or higher slots is always shown. Before, the one of a red slot could be hidden, leaving only the «4+» next to it.
+- Countries and log on phones: a long country name (US Virgin Islands) no longer overlaps «… min ago».
+- Accessibility: more contrast in the green probability tags, in the figures of the «Hour by hour» strip and in «… min ago» (light theme); the entity selector and the exam buttons are announced properly by screen readers; tables that scroll sideways can be moved with the keyboard.
+- Less work on phones when redrawing card lists.
+
 ## 2.19.13
 
 - Nuevo modo FT2 (ciclos de 3,75 s; WSJT-X Improved y Decodium):
