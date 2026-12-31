@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.18
+
+- Se retira el botón «? Explicación» de las tarjetas que están dentro de una pestaña: vuelven a estar como antes de la 2.19.14.
+
+---
+
+- The «? Explanation» button is removed from the cards inside a tab: they are back to how they were before 2.19.14.
+
 ## 2.19.17
 
 - DX-World: la plataforma ya no guarda ni muestra sus titulares, porque DX-World no publica un permiso de uso y aquí solo se usan fuentes que lo tienen. Queda el enlace «Buscar en DX-World ›» en cada DXpedición, que abre sus noticias en su propia web, y DX-World aparece en «Fuentes, agradecimientos y aviso legal».

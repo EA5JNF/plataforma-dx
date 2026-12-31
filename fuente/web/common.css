@@ -5969,12 +5969,6 @@ html body #evbt .bthl{container-type:inline-size}
  html.vl body :is(#dxl,.dxlg)>.dxc.dxc:not(#zz1):not(#zz2):not(#zz3) .dxh-r>.sc-age{grid-column:1!important;grid-row:3!important;justify-self:start!important;align-self:center!important;margin:0!important;text-align:left!important}
  html.vl body :is(#dxl,.dxlg)>.dxc.dxc:not(#zz1):not(#zz2):not(#zz3) .dxh-r>.sc-age>*{margin-left:0!important;justify-content:flex-start!important;text-align:left!important}}
 
-/* 2.19.14: «? Explicación» de las tarjetas que están dentro de una pestaña (su título, y con él el «?», está oculto) */
-.hlprow{display:none}
-details.intab[open]>.hlprow{display:flex;justify-content:flex-end;margin:0 0 6px}
-details.intab>summary .hlpb{display:none!important}
-.hlpb.hlpb2{width:auto;height:auto;min-height:26px;padding:2px 10px;margin:0;gap:6px;font:600 .78rem var(--f-m,monospace);white-space:nowrap}
-.hlpon>.hlprow>.hlpb2{border-color:var(--accent);color:var(--accent)}
 /* 2.19.14: «Países y log» en el móvil: con un país de nombre largo (Islas Vírgenes Estadounidenses) la columna de la hora
    quedaba de 16 px y su texto se montaba sobre el nombre. Nombre y hora se reparten el ancho; con letra grande, la hora baja a su propia línea */
 @container (max-width:700px) or (max-width:64em){

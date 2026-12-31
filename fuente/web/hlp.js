@@ -7,13 +7,9 @@ function cardOf(e){return e.closest("details.fold,details.card,.card")}
 function scan(){try{const seen=new Set();document.querySelectorAll(SEL).forEach(e=>{const c=cardOf(e);if(!c||seen.has(c))return;seen.add(c);
   const sm=c.tagName==="DETAILS"?c.querySelector(":scope>summary"):null;const host=sm?(sm.querySelector("h2,h3")||sm):(c.querySelector("h2,h3")||null);if(!host||host.querySelector(".hlpb"))return;
   const b=document.createElement("button");b.type="button";b.className="hlpb";b.textContent="?";b.setAttribute("aria-pressed",String(c.classList.contains("hlpon")));
-  b.title=T("Ver u ocultar la explicación","Show or hide the explanation");b.setAttribute("aria-label",b.title);host.appendChild(b);
-  /* 2.19.14: dentro de las pestañas el título de la tarjeta está oculto (la pestaña ya lo dice) y su «?» no se podía pulsar.
-     Ahora esas tarjetas llevan también el botón al principio de su contenido, a la derecha; se ve solo cuando la tarjeta está en una pestaña */
-  if(sm&&!c.querySelector(":scope>.hlprow")){const r=document.createElement("div");r.className="hlprow";const b2=document.createElement("button");b2.type="button";b2.className="hlpb hlpb2";
-    b2.innerHTML=`<span aria-hidden="true">?</span> ${T("Explicación","Explanation")}`;b2.title=b.title;b2.setAttribute("aria-pressed",b.getAttribute("aria-pressed"));r.appendChild(b2);sm.insertAdjacentElement("afterend",r)}})}catch(_){}}
+  b.title=T("Ver u ocultar la explicación","Show or hide the explanation");b.setAttribute("aria-label",b.title);host.appendChild(b);})}catch(_){}}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest(".hlpb");if(!b)return;ev.preventDefault();ev.stopPropagation();const c=cardOf(b);if(!c)return;
-  const on=c.classList.toggle("hlpon");c.querySelectorAll(":scope>summary .hlpb,:scope>.hlprow>.hlpb").forEach(x=>x.setAttribute("aria-pressed",String(on)));if(c.tagName==="DETAILS"&&!c.open)c.open=true},true);
+  const on=c.classList.toggle("hlpon");b.setAttribute("aria-pressed",String(on));if(c.tagName==="DETAILS"&&!c.open)c.open=true},true);
 let t=0;const soon=()=>{clearTimeout(t);t=setTimeout(scan,300)};
 try{new MutationObserver(soon).observe(document.body,{childList:true,subtree:true})}catch(_){}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",scan);else scan();})();
