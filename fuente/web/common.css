@@ -6026,7 +6026,9 @@ html body details.intab#f_easy .ezrec>.ezt:has(>#rech:only-child){border:0!impor
 @media (max-width:560px){.extbl.exst{font-size:.82rem}.extbl.exst td,.extbl.exst th{padding-left:4px;padding-right:4px}.extbl.exst td:last-child,.extbl.exst th:last-child{display:none}}
 /* 2.19.21: hoja del día para imprimir */
 #prsheet{display:none}
-.prsbw{margin:12px 0 2px}
+html body .prsbw{margin:6px 0 0;text-align:right;max-width:none!important;width:auto!important}
+html body .prsbw>#prsbtn{width:auto!important;min-width:0!important;min-height:0!important;display:inline-block!important;font-size:.78em!important;padding:3px 9px!important;margin:0!important;background:transparent!important;opacity:.8;white-space:normal}
+html body .prsbw>#prsbtn:hover,html body .prsbw>#prsbtn:focus-visible{opacity:1}
 @media print{
  html.prsheet-on body>*:not(#prsheet){display:none!important}
  html.prsheet-on #prsheet{display:block!important}

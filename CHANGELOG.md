@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.22
+
+- Ahora › Resumen: el botón «Imprimir hoja del día» es ahora pequeño y discreto, a la derecha al final de la tarjeta.
+- Ahora › Hora a hora: con letra grande, la etiqueta de la hora actual ya no se monta sobre la de dos horas antes.
+
+---
+
+- Now › Summary: the «Print daily sheet» button is now small and discreet, on the right at the end of the card.
+- Now › Hour by hour: with large text, the current-hour label no longer overlaps the one two hours earlier.
+
 ## 2.19.21
 
 - Examen › Resultados: nuevo «Por temas», con las preguntas vistas y el porcentaje de aciertos de cada tema (verde 70 % o más, rojo menos del 50 %). Pulsando un tema se practica. Se guarda solo en tu dispositivo.

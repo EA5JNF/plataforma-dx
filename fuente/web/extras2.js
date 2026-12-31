@@ -239,6 +239,6 @@ let n=0;(function tick(){const a=news(),b=repBtn();if(a&&b)return;if(++n<60)setT
   window.ACRACB_printSheet=doPrint;
   document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-prsheet]");if(b){e.preventDefault();doPrint()}});
   /* el botón, al final de Ahora › Resumen */
-  function addBtn(){const d=document.getElementById("f_easy");if(!d||document.getElementById("prsbtn"))return;const p=document.createElement("p");p.className="prsbw";p.innerHTML=`<button type="button" class="btn" id="prsbtn" data-prsheet>${T("Imprimir la hoja del día (o guardarla en PDF)","Print the daily sheet (or save it as PDF)")}</button>`;d.appendChild(p)}
+  function addBtn(){const d=document.getElementById("f_easy");if(!d||document.getElementById("prsbtn"))return;const p=document.createElement("p");p.className="prsbw";p.innerHTML=`<button type="button" class="btn" id="prsbtn" data-prsheet title="${T("Imprimir o guardar en PDF","Print or save as PDF")}">${T("Imprimir hoja del día","Print daily sheet")}</button>`;d.appendChild(p)}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addBtn);else addBtn();
 })();
