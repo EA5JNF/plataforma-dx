@@ -6002,3 +6002,22 @@ html body #evbt .bthl{container-type:inline-size}
 @media (max-width:440px){html.vl.bigt body :is(#albar,.alc) .sc.scl.scl.scl.scl{grid-template-areas:"cty call call call call call call call" "f f m b b b b b" "r2 r2 r2 x x x x x"!important;grid-template-columns:22px auto auto minmax(0,1fr) 0 0 0 0!important}
  html.vl.bigt body :is(#albar,.alc) .sc.scl.scl.scl.scl>.l-m{justify-self:start}}
 .dxnews a{overflow-wrap:anywhere}
+
+/* 2.19.19: clúster y Cerca en tabletas de 680 a 700 px de lista (iPad mini y similares, vista completa): el nombre del país
+   salía partido en sílabas en su columna estrecha y se pegaba al porcentaje. A ese ancho, solo la bandera (como de 701 a 900) */
+@container (min-width:680px) and (max-width:700.98px){
+ html.vl .sc.scl.scl>.l-cty{font-size:0!important;overflow:hidden!important}html.vl .sc.scl.scl>.l-cty>.ctyt{display:none!important}
+ html.vl .sc.scl.scl>.l-cty .fl{margin:0!important}
+ html.vl .sclh>.l-cty{font-size:0!important}}
+/* 2.19.19: en inglés, de 680 a 900 px de lista, la cabecera «Country» salía cortada sobre la columna que solo lleva la bandera;
+   como en español, sin texto */
+@container (min-width:680px) and (max-width:900px){html.vl body .sclh.sclh.sclh>.l-cty{font-size:0!important}}
+/* 2.19.19: Resumen dentro de su pestaña: el título «Qué hacer ahora» está oculto (la pestaña ya lo dice) y su raya quedaba
+   sola encima de «Oídos». Se quita la raya y el hueco; el título sigue ahí para los lectores de pantalla */
+html body details.intab#f_easy .ezrec>.ezt:has(>#rech:only-child){border:0!important;padding:0!important;margin:0!important;min-height:0!important;height:0!important}
+
+/* 2.19.19: «?» de la explicación dentro de la pestaña activa */
+.ptabs button>.thlp{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;margin-left:.45em;border:1px solid currentColor;border-radius:50%;font-size:.8em;font-weight:700;line-height:1;opacity:.85;cursor:pointer;vertical-align:.05em;box-sizing:border-box}
+.ptabs button>.thlp[hidden]{display:none}
+.ptabs button>.thlp.on{opacity:1;border-width:2px;box-shadow:0 0 0 2px color-mix(in srgb,currentColor 30%,transparent)}
+@media (pointer:coarse){.ptabs button>.thlp{width:1.5em;height:1.5em}}

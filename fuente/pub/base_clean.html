@@ -2337,7 +2337,7 @@ function cotejoBadge(k){const r=cotejoRows().find(x=>x.k===k);if(!r||r.src.lengt
 function renderCotejo(){const el=$("cotejo");if(!el)return;const R=cotejoRows();
   if(!R.length){el.innerHTML=`<p class="note">Cada dato se compara en varias webs públicas en cada actualización. En cuanto llegue la primera ronda verás aquí cada valor con sus fuentes.</p>`;return}
   const nOk=R.filter(r=>r.ok).length,nC=R.filter(r=>r.ok!=null).length;
-  {const sm=$("cotejos");if(sm)sm.textContent=`${nOk} de ${nC} coinciden`}spaceBadges(R);
+  {const sm=$("cotejos");if(sm)sm.textContent=window.ACRACB_LANG==="en"?`${nOk} of ${nC} agree`:`${nOk} de ${nC} coinciden`}spaceBadges(R);
   el.innerHTML=`<p class="xpl note" style="margin-top:0">Cada dato se lee en varias webs independientes y se usa el valor en el que coinciden (la mediana o el más repetido). <b>${nOk} de ${nC}</b> datos coinciden entre fuentes${L.cotejo.at?` · revisado ${esc(String(L.cotejo.at).slice(11,16))} UTC`:""}.</p>
   <div class="scroll" tabindex="0"><table class="bt cotab"><tr><th>Dato</th><th>Valor usado</th><th>Fuentes</th><th>Resultado</th></tr>${R.map(r=>`<tr><td>${r.n}</td><td><b>${esc(String(r.used).replace(".",","))}</b>${r.u?" "+r.u:""}</td><td class="note">${r.src.map(s=>`${esc(s[0])}: <b>${esc(String(s[1]).replace(".",","))}</b>`).join(" · ")}</td><td><span class="agr ${r.ok==null?"":r.ok?"ok":"dif"}">${r.txt}</span></td></tr>`).join("")}</table></div>`}
 

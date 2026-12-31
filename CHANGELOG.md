@@ -5,6 +5,20 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.19
+
+- La pestaña activa lleva un «?» junto a su nombre cuando su tarjeta tiene explicación (Resumen, Hora a hora, Aciertos, Avisos, Club, ¿Me oyen?, QRP, Calendario, Propagación, Sol ahora, Previsión, Fuentes, Entidades, Mi log, Libro de guardia, Ficha y Tablas). Al pulsarlo se abre o se cierra la explicación. No ocupa sitio en la tarjeta.
+- Clúster y Cerca en tabletas de unos 744 px (vista completa): el nombre del país ya no sale partido en sílabas ni se pega al porcentaje; a ese ancho va solo la bandera.
+- Resumen: desaparece la raya vacía encima de «Oídos».
+- Inglés: «2 of 2 agree» en Sol › Fuentes (salía en español), y la cabecera «Country» ya no sale cortada a 768 px.
+
+---
+
+- The active tab shows a «?» next to its name when its card has an explanation (Summary, Hour by hour, Accuracy, Alerts, Club, Do they hear me?, QRP, Calendar, Propagation, Sun now, Forecast, Sources, Entities, My log, Logbook, Card and Tables). Press it to open or close the explanation. It takes no room in the card.
+- Cluster and Nearby on tablets of about 744 px (full view): the country name is no longer split into syllables or touching the percentage; at that width only the flag is shown.
+- Summary: the empty line above «Heard» is gone.
+- English: «2 of 2 agree» in Sun › Sources (it showed in Spanish), and the «Country» header is no longer cut at 768 px.
+
 ## 2.19.18
 
 - Se retira el botón «? Explicación» de las tarjetas que están dentro de una pestaña: vuelven a estar como antes de la 2.19.14.
