@@ -5,6 +5,18 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.15
+
+- Comprobación de la hora del dispositivo: al abrir la plataforma, y cada 30 minutos, se compara tu reloj con la hora real. Si va más de 1 s adelantado o atrasado (FT8, FT4 y FT2 no decodifican bien), sale un aviso con lo que hay que hacer, y la hora UTC de la cabecera se muestra ya corregida. Pasando el dedo o el ratón por la hora UTC se ve la diferencia medida.
+- Libro de guardia: nuevo «Exportar Cabrillo (concursos)». Eliges el concurso, las horas que duró y tu categoría, y descarga el log en Cabrillo 3.0 con los QSO de ese intervalo, listo para enviar. Avisa si a algún QSO le falta el intercambio recibido.
+- Avisos en el móvil con letra grande: el modo (SSB, CW…) ya no se sale por la derecha; la frecuencia y el modo van en su propia línea.
+
+---
+
+- Device clock check: when the platform opens, and every 30 minutes, your clock is compared with the real time. If it is more than 1 s fast or slow (FT8, FT4 and FT2 do not decode well), a notice says what to do, and the UTC time in the header is shown already corrected. Hovering or tapping the UTC time shows the measured difference.
+- Logbook: new «Export Cabrillo (contests)». Choose the contest, its hours and your category, and download the log in Cabrillo 3.0 with the QSOs in that interval, ready to send. It warns if any QSO lacks the received exchange.
+- Alerts on phones with large text: the mode (SSB, CW…) no longer sticks out on the right; frequency and mode go on their own line.
+
 ## 2.19.14
 
 - Las explicaciones («?») vuelven a estar a mano en las tarjetas que están dentro de una pestaña: Resumen, Hora a hora, Aciertos, Avisos, ¿Me oyen?, Calendario, Propagación, Sol ahora, Previsión, Fuentes, Entidades, Mi log y Libro de guardia. Antes el botón quedaba oculto junto al título de la tarjeta y no se podía pulsar. Ahora sale arriba a la derecha como «? Explicación».

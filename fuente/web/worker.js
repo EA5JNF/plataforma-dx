@@ -1,4 +1,5 @@
-// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 10.9
+// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 10.10
+// 10.10: nueva ruta /hora (hora de referencia en milisegundos) para comprobar el reloj del dispositivo.
 // 10.9: reconoce el modo FT2 (en el comentario de los spots y de los avisos) y, si un spot llega sin modo, lo toma del comentario
 //       para que el filtro de modos de los avisos al móvil (CW, fonía, digital) también se aplique.
 // 10.8: avisos al móvil también en 4 m, 23 cm y SHF (tramos atribuidos en España), y solo de spots oídos desde el continente
@@ -571,6 +572,8 @@ export default {
     if (ruta === "/ajustes" && (request.method === "GET" || request.method === "POST")) return ajustes(request, origen, env);
     if ((request.method === "GET" && (ruta === "/vapid" || ruta === "/aviso")) || (request.method === "POST" && (ruta === "/suscribir" || ruta === "/baja"))) return suscribir(request, origen, env, ruta);
     if (request.method === "GET" && ruta === "/recientes") return recientes(origen, env);
+    // 10.10: hora de referencia en milisegundos, para que la plataforma compruebe si el reloj del dispositivo va bien (FT8, FT4, FT2)
+    if (request.method === "GET" && ruta === "/hora") return texto(JSON.stringify({ status: "ok", t: Date.now() }), 200, origen);
     if (request.method !== "GET" && request.method !== "HEAD") return texto("Método no permitido", 405, origen);
     if (request.url.length > MAX_URL) return texto("Dirección demasiado larga", 414, origen);
     const u = new URL(request.url).searchParams.get("u");

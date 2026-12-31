@@ -5991,3 +5991,19 @@ details.intab>summary .hlpb{display:none!important}
    y «hace … min» de las tarjetas, un poco más oscuro (antes, por debajo del mínimo de legibilidad) */
 :root[data-theme="light"] .hm2 i.bst{color:#fff!important}
 :root[data-theme="light"] body .sc-age,:root[data-theme="light"] body .sc-age *{color:#4b5563!important;opacity:1!important}
+
+/* 2.19.15: exportar Cabrillo */
+.libro.lb3 .lbcabf{margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:8px}
+.libro.lb3 .lbcabf[hidden]{display:none}
+.libro.lb3 .lbcabg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:8px 12px;margin:8px 0}
+.libro.lb3 .lbcabg label{display:flex;flex-direction:column;gap:3px;font-size:.82rem;min-width:0}
+.libro.lb3 .lbcabg :is(input,select){min-height:40px;width:100%;box-sizing:border-box}
+/* 2.19.15: aviso de la hora del dispositivo */
+.ckwarn{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:8px 0;max-width:100%;padding:8px 40px 8px 12px;position:relative;border:1px solid var(--warn,#f5a524);border-radius:8px;background:color-mix(in srgb,var(--warn,#f5a524) 12%,var(--panel));font-size:.88rem;line-height:1.35;box-sizing:border-box}
+.ckwarn b{color:var(--warn,#f5a524)}
+.ckwarn .ckwx{position:absolute;top:4px;right:4px;width:32px;height:32px;border:0;background:transparent;color:var(--fg);font-size:1.2rem;cursor:pointer;border-radius:6px}
+:root[data-theme="light"] .ckwarn b{color:#8a4b00}
+/* 2.19.15: avisos en el móvil con letra grande: el modo (SSB) se salía por la derecha de la primera línea.
+   Con letra grande van en tres líneas: bandera e indicativo; frecuencia, modo y banda; y el resto */
+@media (max-width:440px){html.vl.bigt body :is(#albar,.alc) .sc.scl.scl.scl.scl{grid-template-areas:"cty call call call call call call call" "f f m b b b b b" "r2 r2 r2 x x x x x"!important;grid-template-columns:22px auto auto minmax(0,1fr) 0 0 0 0!important}
+ html.vl.bigt body :is(#albar,.alc) .sc.scl.scl.scl.scl>.l-m{justify-self:start}}

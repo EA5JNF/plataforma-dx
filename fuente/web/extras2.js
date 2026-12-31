@@ -23,7 +23,10 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   const k=KEYS.find(x=>x[0].toLowerCase()===String(e.key).toLowerCase());if(!k)return;e.preventDefault();k[1]()});
 /* --- novedades para socios: lo último, en lenguaje llano, solo una vez por versión --- */
 /* 2.11.170: novedades cortas y sin tecnicismos: como mucho cuatro, en una línea cada una */
-const NEWS=[["2.19.14",T("Novedades","What's new"),[
+const NEWS=[["2.19.15",T("Novedades","What's new"),[
+  T("La plataforma comprueba la hora de tu dispositivo y te avisa si va más de 1 s adelantada o atrasada (importante en FT8, FT4 y FT2).","The platform checks your device clock and warns you if it is more than 1 s fast or slow (important for FT8, FT4 and FT2)."),
+  T("Libro de guardia: ya puedes exportar en Cabrillo para enviar tu log a los concursos.","Logbook: you can now export in Cabrillo to send your log to contests.")]],
+ ["2.19.14",T("Novedades","What's new"),[
   T("Las tarjetas que están dentro de una pestaña llevan arriba a la derecha «? Explicación»: al pulsarlo se ve cómo se lee cada dato.","Cards inside a tab now have «? Explanation» at the top right: press it to see how to read each figure.")]],
  ["2.19.13",T("Novedades","What's new"),[
   T("Nuevo modo FT2: elígelo en «Mi modo» y verás sus frecuencias (14.084, 7.052, 21.144…) y la previsión con su sensibilidad. El clúster, los avisos, anunciar spots y el libro de guardia ya lo reconocen.","New FT2 mode: choose it in «My mode» to see its frequencies (14.084, 7.052, 21.144…) and the forecast with its sensitivity. The cluster, alerts, spot posting and the logbook now recognise it.")]],
@@ -170,3 +173,36 @@ let n=0;(function tick(){const a=news(),b=repBtn();if(a&&b)return;if(++n<60)setT
   setTimeout(()=>ric(step),6000)})();
 /* 2.19.4: la gráfica del ciclo solar se dibuja al ancho real; si la ventana cambia mucho de ancho, se vuelve a dibujar */
 (function(){let t=0;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(()=>{try{const el=document.getElementById("cycle");if(el&&el.offsetParent&&typeof renderCycle==="function"&&Math.abs(el.clientWidth-(+el.dataset.cw||0))>60)renderCycle()}catch(e){}},300)})})();
+
+/* ---------- 2.19.15: ¿va bien la hora de tu dispositivo? Para FT8, FT4 y FT2 tiene que estar a menos de 1 s de la hora real ----------
+   Se compara con la hora del intermediario (Cloudflare): varias consultas y, de cada una, el margen en que puede estar la diferencia;
+   la intersección de los márgenes da la estimación. Si el intermediario aún no da la hora en milisegundos, se usa la cabecera Date
+   (resolución de 1 s), que con varias consultas espaciadas también acota la diferencia. Nada sale del dispositivo salvo la consulta. */
+(function(){const T=(e,n)=>window.ACRACB_LANG==="en"?n:e;const W="https://acracb-dx.ea5jnf.workers.dev/hora";let busy=false,last=0;
+  window.ACRACB_OFF=0;window.ACRACB_CLK=null;
+  const fmt=ms=>(Math.abs(ms)/1000).toLocaleString(T("es-ES","en-GB"),{minimumFractionDigits:1,maximumFractionDigits:1});
+  /* primero el intermediario (milisegundos); si no responde con la hora, la cabecera Date de la propia web (GitHub Pages, segundos) */
+  let useW=true;
+  async function sample(){if(useW){try{const t0=Date.now();const r=await fetch(W,{cache:"no-store",credentials:"omit"});const t1=Date.now();
+      const j=JSON.parse(await r.text());if(j&&isFinite(j.t))return [+j.t-t1,+j.t-t0]}catch(e){}useW=false}
+    const t0=Date.now();const r=await fetch("version.json?hora="+t0,{method:"HEAD",cache:"no-store",credentials:"omit"});/* HEAD: el service worker no la toca (nunca una respuesta guardada) */const t1=Date.now();
+    const d=Date.parse(r.headers.get("Date")||"");if(!isFinite(d))throw 0;return [d-t1,d+1000-t0]}
+  async function check(){if(busy||!navigator.onLine)return;busy=true;useW=true;try{let lo=-Infinity,hi=Infinity,n=0;
+      for(let i=0;i<7;i++){try{const [a,b]=await sample();n++;if(b-a<5000){const nl=Math.max(lo,a),nh=Math.min(hi,b);if(nl<=nh){lo=nl;hi=nh}}}catch(e){}if(i<6)await new Promise(r=>setTimeout(r,230+i*37))}
+      if(!n||!isFinite(lo)||!isFinite(hi))return;const off=(lo+hi)/2,unc=(hi-lo)/2;last=Date.now();
+      window.ACRACB_CLK={off,unc,at:last};if(unc<600)window.ACRACB_OFF=Math.round(off);show(off,unc)}finally{busy=false}}
+  function show(off,unc){const c=document.getElementById("cku");const bad=Math.abs(off)-unc>1000,good=Math.abs(off)+unc<=1000;
+    const dir=off<0?T("adelantado","fast"):T("atrasado","slow");
+    const txt=good?T(`Tu reloj va bien: diferencia de ${fmt(Math.abs(off))} s (margen ±${fmt(Math.max(100,unc))} s).`,`Your clock is fine: ${fmt(Math.abs(off))} s difference (±${fmt(Math.max(100,unc))} s).`):
+      bad?T(`Tu reloj va ${fmt(off)} s ${dir}. La hora UTC de arriba ya está corregida.`,`Your clock is ${fmt(off)} s ${dir}. The UTC time above is already corrected.`):
+      T(`No se ha podido medir con precisión la hora de tu dispositivo (diferencia de ${fmt(off)} s, margen ±${fmt(unc)} s).`,`Your device clock could not be measured precisely (${fmt(off)} s difference, ±${fmt(unc)} s).`);
+    if(c)c.title=txt;
+    let w=document.getElementById("ckwarn");
+    if(!bad){if(w)w.remove();return}
+    if(!w){w=document.createElement("div");w.id="ckwarn";w.className="ckwarn";w.setAttribute("role","status");const sl=document.querySelector("header.top .sline"),h=sl||document.querySelector("header.top")||document.querySelector("header");if(!h)return;h.insertAdjacentElement("afterend",w)}
+    w.innerHTML=`<b>${T("La hora de tu dispositivo no es exacta","Your device clock is off")}</b> <span>${T(`Va ${fmt(off)} s ${dir}. FT8, FT4 y FT2 necesitan menos de 1 s de diferencia: activa «Ajustar la hora automáticamente» en tu dispositivo (o un programa de hora por internet en el ordenador). La hora UTC de la plataforma ya está corregida.`,`It is ${fmt(off)} s ${dir}. FT8, FT4 and FT2 need less than 1 s of difference: turn on automatic time on your device (or an internet time program on your computer). The platform's UTC time is already corrected.`)}</span><button type="button" class="ckwx" aria-label="${T("Cerrar","Close")}">×</button>`;
+    w.querySelector(".ckwx").onclick=()=>w.remove()}
+  const go=()=>setTimeout(check,4000);if(document.readyState==="complete")go();else addEventListener("load",go,{once:true});
+  setInterval(()=>{if(!document.hidden)check()},30*60e3);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-last>30*60e3)check()});
+})();

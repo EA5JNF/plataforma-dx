@@ -308,6 +308,51 @@ async function exportADIF(){const parts=[];let n=0;const d=new Date(),ver="";
   document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
   if(!filt())ls.set(KX,String(Date.now()));safeTxt();
   msg(T(`Exportados ${fk(n)} QSO en ADIF${filt()?" (los del filtro)":""}. Súbelo a QRZ (Logbook → Settings → Import), LoTW o Club Log.`,`Exported ${fk(n)} ${n===1?"QSO":"QSOs"} as ADIF${filt()?" (the filtered ones)":""}. Upload it to QRZ (Logbook → Settings → Import), LoTW or Club Log.`))}
+/* ---------- 2.19.15: exportar en Cabrillo 3.0, el formato que piden los concursos para enviar el log ---------- */
+const CABC=["CQ-WW-CW","CQ-WW-SSB","CQ-WW-RTTY","CQ-WPX-CW","CQ-WPX-SSB","CQ-WPX-RTTY","CQ-160-CW","CQ-160-SSB","ARRL-DX-CW","ARRL-DX-SSB","IARU-HF"];
+function cabHTML(){const g=k=>ls.get("acracb_cab_"+k)||"";const now=new Date(),from=new Date(now.getTime()-48*3600e3);const dI=d=>d.toISOString().slice(0,10),tI=d=>d.toISOString().slice(11,16);
+  const op=(id,opts,v)=>`<select id="${id}">${opts.map(([k,l])=>`<option value="${k}"${k===v?" selected":""}>${l}</option>`).join("")}</select>`;
+  return `<div class="lbcabf" id="lbcabf" hidden><p class="note">${T("Elige el concurso y las horas (UTC) que duró: se exportan los QSO de ese intervalo. Revisa que cada QSO tenga apuntado el intercambio enviado y el recibido.","Choose the contest and its hours (UTC): the QSOs in that interval are exported. Check that each QSO has the sent and received exchange logged.")}</p><div class="lbcabg">`+
+   `<label>${T("Concurso (nombre Cabrillo)","Contest (Cabrillo name)")}<input id="lbcc" list="lbccl" autocomplete="off" spellcheck="false" value="${e2(g("c"))}" placeholder="CQ-WW-SSB"><datalist id="lbccl">${CABC.map(c=>`<option value="${c}">`).join("")}</datalist></label>`+
+   `<label>${T("Fecha de inicio (UTC)","Start date (UTC)")}<input type="date" id="lbcd1" value="${dI(from)}"></label><label>${T("Hora de inicio (UTC)","Start time (UTC)")}<input type="time" id="lbct1" value="${tI(from)}"></label>`+
+   `<label>${T("Fecha de fin (UTC)","End date (UTC)")}<input type="date" id="lbcd2" value="${dI(now)}"></label><label>${T("Hora de fin (UTC)","End time (UTC)")}<input type="time" id="lbct2" value="${tI(now)}"></label>`+
+   `<label>${T("Operador","Operator")}${op("lbcop",[["SINGLE-OP",T("Uno solo","Single op")],["MULTI-OP",T("Varios","Multi op")],["CHECKLOG",T("Solo comprobación (checklog)","Checklog")]],g("op")||"SINGLE-OP")}</label>`+
+   `<label>${T("Asistido","Assisted")}${op("lbcas",[["NON-ASSISTED",T("No (sin clúster)","No (no cluster)")],["ASSISTED",T("Sí (con clúster)","Yes (with cluster)")]],g("as")||"NON-ASSISTED")}</label>`+
+   `<label>${T("Potencia","Power")}${op("lbcpw",[["",T("Según tu estación","From your station")],["QRP","QRP"],["LOW","LOW"],["HIGH","HIGH"]],g("pw"))}</label>`+
+   `<label>${T("Nombre (opcional)","Name (optional)")}<input id="lbcnm" autocomplete="name" value="${e2(g("nm"))}"></label>`+
+   `<label>${T("Correo (opcional)","Email (optional)")}<input id="lbcem" type="email" autocomplete="email" value="${e2(g("em"))}"></label>`+
+   `</div><div class="lbiobt"><button type="button" class="btn" id="lbcgo">${T("Descargar el archivo Cabrillo","Download the Cabrillo file")}</button></div></div>`}
+function cabMode(f){const m=String(f.MODE||"").toUpperCase(),sm=String(f.SUBMODE||"").toUpperCase();if(m==="CW")return "CW";if(/^(SSB|USB|LSB|AM)$/.test(m)||/^(USB|LSB)$/.test(sm))return "PH";if(m==="FM")return "FM";if(m==="RTTY")return "RY";return "DG"}
+const CABV={"6m":"50","4m":"70","2m":"144","1.25m":"222","70cm":"432","33cm":"902","23cm":"1.2G","13cm":"2.3G","9cm":"3.4G","6cm":"5.7G","3cm":"10G"};
+const CABE={"160m":1800,"80m":3500,"60m":5300,"40m":7000,"30m":10100,"20m":14000,"17m":18068,"15m":21000,"12m":24890,"10m":28000};
+function cabFreq(f){const mhz=+f.FREQ,b=String(f.BAND||"").toLowerCase();if(CABV[b])return CABV[b];if(isFinite(mhz)&&mhz>0){if(mhz>=50){for(const [k,v] of [[50,"50"],[70,"70"],[144,"144"],[222,"222"],[420,"432"],[902,"902"],[1240,"1.2G"]])if(mhz>=k&&mhz<k*1.2)return v}return String(Math.round(mhz*1000))}
+  return CABE[b]?String(CABE[b]):""}
+async function exportCab(){const v=id=>($(id)&&$(id).value||"").trim();const C=v("lbcc").toUpperCase().replace(/\s+/g,"-");
+  if(!C){msg(T("Escribe el nombre del concurso tal como lo pide en sus bases (por ejemplo CQ-WW-SSB).","Type the contest name as its rules ask (for example CQ-WW-SSB)."),true);$("lbcc").focus();return}
+  const t1=Date.parse(v("lbcd1")+"T"+(v("lbct1")||"00:00")+":00Z"),t2=Date.parse(v("lbcd2")+"T"+(v("lbct2")||"23:59")+":59Z");
+  if(!isFinite(t1)||!isFinite(t2)||t2<=t1){msg(T("Revisa las fechas: el fin tiene que ser posterior al inicio.","Check the dates: the end must be after the start."),true);return}
+  const qs=[];await each(r=>{if(r.ts>=t1&&r.ts<=t2)qs.push(r.f)},"ts","next");
+  if(!qs.length){msg(T("No hay QSO apuntados en ese intervalo.","There are no QSOs logged in that interval."),true);return}
+  let my="";try{my=(localStorage.getItem("acracb_mycall")||"").toUpperCase().trim()}catch(e){}my=my||String(qs[0].STATION_CALLSIGN||"").toUpperCase();
+  if(!/^[A-Z0-9/]{3,20}$/.test(my)){msg(T("Falta tu indicativo: ponlo en tu estación antes de exportar.","Your callsign is missing: set it in your station before exporting."),true);return}
+  const W=+($("eq")&&$("eq").value)||0,pw=v("lbcpw")||(W&&W<=5?"QRP":W&&W<=100?"LOW":W?"HIGH":"LOW");
+  const ms=new Set(qs.map(cabMode)),bs=new Set(qs.map(f=>String(f.BAND||"").toLowerCase()).filter(Boolean));
+  const mode=ms.size>1?"MIXED":({CW:"CW",PH:"SSB",FM:"FM",RY:"RTTY",DG:"DIGI"})[[...ms][0]];
+  const band=bs.size===1?(CABV[[...bs][0]]?({"50":"6M","70":"4M","144":"2M","222":"222","432":"432","902":"902","1.2G":"1.2G"})[CABV[[...bs][0]]]||"ALL":[...bs][0].toUpperCase()):"ALL";
+  for(const [k,id] of [["c","lbcc"],["op","lbcop"],["as","lbcas"],["pw","lbcpw"],["nm","lbcnm"],["em","lbcem"]])ls.set("acracb_cab_"+k,id==="lbcc"?C:v(id)||null);
+  let loc="";try{loc=($("loc")&&$("loc").value||"").toUpperCase().trim()}catch(e){}
+  const H=["START-OF-LOG: 3.0",`CALLSIGN: ${my}`,`CONTEST: ${C}`,`CATEGORY-OPERATOR: ${v("lbcop")||"SINGLE-OP"}`,`CATEGORY-ASSISTED: ${v("lbcas")||"NON-ASSISTED"}`,`CATEGORY-BAND: ${band}`,`CATEGORY-MODE: ${mode}`,`CATEGORY-POWER: ${pw}`,"CATEGORY-TRANSMITTER: ONE"];
+  if(/^[A-R]{2}\d{2}([A-X]{2})?/.test(loc))H.push(`GRID-LOCATOR: ${loc.slice(0,6)}`);H.push("CREATED-BY: ACRACB Plataforma DX");
+  const nm=asc(v("lbcnm")),em=asc(v("lbcem"));if(nm)H.push(`NAME: ${nm}`);if(em)H.push(`EMAIL: ${em}`);H.push(`OPERATORS: ${my}`);
+  let sinX=0,sinF=0;const P_=(x,n)=>String(x).padEnd(n," ");
+  const L=qs.map(f=>{const m=cabMode(f),d=String(f.QSO_DATE||""),t=String(f.TIME_ON||"").padEnd(4,"0");const fr=cabFreq(f);if(!fr)sinF++;
+    const def=m==="PH"||m==="FM"?"59":"599";const xs=asc(String(f.STX_STRING||f.STX||"")).trim(),xr=asc(String(f.SRX_STRING||f.SRX||"")).trim();if(!xr)sinX++;
+    const sc=String(f.STATION_CALLSIGN||my).toUpperCase();
+    return `QSO: ${P_(fr||"0",5)} ${m} ${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6,8)} ${t.slice(0,4)} ${P_(sc,13)} ${P_(asc(String(f.RST_SENT||def)),3)} ${P_(xs,6)} ${P_(callOf(f),13)} ${P_(asc(String(f.RST_RCVD||def)),3)} ${xr}`.trimEnd()});
+  const txt=H.concat(L,["END-OF-LOG:",""]).join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain;charset=utf-8"}));a.download=`${my.replace(/\//g,"-")}_${C}.log`;
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+  msg(T(`Exportados ${fk(L.length)} QSO en Cabrillo para ${C}.`,`Exported ${fk(L.length)} ${L.length===1?"QSO":"QSOs"} as Cabrillo for ${C}.`)+(sinX?T(` Atención: ${fk(sinX)} sin intercambio recibido; apúntalo antes de enviar el log.`,` Warning: ${fk(sinX)} without received exchange; log it before sending.`):"")+(sinF?T(` ${fk(sinF)} sin frecuencia ni banda.`,` ${fk(sinF)} without frequency or band.`):""),!!(sinX||sinF))}
 async function clearAll(){const {t,s}=await os("readwrite");s.clear();await done(t);MEM=[];ls.set(KF,"1");ls.set(KB,null);clearForm();PAGE=0;await resum();await list();
   msg(T("Libro de guardia borrado de este dispositivo.","Logbook deleted from this device."))}
 
@@ -342,7 +387,7 @@ function render(){const box=$("libro");if(!box||box.dataset.ok)return;box.datase
     `<details class="lbfold lbdxf" id="lbdxf"><summary><b>${T("Entidades por banda","Entities by band")}</b> <span class="lbms" id="lbdxs"></span></summary><div id="lbdx" class="lbdx"></div></details></section>`+
     `<section class="lbsec lbnew3" aria-label="${T("Nuevo QSO","New QSO")}"><h3>${T("Nuevo QSO","New QSO")}</h3>`+formHTML()+`</section>`+
     `<details class="lbfold lbio"><summary><b>${T("ADIF y copia","ADIF and backup")}</b> <span class="lbms" id="lbios">${T("importar · exportar","import · export")}</span></summary><div class="lbiob">`+
-    `<div class="lbiobt"><label class="btn filebtn">${T("Importar ADIF","Import ADIF")}<input type="file" id="lbimp" class="vhide" accept=".adi,.adif,.txt,text/plain"></label><button type="button" class="btn" id="lbexp">${T("Exportar ADIF","Export ADIF")}</button></div>`+
+    `<div class="lbiobt"><label class="btn filebtn">${T("Importar ADIF","Import ADIF")}<input type="file" id="lbimp" class="vhide" accept=".adi,.adif,.txt,text/plain"></label><button type="button" class="btn" id="lbexp">${T("Exportar ADIF","Export ADIF")}</button><button type="button" class="btn" id="lbcab" aria-expanded="false" aria-controls="lbcabf">${T("Exportar Cabrillo (concursos)","Export Cabrillo (contests)")}</button></div>`+cabHTML()+
     `<p class="note lbsafe" id="lbsafe"></p><p class="lbfoot"><button type="button" class="lnk lbdel" id="lbclr">${T("Borrar todo el libro de guardia","Delete the whole logbook")}</button></p></div></details>`;
   clearForm();
   $("lbf").addEventListener("submit",save);
@@ -358,6 +403,7 @@ function render(){const box=$("libro");if(!box||box.dataset.ok)return;box.datase
   $("lbcall").addEventListener("input",wbSoon);$("lbb").addEventListener("change",wbSoon);$("lbm").addEventListener("change",wbSoon);
   try{if(navigator.storage&&navigator.storage.persisted)navigator.storage.persisted().then(v=>{PERS=v;safeTxt()})}catch(e){}
   $("lbdxf").addEventListener("toggle",()=>{if($("lbdxf").open)dxTab()});
+  $("lbcab").onclick=()=>{const f=$("lbcabf"),o=f.hidden;f.hidden=!o;$("lbcab").setAttribute("aria-expanded",String(o));if(o)$("lbcc").focus()};$("lbcgo").onclick=()=>{exportCab().catch(()=>msg(T("No se pudo exportar.","Could not export."),true))};
   $("lbexp").onclick=()=>{msg(T("Exportando…","Exporting…"));exportADIF().catch(()=>msg(T("No se pudo exportar.","Could not export."),true))};
   $("lbimp").onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;if(f.size>150e6){msg(T("Ese archivo pasa de 150 MB: no parece un log ADIF.","That file is over 150 MB: it does not look like an ADIF log."),true);return}
     msg(T("Leyendo…","Reading…"));try{const r=await importTxt(await f.text(),$("lbmsg"));msg(impMsg(r),!r.n);PAGE=0;await list()}catch(err){MEM=null;msg(err&&/timeout|blocked/.test(err.message)?T("El navegador no ha terminado de guardar. No se ha importado nada: vuelve a intentarlo (si tienes la plataforma abierta en otra pestaña, ciérrala).","The browser did not finish saving. Nothing was imported: try again (if the platform is open in another tab, close it)."):T("No se pudo leer el archivo.","Could not read the file."),true)}};
