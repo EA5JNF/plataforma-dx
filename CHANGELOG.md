@@ -5,6 +5,18 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.20
+
+- La copia de arranque que lleva la página (la que se ve un instante mientras llegan los datos en directo) ya no trae spots, DXpediciones ni textos de noviembre: solo índices solares de fuentes públicas citadas. Los datos de verdad siguen llegando en directo como siempre.
+- Privacidad: se indica que el nombre y el correo que escribas para exportar en Cabrillo se guardan solo en tu dispositivo.
+- © 2027.
+
+---
+
+- The startup copy inside the page (shown for a moment while live data arrives) no longer carries spots, DXpeditions or texts from November: only solar indices from cited public sources. Real data keeps arriving live as always.
+- Privacy: it now states that the name and email you type to export in Cabrillo are only stored on your device.
+- © 2027.
+
 ## 2.19.19
 
 - La pestaña activa lleva un «?» junto a su nombre cuando su tarjeta tiene explicación (Resumen, Hora a hora, Aciertos, Avisos, Club, ¿Me oyen?, QRP, Calendario, Propagación, Sol ahora, Previsión, Fuentes, Entidades, Mi log, Libro de guardia, Ficha y Tablas). Al pulsarlo se abre o se cierra la explicación. No ocupa sitio en la tarjeta.
