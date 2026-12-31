@@ -1,4 +1,6 @@
-// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 10.8
+// ACRACB - Plataforma DX · intermediario de datos (Cloudflare Worker) · versión 10.9
+// 10.9: reconoce el modo FT2 (en el comentario de los spots y de los avisos) y, si un spot llega sin modo, lo toma del comentario
+//       para que el filtro de modos de los avisos al móvil (CW, fonía, digital) también se aplique.
 // 10.8: avisos al móvil también en 4 m, 23 cm y SHF (tramos atribuidos en España), y solo de spots oídos desde el continente
 //       que elijas en la plataforma («Spots oídos desde»; por defecto, el de tu locator).
 import { connect } from "cloudflare:sockets";
@@ -93,7 +95,7 @@ const json = (o, status, origen) => { const h = cabeceras(origen); h.set("Conten
 const BANDAS = [[1800, 2000, "160m"], [3500, 4000, "80m"], [5250, 5450, "60m"], [7000, 7300, "40m"], [10100, 10150, "30m"], [14000, 14350, "20m"], [18068, 18168, "17m"], [21000, 21450, "15m"], [24890, 24990, "12m"], [28000, 29700, "10m"], [50000, 54000, "6m"], [70000, 70500, "4m"], [144000, 148000, "2m"], [430000, 440000, "70cm"], [1240000, 1300000, "23cm"],
   [2300000, 2450000, "SHF"], [5725000, 5850000, "SHF"], [10000000, 10500000, "SHF"], [24000000, 24250000, "SHF"], [47000000, 47200000, "SHF"], [76000000, 81000000, "SHF"], [134000000, 141000000, "SHF"], [241000000, 250000000, "SHF"]];
 const bandaDe = f => { const b = BANDAS.find(x => f >= x[0] && f <= x[1]); return b ? b[2] : null; };
-const modoDe = t => { const m = String(t || "").toUpperCase().match(/\b(CW|SSB|USB|LSB|AM|FM|FT8|FT4|RTTY|PSK31|PSK|JT65|MSK144|Q65|SSTV|DV)\b/); return m ? (m[1] === "USB" || m[1] === "LSB" ? "SSB" : m[1]) : null; };
+const modoDe = t => { const m = String(t || "").toUpperCase().match(/\b(CW|SSB|USB|LSB|AM|FM|FT8|FT4|FT2|RTTY|PSK31|PSK|JT65|MSK144|Q65|SSTV|DV)\b/); return m ? (m[1] === "USB" || m[1] === "LSB" ? "SSB" : m[1]) : null; };
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
 const huella = async t => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(t))));
 
@@ -512,7 +514,7 @@ async function avisos(env) {
       const la = +(s.dx_latitude ?? s.dx_lat), lo = +(s.dx_longitude ?? s.dx_lon);
       const RR = s.activity_refs || s.sig_refs, SG = (Array.isArray(s.activities) && s.activities[0]) || s.sig || "";
       const refs = RR ? [].concat(RR).map(x => typeof x === "string" ? x : (x && x.id) || "").filter(Boolean).join(" ") : "";
-      spots.push({ call, f: Math.round(f * 10) / 10, banda, mg: grupoModo(s.mode, f), modo: String(s.mode || ""), de: String(s.de_call || s.spotter || ""),
+      spots.push({ call, f: Math.round(f * 10) / 10, banda, mg: grupoModo(s.mode || modoDe(s.comment || s.info || ""), f), modo: String(s.mode || modoDe(s.comment || s.info || "") || ""), de: String(s.de_call || s.spotter || ""),
         pos: isFinite(la) && isFinite(lo) && (la || lo) ? [la, lo] : null, act: refs ? ((SG ? SG + " " : "") + refs).trim() : "", soc: false, dc: String(s.de_continent || "") });
     }
   } catch (e) { console.warn("avisos: Spothole", String(e)); D.err = "Spothole: " + String(e && e.message || e).slice(0, 80); await guarda(); return; }
