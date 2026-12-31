@@ -6007,13 +6007,4 @@ details.intab>summary .hlpb{display:none!important}
    Con letra grande van en tres líneas: bandera e indicativo; frecuencia, modo y banda; y el resto */
 @media (max-width:440px){html.vl.bigt body :is(#albar,.alc) .sc.scl.scl.scl.scl{grid-template-areas:"cty call call call call call call call" "f f m b b b b b" "r2 r2 r2 x x x x x"!important;grid-template-columns:22px auto auto minmax(0,1fr) 0 0 0 0!important}
  html.vl.bigt body :is(#albar,.alc) .sc.scl.scl.scl.scl>.l-m{justify-self:start}}
-/* 2.19.16: Noticias DX (DX-World) */
-.dxnl{list-style:none;margin:0;padding:0;max-width:72rem}
-.dxnl li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:8px 2px;border-bottom:1px solid var(--line)}
-.dxnl li:last-child{border-bottom:0}
-.dxnl .dxnt{flex:0 0 auto;min-width:15ch;color:var(--muted);font:500 .78rem var(--f-m,monospace);white-space:nowrap}
-.dxnl a{flex:1 1 16rem;min-width:0;font-weight:600;overflow-wrap:anywhere}
-.dxnl .dxnr{flex:0 0 auto;font-size:.72rem;padding:1px 7px;border:1px solid var(--line);border-radius:4px;color:var(--muted);white-space:nowrap}
-.dxnc{margin-top:8px}
 .dxnews a{overflow-wrap:anywhere}
-.dxnl:lang(en) .dxnt,html[lang="en"] .dxnl .dxnt{min-width:20ch}

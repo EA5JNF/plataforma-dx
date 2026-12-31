@@ -950,7 +950,7 @@
 "el FT2": "FT2",
 "ciclos de 3,75 s, WSJT-X Improved y Decodium": "3.75 s cycles, WSJT-X Improved and Decodium",
 "decodifica hasta unos −12 dB en 2,5 kHz: unos 18 dB menos que la fonía, pero hace falta la hora del ordenador muy exacta. Hay poca actividad, casi toda en 14.084": "decodes down to about −12 dB in 2.5 kHz: about 18 dB less than phone, but your computer clock must be very accurate. There is little activity, almost all on 14.084",
-"Noticias DX": "DX news",
 "Noticias": "News",
-"Entidad": "Entity"
+"Entidad": "Entity",
+": noticias DX y de DXpediciones. No se copia nada de su web: cada DXpedición lleva un enlace «Buscar en DX-World» que abre sus noticias en su propia página. Gracias por su trabajo de información para la comunidad DX.": ": DX and DXpedition news. Nothing is copied from their site: each DXpedition has a «Search DX-World» link that opens their news on their own page. Thanks for their news work for the DX community."
 }
