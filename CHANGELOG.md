@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.30
+
+- Modo claro (con y sin alto contraste): revisados todos los textos de todas las secciones y pestañas; se han oscurecido los pocos que quedaban por debajo del contraste mínimo (etiquetas de bandas cerradas, «antiguo» en Fuentes, algunas frecuencias de color, opciones desactivadas del mapa).
+- Clúster en móvil y tableta: las frecuencias largas (QO-100, 10489.540) salen al mismo tamaño que las demás.
+
+---
+
+- Light mode (with and without high contrast): every text in every section and tab was checked; the few below minimum contrast were darkened (closed-band labels, «old» in Sources, some coloured frequencies, disabled map options).
+- Cluster on phones and tablets: long frequencies (QO-100, 10489.540) now show at the same size as the rest.
+
 ## 2.19.29
 
 - Quitado el «?» de las pestañas y su recuadro «Cómo se lee».
