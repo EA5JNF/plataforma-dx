@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.29
+
+- Quitado el «?» de las pestañas y su recuadro «Cómo se lee».
+- Listas del clúster en pantallas anchas: si las etiquetas de un spot no caben en su columna, pasan a otra línea en vez de cortarse con «…».
+
+---
+
+- Removed the «?» on the tabs and its «How to read it» box.
+- Cluster lists on wide screens: if a spot's tags do not fit in their column, they wrap to another line instead of being cut with «…».
+
 ## 2.19.28
 
 - El «?» de la pestaña elegida ahora sirve de verdad: al pulsarlo, justo debajo de las pestañas sale un recuadro «Cómo se lee» con la explicación de lo que estás viendo. Otra pulsación lo cierra. En Ahora › Resumen explica, con palabras sencillas, qué significan los cuadros de las bandas.
