@@ -5,6 +5,22 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.32
+
+- MUF y LUF, ahora dentro del bloque del Sol y la propagación (arriba, en todas las secciones), con el color de la banda a la que llega cada valor. Se quita la línea aparte.
+- Al desplegar ese bloque, nueva tarjeta «Frecuencias útiles (MUF y LUF)»: MUF medida, MUF y LUF previstas, lo que se oye y una franja de LUF a MUF para las próximas 24 horas, con la MUF medida marcada.
+- La previsión cuenta una banda como abierta para DX cuando llega a 3 zonas o más a más de 1.000 km (antes bastaba una zona cualquiera y la LUF salía casi siempre en 160 m).
+- Mapa: la capa se llama «Frecuencias útiles» y, al activarla, aparece al lado la elección MUF medida, MUF prevista o LUF prevista. El rótulo «Alandia» pasa a «Islas Åland», como en el resto de la plataforma.
+- Satélites en el móvil: la hora local y el nombre en negrita, la hora UTC y la duración en gris, y «en 6 h 50 min» ya no se monta sobre la altura del pase.
+
+---
+
+- MUF and LUF now sit inside the Sun and propagation block (top, in every section), coloured by the band each value reaches. The separate line is gone.
+- Opening that block shows a new «Usable frequencies (MUF and LUF)» card: measured MUF, forecast MUF and LUF, what is heard, and a LUF-to-MUF strip for the next 24 hours with the measured MUF marked.
+- The forecast counts a band as open for DX when it reaches 3 or more zones over 1,000 km away (before, any single zone was enough and the LUF nearly always showed 160 m).
+- Map: the layer is called «Usable frequencies» and, when on, the choice of measured MUF, forecast MUF or forecast LUF appears next to it.
+- Satellites on phones: local time and name in bold, UTC time and duration in grey, and «in 6 h 50 min» no longer overlaps the pass height.
+
 ## 2.19.31
 
 - MUF y LUF en directo, en todas las secciones: una línea bajo la cabecera con tres datos, cada uno con su fuente:

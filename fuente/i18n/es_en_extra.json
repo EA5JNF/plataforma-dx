@@ -395,6 +395,7 @@
 "Estrategia en directo": "Live strategy",
 "En directo": "Live",
 "), ionosfera sobre tu QTH con el modelo ": "), ionosphere over your QTH from the ",
+"), ionosfera sobre tu QTH y MUF medida en todo el mundo con el modelo ": "), ionosphere over your QTH and measured MUF worldwide from the ",
 " (TEC, foF2 y altura de la capa F2) y ciclo solar observado y previsto.": " model (TEC, foF2 and F2-layer height) and the observed and predicted solar cycle.",
 "Editar estación": "Edit station",
 "pulsa «Editar estación» arriba y pon tu locator, modo, potencia y antena. Todo se recalcula para ti.": "press “Edit station” above and enter your locator, mode, power and antenna. Everything is recalculated for you.",
@@ -953,5 +954,8 @@
 "Noticias": "News",
 "Entidad": "Entity",
 ": noticias DX y de DXpediciones. No se copia nada de su web: cada DXpedición lleva un enlace «Buscar en DX-World» que abre sus noticias en su propia página. Gracias por su trabajo de información para la comunidad DX.": ": DX and DXpedition news. Nothing is copied from their site: each DXpedition has a «Search DX-World» link that opens their news on their own page. Thanks for their news work for the DX community.",
-"00:00 del día 1 – 23:59 del día 31": "00:00 on the 1st – 23:59 on the 31st"
+"00:00 del día 1 – 23:59 del día 31": "00:00 on the 1st – 23:59 on the 31st",
+"Frecuencias útiles": "Usable frequencies",
+", ionosfera sobre tu QTH y MUF medida en todo el mundo con el modelo": ", ionosphere over your QTH and measured MUF worldwide from the",
+"TEC, foF2 y altura de la capa F2": "TEC, foF2 and F2-layer height"
 }

@@ -6082,3 +6082,50 @@ html body .mufbar{width:100%}
 html body .mufbar{gap:4px 16px}
 html body .mufbar .mfi>b{margin-right:3px}
 html body .mufbar .mfu{color:var(--muted);margin-left:-10px}
+/* 2.19.32: MUF / LUF dentro del bloque del Sol: una línea en el resumen y la tarjeta «Frecuencias útiles» al desplegarlo */
+html body details.sterr>summary .sthmuf{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;width:100%;flex:1 1 100%;margin:0;padding-top:6px;border-top:1px solid var(--line);font-weight:400;font-size:.9rem;line-height:1.35}
+html body details.sterr>summary .sthmuf .smk{font-family:var(--f-m,monospace);font-size:.78em;font-weight:700;letter-spacing:.04em;color:var(--muted);margin-left:8px}
+html body details.sterr>summary .sthmuf .smk:first-child{margin-left:0}
+html body details.sterr>summary .sthmuf b{font-size:1.05em;font-weight:700}
+html body details.sterr>summary .sthmuf small{color:var(--muted);font-size:.82em}
+html body details.sterr>summary .sthmuf .smd{color:var(--muted)}
+html body .mufsec .mfh{margin:8px 0 6px}
+html body .mufsec .mfhl{font-size:.8rem;color:var(--muted);margin:0 0 4px}
+html body .mufsec .mfhr{display:grid;grid-template-columns:3.6em minmax(0,1fr) 7.2em;align-items:center;gap:8px;min-height:20px;font-size:.8rem}
+html body .mufsec .mfhh{font-family:var(--f-m,monospace);color:var(--muted);white-space:nowrap}
+html body .mufsec .mfht{white-space:nowrap;text-align:right;color:var(--fg);overflow:hidden;text-overflow:ellipsis}
+html body .mufsec .mfhb{position:relative;height:10px;border-radius:3px;background:color-mix(in srgb,var(--muted) 14%,transparent)}
+html body .mufsec .mfhb>i{position:absolute;top:0;bottom:0;border-radius:3px}
+html body .mufsec .mfhb>em,html body .mufsec .mfdot{position:absolute;top:-3px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:var(--fg);box-shadow:0 0 0 1px var(--panel)}
+html body .mufsec .mfdot{position:static;display:inline-block;vertical-align:-3px;margin:0 4px 0 0}
+html body .mufsec .mfax{min-height:14px}
+html body .mufsec .mfax .mfhb{background:none;height:14px}
+html body .mufsec .mfax small{position:absolute;top:0;transform:translateX(-50%);font-size:.72rem;color:var(--muted);white-space:nowrap}
+html body .mufsec .mfax small:first-child{transform:none}
+html body .mufsec .mfax small:last-child{transform:translateX(-100%)}
+html body .mufsec .mfhn{margin:2px 0 0}
+html body .mufsec .mfmap{margin-top:6px}
+html body #mufsw{margin-top:6px}
+html body #mufsw[hidden]{display:none}
+/* 2.19.32: Satélites en lista: «en 6 h 50 min» ya no se monta sobre la altura (pasa a dos líneas si no cabe), y jerarquía
+   de lectura: nombre y hora local en negrita; hora UTC y duración en gris (antes todo igual y costaba leerlo) */
+html body .satr>summary>.sr-w{white-space:normal!important;min-width:0!important;overflow-wrap:anywhere}
+html body .satr>summary>.sr-u>b{font-weight:500;color:var(--muted)}
+html body .satr>summary>.sr-l{font-weight:700;color:var(--fg)}
+html body .satr>summary>.sr-l small{font-weight:400;color:var(--muted)}
+html body .satr>summary>.sr-d{color:var(--muted)}
+@container (max-width:74em){
+ html body .satr>summary{grid-template-columns:minmax(min-content,1fr) auto 1.2em!important;grid-template-areas:"n q x" "l w ." "u d ." "k s ."!important;row-gap:3px!important;column-gap:10px!important}
+ html body .satr>summary>.sr-w{white-space:normal!important;justify-self:end!important;text-align:right!important}
+ html body .satr>summary>:is(.sr-l,.sr-u){white-space:nowrap}
+ html body .satr>summary>.sr-l{justify-self:start!important;text-align:left!important}
+ html body .satr>summary>.sr-d{justify-self:end!important;text-align:right!important}
+ html body .satr>summary>.sr-k{justify-self:start!important}
+ html body .satr>summary>.sr-s{justify-self:end!important;min-width:0}
+}
+/* 2.19.32: en pantalla completa, la elección y la leyenda de «Frecuencias útiles» no van pegadas al borde */
+html body .mapcard.fsm #mufleg{padding:8px 12px!important;margin:6px 8px!important;border-radius:8px;background:color-mix(in srgb,var(--panel) 70%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);max-width:calc(100% - 16px);box-sizing:border-box}
+html body .mapcard.fsm #mufleg{display:none!important}
+html body .mapcard.fsm #mufleg{font-size:.78rem}
+html body .mufsec{container-type:inline-size}
+@container (max-width:340px){html body .mufsec .mfhr{grid-template-columns:3.6em minmax(0,1fr)}html body .mufsec .mfht{display:none}}
