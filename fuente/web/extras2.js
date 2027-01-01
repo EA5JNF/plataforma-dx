@@ -23,10 +23,9 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   const k=KEYS.find(x=>x[0].toLowerCase()===String(e.key).toLowerCase());if(!k)return;e.preventDefault();k[1]()});
 /* --- novedades para socios: lo último, en lenguaje llano, solo una vez por versión --- */
 /* 2.11.170: novedades cortas y sin tecnicismos: como mucho cuatro, en una línea cada una */
-const NEWS=[["2.19.23",T("Novedades","What's new"),[T("Tu indicativo, en la línea de la estación (en el móvil, en «Más»). Lo usan la hoja del día, el Cabrillo y los spots.","Your callsign, in the station line (on phones, under «More»). Used by the daily sheet, Cabrillo and spots.")]],
+const NEWS=[["2.19.23",T("Novedades","What's new"),[T("Tu indicativo, en la línea de la estación (en el móvil, en «Más»). Lo usan el Cabrillo y los spots.","Your callsign, in the station line (on phones, under «More»). Used by Cabrillo and spots.")]],
 ["2.19.21",T("Novedades","What's new"),[
   T("Examen: tus aciertos por tema, con un botón para practicar cada uno.","Exam: your score by topic, with a button to practise each one."),
-  T("Hoja del día para imprimir o guardar en PDF, al final de Ahora › Resumen.","Daily sheet to print or save as PDF, at the end of Now › Summary."),
   T("Exportar Cabrillo rellena solo el concurso en el que estás.","Export Cabrillo fills in the contest you are in.")]],
  ["2.19.17",T("Novedades","What's new"),[
   T("DXpediciones: cada una lleva un enlace «Buscar en DX-World» para leer sus noticias en DX-World.net.","DXpeditions: each one has a «Search DX-World» link to read its news on DX-World.net.")]],
@@ -215,31 +214,3 @@ let n=0;(function tick(){const a=news(),b=repBtn();if(a&&b)return;if(++n<60)setT
 })();
 
 
-/* ---------- 2.19.21: hoja del día para imprimir o guardar en PDF ----------
-   Una página limpia para la mesa de radio: índices, mejor banda hora a hora (24 h) con las zonas abiertas y los concursos de
-   los próximos 7 días. Se arma con lo que ya calcula la plataforma y se imprime con el diálogo del navegador (que también
-   guarda en PDF). No se envía nada a ningún sitio. */
-(function(){const T=(e,n)=>window.ACRACB_LANG==="en"?n:e;const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-  const TZ=()=>window.ACRACB_TZ?ACRACB_TZ():"Europe/Madrid",LC=()=>T("es-ES","en-GB");
-  function sheet(){const now=new Date();let call="",loc="",md="",pw="";try{call=(localStorage.getItem("acracb_mycall")||"").toUpperCase()}catch(e){}
-    try{loc=($("loc")&&$("loc").value||"").toUpperCase();const ms=$("modesel");md=ms&&ms.selectedOptions[0]?ms.selectedOptions[0].textContent:"";const q=$("eq");pw=q&&q.selectedOptions[0]?q.selectedOptions[0].textContent.split("·")[0].trim():""}catch(e){}
-    const day=now.toLocaleDateString(LC(),{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:TZ()});
-    let lh=12;try{lh=localNow()}catch(e){}
-    const rows=[];for(let k=0;k<24;k++){const h=(lh+k)%24;let e=null;try{e=easyAt(h)}catch(_){}const utc=new Date(+now+k*36e5);const uh=String(utc.getUTCHours()).padStart(2,"0");
-      const zs=e?e.ts.slice(0,4).map(x=>x.t&&x.t.name).filter(Boolean).join(", "):"";rows.push(`<tr><td>${String(h).padStart(2,"0")}:00</td><td>${uh}:00</td><td><b>${e?E(BANDS[e.b]):"—"}</b></td><td>${e?e.ts.length:0}</td><td>${E(zs)}</td></tr>`)}
-    let idx="";try{const S=(typeof L!=="undefined"&&L)||{};const sp=S.space||{};const bits=[];if(S.sfi!=null)bits.push("SFI "+S.sfi);if(sp.ssn!=null)bits.push("SSN "+sp.ssn);if(S.kp!=null)bits.push("Kp "+S.kp);if(sp.a!=null)bits.push("A "+Math.round(sp.a));if(sp.xray)bits.push(T("Rayos X ","X-rays ")+sp.xray);if(S.wind!=null)bits.push(T("Viento ","Wind ")+S.wind+" km/s");idx=bits.join(" · ")}catch(e){}
-    let cts="";try{const l=CAL.map(c=>({c,d:calNext(c)})).filter(x=>x.d&&x.d.st-now<7*864e5).sort((a,b)=>a.d.st-b.d.st).slice(0,14);
-      cts=l.length?`<table><thead><tr><th>${T("Concurso","Contest")}</th><th>${T("Modo","Mode")}</th><th>${T("Empieza (hora local)","Starts (local time)")}</th><th>UTC</th></tr></thead><tbody>${l.map(x=>{const st=x.d.st;const on=st<=now;return `<tr><td>${E(x.c[0])}</td><td>${E(x.c[1])}</td><td>${on?T("en curso","running"):E(st.toLocaleString(LC(),{weekday:"short",day:"numeric",hour:"2-digit",minute:"2-digit",timeZone:TZ()}))}</td><td>${on?"":st.toISOString().slice(5,16).replace("T"," ")}</td></tr>`}).join("")}</tbody></table>`:`<p>${T("Ninguno en los próximos 7 días.","None in the next 7 days.")}</p>`}catch(e){}
-    const nd=window.ACRACB_hubFail&&ACRACB_hubFail();
-    return `<div class="prs"><h1>${T("Hoja del día","Daily sheet")} · ${E(day)}</h1><p class="prsm">${[call,loc,md,pw].filter(Boolean).map(E).join(" · ")}</p>${idx?`<p class="prsi">${E(idx)}</p>`:""}
-      <h2>${T("Mejor banda hora a hora (próximas 24 h)","Best band hour by hour (next 24 h)")}</h2>${nd?`<p>${T("Sin datos de propagación: no se ha podido descargar la previsión.","No propagation data: the forecast could not be downloaded.")}</p>`:`<table><thead><tr><th>${T("Hora local","Local")}</th><th>UTC</th><th>${T("Banda","Band")}</th><th>${T("Zonas","Zones")}</th><th>${T("Principales zonas abiertas","Main open zones")}</th></tr></thead><tbody>${rows.join("")}</tbody></table>`}
-      <h2>${T("Concursos de los próximos 7 días","Contests in the next 7 days")}</h2>${cts}
-      <p class="prsf">${T("Previsión orientativa calculada por la Plataforma DX de ACRACB (VOACAP y datos de NOAA, GFZ y SILSO). Generada el","Indicative forecast worked out by the ACRACB DX Platform (VOACAP and data from NOAA, GFZ and SILSO). Generated on")} ${E(now.toLocaleString(LC(),{timeZone:TZ()}))} · ea5jnf.github.io/plataforma-dx</p></div>`}
-  function doPrint(){let d=document.getElementById("prsheet");if(!d){d=document.createElement("div");d.id="prsheet";document.body.appendChild(d)}d.innerHTML=sheet();document.documentElement.classList.add("prsheet-on");
-    const done=()=>{document.documentElement.classList.remove("prsheet-on");removeEventListener("afterprint",done)};addEventListener("afterprint",done);setTimeout(()=>{try{window.print()}catch(e){}setTimeout(done,1500)},60)}
-  window.ACRACB_printSheet=doPrint;
-  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-prsheet]");if(b){e.preventDefault();doPrint()}});
-  /* el botón, al final de Ahora › Resumen */
-  function addBtn(){const d=document.getElementById("f_easy");if(!d||document.getElementById("prsbtn"))return;const p=document.createElement("p");p.className="prsbw";p.innerHTML=`<button type="button" class="btn" id="prsbtn" data-prsheet title="${T("Imprimir o guardar en PDF","Print or save as PDF")}">${T("Imprimir hoja del día","Print daily sheet")}</button>`;d.appendChild(p)}
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addBtn);else addBtn();
-})();

@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.24
+
+- Ahora › Resumen: quitado el botón «Imprimir hoja del día», y con él la hoja del día.
+
+---
+
+- Now › Summary: removed the «Print daily sheet» button, and the daily sheet with it.
+
 ## 2.19.23
 
 - Tu indicativo, en la línea de la estación: en el ordenador y la tableta es el primer botón, antes del locator; en el móvil está en «Más». Se guarda solo en este dispositivo y lo usan la hoja del día, el Cabrillo y los spots.
