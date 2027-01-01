@@ -5,6 +5,20 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.34
+
+- «Frecuencias útiles»: las próximas horas pasan de barras de color sin rótulos a una tabla sencilla con la hora, la LUF y la MUF previstas (banda y frecuencia).
+- «Ver en el mapa»: ahora cierra el bloque desplegado y lleva la vista al mapa. Antes el mapa se abría más abajo, fuera de la pantalla, y parecía que el botón no hacía nada.
+- Barra de secciones fija de arriba (Ahora, DX, Mapa…): su borde difuminado de la derecha dejaba ver un recuadro blanco de la tarjeta de debajo; ahora se difumina con el color del fondo.
+- El fondo del documento es ahora el mismo que el de la página en todos los temas, para que Safari coloree bien la barra de arriba al cambiar de modo.
+
+---
+
+- «Usable frequencies»: the next hours change from unlabelled colour bars to a simple table with the time and the forecast LUF and MUF (band and frequency).
+- «Show on the map» now closes the open block and brings the map into view. Before, the map opened further down, off screen, and the button seemed to do nothing.
+- Fixed section bar at the top (Now, DX, Map…): its faded right edge let a white patch of the card below show through; it now fades into the background colour.
+- The document background now matches the page in every theme, so Safari colours the top bar correctly when switching modes.
+
 ## 2.19.33
 
 - Mapa, capa «Frecuencias útiles»: rótulo corto en la leyenda (también en pantalla completa) que dice qué se ve: la MUF medida es la de cada zona del mundo, no desde tu locator; la MUF y la LUF previstas, desde tu locator hacia cada zona.

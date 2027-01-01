@@ -32,7 +32,7 @@ function setTheme(t,save){document.documentElement.setAttribute("data-theme",t);
   /* 2.19.33: Safari (iPhone, iPad, Mac) no repinta la barra de arriba al cambiar de tema hasta que se desplaza la página:
      se vuelve a poner la etiqueta theme-color y se mueve la página un píxel y se devuelve, sin que se note */
   if(save)try{const mm=document.querySelector('meta[name="theme-color"]');if(mm){const k=mm.cloneNode(true);mm.replaceWith(k)}
-    requestAnimationFrame(()=>{const y=window.scrollY;window.scrollTo(window.scrollX,y>0?y-1:y+1);requestAnimationFrame(()=>window.scrollTo(window.scrollX,y))})}catch(e){}
+    setTimeout(()=>{const y=window.scrollY,d=y>4?-3:3;window.scrollTo(window.scrollX,y+d);setTimeout(()=>window.scrollTo(window.scrollX,y),90)},60)}catch(e){}
   /* 2.11.125: los colores de banda se leen siempre SIN el modo rojo (antes, si cambiaba el tema con el modo rojo puesto,
      se quedaban en rojo para siempre hasta recargar) */
   try{if(typeof BC!=="undefined"&&Array.isArray(BC)){const OLD=BC.slice();const rs=document.getElementById("rednsty");const was=rs?rs.disabled:false;if(rs)rs.disabled=true;let cs;try{cs=getComputedStyle(document.documentElement);const v=["--b160","--b80","--b40","--b20","--b17","--b15","--b12","--b10","--b60","--b30","--b6","--b2","--b70","--b4","--b23","--bshf"].map(x=>cs.getPropertyValue(x).trim());if(v[0]&&!/^rgba?\(\d+,\s*0,\s*0/.test(v[0]))BC.splice(0,BC.length,...v)}finally{if(rs)rs.disabled=was}

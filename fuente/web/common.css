@@ -6139,3 +6139,25 @@ html body details.sterr>summary .sthmuf .smk:first-child{margin-left:0}
 html body details.sterr>summary .sthmuf{column-gap:18px!important;row-gap:4px!important}
 html body details.sterr>summary .sthmuf .smg{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap}
 html body details.sterr>summary .sthmuf .smg .smk{margin-left:0!important}
+/* 2.19.34: «Próximas horas» como tabla: hora, LUF y MUF con su banda y su frecuencia */
+html body .mufsec .mft{margin:8px 0 6px}
+html body .mufsec .mftl{font-size:.8rem;color:var(--muted);margin:0 0 4px}
+html body .mufsec .mftr{display:grid;grid-template-columns:4.2em minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:baseline;padding:3px 0;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent);font-size:.86rem}
+html body .mufsec .mftr.mfthd{border-top:0;font-size:.74rem;font-weight:700;color:var(--muted);letter-spacing:.03em}
+html body .mufsec .mftr.mftn{font-weight:600}
+html body .mufsec .mfth{font-family:var(--f-m,monospace);color:var(--muted);white-space:nowrap}
+html body .mufsec .mftc{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .mufsec .mftc small{color:var(--muted)}
+html body .mufsec .mftx{grid-column:2/-1;color:var(--muted)}
+/* 2.19.34: la barra de secciones fija de arriba (Ahora, DX, Mapa…) ya no deja ver la tarjeta de debajo por su borde
+   difuminado: el degradado se pinta con el color del fondo en vez de hacer transparente la barra */
+html body nav.nav.hscr{-webkit-mask-image:none!important;mask-image:none!important}
+html body nav.nav.hscr[data-fr="1"]::after,html body nav.nav.hscr[data-fl="1"]::before{content:"";position:sticky;flex:0 0 28px;align-self:stretch;pointer-events:none;z-index:1}
+html body nav.nav.hscr[data-fr="1"]::after{right:0;margin-left:-28px;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 0%,transparent),var(--bg))}
+html body nav.nav.hscr[data-fl="1"]::before{left:0;margin-right:-28px;background:linear-gradient(270deg,color-mix(in srgb,var(--bg) 0%,transparent),var(--bg))}
+/* «Frecuencias útiles»: si la banda y la frecuencia no caben en la celda, la frecuencia baja de línea (no se corta) */
+html body .mufsec .mftc{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+html body .mufsec .mftc small{white-space:nowrap;display:inline-block}
+/* 2.19.34: el fondo del documento es el mismo que el de la página en todos los temas (Safari colorea la barra de arriba con él) */
+html{background-color:var(--bg)!important}
+html.redn{background-color:#000!important}

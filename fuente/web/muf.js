@@ -67,17 +67,19 @@ window.ACRACB_mufBody=function(){const fc=forecast(),me=(typeof TXP!=="undefined
   h+=row(T("MUF prevista","Forecast MUF"),ok?mhz(MHZ[fc.hi])+" MHz":"—",ok?bvar(fc.hi):"inherit",ok?T(`banda más alta abierta para DX ahora: ${BANDS[fc.hi]}`,`highest band open for DX now: ${BANDS[fc.hi]}`):T("ninguna banda abierta","no band open"));
   h+=row(T("LUF prevista","Forecast LUF"),ok?mhz(MHZ[fc.lo])+" MHz":"—",ok?bvar(fc.lo):"inherit",ok?T(`banda más baja abierta para DX ahora: ${BANDS[fc.lo]}`,`lowest band open for DX now: ${BANDS[fc.lo]}`):"");
   h+=row(T("Se oye","Heard"),hd?`${mhz(hd.lo)}–${mhz(hd.hi)} MHz`:"—","inherit",hd?T(`${hd.n} spots de los últimos 30 min cerca de ti`,`${hd.n} spots from the last 30 min near you`):T("sin spots cerca ahora","no spots nearby now"));
-  /* próximas horas: la franja de LUF a MUF prevista, en escala logarítmica de 1,8 a 30 MHz */
-  let lh0=12;try{lh0=localNow()}catch(_){}const X=f=>Math.max(0,Math.min(100,Math.log(f/1.8)/Math.log(30/1.8)*100));let rows="";
+  /* 2.19.34: próximas horas en tabla sencilla (hora · LUF · MUF), en vez de barras de color sin rótulos */
+  let lh0=12;try{lh0=localNow()}catch(_){}let rows="";const cell=b=>`<span class="mftc"><b style="color:${bvar(b)}">${BANDS[b]}</b> <small>${mhz(MHZ[b])} MHz</small></span>`;
   for(let k=0;k<8;k++){const lh=(lh0+k*3)%24,f=fcAt(lh);const lbl=k===0?T("ahora","now"):String(lh).padStart(2,"0")+":00";
-    if(!f||f.none){rows+=`<div class="mfhr"><span class="mfhh">${lbl}</span><span class="mfhb"></span><span class="mfht">—</span></div>`;continue}
-    const a=X(MHZ[f.lo]),b=X(MHZ[f.hi]);rows+=`<div class="mfhr"><span class="mfhh">${lbl}</span><span class="mfhb"><i style="left:${a}%;width:${Math.max(2,b-a)}%;background:linear-gradient(90deg,${bvar(f.lo)},${bvar(f.hi)})"></i>${k===0&&mm!=null?`<em style="left:${X(mm)}%" title="${T("MUF medida","Measured MUF")}"></em>`:""}</span><span class="mfht">${BANDS[f.lo]}–${BANDS[f.hi]}</span></div>`}
-  h+=`<div class="mfh"><div class="mfhl">${T("Próximas horas: de LUF a MUF prevista, en la escala de 1,8 a 30 MHz","Next hours: forecast LUF to MUF, on a 1.8 to 30 MHz scale")}</div>${rows}${mm!=null?`<p class="st3m mfhn"><em class="mfdot"></em> ${T("MUF medida ahora","measured MUF now")}</p>`:""}</div>`;
+    rows+=`<div class="mftr${k===0?" mftn":""}"><span class="mfth">${lbl}</span>${f&&!f.none?cell(f.lo)+cell(f.hi):`<span class="mftc mftx">${T("nada abierto","nothing open")}</span>`}</div>`}
+  h+=`<div class="mft"><div class="mftl">${T("Próximas horas: bandas útiles para DX, de la LUF a la MUF previstas","Next hours: usable DX bands, from forecast LUF to MUF")}</div><div class="mftr mfthd"><span class="mfth">${T("Hora","Time")}</span><span class="mftc">LUF</span><span class="mftc">MUF</span></div>${rows}</div>`;
   h+=`<button type="button" class="btn mfmap" data-mufmap>${T("Ver en el mapa","Show on the map")}</button>`;
   return `<section class="mufsec"><h4>${T("Frecuencias útiles (MUF y LUF)","Usable frequencies (MUF and LUF)")}</h4>${h}</section>`};
 function upd(){try{window.ACRACB_stPlace&&ACRACB_stPlace()}catch(_){}}
 function place(){return true}
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mufmap]");if(!b)return;try{st.ly.muf=true;store.set("ly",JSON.stringify(st.ly));go("mapa");renderBandSeg();drawMap();load(false)}catch(_){}});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mufmap]");if(!b)return;try{const d=b.closest("details");if(d)d.open=false}catch(_){}
+  try{st.ly.muf=true;store.set("ly",JSON.stringify(st.ly));go("mapa");renderBandSeg();drawMap();load(false)}catch(_){}
+  /* 2.19.34: se cierra el bloque desplegado y se lleva la vista al mapa (antes el mapa se abría debajo, fuera de la pantalla, y parecía que el botón no hacía nada) */
+  setTimeout(()=>{try{const m=document.getElementById("mapcard");if(m)m.scrollIntoView({block:"start",behavior:"smooth"})}catch(_){}},120);});
 /* capa del mapa: franjas de color según la banda más alta que llega (MUF(3000)); se dibuja por filas uniendo celdas iguales */
 const LV=[[28,7],[24.89,6],[21,5],[18.068,4],[14,3],[10.1,9],[7,2],[5.35,8],[3.5,1]];
 function lvOf(v){for(const [f,b] of LV)if(v>=f)return b;return 0}
