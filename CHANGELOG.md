@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.35
+
+- «Frecuencias útiles»: «Se oye» también por continente del DX (Europa, Asia, Norteamérica…): qué frecuencias llegan ahora de cada uno y con cuántos spots.
+
+---
+
+- «Usable frequencies»: «Heard» also by DX continent (Europe, Asia, North America…): which frequencies are getting through now from each and with how many spots.
+
 ## 2.19.34
 
 - «Frecuencias útiles»: las próximas horas pasan de barras de color sin rótulos a una tabla sencilla con la hora, la LUF y la MUF previstas (banda y frecuencia).

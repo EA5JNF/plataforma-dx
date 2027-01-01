@@ -45,10 +45,12 @@ const HF=()=>{try{return BI().filter(b=>MHZ[b]<30).sort((a,b)=>MHZ[a]-MHZ[b])}ca
 function openBands(lh){const ts=TG(),bs=HF();if(!ts||!ts.length||!bs.length)return null;return bs.filter(b=>{let n=0;for(const t of ts){if((t.km==null||t.km>=1000)&&bandP(t,lh,b)>=.5&&++n>=3)return true}return false})}
 function forecast(){try{return fcAt(localNow())}catch(_){return null}}
 function gdist(a,b){const R=Math.PI/180,s=Math.sin((b[1]-a[1])*R/2)**2+Math.cos(a[1]*R)*Math.cos(b[1]*R)*Math.sin((b[0]-a[0])*R/2)**2;return 12742*Math.asin(Math.min(1,Math.sqrt(s)))}
-function heard(){try{const me=(typeof TXP!=="undefined"&&TXP)||[-0.5,38.4],now=Date.now();let lo=null,hi=null,n=0;
+function heard(){try{const me=(typeof TXP!=="undefined"&&TXP)||[-0.5,38.4],now=Date.now();let lo=null,hi=null,n=0;const by={};
     for(const s of (typeof L!=="undefined"&&L&&L.spots)||[]){const f=parseFloat(s.f);if(!(f>1.7&&f<30)||!s.dx||!s.from||!s.from.length)continue;const t=Date.parse(s.utc);if(!(now-t<30*6e4))continue;
-      if(!s.from.some(p=>gdist(p,me)<2500&&gdist(p,s.dx)>1000))continue;n++;if(lo==null||f<lo)lo=f;if(hi==null||f>hi)hi=f}
-    return n?{lo,hi,n}:null}catch(_){return null}}
+      if(!s.from.some(p=>gdist(p,me)<2500&&gdist(p,s.dx)>1000))continue;n++;if(lo==null||f<lo)lo=f;if(hi==null||f>hi)hi=f;
+      /* 2.19.35: también por continente del DX que se oye */
+      const c=s.cont||"?";const k=by[c]||(by[c]={lo:f,hi:f,n:0});k.n++;if(f<k.lo)k.lo=f;if(f>k.hi)k.hi=f}
+    return n?{lo,hi,n,by}:null}catch(_){return null}}
 const bn=b=>{try{return BANDS[b]}catch(_){return ""}};
 const mhz=v=>v>=10?nf(v,v>=20?0:1):nf(v,1);
 /* 2.19.32: los datos van dentro del bloque del Sol y la propagación (arriba, en todas las secciones): una línea bajo la
@@ -67,6 +69,9 @@ window.ACRACB_mufBody=function(){const fc=forecast(),me=(typeof TXP!=="undefined
   h+=row(T("MUF prevista","Forecast MUF"),ok?mhz(MHZ[fc.hi])+" MHz":"—",ok?bvar(fc.hi):"inherit",ok?T(`banda más alta abierta para DX ahora: ${BANDS[fc.hi]}`,`highest band open for DX now: ${BANDS[fc.hi]}`):T("ninguna banda abierta","no band open"));
   h+=row(T("LUF prevista","Forecast LUF"),ok?mhz(MHZ[fc.lo])+" MHz":"—",ok?bvar(fc.lo):"inherit",ok?T(`banda más baja abierta para DX ahora: ${BANDS[fc.lo]}`,`lowest band open for DX now: ${BANDS[fc.lo]}`):"");
   h+=row(T("Se oye","Heard"),hd?`${mhz(hd.lo)}–${mhz(hd.hi)} MHz`:"—","inherit",hd?T(`${hd.n} spots de los últimos 30 min cerca de ti`,`${hd.n} spots from the last 30 min near you`):T("sin spots cerca ahora","no spots nearby now"));
+  if(hd&&hd.by){const CN={EU:T("Europa","Europe"),NA:T("Norteamérica","North America"),SA:T("Sudamérica","South America"),AF:T("África","Africa"),AS:"Asia",OC:T("Oceanía","Oceania"),AN:T("Antártida","Antarctica")};
+    const ks=Object.keys(hd.by).filter(k=>CN[k]).sort((a,b)=>hd.by[b].n-hd.by[a].n);
+    if(ks.length)h+=`<div class="mfcz"><div class="mftl">${T("Se oye, por continente del DX","Heard, by DX continent")}</div>${ks.map(k=>{const v=hd.by[k];return `<div class="mftr mfcr"><span class="mfcn">${CN[k]}</span><span class="mftc"><b style="color:${col(v.lo)}">${mhz(v.lo)}</b>${v.hi>v.lo?`–<b style="color:${col(v.hi)}">${mhz(v.hi)}</b>`:""} <small>MHz</small></span><span class="mftc mfcs"><small>${v.n} spot${v.n===1?"":"s"}</small></span></div>`}).join("")}</div>`}
   /* 2.19.34: próximas horas en tabla sencilla (hora · LUF · MUF), en vez de barras de color sin rótulos */
   let lh0=12;try{lh0=localNow()}catch(_){}let rows="";const cell=b=>`<span class="mftc"><b style="color:${bvar(b)}">${BANDS[b]}</b> <small>${mhz(MHZ[b])} MHz</small></span>`;
   for(let k=0;k<8;k++){const lh=(lh0+k*3)%24,f=fcAt(lh);const lbl=k===0?T("ahora","now"):String(lh).padStart(2,"0")+":00";

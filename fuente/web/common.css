@@ -6161,3 +6161,8 @@ html body .mufsec .mftc small{white-space:nowrap;display:inline-block}
 /* 2.19.34: el fondo del documento es el mismo que el de la página en todos los temas (Safari colorea la barra de arriba con él) */
 html{background-color:var(--bg)!important}
 html.redn{background-color:#000!important}
+/* 2.19.35: «Se oye» por continente */
+html body .mufsec .mfcz{margin:4px 0 8px}
+html body .mufsec .mftr.mfcr{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) auto}
+html body .mufsec .mfcn{min-width:0;overflow-wrap:anywhere}
+html body .mufsec .mfcs{text-align:right}
