@@ -13,7 +13,7 @@ const e2=x=>String(x==null?"":x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
 const DOFF={vie:-1,"sáb":0,dom:1,lun:2,fri:-1,sat:0,sun:1,mon:2};
 /* ventana exacta: primera hora y su día, última hora y su día («12:00 sáb – 12:00 dom», «12:00–22:59 sáb y 05:00–11:59 dom»…) */
-function win(c,sat){const tx=String(c[4]||"");const tk=[];/* 2.11.75: también con los días en inglés (la versión inglesa traduce «sáb» y «dom»: antes el final salía un día antes) */const re=/(\d{1,2}):(\d{2})|(vie|sáb|dom|lun|fri|sat|sun|mon)/gi;let m;while((m=re.exec(tx)))tk.push(m[1]!=null?{t:+m[1]*60+ +m[2]}:{d:DOFF[m[3].toLowerCase()]});
+function win(c,sat){/* 2.19.25: eventos largos (WWA, todo un mes): la ventana sale de la regla, no del texto */if(c[8]&&c[8].r&&(c[8].u||0)>1440){const st=new Date(Date.UTC(sat.getUTCFullYear(),sat.getUTCMonth(),sat.getUTCDate())+(c[8].s||0)*6e4),en=new Date(+st+c[8].u*6e4);en.e59=true;return {st,en}}const tx=String(c[4]||"");const tk=[];/* 2.11.75: también con los días en inglés (la versión inglesa traduce «sáb» y «dom»: antes el final salía un día antes) */const re=/(\d{1,2}):(\d{2})|(vie|sáb|dom|lun|fri|sat|sun|mon)/gi;let m;while((m=re.exec(tx)))tk.push(m[1]!=null?{t:+m[1]*60+ +m[2]}:{d:DOFF[m[3].toLowerCase()]});
   const times=tk.map((x,i)=>[x,i]).filter(([x])=>x.t!=null);if(!times.length)return null;
   const dayAfter=i=>{for(let j=i+1;j<tk.length;j++)if(tk[j].d!=null)return tk[j].d;for(let j=i-1;j>=0;j--)if(tk[j].d!=null)return tk[j].d;return 0};
   const [f,fi]=times[0],[l,li]=times[times.length-1];const base=Date.UTC(sat.getUTCFullYear(),sat.getUTCMonth(),sat.getUTCDate());
@@ -32,7 +32,7 @@ const hm=d=>d.toLocaleTimeString(EN()?"en-US":"es-ES",{hour:"2-digit",minute:"2-
 const utc=d=>d.toISOString().slice(11,16);
 /* 2.11.64: la hora real del final (23:59 UTC), no el minuto siguiente redondeado */
 function whenEnd(d){d=d&&d.e59?new Date(+d-6e4):new Date(+d);const now=new Date(),same=d.toDateString()===now.toDateString(),tom=new Date(+now+864e5).toDateString()===d.toDateString();
-  const day=same?T("hoy","today"):tom?T("mañana","tomorrow"):d.toLocaleDateString(EN()?"en-US":"es-ES",{weekday:"long",timeZone:(window.ACRACB_TZ?ACRACB_TZ():"Europe/Madrid")});
+  const far=d-now>6*864e5;const day=same?T("hoy","today"):tom?T("mañana","tomorrow"):d.toLocaleDateString(EN()?"en-US":"es-ES",far?{weekday:"long",day:"numeric",month:"long",timeZone:(window.ACRACB_TZ?ACRACB_TZ():"Europe/Madrid")}:{weekday:"long",timeZone:(window.ACRACB_TZ?ACRACB_TZ():"Europe/Madrid")});
   return T(`termina ${day} a las ${hm(d)} (${utc(d)} UTC)`,`ends ${day} at ${hm(d)} (${utc(d)} UTC)`)}
 function inIt(x){try{return st.mode==="contest"&&$("contest")&&$("contest").value===x.plan}catch(e){return false}}
 function join(x,user){if(!x.plan)return;const K=CONTESTS[x.plan];try{

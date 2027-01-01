@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.25
+
+- Concursos: añadido el WWA (World Wide Award) de enero, el diploma con estaciones especiales que dura todo el mes (00:00 UTC del 1 a 23:59 UTC del 31). Sale en el calendario y en el aviso de «en marcha».
+- Los eventos que duran más de un día completo (como el WWA) ya se calculan bien durante todo su periodo, y el aviso dice la fecha del final.
+
+---
+
+- Contests: added the January WWA (World Wide Award), the award with special event stations that runs all month (00:00 UTC on the 1st to 23:59 UTC on the 31st). It shows in the calendar and in the «running» notice.
+- Events longer than a full day (such as the WWA) are now worked out correctly throughout, and the notice gives the end date.
+
 ## 2.19.24
 
 - Ahora › Resumen: quitado el botón «Imprimir hoja del día», y con él la hoja del día.
