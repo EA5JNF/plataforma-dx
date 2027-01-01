@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.23
+
+- Tu indicativo, en la línea de la estación: en el ordenador y la tableta es el primer botón, antes del locator; en el móvil está en «Más». Se guarda solo en este dispositivo y lo usan la hoja del día, el Cabrillo y los spots.
+- Antes la plataforma tomaba como tuyo el último indicativo buscado en «¿Quién me oye?», que podía ser el de otra persona. Una vez escrito tu indicativo, esas búsquedas ya no lo cambian.
+
+---
+
+- Your callsign, in the station line: on computers and tablets it is the first button, before the locator; on phones it is under «More». It is stored only on this device and is used by the daily sheet, Cabrillo and spots.
+- Before, the platform took as yours the last callsign looked up in «Who hears me?», which could be someone else's. Once you enter your callsign, those lookups no longer change it.
+
 ## 2.19.22
 
 - Ahora › Resumen: el botón «Imprimir hoja del día» es ahora pequeño y discreto, a la derecha al final de la tarjeta.

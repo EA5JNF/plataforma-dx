@@ -23,7 +23,8 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   const k=KEYS.find(x=>x[0].toLowerCase()===String(e.key).toLowerCase());if(!k)return;e.preventDefault();k[1]()});
 /* --- novedades para socios: lo último, en lenguaje llano, solo una vez por versión --- */
 /* 2.11.170: novedades cortas y sin tecnicismos: como mucho cuatro, en una línea cada una */
-const NEWS=[["2.19.21",T("Novedades","What's new"),[
+const NEWS=[["2.19.23",T("Novedades","What's new"),[T("Tu indicativo, en la línea de la estación (en el móvil, en «Más»). Lo usan la hoja del día, el Cabrillo y los spots.","Your callsign, in the station line (on phones, under «More»). Used by the daily sheet, Cabrillo and spots.")]],
+["2.19.21",T("Novedades","What's new"),[
   T("Examen: tus aciertos por tema, con un botón para practicar cada uno.","Exam: your score by topic, with a button to practise each one."),
   T("Hoja del día para imprimir o guardar en PDF, al final de Ahora › Resumen.","Daily sheet to print or save as PDF, at the end of Now › Summary."),
   T("Exportar Cabrillo rellena solo el concurso en el que estás.","Export Cabrillo fills in the contest you are in.")]],

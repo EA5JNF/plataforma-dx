@@ -6043,3 +6043,8 @@ html body .prsbw>#prsbtn:hover,html body .prsbw>#prsbtn:focus-visible{opacity:1}
  #prsheet .prsf{margin-top:12px;font-size:8.5pt;color:#333}
  @page{margin:12mm}
 }
+
+/* 2.19.23: tu indicativo en la línea de la estación: en pantallas anchas, el primero de la línea; en el móvil, en «Más» */
+html body .qsbar .qs.qcallm{display:none!important}
+@media (max-width:640px){html body .qsbar .qs.qcall{display:none!important}html body .qsbar .qs.qcallm{display:inline-flex!important}}
+html body .qsbar .qs.qcall0{color:var(--muted);font-style:italic}

@@ -274,7 +274,7 @@ async function fromRBN(call){const j=await memo("rbn",2,()=>get("https://www.ham
   return out}
 async function checkHeard(manual){const call=base(($("hcall")||{}).value||S.get("acracb_mycall")||"");if(!call||call.length<3){if(manual)hStatus("Escribe tu indicativo.");return}
   if(ART){hStatus("Esta comprobación funciona en la versión web de la plataforma, no aquí.");return}
-  if(HBUSY)return;HBUSY=true;HLAST=Date.now();S.set("acracb_mycall",call);hStatus("Buscando quién te ha oído en la última hora…");
+  if(HBUSY)return;HBUSY=true;HLAST=Date.now();if(!S.get("acracb_mycallset"))S.set("acracb_mycall",call);hStatus("Buscando quién te ha oído en la última hora…");
   const src=[["Reverse Beacon",fromSpothole],["HamQTH RBN",fromRBN],["clústeres DX",fromCluster],["WSPRnet",fromWSPR]];
   const res=await Promise.all(src.map(async([n,fn])=>{try{return {n,ok:true,v:await fn(call)}}catch(e){return {n,ok:false,v:[]}}}));
   const all=[];res.forEach(r=>r.v.forEach(x=>{if(!x.rx||x.band==null)return;if(!x.pos)x.pos=rxPos(x.rx,null);if(x.km==null&&x.pos)try{x.km=Math.round(window.ACRACB_geoKm?ACRACB_geoKm(TXP,x.pos).km:distJS(TXP,x.pos))}catch(e){}all.push(x)}));

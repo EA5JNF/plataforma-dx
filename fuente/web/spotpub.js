@@ -127,7 +127,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   retirar(b.dataset.ret)}},true);
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("span[data-ret]")){e.preventDefault();e.target.click()}},true);
 
-async function send(s){const b=$("spgo");b.disabled=true;msg(T("Publicando…","Posting…"));put(KCALL,s.de);
+async function send(s){const b=$("spgo");b.disabled=true;msg(T("Publicando…","Posting…"));if(!get("acracb_mycallset"))put(KCALL,s.de);
   let r=null,j=null;
   /* 2.11.200: tres caminos distintos, por si un navegador (Firefox/Zen en Linux) o la red retienen uno: 1) fetch, 2) XMLHttpRequest,
      3) sendBeacon y comprobación en el clúster de la plataforma. Cada intento tiene su tiempo máximo y se dice en pantalla

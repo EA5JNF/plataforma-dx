@@ -12,7 +12,16 @@ const $i=id=>document.getElementById(id);
    selector invisible encima del texto: en Safari a veces no se abría o se quedaba marcado, y la raya de debajo se veía rota */
 function seg(id,label,cl){const s=$i(id);if(!s)return e2(label);
   return `<button type="button" class="qs${cl?" "+cl:""}" data-qs="${id}" aria-haspopup="listbox" aria-expanded="false" aria-label="${e2((s.getAttribute("aria-label")||"")+": "+label)}">${e2(label)}<span class="qsc" aria-hidden="true"></span></button>`}
-function sum(){const e=$i("ssum");if(!e)return false;let loc="",md="",h=null,pw="",an="";
+/* 2.19.23: tu indicativo, en la línea de la estación. Se guarda solo en este dispositivo. Antes se tomaba el último
+   indicativo buscado en «¿Quién me oye?», que podía ser el de otra persona */
+function myCall(){try{return (localStorage.getItem("acracb_mycall")||"").toUpperCase()}catch(_){return ""}}
+function callInit(){const c=$i("callin");if(!c||c.__ci)return;c.__ci=1;c.value=myCall();
+  c.addEventListener("change",()=>{const v=c.value.toUpperCase().replace(/\s+/g,"");
+    if(v===""){try{localStorage.removeItem("acracb_mycall");localStorage.setItem("acracb_mycallset","1")}catch(_){}c.removeAttribute("aria-invalid");c.value="";return}
+    if(!/^[A-Z0-9\/]{3,12}$/.test(v)||!/[0-9]/.test(v)||!/[A-Z]/.test(v)){c.setAttribute("aria-invalid","true");return}
+    c.removeAttribute("aria-invalid");c.value=v;try{localStorage.setItem("acracb_mycall",v);localStorage.setItem("acracb_mycallset","1")}catch(_){}
+    try{const h=$i("hcall");if(h&&!h.value)h.value=v}catch(_){}})}
+function sum(){callInit();const e=$i("ssum");if(!e)return false;let loc="",md="",h=null,pw="",an="";
   try{loc=String($i("loc").value||"").slice(0,6);md=MD().s;try{if($i("modesel").value==="all")md=T("Todos","All")}catch(_){}h=HB();const p=PWN().split(" ");pw=p[0]+" "+p[1];an=ANTL()}catch(_){return false}
   /* 2.11.4: sin puntos entre piezas (los botones ya se separan) ni «Concursos» al final, que ya lo dice el botón de modo */
   /* 2.11.6: más corto en el móvil: «Todas» y las combinaciones de antenas resumidas («Directiva 3 el. + 2 dipolos») */
@@ -27,9 +36,10 @@ function sum(){const e=$i("ssum");if(!e)return false;let loc="",md="",h=null,pw=
   /* 2.11.81: el locator, a la izquierda del todo, como dato principal; ya no se repite dentro del desplegable */
   /* 2.11.86: según el ancho: en el móvil, modo, banda y potencia (el locator pasa al desplegable); en pantallas anchas
      se suman la antena y, si cabe, la altitud y el entorno, que entonces dejan de repetirse en el desplegable */
-  const html=`${loc?seg("locin",loc,"qloc"):""}${seg("modesel",md)}${seg("bandsel",h!=null?BANDS[h]:(nar?T("Todas","All"):T("Todas las bandas","All bands")))}${seg("eq",pw)}${seg("antsel",an,"qw1")}${al?seg("altin",(al.value||"0")+" m","qw2"):""}${gl?seg("gnd",gl,"qw2"):""}`;
+  const cl=myCall(),cs=seg("callin",cl||T("Tu indicativo","Your callsign"),"qcall"+(cl?"":" qcall0")),csm=seg("callin",cl||T("Tu indicativo","Your callsign"),"qcallm"+(cl?"":" qcall0"));
+  const html=`${cs}${loc?seg("locin",loc,"qloc"):""}${seg("modesel",md)}${seg("bandsel",h!=null?BANDS[h]:(nar?T("Todas","All"):T("Todas las bandas","All bands")))}${seg("eq",pw)}${seg("antsel",an,"qw1")}${al?seg("altin",(al.value||"0")+" m","qw2"):""}${gl?seg("gnd",gl,"qw2"):""}`;
   if(e.dataset.qh!==html){e.innerHTML=html;e.dataset.qh=html}
-  const e2b=bar2();if(e2b){const h2=`${loc?seg("locin",loc,"qlocm"):""}${seg("antsel",an,"qn1")}${al?seg("altin",(al.value||"0")+" m","qn2"):""}${gl?seg("gnd",gl,"qn2"):""}`;
+  const e2b=bar2();if(e2b){const h2=`${csm}${loc?seg("locin",loc,"qlocm"):""}${seg("antsel",an,"qn1")}${al?seg("altin",(al.value||"0")+" m","qn2"):""}${gl?seg("gnd",gl,"qn2"):""}`;
     let w=e2b.querySelector(".qsb2");if(!w){w=document.createElement("span");w.className="qsb2";e2b.prepend(w)}if(w.dataset.qh!==h2){w.innerHTML=h2;w.dataset.qh=h2}
     /* 2.11.94: en pantallas anchas, «Mi log» también en la línea principal (antes solo dentro del desplegable) */
     /* 2.11.101: en pantallas anchas va en la línea, pero FUERA de la caja que se redibuja (#ssum): antes, cada vez que la
@@ -49,10 +59,10 @@ function hook(){if(typeof renderSum!=="function"||!$i("ssum"))return setTimeout(
 let M=null,MB=null,IGN=false;
 function close(focus){if(!M)return;M.remove();M=null;if(MB){MB.setAttribute("aria-expanded","false");MB.classList.remove("on");if(focus)try{MB.focus({preventScroll:true})}catch(_){}}MB=null}
 function open(b){const id=b.dataset.qs,s=$i(id);if(!s)return;if(MB===b){close(true);return}close();MB=b;b.setAttribute("aria-expanded","true");b.classList.add("on");
-  if(s.tagName==="INPUT"){const isL=id==="locin";M=document.createElement("div");M.className="qsm qsf";
-    M.innerHTML=`<label class="qsfl">${isL?T("Locator","Locator"):T("Altitud sobre el nivel del mar","Altitude above sea level")}</label><div class="qsfr"><input class="qsfi" ${isL?`type="text" maxlength="10" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="IM98RI"`:`type="number" inputmode="numeric" min="0" max="5000" step="10"`} value="${e2(s.value)}">${isL?"":`<span class="qsfu">m</span>`}<button type="button" class="qsfo">${T("Aplicar","Apply")}</button></div><p class="qsfn"></p>`;
+  if(s.tagName==="INPUT"){const isL=id==="locin",isC=id==="callin";M=document.createElement("div");M.className="qsm qsf";
+    M.innerHTML=`<label class="qsfl">${isC?T("Tu indicativo","Your callsign"):isL?T("Locator","Locator"):T("Altitud sobre el nivel del mar","Altitude above sea level")}</label><div class="qsfr"><input class="qsfi" ${isC?`type="text" maxlength="12" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="EA5XXX"`:isL?`type="text" maxlength="10" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="IM98RI"`:`type="number" inputmode="numeric" min="0" max="5000" step="10"`} value="${e2(s.value)}">${isL||isC?"":`<span class="qsfu">m</span>`}<button type="button" class="qsfo">${T("Aplicar","Apply")}</button></div><p class="qsfn"></p>`;
     document.body.appendChild(M);place();const inp=M.querySelector(".qsfi");const go=()=>{s.value=inp.value.trim();if(isL){const ok=$i("locok");IGN=true;try{if(ok)ok.click()}finally{IGN=false}const w=$i("locw");if(s.getAttribute("aria-invalid")==="true"){M.querySelector(".qsfn").textContent=w?w.textContent:"";return}}
-      else{s.dispatchEvent(new Event("change",{bubbles:true}))}close(true);setTimeout(()=>{try{$i("ssum").dataset.qh="";sum()}catch(_){}},80)};
+      else{s.dispatchEvent(new Event("change",{bubbles:true}));if(isC&&s.getAttribute("aria-invalid")==="true"){M.querySelector(".qsfn").textContent=T("Indicativo no válido: solo letras, números y «/», con al menos un número. Ejemplo: EA5RKB","Invalid callsign: letters, digits and «/» only, with at least one digit. Example: EA5RKB");return}}close(true);setTimeout(()=>{try{$i("ssum").dataset.qh="";sum()}catch(_){}},80)};
     M.querySelector(".qsfo").onclick=e=>{e.stopPropagation();go()};inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();e.stopPropagation();go()}});
     try{inp.focus({preventScroll:true});inp.select()}catch(_){}return}
   const item=o=>`<button type="button" role="option" class="qsi${o.value===s.value?" sel":""}" data-v="${e2(o.value)}" aria-selected="${o.value===s.value}"${o.disabled?" disabled":""}>${e2(o.textContent)}</button>`;
