@@ -6058,3 +6058,27 @@ html[data-theme="light"]:not(.redn) body #evbt .bthlf,html[data-theme="light"]:n
    demasiado pequeñas). Para que quepan, sin el hueco de la derecha que alinea los decimales */
 @container (max-width:799px){html body .sc.scl.scl.scl .l-f.lfl:not(.lfx)>b:not(:has(.fq10)){font-size:1em!important;min-width:0!important;padding-right:0!important;letter-spacing:-.02em}}
 @media (max-width:600px){html.vl body .sc.scl.scl.scl .l-f.lfl:not(.lfx)>b:not(:has(.fq10)){font-size:1em!important}}
+/* 2.19.31: MUF / LUF en directo (línea bajo la cabecera, en todas las secciones) y capa MUF del mapa */
+html body .mufbar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:6px 0 0;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);font-size:.86rem;line-height:1.35;color:var(--fg);box-sizing:border-box;max-width:100%}
+html body .mufbar:empty{display:none}
+html body .mufbar .mft{font-weight:700;letter-spacing:.02em}
+html body .mufbar .mfi{white-space:nowrap}
+html body .mufbar .mfk{color:var(--muted);margin-right:3px}
+html body .mufbar small{color:var(--muted)}
+html body .mufbar .mfmap{margin-left:auto;padding:3px 9px;font:inherit;font-size:.92em;border:1px solid var(--border,var(--line));border-radius:4px;background:transparent;color:var(--fg);cursor:pointer;min-height:30px}
+html body .mufbar .mfmap:hover,html body .mufbar .mfmap:focus-visible{background:color-mix(in srgb,currentColor 10%,transparent)}
+@media (max-width:560px){html body .mufbar{gap:3px 10px;font-size:.82rem}html body .mufbar .mfi{white-space:normal}html body .mufbar .mfmap{margin-left:0}}
+#map .muflyr{opacity:.42;pointer-events:none;mix-blend-mode:normal}
+#map .muflyr path{stroke:none}
+html body .mufleg{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:6px 0 0;font-size:.82rem;line-height:1.4}
+html body .mufleg>b{flex-basis:100%;font-size:.95em}
+html body .mufleg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:4px;vertical-align:-1px;opacity:.75}
+html body .mufleg .note{flex-basis:100%;margin:0}
+html body .mufleg .mufsw{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px;margin:0 0 2px}
+html body .mufleg .mufsw button{flex:0 1 auto;min-height:32px;padding:4px 10px;font:inherit;font-size:.95em;border:1px solid var(--border,var(--line));border-radius:4px;background:transparent;color:var(--fg);cursor:pointer}
+html body .mufleg .mufsw button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+#map .muffc{opacity:.6}
+html body .mufbar{width:100%}
+html body .mufbar{gap:4px 16px}
+html body .mufbar .mfi>b{margin-right:3px}
+html body .mufbar .mfu{color:var(--muted);margin-left:-10px}

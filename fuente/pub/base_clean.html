@@ -843,7 +843,7 @@ body.noscroll{overflow:hidden}
           <div class="seg" id="densseg" role="group" aria-label="Cantidad de zonas"><span class="segl">Zonas</span><button data-dn="pocos">15 mejores</button><button data-dn="normal">40 mejores</button><button data-dn="todos">Todos</button></div>
           <div class="seg" id="lyseg" role="group" aria-label="Dibujar"><span class="segl">Dibujar</span><button data-ly="arcs">Caminos</button><button data-ly="hops">Saltos</button></div></div></div>
         <div class="mrow"><div class="mrt"><b>6</b>Mapa</div><div class="msub">
-          <div class="seg" role="group" aria-label="Capas"><span class="segl">Capas</span><button data-ly="labels">Nombres</button><button data-ly="night">Noche</button></div>
+          <div class="seg" role="group" aria-label="Capas"><span class="segl">Capas</span><button data-ly="labels">Nombres</button><button data-ly="night">Noche</button><button data-ly="muf">MUF</button></div>
           <div class="seg zbtns" role="group" aria-label="Vista"><span class="segl">Vista</span><button class="btn" id="mzin" aria-label="Acercar">+</button><button class="btn" id="mzout" aria-label="Alejar">−</button><button class="btn" id="mzr">Encuadrar</button><button class="btn fsb" id="mfs" aria-label="Pantalla completa">Pantalla completa</button></div></div></div>
         <p class="note zhint">Amplía con la rueda, pellizcando o con + y −. Arrastra para moverte.</p>
       </div>
@@ -1814,6 +1814,8 @@ function drawMap(){setTimeout(()=>{try{foldSums()}catch(e){}},0);
       ag.append("line").attr("class","azt").attr("x1",cx0+r*sa).attr("y1",cy0-r*ca).attr("x2",cx0+(r-l)*sa).attr("y2",cy0-(r-l)*ca);
       if(az%30===0){const card={0:"N",90:"E",180:"S",270:"O"}[az];ag.append("text").attr("class","azl"+(card?" azc":"")).attr("x",cx0+(r-26)*sa).attr("y",cy0-(r-26)*ca+4).attr("text-anchor","middle").text(card?`${az}° ${card}`:`${az}°`)}}}
   const ss=subsolar(lh),anti=[ss[0]>0?ss[0]-180:ss[0]+180,-ss[1]];
+  /* 2.19.31: capa MUF (GloTEC, medida ahora), debajo de la noche y de los caminos */
+  if(st.ly.muf&&window.ACRACB_mufLayer)try{ACRACB_mufLayer(Z,path)}catch(e){}
   if(st.ly.night)Z.append("path").attr("class","night").attr("d",path(d3.geoCircle().center(anti).radius(90)()));
   if(st.ly.night)Z.append("path").attr("class","grey").attr("d",path(d3.geoCircle().center(anti).radius(90)()));
   if(st.ly.night)Z.append("path").attr("class","grey2").attr("d",path(d3.geoCircle().center(anti).radius(90)()));
@@ -1873,7 +1875,7 @@ function renderBandSeg(){
   document.querySelectorAll('[data-pa]').forEach(b=>b.setAttribute("aria-pressed",b.dataset.pa===st.path));
   document.querySelectorAll('[data-ly]').forEach(b=>b.setAttribute("aria-pressed",!!(st.ly[b.dataset.ly]&&(b.dataset.ly!=="dxp"||st.mapOn))));document.querySelectorAll('[data-dn]').forEach(b=>b.setAttribute("aria-pressed",b.dataset.dn===st.dens));
   $("mlegend").innerHTML=BI0().map(i=>`<span><i style="background:${BC[i]}"></i>${BANDS[i]}</span>`).join("")+
-   `<span>Toca un punto, ★, ◆, ▲ o ■ para más datos</span><span>● zona o país · ★ DXpedición · ◆ DX · ▲ POTA, SOTA, WWFF, IOTA, LLOTA u otros · ■ baliza (NCDXF/IARU)</span><span>— corto · - - largo</span><span>● blancos = saltos</span><span><i class="lgsw" style="background:#b9a3ff"></i> línea gris</span><span>▮ noche</span><span><i class="lgsw" style="background:#ff8a80"></i> óvalo auroral (Kp ≥ 4)</span>`;
+   `<span>Toca un punto, ★, ◆, ▲ o ■ para más datos</span><span>● zona o país · ★ DXpedición · ◆ DX · ▲ POTA, SOTA, WWFF, IOTA, LLOTA u otros · ■ baliza (NCDXF/IARU)</span><span>— corto · - - largo</span><span>● blancos = saltos</span><span><i class="lgsw" style="background:#b9a3ff"></i> línea gris</span><span>▮ noche</span><span><i class="lgsw" style="background:#ff8a80"></i> óvalo auroral (Kp ≥ 4)</span>`;try{window.ACRACB_mufLegend&&ACRACB_mufLegend()}catch(e){}
 }
 function renderModeChips(ms,withPred){if(!ms)return;const cur=MOD(),sel=CMS();const grp={};Object.entries(MODES).forEach(([k,o])=>{(grp[o.g]=grp[o.g]||[]).push(k)});
   ms.innerHTML=`<span class="segl">Modos</span>`+Object.entries(grp).map(([g,ks])=>`<span class="mgrp"><span class="mgl">${g==="Fonía"?"Voz":g}</span>${ks.map(k=>`<button data-mm="${k}" aria-pressed="${sel.includes(k)}"${k===cur?' class="pm" title="Modo de la predicción"':""}>${MODES[k].s}</button>`).join("")}</span>`).join("")+

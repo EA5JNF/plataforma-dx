@@ -5,6 +5,24 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.31
+
+- MUF y LUF en directo, en todas las secciones: una línea bajo la cabecera con tres datos, cada uno con su fuente:
+  - Previsión: LUF y MUF para tu estación a esta hora (banda más baja y más alta con alguna zona abierta).
+  - Medida: MUF sobre tu QTH calculada con la capa F2 que mide GloTEC (NOAA SWPC). La LUF no se mide en directo en ningún sitio.
+  - Se oye: frecuencias más baja y más alta de los spots de los últimos 30 minutos escuchados cerca de ti.
+- Mapa: nueva capa «MUF» (en Capas, o con «Ver en el mapa»), con tres vistas: MUF medida (ahora, en todo el mundo), MUF prevista y LUF prevista (hacia cada zona, a la hora elegida en el mapa). Colores de las bandas y leyenda propia.
+- Para no gastar datos, GloTEC (unos 2,5 MB) se descarga como mucho cada 15 minutos, y cada 60 con datos móviles, ahorro de datos o batería baja.
+
+---
+
+- Live MUF and LUF in every section: a line below the header with three figures, each with its source:
+  - Forecast: LUF and MUF for your station at this hour (lowest and highest band with some zone open).
+  - Measured: MUF over your QTH from the F2 layer measured by GloTEC (NOAA SWPC). LUF is not measured live anywhere.
+  - Heard: lowest and highest frequencies of the spots from the last 30 minutes heard near you.
+- Map: new «MUF» layer (under Layers, or with «Show on map»), with three views: measured MUF (now, worldwide), forecast MUF and forecast LUF (to each zone, at the hour chosen on the map). Band colours and its own legend.
+- To save data, GloTEC (about 2.5 MB) downloads at most every 15 minutes, and every 60 on mobile data, data saver or low battery.
+
 ## 2.19.30
 
 - Modo claro (con y sin alto contraste): revisados todos los textos de todas las secciones y pestañas; se han oscurecido los pocos que quedaban por debajo del contraste mínimo (etiquetas de bandas cerradas, «antiguo» en Fuentes, algunas frecuencias de color, opciones desactivadas del mapa).
