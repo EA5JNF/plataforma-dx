@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.26
+
+- Modo claro con más contraste: el texto secundario es casi negro, los bordes de tarjetas y desplegables se ven mejor y el fondo es algo más oscuro para que las tarjetas destaquen. El modo de alto contraste no cambia.
+- Clúster: los desplegables «Oídos» y «Orden» ya no cortan el texto («Orden: recient…»). Si no caben los dos en una línea, el segundo pasa a la siguiente.
+
+---
+
+- Light mode with more contrast: secondary text is nearly black, card and drop-down borders are easier to see, and the background is slightly darker so cards stand out. High-contrast mode is unchanged.
+- Cluster: the «Heard» and «Sort» drop-downs no longer cut their text («Sort: newe…»). If both do not fit on one line, the second moves to the next.
+
 ## 2.19.25
 
 - Concursos: añadido el WWA (World Wide Award) de enero, el diploma con estaciones especiales que dura todo el mes (00:00 UTC del 1 a 23:59 UTC del 31). Sale en el calendario y en el aviso de «en marcha».
