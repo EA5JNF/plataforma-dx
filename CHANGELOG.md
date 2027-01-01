@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.27
+
+- Modo claro todavía con más contraste: textos y bordes más oscuros y fondo de la página algo más gris para separar mejor las tarjetas.
+
+---
+
+- Light mode with even more contrast: darker text and borders, and a slightly greyer page background to set cards apart.
+
 ## 2.19.26
 
 - Modo claro con más contraste: el texto secundario es casi negro, los bordes de tarjetas y desplegables se ven mejor y el fondo es algo más oscuro para que las tarjetas destaquen. El modo de alto contraste no cambia.

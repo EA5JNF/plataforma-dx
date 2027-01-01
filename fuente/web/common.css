@@ -6031,8 +6031,8 @@ html body .qsbar .qs.qcallm{display:none!important}
 html body .qsbar .qs.qcall0{color:var(--muted);font-style:italic}
 /* 2.19.26: modo claro con más contraste: texto secundario casi negro, bordes marcados, fondo algo más oscuro
    para que las tarjetas blancas destaquen (el modo de alto contraste sigue con sus propios colores) */
-html[data-theme="light"]:not(.hicon){--fg:#0b131c;--muted:#27323f;--dim:#34414f;--line:#b9c4d0;--border:#8f9dac;--bg:#e6ebf1;--panel:#ffffff;--panel2:#e9eef4;--grat:#c9d3de}
-html[data-theme="light"]:not(.hicon) .card{border-color:var(--border);box-shadow:0 1px 3px rgba(15,25,40,.12)}
+html[data-theme="light"]:not(.hicon){--fg:#05090e;--muted:#18212b;--dim:#222d39;--line:#a3b0be;--border:#6f8093;--bg:#dbe2ea;--panel:#ffffff;--panel2:#e3e9f0;--grat:#bcc8d5}
+html[data-theme="light"]:not(.hicon) .card{border-color:var(--border);box-shadow:0 1px 3px rgba(15,25,40,.16)}
 html[data-theme="light"]:not(.hicon) select,html[data-theme="light"]:not(.hicon) input[type=text],html[data-theme="light"]:not(.hicon) input[type=number],html[data-theme="light"]:not(.hicon) input[type=search]{border-color:var(--border)}
 html[data-theme="light"]:not(.hicon) .xpl,html[data-theme="light"]:not(.hicon) .note{color:var(--muted)}
 /* 2.19.26: «Oídos» y «Orden» del clúster: cada desplegable con su texto entero; si no caben los dos, el segundo baja a otra línea */
