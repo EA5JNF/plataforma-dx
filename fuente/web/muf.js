@@ -59,7 +59,7 @@ const col=f=>{const b=bandOfF(f);return b==null?"inherit":bvar(b)};
 function fcAt(lh){try{const open=openBands(lh);if(!open)return null;return open.length?{lo:open[0],hi:open[open.length-1]}:{none:true}}catch(_){return null}}
 window.ACRACB_mufHead=function(){const fc=forecast(),me=(typeof TXP!=="undefined"&&TXP)||null,mm=me?mufAt(me[0],me[1]):null,ok=fc&&!fc.none;if(mm==null&&!ok)return "";
   const v=(f,k)=>`<b style="color:${col(f)}">${mhz(f)}</b> <small>${k}</small>`;
-  return `<span class="sthmuf"><span class="smk">MUF</span>${mm!=null?v(mm,T("medida","measured")):""}${mm!=null&&ok?`<span class="smd">·</span>`:""}${ok?v(MHZ[fc.hi],T("prevista","forecast")):""}${ok?`<span class="smk">LUF</span>${v(MHZ[fc.lo],T("prevista","forecast"))}`:""}<small class="smu">MHz</small></span>`};
+  return `<span class="sthmuf"><span class="smg"><span class="smk">MUF</span>${mm!=null?v(mm,T("medida","measured")):""}${mm!=null&&ok?`<span class="smd">·</span>`:""}${ok?v(MHZ[fc.hi],T("prevista","forecast")):""}${ok?"":`<small class="smu">MHz</small>`}</span>${ok?`<span class="smg"><span class="smk">LUF</span>${v(MHZ[fc.lo],T("prevista","forecast"))}<small class="smu">MHz</small></span>`:""}</span>`};
 window.ACRACB_mufBody=function(){const fc=forecast(),me=(typeof TXP!=="undefined"&&TXP)||null,mm=me?mufAt(me[0],me[1]):null,hd=heard(),ok=fc&&!fc.none;
   const age=G?Math.round((Date.now()-G.t)/6e4):null;
   const row=(k,v,c,m)=>`<div class="st3r"><span class="st3k">${k}</span><b class="st3v" style="color:${c}">${v}</b><span class="st3m">${m}</span></div>`;
@@ -95,7 +95,11 @@ window.ACRACB_mufLayer=function(Z,path){if(MV!=="med"){try{fcLayer(Z,path,MV==="
   const g=Z.append("g").attr("class","muflyr").attr("aria-hidden","true");
   Object.keys(by).forEach(b=>g.append("path").attr("d",path({type:"MultiPolygon",coordinates:by[b]})).attr("fill",BC[+b]||"#888"));};
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mufv]");if(!b)return;MV=b.dataset.mufv;try{localStorage.setItem("acracb_mufv",MV)}catch(_){}try{drawMap()}catch(_){}try{ACRACB_mufLegend()}catch(_){}});
-function swSeg(on){const cap=document.querySelector('[data-ly="muf"]');const host=cap&&cap.closest(".seg");if(!host)return;let w=document.getElementById("mufsw");
+const CAP=()=>MV==="med"?T("MUF medida en cada zona del mundo, no desde tu locator","MUF measured in each area of the world, not from your locator"):MV==="fmuf"?T("MUF prevista desde tu locator hacia cada zona","Forecast MUF from your locator to each zone"):T("LUF prevista desde tu locator hacia cada zona","Forecast LUF from your locator to each zone");
+function cap(on){const lg=document.getElementById("mlegend");if(!lg)return;let c=lg.querySelector(".mufcap");if(!on){if(c)c.remove();return}
+  if(!c){c=document.createElement("span");c.className="mufcap"}if(lg.firstChild!==c)lg.prepend(c);
+  const h=`<i aria-hidden="true"></i>${CAP()}`;if(c.__h!==h){c.innerHTML=h;c.__h=h}}
+function swSeg(on){cap(on);const lyb=document.querySelector('[data-ly="muf"]');const host=lyb&&lyb.closest(".seg");if(!host)return;let w=document.getElementById("mufsw");
   if(!w){w=document.createElement("div");w.id="mufsw";w.className="seg mufsw";w.setAttribute("role","group");host.after(w)}w.setAttribute("aria-label",T("Frecuencias útiles: qué mostrar","Usable frequencies: what to show"));
   const h=[["med",T("MUF medida","Measured MUF")],["fmuf",T("MUF prevista","Forecast MUF")],["fluf",T("LUF prevista","Forecast LUF")]].map(([k,l])=>`<button type="button" data-mufv="${k}" aria-pressed="${MV===k}">${l}</button>`).join("");
   if(w.__h!==h){w.innerHTML=h;w.__h=h}w.hidden=!on}
@@ -103,9 +107,9 @@ window.ACRACB_mufLegend=function(){const lg=document.getElementById("mlegend");i
   if(!on){if(x)x.remove();return}if(!x){x=document.createElement("div");x.id="mufleg";x.className="mufleg"}if(lg.nextSibling!==x)lg.after(x);
   const age=G?Math.round((Date.now()-G.t)/6e4):null;
   const sw="";
-  if(MV!=="med"){x.innerHTML=sw+`<b>${MV==="fmuf"?T("Banda más alta abierta hacia cada zona","Highest band open to each zone"):T("Banda más baja abierta hacia cada zona","Lowest band open to each zone")}</b>`+
+  if(MV!=="med"){x.innerHTML=sw+`<b>${MV==="fmuf"?T("MUF prevista desde tu locator hacia cada zona","Forecast MUF from your locator to each zone"):T("LUF prevista desde tu locator hacia cada zona","Forecast LUF from your locator to each zone")}</b>`+
     HF().slice().reverse().map(b=>`<span><i style="background:${BC[b]}"></i>${BANDS[b]}</span>`).join("")+`<span class="note">${T("A la hora elegida en el mapa, con tu potencia y tu antena.","At the hour chosen on the map, with your power and antenna.")}</span>`;return}
-  x.innerHTML=sw+`<b>${T("Banda más alta que llega en cada zona (saltos de 3.000 km)","Highest band that gets through in each area (3,000 km hops)")}</b>`+
+  x.innerHTML=sw+`<b>${T("MUF medida en cada zona del mundo, no desde tu locator","MUF measured in each area of the world, not from your locator")}</b>`+
     LV.map(([f,b])=>`<span><i style="background:${BC[b]}"></i>${BANDS[b]}</span>`).join("")+`<span><i style="background:${BC[0]}"></i>${BANDS[0]}</span>`+
     `<span class="note">${G?T(`Medida hace ${age} min · GloTEC, NOAA SWPC`,`Measured ${age} min ago · GloTEC, NOAA SWPC`):T("Descargando los datos de GloTEC…","Downloading GloTEC data…")}</span>`};
 window.ACRACB_muf={at:mufAt,load,get state(){return G}};

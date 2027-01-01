@@ -84,7 +84,7 @@ function watch(on){if(OBS){OBS.disconnect();OBS=null}if(!on)return;
 /* --- aplicar y quitar --- */
 let ON=false;
 /* la barra de Safari y la de estado toman el color de theme-color: en rojo, negro */
-function meta(on){const m=document.querySelector('meta[name="theme-color"]');if(!m)return;if(on){if(m.dataset.rn==null)m.dataset.rn=m.getAttribute("content")||"";m.setAttribute("content","#000000")}else if(m.dataset.rn!=null){m.setAttribute("content",m.dataset.rn);delete m.dataset.rn}}
+function meta(on){const m=document.querySelector('meta[name="theme-color"]');if(!m)return;const prev=m.getAttribute("content");try{if(meta.st!==undefined&&meta.st!==on)setTimeout(()=>{try{const y=window.scrollY;window.scrollTo(window.scrollX,y>0?y-1:y+1);requestAnimationFrame(()=>window.scrollTo(window.scrollX,y))}catch(_){}},30);meta.st=on}catch(_){}if(on){if(m.dataset.rn==null)m.dataset.rn=m.getAttribute("content")||"";m.setAttribute("content","#000000")}else if(m.dataset.rn!=null){m.setAttribute("content",m.dataset.rn);delete m.dataset.rn}}
 function apply(){const on=H.classList.contains("redn");meta(on);if(on){try{localStorage.setItem("acracb_rn_used","1")}catch(_){}sheet();if(!ON||apply.iv!==inv()){if(ON)restore();fixTree(document.body,inv());apply.iv=inv()}watch(true)}
   else if(ON){watch(false);/* 2.11.139: al salir, los colores originales se devuelven a trozos (salir del rojo no necesita ser de golpe) */restoreSoon();const el=document.getElementById("rednsty");if(el)el.textContent="";
     /* al quitarlo, los colores de banda vuelven a leerse del tema y se repinta (por si quedó alguno convertido) */

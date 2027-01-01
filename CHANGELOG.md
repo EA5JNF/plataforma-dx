@@ -5,6 +5,18 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.33
+
+- Mapa, capa «Frecuencias útiles»: rótulo corto en la leyenda (también en pantalla completa) que dice qué se ve: la MUF medida es la de cada zona del mundo, no desde tu locator; la MUF y la LUF previstas, desde tu locator hacia cada zona.
+- Bloque del Sol: la línea MUF / LUF, más separada de la previsión, y sin partirse a media frase en el móvil.
+- Al cambiar de modo claro u oscuro (o rojo), la barra de arriba de Safari cambia de color en seguida, sin tener que desplazar la página. Había dos etiquetas de color para esa barra y Safari usaba la que no cambiaba.
+
+---
+
+- Map, «Usable frequencies» layer: short caption in the legend (also in full screen) saying what is shown: measured MUF is that of each area of the world, not from your locator; forecast MUF and LUF are from your locator to each zone.
+- Sun block: the MUF / LUF line is set further apart from the forecast and no longer breaks mid-phrase on phones.
+- When switching light, dark (or red) mode, Safari's top bar changes colour straight away, without scrolling. There were two colour tags for that bar and Safari used the one that did not change.
+
 ## 2.19.32
 
 - MUF y LUF, ahora dentro del bloque del Sol y la propagación (arriba, en todas las secciones), con el color de la banda a la que llega cada valor. Se quita la línea aparte.

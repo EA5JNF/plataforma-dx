@@ -6129,3 +6129,13 @@ html body .mapcard.fsm #mufleg{display:none!important}
 html body .mapcard.fsm #mufleg{font-size:.78rem}
 html body .mufsec{container-type:inline-size}
 @container (max-width:340px){html body .mufsec .mfhr{grid-template-columns:3.6em minmax(0,1fr)}html body .mufsec .mfht{display:none}}
+/* 2.19.33: rótulo corto de la capa «Frecuencias útiles» en la leyenda del mapa (también en pantalla completa) */
+html body #mlegend>.mufcap{flex-basis:100%;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+html body #mlegend>.mufcap>i{width:22px!important;height:10px!important;border-radius:2px;flex:none;background:linear-gradient(90deg,var(--b80),var(--b40),var(--b20),var(--b15),var(--b10))!important}
+/* 2.19.33: la línea MUF / LUF, algo más separada de la previsión de abajo y entre sus dos partes */
+html body details.sterr>summary .sthmuf{padding:6px 0 9px!important;margin:0 0 4px!important;border-bottom:1px solid var(--line)}
+html body details.sterr>summary .sthmuf .smk{margin-left:16px}
+html body details.sterr>summary .sthmuf .smk:first-child{margin-left:0}
+html body details.sterr>summary .sthmuf{column-gap:18px!important;row-gap:4px!important}
+html body details.sterr>summary .sthmuf .smg{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap}
+html body details.sterr>summary .sthmuf .smg .smk{margin-left:0!important}
