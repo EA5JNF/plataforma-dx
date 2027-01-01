@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.28
+
+- El «?» de la pestaña elegida ahora sirve de verdad: al pulsarlo, justo debajo de las pestañas sale un recuadro «Cómo se lee» con la explicación de lo que estás viendo. Otra pulsación lo cierra. En Ahora › Resumen explica, con palabras sencillas, qué significan los cuadros de las bandas.
+- El aviso de esporádica E de Ahora lleva una × para cerrarlo. Vuelve a salir si cambia la banda o la dirección, o pasadas 3 horas.
+
+---
+
+- The «?» on the selected tab now really works: press it and a «How to read it» box appears right below the tabs with the explanation of what you are seeing. Press again to close it. In Now › Summary it explains in plain words what the band boxes mean.
+- The sporadic-E notice in Now has a × to close it. It comes back if the band or direction changes, or after 3 hours.
+
 ## 2.19.27
 
 - Modo claro todavía con más contraste: textos y bordes más oscuros y fondo de la página algo más gris para separar mejor las tarjetas.

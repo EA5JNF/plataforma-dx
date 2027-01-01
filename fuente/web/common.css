@@ -6042,3 +6042,16 @@ html body .cltb.cltb>.clsel{flex:0 0 auto!important;min-width:0!important;max-wi
 html body .cltb.cltb .hfsel{width:100%!important;max-width:100%!important}
 html body .cltb.cltb .hfc select{width:100%!important}
 html body .cltb.cltb .clsel select{width:auto!important;max-width:100%!important}
+/* 2.19.28: explicación de la pestaña, justo debajo de las pestañas */
+html body .tabhlp{margin:8px 0 10px;padding:10px 14px;border:1px solid var(--border,var(--line));border-left:4px solid var(--accent,#0e7c86);border-radius:6px;background:var(--panel);color:var(--fg);font-size:.92em;line-height:1.5;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+html body .tabhlp .tabhlpt{display:block;margin:0 0 4px;font-size:.95em}
+html body .tabhlp p{margin:0 0 6px;max-width:none}
+html body .tabhlp .tabhlpi{margin:4px 0 0}
+html body .tabhlp .tabhlpi>*{position:static!important;margin:0!important;max-width:none!important;color:var(--fg)!important;opacity:1!important;visibility:visible!important}
+html body .tabhlp .tabhlpp{margin:0 0 6px}
+html body .tabhlp .clamp,html body .tabhlp [data-cl]{-webkit-line-clamp:unset!important;line-clamp:unset!important;display:block!important;overflow:visible!important;max-height:none!important}
+/* 2.19.28: aviso de esporádica E con × para cerrarlo (como el de concurso en marcha) */
+html body .esbar{position:relative;padding-right:46px!important}
+html body .esbar .esx{position:absolute;top:4px;right:4px;width:36px;height:36px;border:0;background:transparent;color:inherit;font-size:1.3rem;line-height:1;cursor:pointer;border-radius:6px;opacity:.8;padding:0;margin:0}
+html body .esbar .esx:hover,html body .esbar .esx:focus-visible{opacity:1;background:color-mix(in srgb,currentColor 12%,transparent)}
+@media (pointer:coarse){html body .esbar .esx{width:42px;height:42px;top:2px;right:2px}}

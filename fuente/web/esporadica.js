@@ -64,7 +64,11 @@ function render(){const box=document.getElementById("esbox");if(!box)return;
   /* aviso en «Ahora» cuando hay una nube que te sirve */
   const top=cl.find(([,c])=>c.you);let bar=document.getElementById("esbar");const sec=document.querySelector('section.page[data-pg="ahora"]');
   if(top&&sec){if(!bar){bar=document.createElement("div");bar.id="esbar";bar.className="card esbar";bar.setAttribute("role","status");sec.insertBefore(bar,sec.firstChild)}
-    const [b,c]=top;bar.innerHTML=`<b>${T("Esporádica E en","Sporadic E on")} ${b.lbl}</b> · ${T(`te puede abrir hacia el ${cabS(c.you.az)} (${c.you.az}°)${c.you.to?`, ${e2(c.you.to)}`:""}`,`may open for you towards the ${cabS(c.you.az)} (${c.you.az}°)${c.you.to?`, ${e2(c.you.to)}`:""}`)} · ${c.n} ${T("trayectos en 30 min","paths in 30 min")} <button type="button" class="btn" id="esgo">${T("Ver","View")}</button>`;
+    const [b,c]=top;/* 2.19.28: el aviso se puede cerrar con la ×; vuelve si cambia la banda o la dirección, o a las 3 horas */
+    const dk=b.k+"|"+cabS(c.you.az);let dd=null;try{dd=JSON.parse(localStorage.getItem("acracb_esx")||"null")}catch(_){}
+    if(dd&&dd.k===dk&&Date.now()-dd.t<3*3600e3){bar.hidden=true;return}
+    bar.innerHTML=`<b>${T("Esporádica E en","Sporadic E on")} ${b.lbl}</b> <span class="esbt">${T(`te puede abrir hacia el ${cabS(c.you.az)} (${c.you.az}°)${c.you.to?`, ${e2(c.you.to)}`:""}`,`may open for you towards the ${cabS(c.you.az)} (${c.you.az}°)${c.you.to?`, ${e2(c.you.to)}`:""}`)} · ${c.n} ${T("trayectos en 30 min","paths in 30 min")}</span> <button type="button" class="btn" id="esgo">${T("Ver","View")}</button><button type="button" class="esx" aria-label="${T("Cerrar este aviso","Close this notice")}" title="${T("Cerrar este aviso","Close this notice")}">×</button>`;
+    const x=bar.querySelector(".esx");if(x)x.onclick=()=>{try{localStorage.setItem("acracb_esx",JSON.stringify({k:dk,t:Date.now()}))}catch(_){}bar.hidden=true};
     bar.hidden=false;const g=document.getElementById("esgo");if(g)g.onclick=()=>{try{go("ahora");selTab("ahora","f_vhf",true);const d=document.getElementById("f_vhf");if(d){d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"})}}catch(e){}}}
   else if(bar)bar.hidden=true}
 window.ACRACB_es={poll,render,analyze,get state(){return ST}};

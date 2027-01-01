@@ -20,11 +20,29 @@ function tabs(){try{document.querySelectorAll(".ptabs button[data-t]").forEach(b
     const sel=b.getAttribute("aria-selected")==="true";q.hidden=!sel;q.classList.toggle("on",!!(c&&c.classList.contains("hlpon")));
     q.title=T("Ver u ocultar la explicación","Show or hide the explanation");
     if(sel)b.setAttribute("aria-description",T("Pulsa el «?» para ver u ocultar la explicación","Press «?» to show or hide the explanation"));else b.removeAttribute("aria-description")})}catch(_){}}
+/* 2.19.28: la explicación de la pestaña sale justo debajo de las pestañas, a la vista (antes se abría dentro de la
+   tarjeta, a veces muy abajo, y parecía que el «?» no hacía nada). Se copian los textos de ayuda de la tarjeta */
+const ON=new Set();
+const INTRO={f_easy:[`Aquí ves de un vistazo qué bandas sirven ahora desde tu estación. Cada cuadro es una banda. Si tiene color y un número, esa banda está abierta y el número es cuántas estaciones se están oyendo en ella. Si está pálido, la previsión dice que debería abrir pero ahora no se oye a nadie. Si está vacío, está cerrada. Debajo tienes la previsión para las próximas horas.`,`At a glance, which bands work now from your station. Each box is a band. If it is coloured with a number, the band is open and the number is how many stations are being heard on it. If it is pale, the forecast says it should open but nobody is heard right now. If it is empty, it is closed. Below you have the forecast for the next few hours.`]};
+function helpNodes(c){const had=c.classList.contains("hlpon");if(!had)c.classList.add("hlpon");const out=[];
+  c.querySelectorAll(SEL).forEach(e=>{if(!e.offsetParent||!e.textContent.trim())return;if(out.some(o=>o.contains(e)))return;const k=e.cloneNode(true);k.removeAttribute("id");k.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));k.querySelectorAll(".hlpb,button,select,input").forEach(x=>x.remove());out.push(k)});
+  if(!had)c.classList.remove("hlpon");return out}
+function box(){try{document.querySelectorAll(".ptabs").forEach(pt=>{const b=pt.querySelector('button[data-t][aria-selected="true"]');const id=b&&b.dataset.t;const c=id&&document.getElementById(id);
+    let x=pt.nextElementSibling&&pt.nextElementSibling.classList.contains("tabhlp")?pt.nextElementSibling:null;
+    if(!c||!ON.has(id)||!hasHelp(c)){if(x)x.remove();return}
+    if(!x){x=document.createElement("div");x.className="tabhlp";x.setAttribute("role","note");pt.insertAdjacentElement("afterend",x)}
+    if(x.dataset.for===id&&x.dataset.lang===String(window.ACRACB_LANG))return;x.dataset.for=id;x.dataset.lang=String(window.ACRACB_LANG);x.innerHTML="";
+    const h=document.createElement("b");h.className="tabhlpt";h.textContent=T("Cómo se lee","How to read it");x.appendChild(h);
+    if(INTRO[id]){const p=document.createElement("div");p.className="tabhlpp";p.textContent=T(INTRO[id][0],INTRO[id][1]);x.appendChild(p)}
+    if(!INTRO[id])helpNodes(c).forEach(n=>{const w=document.createElement("div");w.className="tabhlpi";w.innerHTML=n.innerHTML;x.appendChild(w)})})}catch(_){}}
+function tabs2(){tabs();document.querySelectorAll(".ptabs button[data-t]").forEach(b=>{const q=b.querySelector(":scope>.thlp");if(q)q.classList.toggle("on",ON.has(b.dataset.t))});box()}
 document.addEventListener("click",ev=>{const q=ev.target.closest&&ev.target.closest(".ptabs .thlp");if(!q)return;const b=q.closest("button[data-t]");const c=b&&document.getElementById(b.dataset.t);if(!c)return;
-  ev.preventDefault();ev.stopPropagation();const on=c.classList.toggle("hlpon");const hb=c.querySelector(".hlpb");if(hb)hb.setAttribute("aria-pressed",String(on));if(c.tagName==="DETAILS"&&!c.open)c.open=true;tabs()},true);
-let t=0;const soon=()=>{clearTimeout(t);t=setTimeout(()=>{scan();tabs()},300)};
+  ev.preventDefault();ev.stopPropagation();const id=b.dataset.t;if(ON.has(id))ON.delete(id);else ON.add(id);
+  const x=b.closest(".ptabs").nextElementSibling;if(x&&x.classList.contains("tabhlp"))x.dataset.for="";tabs2();
+  const nx=b.closest(".ptabs").nextElementSibling;if(ON.has(id)&&nx&&nx.classList.contains("tabhlp")){const r=nx.getBoundingClientRect();if(r.bottom>innerHeight)nx.scrollIntoView({block:"nearest",behavior:"smooth"})}},true);
+let t=0;const soon=()=>{clearTimeout(t);t=setTimeout(()=>{scan();tabs2()},300)};
 try{new MutationObserver(soon).observe(document.body,{childList:true,subtree:true})}catch(_){}
-try{new MutationObserver(tabs).observe(document.body,{attributes:true,subtree:true,attributeFilter:["aria-selected"]})}catch(_){}
+try{new MutationObserver(tabs2).observe(document.body,{attributes:true,subtree:true,attributeFilter:["aria-selected"]})}catch(_){}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>{scan();tabs()});else{scan();tabs()}})();
 /* 2.15.13: Mapa: la leyenda va plegada detrás de un botón «Leyenda» (en pantalla completa se ve como siempre) */
 (()=>{const T=(es,en)=>window.ACRACB_LANG==="en"?en:es;
