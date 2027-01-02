@@ -6186,3 +6186,4 @@ html body details.intab>summary .hlpb{display:none!important}
 html body details.sterr>summary .sthmuf{flex-wrap:nowrap!important;column-gap:12px!important;white-space:nowrap}
 @media (max-width:560px){html body details.sterr>summary .sthmuf{font-size:clamp(.66rem,3.3vw,.9rem)!important;column-gap:9px!important}html body details.sterr>summary .sthmuf .smg{gap:4px}}
 html.bigt body details.sterr>summary .sthmuf{flex-wrap:wrap!important;white-space:normal;font-size:.9rem!important}
+html.bigt body details.sterr>summary .sthmuf .smg{flex-wrap:wrap;white-space:normal}

@@ -21,7 +21,7 @@ let G=null,busy=false,lastTry=0;
 try{const c=JSON.parse(localStorage.getItem(KEY)||"null");if(c&&c.q){const b=atob(c.q),a=new Float32Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i)/4;G={t:c.t,at:c.at,m:a}}}catch(_){}
 function save(){try{let s="";for(let i=0;i<G.m.length;i++)s+=String.fromCharCode(Math.max(0,Math.min(255,Math.round(G.m[i]*4))));localStorage.setItem(KEY,JSON.stringify({t:G.t,at:G.at,q:btoa(s)}))}catch(_){}}
 const lowData=()=>{try{const c=navigator.connection||{};if(c.saveData||c.type==="cellular"||/2g|3g/.test(c.effectiveType||""))return true}catch(_){}try{return !!(window.ACRACB_lowPower&&ACRACB_lowPower())}catch(_){return false}};
-const maxAge=()=>(lowData()?60:15)*6e4;
+const maxAge=()=>(lowData()?30:15)*6e4;
 async function get(u,max){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),30000);try{const r=await fetch(u,{signal:ac.signal,credentials:"omit",referrerPolicy:"no-referrer"});if(!r.ok)throw new Error("HTTP "+r.status);const t=await r.text();if(t.length>max)throw new Error("size");return JSON.parse(t)}finally{clearTimeout(tm)}}
 async function get2(u,max){try{return await get(u,max)}catch(e){return await get(PX+encodeURIComponent(u),max)}}
 async function load(force){if(busy||document.hidden)return;if(!force&&G&&Date.now()-G.at<maxAge())return;if(Date.now()-lastTry<5*6e4&&!force)return;
@@ -68,16 +68,20 @@ const bvar=b=>{try{return `var(--b${String(BANDS[b]).replace(/\s*c?m$/,"")})`}ca
 function bandOfF(f){let r=null;for(const b of HF())if(MHZ[b]<=f*1.02)r=b;return r}
 const col=f=>{const b=bandOfF(f);return b==null?"inherit":bvar(b)};
 function fcAt(lh){try{const open=openBands(lh);if(!open)return null;return open.length?{lo:open[0],hi:open[open.length-1]}:{none:true}}catch(_){return null}}
-window.ACRACB_mufHead=function(){const fc=forecast(),me=(typeof TXP!=="undefined"&&TXP)||null,mm=qthMuf(),ok=fc&&!fc.none;if(mm==null&&!ok)return "";
-  const v=(f,k)=>`<b style="color:${col(f)}">${mhz(f)}</b> <small>${k}</small>`;
-  return `<span class="sthmuf"><span class="smg"><span class="smk">MUF</span>${mm!=null?v(mm,T("medida","measured")):""}${mm!=null&&ok?`<span class="smd">·</span>`:""}${ok?v(MHZ[fc.hi],T("prevista","forecast")):""}${ok?"":`<small class="smu">MHz</small>`}</span>${ok?`<span class="smg"><span class="smk">LUF</span>${v(MHZ[fc.lo],T("prevista","forecast"))}<small class="smu">MHz</small></span>`:""}</span>`};
-window.ACRACB_mufBody=function(){const fc=forecast(),me=(typeof TXP!=="undefined"&&TXP)||null,mm=qthMuf(),hd=heard(),ok=fc&&!fc.none;
-  const age=G?Math.round((Date.now()-G.t)/6e4):null;
+window.ACRACB_mufHead=function(){const fc=forecast(),hd=heard(),ok=fc&&!fc.none;if(!hd&&!ok)return "";
+  /* 2.19.40: coherente con las bandas de arriba: MUF y LUF de lo que se está oyendo ahora (los spots cerca de ti en enlaces
+     de más de 1.000 km) y, detrás, la previsión. La MUF de GloTEC sobre tu QTH va en la tarjeta desplegada: mide la
+     vertical de tu QTH y no los caminos DX, que rebotan en otras zonas, y por eso podía contradecir lo que se oye */
+  const b=f=>`<b style="color:${col(f)}">${mhz(f)}</b>`;
+  if(hd)return `<span class="sthmuf"><span class="smg"><span class="smk">MUF</span>${b(hd.hi)}<span class="smk">LUF</span>${b(hd.lo)}<small class="smu">MHz ${T("oído ahora","heard now")}</small></span>${ok?`<span class="smg"><small>${T("previsión","forecast")}</small>${b(MHZ[fc.lo])}–${b(MHZ[fc.hi])}</span>`:""}</span>`;
+  return `<span class="sthmuf"><span class="smg"><span class="smk">MUF</span>${b(MHZ[fc.hi])}<span class="smk">LUF</span>${b(MHZ[fc.lo])}<small class="smu">MHz ${T("previstas","forecast")}</small></span></span>`};
+window.ACRACB_mufBody=function(){const fc=forecast(),me=(typeof TXP!=="undefined"&&TXP)||null,mm0=qthMuf(),hd=heard(),ok=fc&&!fc.none;
+  const age=G?Math.round((Date.now()-G.t)/6e4):null,mm=age!=null&&age<180?mm0:null;
   const row=(k,v,c,m)=>`<div class="st3r"><span class="st3k">${k}</span><b class="st3v" style="color:${c}">${v}</b><span class="st3m">${m}</span></div>`;
-  let h=row(T("MUF medida","Measured MUF"),mm!=null?mhz(mm)+" MHz":"—",mm!=null?col(mm):"inherit",mm!=null?T(`sobre tu locator · GloTEC (NOAA), hace ${age} min`,`over your locator · GloTEC (NOAA), ${age} min ago`):(busy?T("descargando…","loading…"):T("sin datos todavía","no data yet")));
+  let h=row(T("MUF sobre tu QTH","MUF over your QTH"),mm!=null?mhz(mm)+" MHz":"—",mm!=null?col(mm):"inherit",mm!=null?T(`medida en la vertical de tu locator (saltos de 3.000 km) · GloTEC (NOAA), hace ${age} min. Los DX lejanos rebotan en otras zonas y pueden llegar más arriba`,`measured straight above your locator (3,000 km hops) · GloTEC (NOAA), ${age} min ago. Distant DX bounces off other areas and may reach higher`):(busy?T("descargando…","loading…"):T("sin datos todavía","no data yet")));
   h+=row(T("MUF prevista","Forecast MUF"),ok?mhz(MHZ[fc.hi])+" MHz":"—",ok?bvar(fc.hi):"inherit",ok?T(`banda más alta abierta para DX ahora: ${BANDS[fc.hi]}`,`highest band open for DX now: ${BANDS[fc.hi]}`):T("ninguna banda abierta","no band open"));
   h+=row(T("LUF prevista","Forecast LUF"),ok?mhz(MHZ[fc.lo])+" MHz":"—",ok?bvar(fc.lo):"inherit",ok?T(`banda más baja abierta para DX ahora: ${BANDS[fc.lo]}`,`lowest band open for DX now: ${BANDS[fc.lo]}`):"");
-  h+=row(T("Se oye","Heard"),hd?`${mhz(hd.lo)}–${mhz(hd.hi)} MHz`:"—","inherit",hd?T(`${hd.n} spots de los últimos 30 min cerca de ti`,`${hd.n} spots from the last 30 min near you`):T("sin spots cerca ahora","no spots nearby now"));
+  h+=row(T("Se oye (MUF y LUF reales)","Heard (real MUF and LUF)"),hd?`${mhz(hd.lo)}–${mhz(hd.hi)} MHz`:"—","inherit",hd?T(`${hd.n} spots de los últimos 30 min cerca de ti`,`${hd.n} spots from the last 30 min near you`):T("sin spots cerca ahora","no spots nearby now"));
   if(hd&&hd.by){const CN={EU:T("Europa","Europe"),NA:T("Norteamérica","North America"),SA:T("Sudamérica","South America"),AF:T("África","Africa"),AS:"Asia",OC:T("Oceanía","Oceania"),AN:T("Antártida","Antarctica")};
     const ks=Object.keys(hd.by).filter(k=>CN[k]).sort((a,b)=>hd.by[b].n-hd.by[a].n);
     if(ks.length)h+=`<div class="mfcz"><div class="mftl">${T("Se oye, por continente del DX","Heard, by DX continent")}</div>${ks.map(k=>{const v=hd.by[k];return `<div class="mftr mfcr"><span class="mfcn">${CN[k]}</span><span class="mftc"><b style="color:${col(v.lo)}">${mhz(v.lo)}</b>${v.hi>v.lo?`–<b style="color:${col(v.hi)}">${mhz(v.hi)}</b>`:""} <small>MHz</small></span><span class="mftc mfcs"><small>${v.n} spot${v.n===1?"":"s"}</small></span></div>`}).join("")}</div>`}
@@ -129,7 +133,7 @@ window.ACRACB_mufLegend=function(){const lg=document.getElementById("mlegend");i
     LV.map(([f,b])=>`<span><i style="background:${BC[b]}"></i>${BANDS[b]}</span>`).join("")+`<span><i style="background:${BC[0]}"></i>${BANDS[0]}</span>`+
     `<span class="note">${G?T(`Medida hace ${age} min · GloTEC, NOAA SWPC`,`Measured ${age} min ago · GloTEC, NOAA SWPC`):T("Descargando los datos de GloTEC…","Downloading GloTEC data…")}</span>`};
 window.ACRACB_muf={at:mufAt,load,get state(){return G}};
-function boot(){setTimeout(()=>load(false),8000);
+function boot(){setTimeout(()=>load(false),G&&Date.now()-G.t>maxAge()?2500:8000);
   setInterval(()=>{upd();if(!document.hidden)load(false)},60000);addEventListener("acracb-upd",()=>setTimeout(upd,500));
   document.addEventListener("visibilitychange",()=>{if(!document.hidden){upd();load(false)}});
 }

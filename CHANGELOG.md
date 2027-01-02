@@ -5,6 +5,18 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.40
+
+- Bloque del Sol: la línea MUF / LUF es ahora coherente con las bandas de «Ahora»: dice la MUF y la LUF de lo que se está oyendo (spots cerca de ti en enlaces de más de 1.000 km) y, detrás, la previsión. Si no hay spots, muestra la previsión.
+- La MUF de GloTEC pasa a la tarjeta desplegada como «MUF sobre tu QTH», explicando que mide la vertical de tu locator y no los caminos DX, que rebotan en otras zonas (por eso podía salir 20 MHz mientras se oía 10 m).
+- Una medida de GloTEC de más de 1 hora indica su edad, y de más de 3 horas ya no se muestra como actual. Con datos móviles se actualiza cada 30 minutos (antes, 60), y al abrir la plataforma con datos viejos se pide en seguida.
+
+---
+
+- Sun block: the MUF / LUF line now matches the bands in «Now»: it gives the MUF and LUF of what is being heard (spots near you on paths over 1,000 km) followed by the forecast. With no spots, it shows the forecast.
+- The GloTEC MUF moves to the expanded card as «MUF over your QTH», explaining it measures straight above your locator, not DX paths, which bounce off other areas (that is why it could read 20 MHz while 10 m was being heard).
+- A GloTEC reading over 1 hour old shows its age, and over 3 hours it is no longer shown as current. On mobile data it refreshes every 30 minutes (before, 60), and opening the platform with old data requests new data straight away.
+
 ## 2.19.39
 
 - Bloque del Sol: MUF medida, MUF prevista y LUF prevista en una sola línea también en el móvil (con letra grande se reparte en dos).
