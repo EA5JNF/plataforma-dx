@@ -6180,3 +6180,5 @@ html body .sc.dxc .sc-d dd .dxon .dxof{display:block}
    una franja de todo el ancho */
 html.vl body .sc.scl.scl.scl.scl.scl>.l-r2>.r2c>.l-ct:has(>.xtag){display:contents!important}
 html body .sc .l-ct>.xtag{display:inline-flex!important;width:auto!important;max-width:100%;flex:0 0 auto!important}
+/* 2.19.38: las tarjetas dentro de pestañas llevan el título oculto; su «?» también (a 320 px quedaba fuera de la tarjeta) */
+html body details.intab>summary .hlpb{display:none!important}

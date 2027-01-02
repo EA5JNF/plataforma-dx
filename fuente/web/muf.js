@@ -34,9 +34,18 @@ async function load(force){if(busy||document.hidden)return;if(!force&&G&&Date.no
   for(const f of gj.features||[]){const c=f.geometry&&f.geometry.coordinates,p=f.properties;if(!c||!p||!(p.NmF2>0)||!(p.hmF2>0))continue;
     const i=Math.round((c[0]-LON0)/DLON),j=Math.round((c[1]-LAT0)/DLAT);if(i<0||i>=NX||j<0||j>=NY)continue;
     const fo=Math.sqrt(p.NmF2/1.24e10),M=Math.max(2.5,Math.min(3.8,1490/(p.hmF2+176)));m[j*NX+i]=fo*M}
-  G={t:Date.parse(ok.time_tag),at:Date.now(),m};save();upd();try{if(typeof st!=="undefined"&&st.ly&&st.ly.muf&&st.page==="mapa"&&typeof drawMap==="function")drawMap()}catch(_){}}
+  G={t:Date.parse(ok.time_tag),at:Date.now(),m};save();
+  /* 2.19.38: se deja también el punto de tu QTH para la tarjeta «Ionosfera medida sobre tu QTH» (Ahora › Tu QTH), que así
+     no vuelve a descargar los mismos 2,5 MB */
+  try{const P=(typeof TXP!=="undefined"&&TXP)||[-0.67,38.63];let best=null,bd=1e9;for(const f of gj.features||[]){const c=f.geometry&&f.geometry.coordinates,q=f.properties;if(!c||!q)continue;let dl=Math.abs(c[0]-P[0]);if(dl>180)dl=360-dl;const d=dl*Math.cos(P[1]*Math.PI/180)**2+Math.abs(c[1]-P[1])*2;if(d<bd){bd=d;best={c,q}}}
+    if(best)localStorage.setItem("acracb_glotec",JSON.stringify({at:Date.now(),t:G.t,pt:best.c,tec:+best.q.tec,an:+best.q.anomaly,hm:+best.q.hmF2,nm:+best.q.NmF2,ll:P.join(",")}))}catch(_){}upd();try{if(typeof st!=="undefined"&&st.ly&&st.ly.muf&&st.page==="mapa"&&typeof drawMap==="function")drawMap()}catch(_){}}
  catch(_){}finally{busy=false}}
 /* MUF(3000) medida en un punto: interpolación entre los cuatro puntos de la rejilla que lo rodean */
+/* 2.19.38: la MUF de tu QTH se calcula igual que en «Ionosfera medida sobre tu QTH» (el punto de la rejilla más cercano),
+   para que las dos tarjetas digan lo mismo */
+function qthMuf(){try{const c=JSON.parse(localStorage.getItem("acracb_glotec")||"null"),P=(typeof TXP!=="undefined"&&TXP)||null;
+  if(c&&c.nm>0&&c.hm>0&&(!c.ll||!P||c.ll===P.join(","))){const fo=Math.sqrt(c.nm/1.24e10),M=Math.max(2.5,Math.min(3.8,1490/(c.hm+176)));return fo*M}}catch(_){}
+  const P=(typeof TXP!=="undefined"&&TXP)||null;return P?mufAt(P[0],P[1]):null}
 function mufAt(lon,lat){if(!G)return null;let x=(lon-LON0)/DLON;x=((x%NX)+NX)%NX;const y=Math.max(0,Math.min(NY-1,(lat-LAT0)/DLAT));
   const i0=Math.floor(x),i1=(i0+1)%NX,j0=Math.floor(y),j1=Math.min(NY-1,j0+1),fx=x-i0,fy=y-j0;let s=0,w=0;
   [[i0,j0,(1-fx)*(1-fy)],[i1,j0,fx*(1-fy)],[i0,j1,(1-fx)*fy],[i1,j1,fx*fy]].forEach(([i,j,k])=>{const v=G.m[j*NX+i];if(v===v&&k>0){s+=v*k;w+=k}});return w?s/w:null}
@@ -59,10 +68,10 @@ const bvar=b=>{try{return `var(--b${String(BANDS[b]).replace(/\s*c?m$/,"")})`}ca
 function bandOfF(f){let r=null;for(const b of HF())if(MHZ[b]<=f*1.02)r=b;return r}
 const col=f=>{const b=bandOfF(f);return b==null?"inherit":bvar(b)};
 function fcAt(lh){try{const open=openBands(lh);if(!open)return null;return open.length?{lo:open[0],hi:open[open.length-1]}:{none:true}}catch(_){return null}}
-window.ACRACB_mufHead=function(){const fc=forecast(),me=(typeof TXP!=="undefined"&&TXP)||null,mm=me?mufAt(me[0],me[1]):null,ok=fc&&!fc.none;if(mm==null&&!ok)return "";
+window.ACRACB_mufHead=function(){const fc=forecast(),me=(typeof TXP!=="undefined"&&TXP)||null,mm=qthMuf(),ok=fc&&!fc.none;if(mm==null&&!ok)return "";
   const v=(f,k)=>`<b style="color:${col(f)}">${mhz(f)}</b> <small>${k}</small>`;
   return `<span class="sthmuf"><span class="smg"><span class="smk">MUF</span>${mm!=null?v(mm,T("medida","measured")):""}${mm!=null&&ok?`<span class="smd">·</span>`:""}${ok?v(MHZ[fc.hi],T("prevista","forecast")):""}${ok?"":`<small class="smu">MHz</small>`}</span>${ok?`<span class="smg"><span class="smk">LUF</span>${v(MHZ[fc.lo],T("prevista","forecast"))}<small class="smu">MHz</small></span>`:""}</span>`};
-window.ACRACB_mufBody=function(){const fc=forecast(),me=(typeof TXP!=="undefined"&&TXP)||null,mm=me?mufAt(me[0],me[1]):null,hd=heard(),ok=fc&&!fc.none;
+window.ACRACB_mufBody=function(){const fc=forecast(),me=(typeof TXP!=="undefined"&&TXP)||null,mm=qthMuf(),hd=heard(),ok=fc&&!fc.none;
   const age=G?Math.round((Date.now()-G.t)/6e4):null;
   const row=(k,v,c,m)=>`<div class="st3r"><span class="st3k">${k}</span><b class="st3v" style="color:${c}">${v}</b><span class="st3m">${m}</span></div>`;
   let h=row(T("MUF medida","Measured MUF"),mm!=null?mhz(mm)+" MHz":"—",mm!=null?col(mm):"inherit",mm!=null?T(`sobre tu locator · GloTEC (NOAA), hace ${age} min`,`over your locator · GloTEC (NOAA), ${age} min ago`):(busy?T("descargando…","loading…"):T("sin datos todavía","no data yet")));

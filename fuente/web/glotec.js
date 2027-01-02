@@ -41,7 +41,7 @@ function place(){const q=document.getElementById("f_qth");if(!q||document.getEle
   const d=document.createElement("details");d.className="card fold";d.id="f_glotec";
   d.innerHTML=`<summary><h2>${T("Ionosfera medida sobre tu QTH","Ionosphere measured over your QTH")}</h2><span class="fsum">GloTEC · NOAA SWPC</span></summary><div id="glotecb"></div>`;
   const body=q.querySelector(":scope>summary");(body?body.parentNode:q).appendChild(d);
-  d.addEventListener("toggle",()=>{if(d.open){if(!G||Date.now()-G.at>15*6e4)load();else render()}});render()}
+  d.addEventListener("toggle",()=>{if(d.open){/* 2.19.38: antes de descargar, mira si la capa MUF ya trajo los datos para este QTH */try{const c=JSON.parse(localStorage.getItem("acracb_glotec")||"null"),P=me();if(c&&Date.now()-c.at<15*6e4&&(!c.ll||c.ll===P.join(",")))G=c}catch(_){}if(!G||Date.now()-G.at>15*6e4)load();else render()}});render()}
 function boot(){if(!document.getElementById("f_qth"))return setTimeout(boot,500);place()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 })();

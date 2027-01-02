@@ -5,6 +5,20 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.38
+
+- Revisión general en móvil, tablet, ordenador y 4K (claro, oscuro y rojo; español e inglés), y errores en Chrome, Firefox y Safari: sin fallos nuevos.
+- La MUF medida de tu QTH es ahora exactamente la misma en el bloque del Sol, en «Frecuencias útiles» y en «Ionosfera medida sobre tu QTH» (antes una usaba el punto más cercano de la rejilla y otra una media de los cuatro de alrededor).
+- «Ionosfera medida sobre tu QTH» aprovecha los datos de GloTEC que ya descargó la plataforma: 2,5 MB menos cada vez que se abre.
+- A 320 px, el «?» oculto de una tarjeta dentro de pestañas ya no queda fuera de la tarjeta.
+
+---
+
+- General review on phone, tablet, computer and 4K (light, dark and red; Spanish and English), plus errors in Chrome, Firefox and Safari: no new faults.
+- Your QTH's measured MUF is now exactly the same in the Sun block, «Usable frequencies» and «Ionosphere measured over your QTH» (before, one used the nearest grid point and another an average of the four around).
+- «Ionosphere measured over your QTH» reuses the GloTEC data the platform already downloaded: 2.5 MB less each time it is opened.
+- At 320 px, the hidden «?» of a card inside tabs no longer sticks out of the card.
+
 ## 2.19.37
 
 - Clúster en lista (móvil): la etiqueta de split o QSL («Split +5») sale como las demás etiquetas, a su tamaño, en vez de una franja de todo el ancho.
