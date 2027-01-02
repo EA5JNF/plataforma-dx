@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.39
+
+- Bloque del Sol: MUF medida, MUF prevista y LUF prevista en una sola línea también en el móvil (con letra grande se reparte en dos).
+
+---
+
+- Sun block: measured MUF, forecast MUF and forecast LUF on a single line on phones too (with large text it spreads over two).
+
 ## 2.19.38
 
 - Revisión general en móvil, tablet, ordenador y 4K (claro, oscuro y rojo; español e inglés), y errores en Chrome, Firefox y Safari: sin fallos nuevos.

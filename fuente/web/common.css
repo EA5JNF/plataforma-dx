@@ -6182,3 +6182,7 @@ html.vl body .sc.scl.scl.scl.scl.scl>.l-r2>.r2c>.l-ct:has(>.xtag){display:conten
 html body .sc .l-ct>.xtag{display:inline-flex!important;width:auto!important;max-width:100%;flex:0 0 auto!important}
 /* 2.19.38: las tarjetas dentro de pestañas llevan el título oculto; su «?» también (a 320 px quedaba fuera de la tarjeta) */
 html body details.intab>summary .hlpb{display:none!important}
+/* 2.19.39: MUF y LUF en una sola línea también en el móvil (letra algo menor si hace falta); con letra grande, se parte */
+html body details.sterr>summary .sthmuf{flex-wrap:nowrap!important;column-gap:12px!important;white-space:nowrap}
+@media (max-width:560px){html body details.sterr>summary .sthmuf{font-size:clamp(.66rem,3.3vw,.9rem)!important;column-gap:9px!important}html body details.sterr>summary .sthmuf .smg{gap:4px}}
+html.bigt body details.sterr>summary .sthmuf{flex-wrap:wrap!important;white-space:normal;font-size:.9rem!important}
