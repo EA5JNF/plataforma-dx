@@ -6166,3 +6166,13 @@ html body .mufsec .mfcz{margin:4px 0 8px}
 html body .mufsec .mftr.mfcr{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) auto}
 html body .mufsec .mfcn{min-width:0;overflow-wrap:anywhere}
 html body .mufsec .mfcs{text-align:right}
+/* 2.19.36: franja fija de arriba: se rehace al cambiar de tema para que Safari la repinte con el color nuevo */
+html body.thrp::before{display:none!important}
+html.redn body::before{background:#000!important}
+/* 2.19.36: DXpediciones, «Actividad»: «En el aire ahora» y «Antes» con la misma separación, y aire antes de «Mejor hora»
+   (antes había un hueco grande entre los dos bloques y ninguno después) */
+html body .sc.dxc .sc-d dd .dxon+br{display:none}
+html body .sc.dxc .sc-d dd .dxon{display:block;margin:0 0 8px!important}
+html body .sc.dxc .sc-d dd .dxon:last-of-type{margin-bottom:0!important}
+html body .sc.dxc .sc-d dd:has(>.dxon){padding-bottom:10px}
+html body .sc.dxc .sc-d dd .dxon .dxof{display:block}

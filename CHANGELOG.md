@@ -5,6 +5,16 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.36
+
+- Franja de arriba (debajo de la hora y la batería en el iPhone y el iPad): al cambiar de modo (claro, oscuro, alto contraste o rojo) se repinta en el momento. Era una capa fija que Safari no actualizaba hasta desplazar la página.
+- DXpediciones, «Actividad»: «En el aire ahora» y «Antes» con la misma separación y aire antes de «Mejor hora»; antes quedaba todo junto.
+
+---
+
+- Top strip (under the clock and battery on iPhone and iPad): switching modes (light, dark, high contrast or red) now repaints it at once. It was a fixed layer that Safari did not update until the page was scrolled.
+- DXpeditions, «Activity»: «On the air now» and «Earlier» evenly spaced, with room before «Best time»; before, it was all bunched together.
+
 ## 2.19.35
 
 - «Frecuencias útiles»: «Se oye» también por continente del DX (Europa, Asia, Norteamérica…): qué frecuencias llegan ahora de cada uno y con cuántos spots.

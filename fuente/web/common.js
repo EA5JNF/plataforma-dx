@@ -26,11 +26,18 @@ toTop();
   ["click","keydown","change"].forEach(ev=>addEventListener(ev,()=>{need=0;clearTimeout(tm);tm=0;if(document.body)document.body.style.minHeight=""},{capture:true,passive:true}));
   new MutationObserver(()=>{const b=document.body;if(!b||!need||tm)return;b.style.minHeight=need+"px";tm=setTimeout(()=>{b.style.minHeight="";tm=0},1500)}).observe(document.documentElement,{childList:true,subtree:true});})();
 /* ---------- tema claro / oscuro ---------- */
+function repaintTop(){const b=document.body;if(!b)return;b.classList.add("thrp");void b.offsetHeight;requestAnimationFrame(()=>{b.classList.remove("thrp");requestAnimationFrame(()=>{b.classList.add("thrp");void b.offsetHeight;b.classList.remove("thrp")})})}
+window.ACRACB_repaintTop=repaintTop;
+/* cualquier cambio de tema, contraste o modo rojo en <html> rehace la franja de arriba */
+try{let lastK="";new MutationObserver(()=>{const h=document.documentElement,k=(h.getAttribute("data-theme")||"")+"|"+h.classList.contains("hicon")+"|"+h.classList.contains("redn");if(k!==lastK){lastK=k;repaintTop()}}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","class"]})}catch(e){}
 function setTheme(t,save){document.documentElement.setAttribute("data-theme",t);/* 2.11.175: se recuerda el último tema para ponerlo antes de pintar al abrir (sin destello del otro tema) */try{localStorage.setItem("acracb_theme_last",t)}catch(e){}
   const b=$("thbtn");if(b){b.setAttribute("aria-label",t==="light"?"Cambiar a modo oscuro":"Cambiar a modo claro");b.title=b.getAttribute("aria-label")}
   const m=document.querySelector('meta[name="theme-color"]');if(m){const c=t==="light"?"#dbe2ea":"#0a0e13";if(document.documentElement.classList.contains("redn"))m.dataset.rn=c;else m.setAttribute("content",c)}
   /* 2.19.33: Safari (iPhone, iPad, Mac) no repinta la barra de arriba al cambiar de tema hasta que se desplaza la página:
      se vuelve a poner la etiqueta theme-color y se mueve la página un píxel y se devuelve, sin que se note */
+  /* 2.19.36: la franja de arriba (debajo de la hora y la batería del iPhone) es una capa fija (body::before) que Safari
+     no repinta al cambiar el color hasta que se desplaza la página: se quita un instante y se vuelve a poner */
+  try{repaintTop()}catch(e){}
   if(save)try{const mm=document.querySelector('meta[name="theme-color"]');if(mm){const k=mm.cloneNode(true);mm.replaceWith(k)}
     setTimeout(()=>{const y=window.scrollY,d=y>4?-3:3;window.scrollTo(window.scrollX,y+d);setTimeout(()=>window.scrollTo(window.scrollX,y),90)},60)}catch(e){}
   /* 2.11.125: los colores de banda se leen siempre SIN el modo rojo (antes, si cambiaba el tema con el modo rojo puesto,
