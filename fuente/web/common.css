@@ -6174,3 +6174,25 @@ html body details.sterr>summary .sthmuf{flex-wrap:nowrap!important;column-gap:12
 @media (max-width:560px){html body details.sterr>summary .sthmuf{font-size:clamp(.66rem,3.3vw,.9rem)!important;column-gap:9px!important}html body details.sterr>summary .sthmuf .smg{gap:4px}}
 html.bigt body details.sterr>summary .sthmuf{flex-wrap:wrap!important;white-space:normal;font-size:.9rem!important}
 html.bigt body details.sterr>summary .sthmuf .smg{flex-wrap:wrap;white-space:normal}
+/* 2.19.42: pestaña RTTY del Modo Concursos */
+.rty h3{margin:0 0 4px}.rty h4{margin:16px 0 6px;font-size:.95rem}
+.rtyx{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;align-items:baseline}
+.rtyk{color:var(--muted);font-size:.85rem}
+.rtyp{display:inline-flex;gap:8px;align-items:center;margin:8px 0}.rtyp input{width:4em;text-transform:uppercase}
+.rtym,.rtyf,.rtys{display:flex;flex-direction:column;gap:4px}
+.rtym{max-width:48rem}.rtymr{display:grid;grid-template-columns:11em 1fr auto;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--border)}
+.rtymr code{overflow-wrap:anywhere;font-size:.9rem}
+.rtymn{font-weight:600;font-size:.85rem}
+.rtyc{padding:4px 10px;font-size:.82rem}
+.rtyfr{display:grid;grid-template-columns:3.5em minmax(8em,max-content) 1fr;gap:8px;align-items:baseline}
+.rtyfr small{color:var(--muted)}
+.rtyl{margin:0;padding-left:1.2em}.rtyl li{margin:2px 0}
+.rtyb2{display:flex;flex-wrap:wrap;gap:8px}
+.rtysr{display:grid;grid-template-columns:3.5em 5.5em minmax(6em,max-content) 1fr;gap:2px 8px;align-items:baseline;padding:3px 0;border-bottom:1px solid var(--border)}
+.rtysn{min-width:0}.rtysr small{color:var(--muted);white-space:nowrap}
+.rtynw{font-size:.78rem;border:1px solid currentColor;padding:0 4px;margin-left:4px;white-space:nowrap}
+.rtyu{margin:6px 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}.rtyu li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.rtyu span{color:var(--muted);font-size:.88rem}
+@media (max-width:560px){.rtyx{grid-template-columns:1fr}.rtymr{grid-template-columns:1fr auto}.rtymn{grid-column:1/-1}
+ .rtyfr{grid-template-columns:3.5em 1fr}.rtyfr small{grid-column:1/-1}
+ .rtysr{grid-template-columns:3.5em 5.5em 1fr}.rtysn{grid-column:2/-1}}
+html.bigt .rtymr{grid-template-columns:1fr auto}html.bigt .rtymn{grid-column:1/-1}

@@ -5,6 +5,18 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.42
+
+- Concursos › nueva pestaña RTTY para todos los concursos de RTTY (ARRL RTTY Roundup, CQ WPX RTTY, EA RTTY, SP DX RTTY, ARI, CQ WW RTTY y WAE DX RTTY): qué envías y qué recibes, límites de tiempo, macros listas para copiar con tu indicativo, frecuencias del plan IARU Región 1, ajustes de la emisora, accesos al plan de bandas y a los descansos, y los spots RTTY de ahora con su multiplicador (marcado como nuevo si aún no lo tienes en el Libro de guardia).
+- Pausas: ARRL RTTY Roundup (24 de 30 h) y WAE DX RTTY (36 de 48 h) planifican ya los descansos obligatorios.
+- 10 m digitales: 28.070–28.150, como dice el plan IARU Región 1.
+
+---
+
+- Contests › new RTTY tab for every RTTY contest (ARRL RTTY Roundup, CQ WPX RTTY, EA RTTY, SP DX RTTY, ARI, CQ WW RTTY and WAE DX RTTY): what you send and receive, time limits, ready-to-copy macros with your callsign, IARU Region 1 frequencies, rig settings, links to the band plan and breaks, and live RTTY spots with their multiplier (marked new if it is not yet in your Logbook).
+- Breaks: ARRL RTTY Roundup (24 of 30 h) and WAE DX RTTY (36 of 48 h) now plan the required off-times.
+- 10 m digital: 28.070–28.150, as in the IARU Region 1 band plan.
+
 ## 2.19.41
 
 - Modo claro y modo claro con alto contraste: vuelven a los colores y al fondo que tenían antes de 2.19.26 (se deshacen los cambios de contraste de 2.19.26, 2.19.27 y 2.19.30).

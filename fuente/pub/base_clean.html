@@ -872,6 +872,7 @@ body.noscroll{overflow:hidden}
     <details class="card fold" id="f_cscore" data-tab="Ritmo"><summary><h2>Ritmo y puntuación estimados</h2><span class="fsum" id="s_cscore"></span></summary><div id="cscore"></div></details>
     <details class="card fold" id="f_cpause" data-tab="Pausas"><summary><h2>Pausas y descansos</h2><span class="fsum" id="s_cpause"></span></summary><div id="cpause"></div></details>
     <details class="card fold" id="f_tricks" data-tab="Trucos"><summary><h2>Trucos legales para sumar más</h2><span class="fsum" id="s_tricks"></span></summary><div id="tricks" class="fin"></div></details>
+    <details class="card fold" id="f_rtty" data-tab="RTTY"><summary><h2>Operativa RTTY</h2><span class="fsum" id="s_rtty"></span></summary><div id="rttyb" class="fin"></div></details>
   </section>
 
   <section class="page" data-pg="sol">
@@ -1529,7 +1530,7 @@ const CONTESTS={
    tip:"Mismo país 1 punto, Europa 2 y otro continente 3. Zonas, países, estados y provincias cuentan en cada banda."},
  wpxrtty:{modes:["rtty"],base:"wpx",n:"CQ WPX RTTY",month:2,wk:"second",h:48,so:30,bands:[1,2,3,5,7],ok:t=>true,pts:(t,b)=>{const lo=b<=2;return t.cont==="EU"?(lo?2:1):(lo?6:3)},mult:"prefijos (una vez en todo el concurso)",mk:"wpx",
    tip:"Como el WPX de fonía y CW: los prefijos cuentan una vez y las bandas bajas puntúan el doble. Compruébalo en sus bases."},
- rttyru:{modes:["rtty"],base:"arrl10",n:"ARRL RTTY Roundup",month:1,wk:"first",h:30,bands:[1,2,3,5,7],ok:t=>true,pts:()=>1,mult:"estados de EE. UU., provincias de Canadá y países DXCC (una vez)",mk:"wve",
+ rttyru:{modes:["rtty"],base:"arrl10",n:"ARRL RTTY Roundup",month:1,wk:"first",h:30,so:24,bands:[1,2,3,5,7],ok:t=>true,pts:()=>1,mult:"estados de EE. UU., provincias de Canadá y países DXCC (una vez)",mk:"wve",
    tip:"1 punto por QSO y cada estado, provincia o país cuenta una sola vez. Son 30 h, de las que un monooperador opera 24."},
  /* 2.11.14: todos los concursos del calendario con sus reglas para una estación EA (fuentes: las bases oficiales de cada uno).
     Para los de un solo país, la plataforma usa la zona de cálculo más cercana (Bélgica, Países Bajos, Suiza, Chequia y Eslovaquia,
@@ -1594,7 +1595,7 @@ const CONTESTS={
    tip:"Solo Oceanía: 20 puntos en 160 m, 10 en 80, 5 en 40, 1 en 20, 2 en 15 y 3 en 10 m."},
  wag:{modes:["cw","ssb"],n:"WAG (DARC)",month:10,wk:"third",h:24,bands:[1,2,3,5,7],ok:t=>t.dxcc===230,pts:()=>3,mult:"distritos DARC (letra del DOK), por banda y modo",
    tip:"Solo cuentan los QSO con Alemania: 3 puntos cada uno. Cada distrito DARC cuenta una vez en CW y otra en fonía en cada banda."},
- waerty:{modes:["rtty"],base:"wae",n:"WAE DX RTTY",month:11,wk:"second",h:48,bands:[1,2,3,5,7],ok:t=>true,pts:()=>1,mult:"países DXCC y WAE por banda, con 80 m ×4, 40 m ×3 y el resto ×2",mk:"wae",
+ waerty:{modes:["rtty"],base:"wae",n:"WAE DX RTTY",month:11,wk:"second",h:48,so:36,bands:[1,2,3,5,7],ok:t=>true,pts:()=>1,mult:"países DXCC y WAE por banda, con 80 m ×4, 40 m ×3 y el resto ×2",mk:"wae",
    tip:"En RTTY todos trabajan con todos: 1 punto por QSO y otro por cada QTC. Los multiplicadores de 80 m valen ×4 y los de 40 m ×3."},
  racw:{modes:["ssb","cw"],n:"RAC Canada Winter",month:12,wk:"third",dates:{2025:"2025-12-20",2026:"2026-12-27"},h:24,bands:[0,1,2,3,5,7],ok:t=>true,pts:t=>t.dxcc===1?10:2,mult:"provincias y territorios de Canadá (13), por banda y modo",mk:"wve",
    tip:"Organiza Radio Amateurs of Canada; la fecha la publica cada año (en 2026, domingo 27 de diciembre, de 00:00 a 23:59 UTC). Desde fuera de Canadá envías RS(T) y número de serie; los canadienses envían RS(T) y su provincia o territorio. Los QSO con Canadá valen mucho más que los demás, y las estaciones oficiales de RAC (VE3RHQ y las …RAC) dan bonificación. CW y fonía, de 160 a 2 m, sin repetidores."},
@@ -2076,7 +2077,7 @@ const SEGDG=[[1,"3.580–3.600","3.500–3.600","3.525–3.600","Plan IARU R1: d
  [2,"7.040–7.050","7.000–7.125","7.025–7.125","Plan IARU R1: digitales en 7.040–7.050 (7.053 automáticos). En concursos se usa también 7.080–7.100 con Norteamérica."],
  [3,"14.070–14.099","14.000–14.150","14.025–14.150","Digitales en 14.070–14.099. En concursos de RTTY la actividad sube hasta 14.120."],
  [5,"21.070–21.110","21.000–21.200","21.025–21.200","Digitales en 21.070–21.110 y en concursos hasta 21.150."],
- [7,"28.050–28.150","28.000–28.300","28.000–28.300","Digitales en 28.050–28.150."]];
+ [7,"28.070–28.150","28.000–28.300","28.000–28.300","Digitales en 28.070–28.150 (plan IARU R1)."]];
 const SEG=()=>MOD()==="ssb"?SEGSSB:MOD()==="cw"?SEGCW:SEGDG;
 const TRICKS={
  cqww:["Los QSO con España dan 0 puntos, pero el primero de cada banda te da el multiplicador «España».","Los multiplicadores (zona y país) cuentan por banda: si trabajas uno raro en 15 m, pídele que pase contigo a 20 o a 10 m.","Si usas el clúster, apúntate en «Asistido».","Puedes operar las 48 h: duerme en las franjas sin apertura útil.","No te anuncies tú mismo en el clúster: está prohibido."],
