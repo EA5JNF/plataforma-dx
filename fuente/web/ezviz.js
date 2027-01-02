@@ -235,7 +235,11 @@ function bandTable(){let bands=[];try{bands=BI().filter(b=>b!=null)}catch(_){ret
   /* 2.15.27: próximas horas en una línea: solo cuando cambia la mejor banda */
   /* 2.18.14: sin saltos: solo se escribe cuando están calculadas las 11 horas siguientes (si falta alguna, se queda lo último que se mostró),
      y un cambio de banda que dura una sola hora no cuenta (era ruido del modelo que hacía bailar las horas) */
-  let nh="";try{const hs=[];let miss=false;for(let i=1;i<12;i++){const hh=(h+i)%24,c=STC.get(hh),e=c&&c.e;if(!c||Date.now()-c.at>=36e5)miss=true;hs.push({hh,b:e&&e.b!=null?e.b:null})}
+  let nh="";try{const hs=[];let miss=false;for(let i=1;i<12;i++){const hh=(h+i)%24;let c=STC.get(hh);
+      /* 2.19.43: si la hora ya está calculada pero la franja aún no la ha guardado, se toma directamente (antes se esperaba al siguiente repintado, hasta 1 min) */
+      if((!c||Date.now()-c.at>=36e5)&&ezDone(hh)){try{c={e:hfAt(hh),at:Date.now()};STC.set(hh,c)}catch(_){}}
+      const e=c&&c.e;if(!c||Date.now()-c.at>=36e5)miss=true;hs.push({hh,b:e&&e.b!=null?e.b:null})}
+    if(miss)nhWait();
     if(!ezReady())miss=true;const out=[];let last=null;if(!miss){
     for(let i=0;i<hs.length;i++){const x=hs[i];if(x.b==null||x.b===last)continue;const nx=hs[i+1];if(nx&&nx.b!==x.b)continue;out.push(`<span class="bthx" style="--bc:${bc(x.b)}"><small>${String(x.hh).padStart(2,"0")} h</small> <b>${bn(x.b)}</b></span>`);last=x.b;if(out.length>=4)break}}
     if(miss&&window.__nhLast&&window.__nhLast.h===h)nh=window.__nhLast.v;else if(miss)nh=`<div class="btgrp btnx"><span class="btgl">${T("Previsión para las próximas horas","Forecast for the next hours")}</span><div class="btnxr"><span class="bthx bthw"><small>${(window.ACRACB_hubFail&&ACRACB_hubFail())?T("Sin datos ahora","No data now"):T("Calculando…","Working it out…")}</small><b aria-hidden="true">​</b></span></div></div>`;else if(out.length)nh=`<div class="btgrp btnx"><span class="btgl">${T("Previsión para las próximas horas","Forecast for the next hours")}</span><div class="btnxr">${out.join(" ")}</div></div>`;if(!miss)window.__nhLast={h,v:nh}}catch(_){}
@@ -345,6 +349,9 @@ window.ACRACB_evMorph=(a,b)=>morph(a,b);function morph(a,b){if(a.nodeType===1&&b
 function keep(n,y){if(!n||y==null||!n.getClientRects().length)return;const dy=n.getBoundingClientRect().top-y;if(Math.abs(dy)>=1)window.scrollBy(0,dy);try{if(ANC){ANF=n;ANFT=Date.now();anfLater()}ancSet()}catch(_){}}
 function mkey(n){if(!n||n.nodeType!==1)return null;for(const k of ["data-evb","data-evd","data-evls","data-evh","data-evs"]){const v=n.getAttribute(k);if(v!=null)return k+"="+v}return null}
 {const r0=render;render=function(){r0.apply(this,arguments);try{rzApply()}catch(_){}}}
+/* 2.19.43: mientras «Próximas horas» dice «Calculando…», se mira cada medio segundo si ya están las horas y se repinta en cuanto estén */
+let NHW=0;function nhWait(){if(NHW)return;const t0=Date.now();NHW=setInterval(()=>{try{const h=nowH();let ok=ezReady();for(let i=1;i<12&&ok;i++)if(!ezDone((h+i)%24))ok=false;
+  if(ok||Date.now()-t0>9e4){clearInterval(NHW);NHW=0;if(ok){LAST="";render()}}}catch(_){clearInterval(NHW);NHW=0}},500)}
 window.ACRACB_ezviz=render;window.ACRACB_evDrap=drapHTML;window.ACRACB_evSsn=ssnHTML;window.ACRACB_evOn=true;
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-evmap]");if(!b)return;const hz=document.getElementById("ezheat");if(hz)hz.click()});
 function pickSec(el){const i=+el.dataset.evs,kb=document.activeElement===el;if(OPENS.has(i))OPENS.delete(i);else{OPENS.add(i);SELS=i;DIRSOPEN=true}LAST="";render();

@@ -56,6 +56,8 @@ function spots(c){try{const lh=localNow(),out=[];
       const id=s.call+"|"+s.band;if(out.some(x=>x.id===id))continue;
       out.push({id,s,a,p:e&&e.p!=null?e.p:null,t:e&&e.t})}
     return out.sort((u,v)=>(u.a==null?99:u.a)-(v.a==null?99:v.a)).slice(0,14)}catch(_){return []}}
+/* inicio y fin reales de un concurso del calendario: fecha de calNext + hora de inicio escrita en la entrada ("18:00 sáb – …") */
+function win(cc){const n=calNext(cc);if(!n)return null;const m=String(cc[4]||"").match(/^(\d{1,2}):(\d{2})/);const a=new Date(+n.st+(m?(+m[1]*60+ +m[2])*6e4:0));return {a,e:n.en,sat:n.sat}}
 /* multiplicador de un spot según el concurso (mk) */
 const PB=/^(.*?\d+)[A-Z]*$/;
 function wpx(c){c=String(c||"").toUpperCase().split("/").sort((a,b)=>b.length-a.length)[0]||"";const m=c.match(PB);return m?m[1]:c}
@@ -65,7 +67,7 @@ function mkeys(k,call,dxcc,cq,band){const b=ONCE(k)?"*":band,o=[];
 const BN={"80M":1,"40M":2,"20M":3,"15M":5,"10M":7};
 let WK=null,WKk="",WKt=0;
 async function worked(k,c){const now=Date.now();if(WKk===k&&now-WKt<60000)return WK;WKk=k;WKt=now;WK=null;
-  let st0=null;try{const cc=CAL.find(q=>q[6]===k);const n=cc?calNext(cc):null;if(n&&n.st<=new Date())st0=n.st}catch(_){}
+  let st0=null;try{const cc=CAL.find(q=>q[6]===k);const w=cc?win(cc):null;if(w&&w.a<=new Date())st0=w.a}catch(_){}
   if(!st0||typeof window.ACRACB_libroEach!=="function")return null;
   const S=new Set();let n=0;const d0=st0.toISOString().replace(/[-:T]/g,"").slice(0,12);
   try{await window.ACRACB_libroEach(f=>{if(String(f.MODE||"").toUpperCase()!=="RTTY")return;const d=String(f.QSO_DATE||"")+String(f.TIME_ON||"").slice(0,4);if(d<d0)return;const b=BN[String(f.BAND||"").toUpperCase()];if(b==null)return;n++;mkeys(k,f.CALL,f.DXCC,f.CQZ,b).forEach(x=>S.add(x))})}catch(_){}
@@ -73,10 +75,12 @@ async function worked(k,c){const now=Date.now();if(WKk===k&&now-WKt<60000)return
 function seg(){try{return (typeof SEGDG!=="undefined"?SEGDG:[])}catch(_){return []}}
 function cn(t){return t&&t.name?String(t.name).split(" (")[0]:""}
 const TTz=z=>T("Zona ","Zone ")+z;
-async function render(){const el=$i("rttyb");if(!el)return;const k=key(),r=RT[k];let c=null;try{c=CONTESTS[k]}catch(_){}
+async function render(force){const el=$i("rttyb");if(!el)return;
+  /* no repintar mientras escribes la provincia: se perdería el foco */
+  if(!force&&document.activeElement&&el.contains(document.activeElement)&&document.activeElement.tagName==="INPUT")return;const k=key(),r=RT[k];let c=null;try{c=CONTESTS[k]}catch(_){}
   if(typeof st==="undefined"||st.mode!=="contest"||!r||!c){
-    let up="";try{const L0=Object.keys(RT).map(x=>{const cc=(typeof CAL!=="undefined"?CAL:[]).find(q=>q[6]===x);const n=cc?calNext(cc):null;return n?{x,n,hr:cc[4],name:CONTESTS[x]?CONTESTS[x].n:cc[0]}:null}).filter(Boolean).sort((a,b)=>a.n.st-b.n.st);
-      up=`<ul class="rtyu">${L0.map(q=>`<li><button type="button" class="btn rtyg" data-rtyk="${q.x}">${E(q.name)}</button> <span>${q.n.sat.toLocaleDateString(EN()?"en-GB":"es-ES",{day:"numeric",month:"short",timeZone:"UTC"})} · ${E(q.hr)} UTC</span></li>`).join("")}</ul>`}catch(_){}
+    let up="";try{const L0=Object.keys(RT).map(x=>{const cc=(typeof CAL!=="undefined"?CAL:[]).find(q=>q[6]===x);const n=cc?calNext(cc):null;const w=cc?win(cc):null;return n?{x,n,w,hr:cc[4],name:CONTESTS[x]?CONTESTS[x].n:cc[0]}:null}).filter(Boolean).sort((a,b)=>a.n.st-b.n.st);
+      up=`<ul class="rtyu">${L0.map(q=>`<li><button type="button" class="btn rtyg" data-rtyk="${q.x}">${E(q.name)}</button> ${q.w&&q.w.a<=new Date()&&new Date()<q.w.e?`<b class="rtynw">${T("en curso","on now")}</b> `:q.w&&q.w.a-new Date()<864e5?`<b class="rtynw">${T("empieza en menos de 24 h","starts within 24 h")}</b> `:""}<span>${q.n.sat.toLocaleDateString(EN()?"en-GB":"es-ES",{day:"numeric",month:"short",timeZone:"UTC"})} · ${E(q.hr)} UTC</span></li>`).join("")}</ul>`}catch(_){}
     el.innerHTML=`<p class="note">${T("Aquí sale cómo operar un concurso de RTTY: intercambio, macros, frecuencias, ajustes de la emisora, descansos y spots RTTY de ahora. Pulsa uno para verlo:","This shows how to run an RTTY contest: exchange, macros, frequencies, rig settings, breaks and live RTTY spots. Tap one to see it:")}</p>${up}`;
     el.querySelectorAll("[data-rtyk]").forEach(b=>b.onclick=()=>pick(b.dataset.rtyk));return}
   const me=mycall();const M=macros(k,c,r);
@@ -109,7 +113,7 @@ async function render(){const el=$i("rttyb");if(!el)return;const k=key(),r=RT[k]
   </div>`;
   el.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{const t=b.dataset.copy;const ok=()=>{const o=b.textContent;b.textContent=T("Copiado","Copied");setTimeout(()=>b.textContent=o,1200)};try{navigator.clipboard.writeText(t).then(ok,ok)}catch(_){ok()}});
   el.querySelectorAll("[data-rtygo]").forEach(b=>b.onclick=()=>{try{selTab("concursos",b.dataset.rtygo,true);const d=$i(b.dataset.rtygo);if(d){d.open=true;d.scrollIntoView({block:"start",behavior:"smooth"})}}catch(_){}});
-  const pi=$i("rtyprov");if(pi)pi.onchange=()=>{const v=pi.value.toUpperCase().replace(/[^A-Z]/g,"").slice(0,2);try{localStorage.setItem("acracb_prov",v)}catch(_){}render()};
+  const pi=$i("rtyprov");if(pi)pi.onchange=()=>{const v=pi.value.toUpperCase().replace(/[^A-Z]/g,"").slice(0,2);try{localStorage.setItem("acracb_prov",v)}catch(_){}pi.blur();render(true)};
 }
 /* elegir un concurso RTTY desde la lista: modo RTTY, Modo Concursos y ese concurso */
 function pick(k){try{const ms=$i("modesel");if(ms&&ms.value!=="rtty"){ms.value="rtty";ms.dispatchEvent(new Event("change",{bubbles:true}))}

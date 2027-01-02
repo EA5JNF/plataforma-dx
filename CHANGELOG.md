@@ -5,6 +5,20 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.43
+
+- Ahora › «Previsión para las próximas horas»: sale en cuanto están calculadas las horas. Antes podía quedarse en «Calculando…» hasta un minuto, esperando al siguiente repintado.
+- Letra grande (150 y 200 %) en Safari y Firefox: ya no se cortan ni se salen el indicativo y el modo en Alertas DX (tableta), las columnas del clúster en pantalla ancha, el mapa de actividad y «Lo más activo» en el móvil, los continentes de «Dónde están», la tabla de MUF/LUF por horas ni los spots por continente.
+- RTTY: no se pierde lo que escribes en la provincia cuando llegan datos nuevos; los multiplicadores «nuevos» cuentan desde la hora real de inicio del concurso; la lista marca el concurso en curso o que empieza en menos de 24 h; sin spots repetidos.
+- 80 m digitales: 3.570–3.600, igual en la tabla y en la nota (plan IARU Región 1).
+
+---
+
+- Now › «Forecast for the next hours»: shows as soon as the hours are worked out. It could stay on «Working it out…» for up to a minute, waiting for the next repaint.
+- Large text (150 and 200 %) on Safari and Firefox: the callsign and mode in DX Alerts (tablet), the cluster columns on wide screens, the activity map and «Most active» on phones, the «Where they are» continents, the hourly MUF/LUF table and the spots per continent no longer get cut or spill out.
+- RTTY: what you type in the province field is kept when new data arrive; «new» multipliers count from the contest's real start time; the list marks a contest on now or starting within 24 h; no repeated spots.
+- 80 m digital: 3.570–3.600, the same in the table and the note (IARU Region 1 plan).
+
 ## 2.19.42
 
 - Concursos › nueva pestaña RTTY para todos los concursos de RTTY (ARRL RTTY Roundup, CQ WPX RTTY, EA RTTY, SP DX RTTY, ARI, CQ WW RTTY y WAE DX RTTY): qué envías y qué recibes, límites de tiempo, macros listas para copiar con tu indicativo, frecuencias del plan IARU Región 1, ajustes de la emisora, accesos al plan de bandas y a los descansos, y los spots RTTY de ahora con su multiplicador (marcado como nuevo si aún no lo tienes en el Libro de guardia).
