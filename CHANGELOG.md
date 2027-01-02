@@ -5,6 +5,20 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.44
+
+- Concursos › RTTY: botón «Descargar para N1MM+ (.mc)» con las teclas F1 a F12 de Run y S&P ya preparadas para el concurso elegido.
+- Concursos › RTTY: «Cargar el log del concurso (ADIF)» pasa los QSO exportados de N1MM+ al Libro de guardia (solo en este dispositivo, sin duplicar), y así se marcan los multiplicadores que te faltan. El país sale del indicativo; donde el multiplicador es la provincia o el estado (EE. UU. y Canadá en el Roundup, España en el EA RTTY, Italia en el ARI, todo en el SP DX) no se marca.
+- Concursos › RTTY: «Avisarme de multiplicadores nuevos»: notificación cuando sale en RTTY un multiplicador que te falta, con el concurso en curso.
+- Recordatorio en la pestaña: la plataforma ya avisa una hora antes de cada concurso y al empezar, con las notificaciones activadas; botón para activarlas desde aquí.
+
+---
+
+- Contests › RTTY: «Download for N1MM+ (.mc)» button with F1 to F12 Run and S&P keys ready for the chosen contest.
+- Contests › RTTY: «Load the contest log (ADIF)» puts the QSOs exported from N1MM+ into the Logbook (on this device only, without duplicates), so the multipliers you still need are marked. The country comes from the callsign; where the multiplier is the province or state (USA and Canada in the Roundup, Spain in EA RTTY, Italy in ARI, everything in SP DX) nothing is marked.
+- Contests › RTTY: «Alert me to new multipliers»: a notification when a multiplier you need shows up on RTTY while the contest is on.
+- Reminder in the tab: the platform already alerts one hour before each contest and when it starts, with notifications on; button to turn them on from here.
+
 ## 2.19.43
 
 - Ahora › «Previsión para las próximas horas»: sale en cuanto están calculadas las horas. Antes podía quedarse en «Calculando…» hasta un minuto, esperando al siguiente repintado.

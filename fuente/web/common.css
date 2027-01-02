@@ -6215,3 +6215,5 @@ html.bigt .hplot,html.bigt .clheat .hplot{grid-template-columns:2.6em repeat(6,m
 @container (max-width:30rem){html.bigt body #evbt .btbar{grid-template-columns:minmax(0,1fr) 2.4em 1em}html.bigt body #evbt .btbar .btbt{display:none}html.bigt body #evbt .btbar .btbn{white-space:normal;overflow:visible;text-overflow:clip}}
 html.bigt .mftr:not(.mfcr) .mftc small{display:block;white-space:normal}html.bigt .mftr:not(.mfcr){grid-template-columns:3.3em minmax(0,1fr) minmax(0,1fr)}
 html.bigt .mftr:not(.mfcr){column-gap:5px}html.bigt .mftr:not(.mfcr) .mftc small{font-size:.85em;overflow-wrap:anywhere}
+/* 2.19.44: RTTY: cargar el log y avisos */
+.rtyim{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.rtyfl{cursor:pointer}

@@ -50,6 +50,14 @@ function macros(k,c,r){const me=mycall()||T("TU_INDICATIVO","YOUR_CALL"),ex=r.ex
     ["F5 "+T("Contestar (S&P)","Answer (S&P)"),`! TU ${x} ${me}`],
     ["F6 "+T("Repetir","Again"),`AGN AGN`],
     ["F7 "+T("¿Número?","Number?"),`NR? NR?`]]}
+/* 2.19.44: archivo de teclas de función para N1MM+ (RTTY): Run y S&P, 12 teclas cada uno, con {TX}…{RX} como en sus macros digitales */
+function mcFile(k,c,r){const ex=r.ex==="Z"?String(zone(mycall())):r.ex==="P"?(prov()||"PROV"):"#",x=`599 ${ex} ${ex}`,w=r.cq.split(" ").slice(1).join(" ")||"TEST";
+  const S=t=>`{TX}{ENTER}${t} {RX}`;
+  const run=[["Run CQ",S(`${r.cq} {MYCALL} {MYCALL} ${w}`)],["Run Exch",S(`! ${x} !`)],["Run TU",S(`! TU {MYCALL} ${w}`)],["{MYCALL}",S("{MYCALL}")],["His Call","!"],["Again",S("AGN AGN")],["Nr?",S("NR? NR?")],["Call?",S("CALL?")],["Exch again",S(x)],["QRL?",S("QRL? QRL?")],["",""],["",""]];
+  const sp=[["S&P Call",S("{MYCALL} {MYCALL}")],["S&P Exch",S(`TU ${x}`)],["S&P TU",S("TU")],["{MYCALL}",S("{MYCALL}")],["His Call","!"],["Again",S("AGN AGN")],["Nr?",S("NR? NR?")],["Call?",S("CALL?")],["Exch again",S(x)],["",""],["",""],["",""]];
+  const L=a=>a.map(([n,t],i)=>`F${i+1} ${n},${t}`).join("\r\n");
+  return `# ACRACB · ${c.n} · RTTY\r\n###################\r\n#   RUN Messages\r\n###################\r\n${L(run)}\r\n###################\r\n#   S&P Messages\r\n###################\r\n${L(sp)}\r\n`}
+function dl(name,txt){try{const u=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},1500)}catch(_){}}
 function spots(c){try{const lh=localNow(),out=[];
     for(const s of [...((typeof L!=="undefined"&&L.spots)||[])].sort((u,v)=>((typeof spotAge==="function"?spotAge(u):0)||0)-((typeof spotAge==="function"?spotAge(v):0)||0))){if(String(s.mode||"").toUpperCase()!=="RTTY")continue;if(c.bands&&!c.bands.includes(s.band))continue;
       const a=typeof spotAge==="function"?spotAge(s):null;if(a!=null&&a>30)continue;let e=null;try{e=spotEval(s,lh)}catch(_){}
@@ -62,8 +70,13 @@ function win(cc){const n=calNext(cc);if(!n)return null;const m=String(cc[4]||"")
 const PB=/^(.*?\d+)[A-Z]*$/;
 function wpx(c){c=String(c||"").toUpperCase().split("/").sort((a,b)=>b.length-a.length)[0]||"";const m=c.match(PB);return m?m[1]:c}
 const ONCE=k=>k==="rttyru"||k==="wpxrtty";
-function mkeys(k,call,dxcc,cq,band){const b=ONCE(k)?"*":band,o=[];
-  if(k==="wpxrtty")o.push(b+"|P"+wpx(call));else{if(dxcc)o.push(b+"|D"+dxcc);if(k==="cqwwrtty"&&cq)o.push(b+"|Z"+cq)}return o}
+/* el país sale del indicativo (los spots no lo traen); en el Roundup, EE. UU. y Canadá multiplican por estado o provincia, que el indicativo no dice: no se marcan */
+/* países cuyo multiplicador es la provincia o el estado (no se sabe por el indicativo): EE. UU. y Canadá en el Roundup, España en el EA RTTY,
+   Italia y Cerdeña en el ARI; en el SP DX solo cuentan las provincias polacas, así que allí no se marca ninguno */
+const NOC={rttyru:[291,1],eartty:[281,21,29,32],ari:[248,225]};
+function ent(call,dxcc){if(dxcc)return +dxcc;try{const e=callEnt(call);return e&&e.dxcc?e.dxcc:null}catch(_){return null}}
+function mkeys(k,call,dxcc,cq,band){const b=ONCE(k)?"*":band,o=[];if(k==="spdxrtty")return o;
+  if(k==="wpxrtty")o.push(b+"|P"+wpx(call));else{const d=ent(call,dxcc);if(d&&!(NOC[k]||[]).includes(d))o.push(b+"|D"+d);if(k==="cqwwrtty"&&cq)o.push(b+"|Z"+(+cq))}return o}
 const BN={"80M":1,"40M":2,"20M":3,"15M":5,"10M":7};
 let WK=null,WKk="",WKt=0;
 async function worked(k,c){const now=Date.now();if(WKk===k&&now-WKt<60000)return WK;WKk=k;WKt=now;WK=null;
@@ -73,7 +86,7 @@ async function worked(k,c){const now=Date.now();if(WKk===k&&now-WKt<60000)return
   try{await window.ACRACB_libroEach(f=>{if(String(f.MODE||"").toUpperCase()!=="RTTY")return;const d=String(f.QSO_DATE||"")+String(f.TIME_ON||"").slice(0,4);if(d<d0)return;const b=BN[String(f.BAND||"").toUpperCase()];if(b==null)return;n++;mkeys(k,f.CALL,f.DXCC,f.CQZ,b).forEach(x=>S.add(x))})}catch(_){}
   WK=n?S:null;return WK}
 function seg(){try{return (typeof SEGDG!=="undefined"?SEGDG:[])}catch(_){return []}}
-function cn(t){return t&&t.name?String(t.name).split(" (")[0]:""}
+function cn(t,call){try{const e=call&&callEnt(call);if(e&&e.name)return e.name}catch(_){}return t&&t.name?String(t.name).split(" (")[0]:""}
 const TTz=z=>T("Zona ","Zone ")+z;
 async function render(force){const el=$i("rttyb");if(!el)return;
   /* no repintar mientras escribes la provincia: se perdería el foco */
@@ -85,7 +98,7 @@ async function render(force){const el=$i("rttyb");if(!el)return;
     el.querySelectorAll("[data-rtyk]").forEach(b=>b.onclick=()=>pick(b.dataset.rtyk));return}
   const me=mycall();const M=macros(k,c,r);
   const sp=spots(c);const W=await worked(k,c);
-  sp.forEach(x=>{const t=x.t||{};const ks=mkeys(k,x.s.call,x.s.dxcc,t.cq,x.s.band);x.lab=k==="wpxrtty"?wpx(x.s.call):k==="cqwwrtty"&&t.cq?TTz(t.cq)+" · "+cn(t):cn(t);x.nw=W?ks.some(q=>!W.has(q)):false});
+  sp.forEach(x=>{const t=x.t||{};const ks=mkeys(k,x.s.call,x.s.dxcc,t.cq,x.s.band);x.lab=k==="wpxrtty"?wpx(x.s.call):k==="cqwwrtty"&&t.cq?TTz(t.cq)+" · "+cn(t,x.s.call):cn(t,x.s.call);x.nw=W?ks.some(q=>!W.has(q)):false});
   el.innerHTML=`<div class="rty">
    <h3>${E(c.n)}</h3><p>${r.tm}</p>
    <h4>${T("Intercambio","Exchange")}</h4>
@@ -97,6 +110,8 @@ async function render(force){const el=$i("rttyb");if(!el)return;
    <h4>${T("Macros","Macros")}</h4>
    <p class="note">${T("Para N1MM+, MMTTY, 2Tone o similares: «!» es su indicativo y «#» tu número de serie. Repetir el intercambio dos veces ayuda con señales flojas.","For N1MM+, MMTTY, 2Tone or similar: «!» is their call and «#» your serial number. Sending the exchange twice helps with weak signals.")}${me?"":` <b>${T("Escribe tu indicativo en la línea de la estación para que salga aquí.","Enter your callsign in the station line so it shows here.")}</b>`}</p>
    <div class="rtym">${M.map(([n,t])=>`<div class="rtymr"><span class="rtymn">${E(n)}</span><code>${E(t)}</code><button type="button" class="btn rtyc" data-copy="${E(t)}" aria-label="${T("Copiar","Copy")} ${E(n)}">${T("Copiar","Copy")}</button></div>`).join("")}</div>
+   <p class="rtyb2"><button type="button" class="btn" id="rtymc">${T("Descargar para N1MM+ (.mc)","Download for N1MM+ (.mc)")}</button></p>
+   <p class="note">${T("Teclas F1 a F12 para Run y para S&P. En N1MM+, con el modo RTTY, haz clic derecho en una tecla F para abrir el editor de macros y carga ahí este archivo.","F1 to F12 keys for Run and S&P. In N1MM+, in RTTY mode, right-click an F key to open the macro editor and load this file there.")}</p>
    <h4>${T("Frecuencias (plan IARU Región 1)","Frequencies (IARU Region 1 band plan)")}</h4>
    <div class="rtyf">${seg().filter(s=>!c.bands||c.bands.includes(s[0])).map(s=>`<div class="rtyfr"><b style="color:${BC[s[0]]}">${BANDS[s[0]]}</b><span>${E(s[1])}</span><small>${s[4]||""}</small></div>`).join("")}</div>
    <p class="note">${T("Nada de concursos en 30, 17 ni 12 m.","No contests on 30, 17 or 12 m.")}</p>
@@ -110,9 +125,17 @@ async function render(force){const el=$i("rttyb");if(!el)return;
    <p class="rtyb2"><button type="button" class="btn" data-rtygo="c_plan">${T("Ver el plan de bandas","Band plan")}</button><button type="button" class="btn" data-rtygo="f_cpause">${T("Ver los descansos","Breaks")}</button><button type="button" class="btn" data-rtygo="c_live">${T("Estrategia en directo","Live strategy")}</button></p>
    <h4>${T("Spots RTTY de ahora","RTTY spots now")}</h4>
    ${sp.length?`<div class="rtys">${sp.map(x=>`<div class="rtysr"><b style="color:${BC[x.s.band]}">${BANDS[x.s.band]}</b><span class="rtysf">${E(x.s.f)}</span><b class="rtysc">${E(x.s.call)}</b><span class="rtysn">${E(x.lab)}${x.nw?` <b class="rtynw">${T("multiplicador nuevo","new multiplier")}</b>`:""} <small>${x.a!=null?x.a+" min":""}${x.p!=null?` · ${Math.round(x.p*100)} %`:""}</small></span></div>`).join("")}</div><p class="note">${T("Spots en RTTY de los últimos 30 min en las bandas del concurso (clúster y RBN). El % es la probabilidad de que el contacto salga desde tu estación.","RTTY spots from the last 30 min on the contest bands (cluster and RBN). The % is the chance of making the contact from your station.")} ${W?T("«Multiplicador nuevo»: aún no lo tienes en los QSO de RTTY de este concurso apuntados en el Libro de guardia.","«New multiplier»: not yet among this contest's RTTY QSOs in your Logbook."):T("Si apuntas los QSO del concurso en el Libro de guardia, aquí se marcan los multiplicadores que te faltan.","If you log the contest QSOs in the Logbook, the multipliers you still need are marked here.")}</p>`:`<p class="note">${T("Ahora no hay spots de RTTY en las bandas del concurso.","No RTTY spots on the contest bands right now.")}</p>`}
+   <div class="rtyim"><label class="btn rtyfl">${T("Cargar el log del concurso (ADIF)","Load the contest log (ADIF)")}<input type="file" id="rtyadif" accept=".adi,.adif,.txt" hidden></label>
+    <button type="button" class="btn${NMON()?" on":""}" id="rtynm" aria-pressed="${NMON()}">${T("Avisarme de multiplicadores nuevos","Alert me to new multipliers")}</button></div>
+   <p class="note" id="rtyims">${E(IMS)}${IMS?" ":""}${T("Exporta el ADIF desde N1MM+ (File › Export › ADIF) y cárgalo aquí: los QSO pasan al Libro de guardia, solo en este dispositivo, y así se marcan los multiplicadores que te faltan. Puedes volver a cargarlo cuando quieras; los repetidos no se duplican.","Export the ADIF from N1MM+ (File › Export › ADIF) and load it here: the QSOs go to the Logbook, on this device only, so the multipliers you still need get marked. You can load it again any time; repeats are not duplicated.")}
+    ${T("Los avisos salen mientras el concurso está en curso y la plataforma abierta (en el móvil, guardada en la pantalla de inicio), con las notificaciones activadas. También te avisa una hora antes de que empiece cada concurso y al empezar.","Alerts come while the contest is on and the platform is open (on phones, saved to the home screen), with notifications on. It also alerts you one hour before each contest starts and when it starts.")} ${NOK()?`<b>${T("Notificaciones activadas.","Notifications on.")}</b>`:`<button type="button" class="btn" id="rtyntf">${T("Activar notificaciones","Turn on notifications")}</button>`}</p>
   </div>`;
   el.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{const t=b.dataset.copy;const ok=()=>{const o=b.textContent;b.textContent=T("Copiado","Copied");setTimeout(()=>b.textContent=o,1200)};try{navigator.clipboard.writeText(t).then(ok,ok)}catch(_){ok()}});
   el.querySelectorAll("[data-rtygo]").forEach(b=>b.onclick=()=>{try{selTab("concursos",b.dataset.rtygo,true);const d=$i(b.dataset.rtygo);if(d){d.open=true;d.scrollIntoView({block:"start",behavior:"smooth"})}}catch(_){}});
+  const mb=$i("rtymc");if(mb)mb.onclick=()=>dl(`ACRACB-${k}-RTTY.mc`,mcFile(k,c,r));
+  const fi=$i("rtyadif");if(fi)fi.onchange=async()=>{const f=fi.files&&fi.files[0];if(!f)return;try{const txt=await f.text();if(window.ACRACB_libroImport){await ACRACB_libroImport(txt);IMS=String(window.ADIFMSG||"")}}catch(_){IMS=T("No se ha podido leer el archivo.","The file could not be read.")}WKt=0;render(true)};
+  const nm=$i("rtynm");if(nm)nm.onclick=()=>{const on=!NMON();try{localStorage.setItem("acracb_rtynm",on?"1":"0")}catch(_){}if(on&&!NOK())askN();render(true)};
+  const nt=$i("rtyntf");if(nt)nt.onclick=askN;
   const pi=$i("rtyprov");if(pi)pi.onchange=()=>{const v=pi.value.toUpperCase().replace(/[^A-Z]/g,"").slice(0,2);try{localStorage.setItem("acracb_prov",v)}catch(_){}pi.blur();render(true)};
 }
 /* elegir un concurso RTTY desde la lista: modo RTTY, Modo Concursos y ese concurso */
@@ -120,11 +143,23 @@ function pick(k){try{const ms=$i("modesel");if(ms&&ms.value!=="rtty"){ms.value="
   if(st.mode!=="contest"){const m=document.querySelector('.modes [data-m="contest"]');if(m)m.click()}
   const cs=$i("contest");if(cs&&[...cs.options].some(o=>o.value===k)){cs.value=k;cs.dispatchEvent(new Event("change",{bubbles:true}))}}catch(_){}
   render();const d=$i("f_rtty");if(d)try{d.scrollIntoView({block:"start",behavior:"smooth"})}catch(_){}}
+let IMS="";
+const NMON=()=>LS("acracb_rtynm")==="1";
+const NOK=()=>{try{return !!(window.ACRACB_notifOn&&ACRACB_notifOn())}catch(_){return false}};
+/* activar notificaciones: el mismo interruptor de «Avisos DX»; si el navegador pide un paso más (iPhone sin pantalla de inicio), se lleva allí */
+function askN(){try{const b=$i("notifb");if(b)b.click();setTimeout(()=>{if(!NOK()){try{go("dx");selTab("dx","f_al",true);const d=$i("f_al");if(d){d.open=true;d.scrollIntoView({block:"start",behavior:"smooth"})}}catch(_){}}else render(true)},1500)}catch(_){}}
+/* aviso de multiplicador nuevo: cada minuto, con el concurso elegido en curso y el log cargado; cada indicativo y banda, una sola vez */
+const SENT=new Set();
+async function watch(){try{if(!NMON()||!NOK()||typeof st==="undefined"||st.mode!=="contest")return;const k=key(),r=RT[k];const c=CONTESTS[k];if(!r||!c)return;
+  const cc=CAL.find(q=>q[6]===k),w=cc?win(cc):null;if(!w||w.a>new Date()||new Date()>w.e)return;const W=await worked(k,c);if(!W)return;
+  let n=0;for(const x of spots(c)){if(n>=3)break;const t=x.t||{};const ks=mkeys(k,x.s.call,x.s.dxcc,t.cq,x.s.band);if(!ks.some(q=>!W.has(q)))continue;const id=k+"|"+x.s.call+"|"+x.s.band;if(SENT.has(id))continue;SENT.add(id);n++;
+    const lab=k==="wpxrtty"?wpx(x.s.call):k==="cqwwrtty"&&t.cq?TTz(t.cq)+" · "+cn(t,x.s.call):cn(t,x.s.call);
+    try{await ACRACB_notify(T("Multiplicador nuevo en RTTY","New RTTY multiplier"),`${x.s.call} · ${BANDS[x.s.band]} ${x.s.f} · ${lab}`,"rtynm-"+x.s.call+"-"+x.s.band,x.s.call)}catch(_){}}}catch(_){}}
 window.ACRACB_rtty=render;
 let tt=0;const soon=()=>{clearTimeout(tt);tt=setTimeout(render,400)};
 function boot(){render();document.addEventListener("change",e=>{if(e.target&&(e.target.id==="contest"||e.target.id==="modesel"))soon()});
   document.addEventListener("click",e=>{if(e.target&&e.target.closest&&e.target.closest(".modes"))soon()});
-  addEventListener("acracb-upd",soon);setInterval(()=>{const d=$i("f_rtty");if(d&&d.offsetParent)render()},60000);
+  addEventListener("acracb-upd",soon);setInterval(()=>{const d=$i("f_rtty");if(d&&d.offsetParent)render();watch()},60000);
   try{new MutationObserver(soon).observe(document.documentElement,{attributes:true,attributeFilter:["class","data-mode"]})}catch(_){}
   const d=$i("f_rtty");if(d)d.addEventListener("toggle",()=>{if(d.open)render()})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
