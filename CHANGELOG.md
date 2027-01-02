@@ -5,6 +5,22 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.46
+
+- Mapa › Frecuencias útiles: la MUF y la LUF previstas se pintan como franjas continuas por todo el mundo (antes, círculos sueltos) y cambian al mover la hora o con «Animar 24 h».
+- La MUF medida es la de ahora: al elegir otra hora o animar, la leyenda lo dice y remite a «MUF prevista».
+- MUF y LUF previstas con el comienzo de la banda (10 m → 28 MHz), igual que los cortes del mapa; antes salía «29 MHz».
+- Tu QTH › Ionosfera encima: muestra la foF2 y la MUF medidas (GloTEC), las mismas que la tarjeta de MUF; antes salía una estimación distinta (30 frente a 24,9 MHz).
+- Leyenda de la capa en su propia línea también en navegadores de TV.
+
+---
+
+- Map › Usable frequencies: forecast MUF and LUF are painted as continuous bands across the world (they were scattered circles) and change when you move the hour or use «Animate 24 h».
+- Measured MUF is the current one: when you pick another hour or animate, the legend says so and points to «Forecast MUF».
+- Forecast MUF and LUF shown as the start of the band (10 m → 28 MHz), like the map levels; it used to say «29 MHz».
+- Your QTH › Ionosphere overhead: shows the measured foF2 and MUF (GloTEC), the same as the MUF card; it used to show a different estimate (30 vs 24.9 MHz).
+- Layer legend on its own line in TV browsers too.
+
 ## 2.19.45
 
 - Concursos › RTTY: textos más cortos y frecuencias en una cuadrícula compacta.
