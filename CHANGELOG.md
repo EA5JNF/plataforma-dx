@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.45
+
+- Concursos › RTTY: textos más cortos y frecuencias en una cuadrícula compacta.
+
+---
+
+- Contests › RTTY: shorter texts and frequencies in a compact grid.
+
 ## 2.19.44
 
 - Concursos › RTTY: botón «Descargar para N1MM+ (.mc)» con las teclas F1 a F12 de Run y S&P ya preparadas para el concurso elegido.

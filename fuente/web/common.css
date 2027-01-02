@@ -6217,3 +6217,5 @@ html.bigt .mftr:not(.mfcr) .mftc small{display:block;white-space:normal}html.big
 html.bigt .mftr:not(.mfcr){column-gap:5px}html.bigt .mftr:not(.mfcr) .mftc small{font-size:.85em;overflow-wrap:anywhere}
 /* 2.19.44: RTTY: cargar el log y avisos */
 .rtyim{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.rtyfl{cursor:pointer}
+
+.rtyf{display:grid;grid-template-columns:repeat(auto-fill,minmax(11em,1fr));gap:4px 16px}.rtyf .rtyfr{grid-template-columns:3.5em 1fr}
