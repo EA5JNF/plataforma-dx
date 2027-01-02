@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.41
+
+- Modo claro y modo claro con alto contraste: vuelven a los colores y al fondo que tenían antes de 2.19.26 (se deshacen los cambios de contraste de 2.19.26, 2.19.27 y 2.19.30).
+
+---
+
+- Light mode and light high-contrast mode: back to the colours and background they had before 2.19.26 (the contrast changes of 2.19.26, 2.19.27 and 2.19.30 are undone).
+
 ## 2.19.40
 
 - Bloque del Sol: la línea MUF / LUF es ahora coherente con las bandas de «Ahora»: dice la MUF y la LUF de lo que se está oyendo (spots cerca de ti en enlaces de más de 1.000 km) y, detrás, la previsión. Si no hay spots, muestra la previsión.

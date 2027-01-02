@@ -32,7 +32,7 @@ window.ACRACB_repaintTop=repaintTop;
 try{let lastK="";new MutationObserver(()=>{const h=document.documentElement,k=(h.getAttribute("data-theme")||"")+"|"+h.classList.contains("hicon")+"|"+h.classList.contains("redn");if(k!==lastK){lastK=k;repaintTop()}}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","class"]})}catch(e){}
 function setTheme(t,save){document.documentElement.setAttribute("data-theme",t);/* 2.11.175: se recuerda el último tema para ponerlo antes de pintar al abrir (sin destello del otro tema) */try{localStorage.setItem("acracb_theme_last",t)}catch(e){}
   const b=$("thbtn");if(b){b.setAttribute("aria-label",t==="light"?"Cambiar a modo oscuro":"Cambiar a modo claro");b.title=b.getAttribute("aria-label")}
-  const m=document.querySelector('meta[name="theme-color"]');if(m){const c=t==="light"?"#dbe2ea":"#0a0e13";if(document.documentElement.classList.contains("redn"))m.dataset.rn=c;else m.setAttribute("content",c)}
+  const m=document.querySelector('meta[name="theme-color"]');if(m){const c=t==="light"?"#ffffff":"#0a0e13";if(document.documentElement.classList.contains("redn"))m.dataset.rn=c;else m.setAttribute("content",c)}
   /* 2.19.33: Safari (iPhone, iPad, Mac) no repinta la barra de arriba al cambiar de tema hasta que se desplaza la página:
      se vuelve a poner la etiqueta theme-color y se mueve la página un píxel y se devuelve, sin que se note */
   /* 2.19.36: la franja de arriba (debajo de la hora y la batería del iPhone) es una capa fija (body::before) que Safari

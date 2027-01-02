@@ -6025,12 +6025,6 @@ html body details.intab#f_easy .ezrec>.ezt:has(>#rech:only-child){border:0!impor
 html body .qsbar .qs.qcallm{display:none!important}
 @media (max-width:640px){html body .qsbar .qs.qcall{display:none!important}html body .qsbar .qs.qcallm{display:inline-flex!important}}
 html body .qsbar .qs.qcall0{color:var(--muted);font-style:italic}
-/* 2.19.26: modo claro con más contraste: texto secundario casi negro, bordes marcados, fondo algo más oscuro
-   para que las tarjetas blancas destaquen (el modo de alto contraste sigue con sus propios colores) */
-html[data-theme="light"]:not(.hicon){--fg:#05090e;--muted:#18212b;--dim:#222d39;--line:#a3b0be;--border:#6f8093;--bg:#dbe2ea;--panel:#ffffff;--panel2:#e3e9f0;--grat:#bcc8d5}
-html[data-theme="light"]:not(.hicon) .card{border-color:var(--border);box-shadow:0 1px 3px rgba(15,25,40,.16)}
-html[data-theme="light"]:not(.hicon) select,html[data-theme="light"]:not(.hicon) input[type=text],html[data-theme="light"]:not(.hicon) input[type=number],html[data-theme="light"]:not(.hicon) input[type=search]{border-color:var(--border)}
-html[data-theme="light"]:not(.hicon) .xpl,html[data-theme="light"]:not(.hicon) .note{color:var(--muted)}
 /* 2.19.26: «Oídos» y «Orden» del clúster: cada desplegable con su texto entero; si no caben los dos, el segundo baja a otra línea */
 html body .cltb.cltb{flex-wrap:wrap!important}
 html body .cltb.cltb>.hfc{flex:1 1 0!important;min-width:min(100%,10.5em)!important;max-width:min(100%,15em)!important;width:auto!important}
@@ -6047,13 +6041,6 @@ html body .esbar .esx:hover,html body .esbar .esx:focus-visible{opacity:1;backgr
    pasan a otra línea dentro de la misma celda en vez de cortarse con «…» (visto en Safari, 1440 px) */
 @container (min-width:901px){html body .sc.scl.scl.scl>.l-tags,html body .sc.scl.scl.scl>.l-tags *{white-space:normal!important;text-overflow:clip!important;overflow:visible!important}
 html body .sc.scl.scl.scl>.l-tags{flex-wrap:wrap!important;min-width:0;row-gap:3px}}
-/* 2.19.30: modo claro (también con alto contraste): textos que quedaban por debajo del contraste mínimo (4,5:1) */
-html[data-theme="light"] body .mopts.off .msub .segl{opacity:.8}
-html[data-theme="light"] body .hm0{opacity:.85}
-html[data-theme="light"] body details.sterr .sthvu3 .vc-off em{opacity:.9}
-html[data-theme="light"] body .srcrep .sst.old{color:#7a4805!important}
-html[data-theme="light"] body .vtile .vts{filter:brightness(.72)}
-html[data-theme="light"]:not(.redn) body #evbt .bthlf,html[data-theme="light"]:not(.redn) body #tl b,html[data-theme="light"]:not(.redn) body .bcn .bf{filter:brightness(.82)}
 /* 2.19.30: frecuencias de 9 cifras (QO-100, SHF) al mismo tamaño que las demás en el móvil y la tableta (antes salían al 72 %,
    demasiado pequeñas). Para que quepan, sin el hueco de la derecha que alinea los decimales */
 @container (max-width:799px){html body .sc.scl.scl.scl .l-f.lfl:not(.lfx)>b:not(:has(.fq10)){font-size:1em!important;min-width:0!important;padding-right:0!important;letter-spacing:-.02em}}

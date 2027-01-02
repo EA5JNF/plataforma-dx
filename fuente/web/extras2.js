@@ -26,7 +26,6 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
 const NEWS=[["2.19.35",T("Novedades","What's new"),[T("Sol › Frecuencias útiles: próximas horas en tabla (LUF y MUF) y «Se oye» por continente.","Sun › Usable frequencies: next hours as a table (LUF and MUF) and «Heard» by continent.")]],
 ["2.19.32",T("Novedades","What's new"),[T("MUF y LUF dentro del bloque del Sol, arriba. Al desplegarlo, «Frecuencias útiles» con las próximas 24 horas.","MUF and LUF inside the Sun block at the top. Open it for «Usable frequencies» with the next 24 hours."),T("Mapa: capa «Frecuencias útiles» con MUF medida, MUF prevista o LUF prevista.","Map: «Usable frequencies» layer with measured MUF, forecast MUF or forecast LUF.")]],
 ["2.19.28",T("Novedades","What's new"),[T("El aviso de esporádica E se puede cerrar con la ×.","The sporadic-E notice can be closed with the ×.")]],
-["2.19.26",T("Novedades","What's new"),[T("Modo claro con más contraste: textos más oscuros y bordes más visibles.","Light mode with more contrast: darker text and more visible borders.")]],
 ["2.19.23",T("Novedades","What's new"),[T("Tu indicativo, en la línea de la estación (en el móvil, en «Más»). Lo usan el Cabrillo y los spots.","Your callsign, in the station line (on phones, under «More»). Used by Cabrillo and spots.")]],
 ["2.19.21",T("Novedades","What's new"),[
   T("Examen: tus aciertos por tema, con un botón para practicar cada uno.","Exam: your score by topic, with a button to practise each one."),
