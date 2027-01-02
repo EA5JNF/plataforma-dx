@@ -5,6 +5,14 @@ Numeración MAYOR.MENOR.PARCHE:
 - **MENOR** (1.1.0): una función nueva o una sección nueva.
 - **PARCHE** (1.0.1): correcciones, ajustes de formato, de seguridad o de fuentes de datos.
 
+## 2.19.37
+
+- Clúster en lista (móvil): la etiqueta de split o QSL («Split +5») sale como las demás etiquetas, a su tamaño, en vez de una franja de todo el ancho.
+
+---
+
+- Cluster list (phones): the split or QSL tag («Split +5») shows like the other tags, at its own size, instead of a full-width strip.
+
 ## 2.19.36
 
 - Franja de arriba (debajo de la hora y la batería en el iPhone y el iPad): al cambiar de modo (claro, oscuro, alto contraste o rojo) se repinta en el momento. Era una capa fija que Safari no actualizaba hasta desplazar la página.

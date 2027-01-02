@@ -6176,3 +6176,7 @@ html body .sc.dxc .sc-d dd .dxon{display:block;margin:0 0 8px!important}
 html body .sc.dxc .sc-d dd .dxon:last-of-type{margin-bottom:0!important}
 html body .sc.dxc .sc-d dd:has(>.dxon){padding-bottom:10px}
 html body .sc.dxc .sc-d dd .dxon .dxof{display:block}
+/* 2.19.37: la etiqueta de split/QSL de la lista («Split +5») se ve como las demás etiquetas, a su tamaño, y no como
+   una franja de todo el ancho */
+html.vl body .sc.scl.scl.scl.scl.scl>.l-r2>.r2c>.l-ct:has(>.xtag){display:contents!important}
+html body .sc .l-ct>.xtag{display:inline-flex!important;width:auto!important;max-width:100%;flex:0 0 auto!important}
